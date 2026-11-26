@@ -114,6 +114,14 @@ export async function getPageText(pageId: string, lang: Lang) {
   };
 }
 
+/** Nội dung mục Quỹ MEDSEED theo ngôn ngữ; thiếu bản EN thì dùng bản VI. */
+export async function getMedseed(lang: Lang) {
+  const entries = await getCollection('medseed');
+  const entry = entries.find((item) => item.id === lang) ?? entries.find((item) => item.id === 'vi');
+  if (!entry) return undefined;
+  return { data: entry.data, lang: entry.id as Lang };
+}
+
 export async function getProgramTitle(programId: string, lang: Lang): Promise<Localized> {
   if (lang === 'en') {
     const en = (await getCollection('programsEn')).find((entry) => entry.id === programId);

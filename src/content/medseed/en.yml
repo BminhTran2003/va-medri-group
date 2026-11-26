@@ -1,0 +1,78 @@
+# MEDSEED Fund section (English). Summarised from the 4th draft of the Fund's charter.
+# When the charter is issued: review the content, then delete the statusNote line.
+title: MEDSEED Fund
+fullName: Hanoi Medical University – Australia Young Researchers Seed Fund
+lede: MEDSEED provides seed funding and connects expert mentors for research and innovation projects led by students and trainees of Hanoi Medical University and by Vietnamese students in Australia. The Fund is co-founded by Hanoi Medical University and the Vietnamese Students' Association in Australia, is managed by the University and is not for profit.
+statusNote: This page summarises the 4th draft of the Fund's charter (November 2026). The charter has not been issued yet, so details may change.
+launchNote: The Fund's first annual plan is announced at its launch, during the seminar “Nhịp cầu tri thức trẻ y khoa Việt Nam – Thế giới”.
+facts:
+  - value: 5+
+    label: projects funded each year
+  - value: 50+
+    label: million VND in funding each year
+  - value: 1+
+    label: Vietnamese student in Australia on every project
+  - value: 1+
+    label: journal paper from every project
+goals:
+  - Provide seed funding and expert mentoring for research and innovation projects by Hanoi Medical University students and trainees and by Vietnamese students in Australia.
+  - Promote research collaboration between the University's students and young scientists and Vietnamese students and young scientists in Australia, drawing overseas Vietnamese expertise back to Vietnam.
+  - Contribute to Vietnam's priorities in science, technology, innovation and digital transformation, and to protecting and improving people's health.
+requirements:
+  - The principal investigator is a student, trainee or PhD candidate of Hanoi Medical University, or a Vietnamese student in Australia.
+  - At least one Vietnamese student in Australia takes part with a specific task, in person or online.
+  - The supervisor is a lecturer at Hanoi Medical University.
+  - At least one paper is published or accepted in a journal on the list scored by Vietnam's State Council for Professorship, in the project's field or a related interdisciplinary field.
+benefits:
+  - Funding and a connection to expert mentors.
+  - An introduction to present results at conferences and seminars held by the University and the Vietnamese Students' Association in Australia.
+  - A certificate of participation from the University for Vietnamese students in Australia who take part.
+  - Outstanding teams are nominated for commendation, introduced to science awards and connected with other funding sources.
+fundingAllowed:
+  - Consumables, chemicals, biologicals and tools
+  - Laboratory tests and sample analysis
+  - Surveys, data collection and data processing
+  - Compensation for research participants
+  - Buying or renting software, data and computing resources
+  - Translation, editing and publication fees
+fundingNotAllowed:
+  - Fixed assets
+  - Overseas travel and accommodation
+  - Conferences, workshops and events
+  - Costs that do not directly serve the project
+  - Items already funded from another source
+steps:
+  - title: Annual plan
+    text: The Fund's Management Board drafts the plan; the Rector approves and publishes the priority fields, number of projects, funding level, criteria and selection process.
+  - title: Apply and connect
+    text: Research teams prepare their applications. Vietnamese students in Australia register through the Vietnamese Students' Association in Australia to be matched with a suitable team.
+  - title: Selection
+    text: The Selection Council assesses applications objectively on scientific quality. The Rector approves and announces the results.
+  - title: Commitment and disbursement
+    text: The principal investigator signs a commitment with the University. Funds are disbursed under the annual plan and the University's financial rules.
+  - title: Delivery and reporting
+    text: Teams carry out the project to its proposal and timeline, spend within the approved budget, and submit reports and financial settlement.
+  - title: Publication
+    text: Every project produces at least one journal paper, acknowledging the Fund and each member's real contribution.
+governance:
+  - title: Management Board
+    text: Established by the Rector of Hanoi Medical University. The Chair is a University leader or delegate; the Vice Chair represents the Vietnamese Students' Association in Australia. Members serve part-time and receive no pay from the Fund.
+  - title: Standing unit
+    text: The University's science and technology management unit receives applications, organises selection, tracks progress and coordinates disbursement and settlement.
+  - title: Australian focal point
+    text: The Vietnamese Students' Association in Australia guarantees the minimum annual funding, matches students in Australia with research teams and raises funds in Australia.
+  - title: Selection Council
+    text: Established by the Rector, with representatives of the University and the Vietnamese Students' Association in Australia. Members with a conflict of interest do not assess the related application.
+ethics:
+  - Projects involving people, biological samples or patient data need approval from a competent biomedical research ethics committee before they start.
+  - Remote members may only access public or de-identified data, within the protocol and the ethics committee's approval.
+  - Transfers of personal data abroad follow Vietnamese law on personal data protection and the University's rules.
+  - Sending clinical or biological samples abroad is outside the Fund's scope.
+sponsors:
+  - Hanoi Medical University receives donations through its own account, records them separately and issues receipts.
+  - Sponsors may ask for a donation to support a specific field or to name a grant, where this fits the Fund's goals and principles.
+  - Sponsors do not interfere in selection, scientific content or publication, and do not own the research results.
+  - Each year the University publishes the list of sponsors, the funded projects, income and spending, and the Fund's evaluation results.
+  - Management and selection costs are not taken from donations unless the sponsor agrees in writing.
+acknowledgementVi: Nghiên cứu được hỗ trợ bởi Quỹ Ươm mầm tri thức trẻ Y Hà Nội – Australia (MEDSEED).
+acknowledgementEn: This research was supported by the Hanoi Medical University – Australia Young Researchers Seed Fund (MEDSEED).

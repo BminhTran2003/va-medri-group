@@ -16,6 +16,7 @@ import {
   getFounders,
   getHighlights,
   getLatestNotes,
+  getMedseed,
   getOpenEditions,
   getPageText,
   getPeopleById,
@@ -35,7 +36,8 @@ interface Props {
 
 const { lang } = Astro.props;
 const settings = await getSettings();
-const [areas, projects, people, stats, highlights, notes, openEditions, founders, about] = await Promise.all([
+const [areas, projects, people, stats, highlights, notes, openEditions, founders, about, fund] = await Promise.all([
+  // (thứ tự phần tử phải khớp với danh sách bên dưới)
   getAreas(),
   getProjects(),
   getPeopleById(),
@@ -45,6 +47,7 @@ const [areas, projects, people, stats, highlights, notes, openEditions, founders
   getOpenEditions(),
   getFounders(),
   getPageText('gioi-thieu', lang),
+  getMedseed(lang),
 ]);
 
 const labName = loc(settings, 'labName', lang).text;
@@ -224,6 +227,34 @@ const dateParts = (date: Date): [string, string] => {
               {t(lang, 'home.allProjects')}
             </a>
           </div>
+        </div>
+      </section>
+    )
+  }
+
+  {/* Quỹ MEDSEED */}
+  {
+    fund && (
+      <section class="fund" aria-labelledby="fund-title" lang={differs(fund.lang)}>
+        <div class="wrap fund-grid">
+          <div class="fund-text">
+            <p class="fund-kicker">{fund.data.fullName}</p>
+            <h2 id="fund-title">{fund.data.title}</h2>
+            <p class="fund-lede clamp-4">{fund.data.lede}</p>
+            <a class="btn btn--light" href={route('medseed', lang)}>
+              {t(lang, 'medseed.more')}
+            </a>
+          </div>
+          {fund.data.facts.length > 0 && (
+            <ul class="fund-facts" role="list">
+              {fund.data.facts.slice(0, 4).map((fact) => (
+                <li>
+                  <span class="fund-value">{fact.value}</span>
+                  <span class="fund-label">{fact.label}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </section>
     )
@@ -658,6 +689,85 @@ const dateParts = (date: Date): [string, string] => {
     list-style: none;
   }
 
+  /* ---------- Quỹ MEDSEED (dải navy) ---------- */
+  .fund {
+    position: relative;
+    padding-block: var(--section-pad);
+    overflow: hidden;
+    background: var(--c-ink);
+    color: #ffffff;
+  }
+
+  .fund::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1.3px);
+    background-size: 22px 22px;
+    -webkit-mask-image: linear-gradient(to left, #000, transparent 60%);
+    mask-image: linear-gradient(to left, #000, transparent 60%);
+    pointer-events: none;
+  }
+
+  .fund-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--sp-8);
+  }
+
+  .fund-text {
+    display: grid;
+    justify-items: start;
+    gap: var(--sp-4);
+  }
+
+  .fund-kicker {
+    font-size: var(--fs-small);
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--c-coral-soft);
+  }
+
+  .fund h2 {
+    font-size: var(--fs-h1);
+  }
+
+  .fund-lede {
+    color: var(--c-on-ink-2);
+  }
+
+  .fund-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    list-style: none;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .fund-facts li {
+    display: grid;
+    align-content: start;
+    gap: var(--sp-1);
+    padding: var(--sp-5);
+    background: var(--c-ink);
+  }
+
+  .fund-value {
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .fund-label {
+    font-size: var(--fs-small);
+    line-height: 1.5;
+    color: var(--c-on-ink-2);
+  }
+
   /* ---------- Công bố và giải thưởng ---------- */
   .results {
     display: grid;
@@ -1022,8 +1132,17 @@ const dateParts = (date: Date): [string, string] => {
     }
 
     .grid-3,
-    .news {
+    .news,
+    .fund-grid {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    .fund-grid {
+      gap: var(--sp-6);
+    }
+
+    .fund-facts li {
+      padding: var(--sp-4);
     }
 
     .tile {

@@ -287,6 +287,34 @@ const partners = defineCollection({
     }),
 });
 
+/** Mục Quỹ MEDSEED: mỗi ngôn ngữ một file (vi.yml, en.yml) cùng cấu trúc. */
+const titled = z.array(z.object({ title: z.string(), text: z.string() })).default([]);
+const medseed = defineCollection({
+  loader: glob({ pattern: '*.yml', base: './src/content/medseed', generateId: byFileName }),
+  schema: z.object({
+    title: z.string(),
+    fullName: z.string(),
+    lede: z.string(),
+    /** Ghi chú trạng thái (ví dụ đang là dự thảo); xoá khi không còn cần. */
+    statusNote: z.string().optional(),
+    launchNote: z.string().optional(),
+    /** Link đăng ký đề tài; để trống khi chưa mở. */
+    registerUrl: z.string().optional(),
+    facts: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
+    goals: z.array(z.string()).default([]),
+    requirements: z.array(z.string()).default([]),
+    benefits: z.array(z.string()).default([]),
+    fundingAllowed: z.array(z.string()).default([]),
+    fundingNotAllowed: z.array(z.string()).default([]),
+    steps: titled,
+    governance: titled,
+    ethics: z.array(z.string()).default([]),
+    sponsors: z.array(z.string()).default([]),
+    acknowledgementVi: z.string().optional(),
+    acknowledgementEn: z.string().optional(),
+  }),
+});
+
 const settings = defineCollection({
   loader: glob({ pattern: 'site.yml', base: './src/content/settings', generateId: byFileName }),
   schema: z.object({
@@ -349,5 +377,6 @@ export const collections = {
   events,
   problems,
   partners,
+  medseed,
   settings,
 };

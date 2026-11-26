@@ -1,0 +1,78 @@
+# Mục Quỹ MEDSEED (tiếng Việt). Tóm tắt từ Dự thảo lần 4 Quy chế tổ chức và hoạt động của Quỹ.
+# Khi Quy chế được ban hành: rà lại nội dung rồi xoá dòng statusNote.
+title: Quỹ MEDSEED
+fullName: Quỹ Ươm mầm tri thức trẻ Y Hà Nội – Australia
+lede: MEDSEED hỗ trợ kinh phí ban đầu và kết nối cố vấn chuyên môn cho đề tài nghiên cứu khoa học, đổi mới sáng tạo của sinh viên, học viên, nghiên cứu sinh Trường Đại học Y Hà Nội và du học sinh Việt Nam tại Australia. Quỹ do Trường Đại học Y Hà Nội và Hội Sinh viên Việt Nam tại Australia đồng sáng lập, hoạt động dưới sự quản lý của Trường và không vì mục đích lợi nhuận.
+statusNote: Nội dung trang này tóm tắt từ Dự thảo lần 4 Quy chế tổ chức và hoạt động của Quỹ (tháng 11/2026). Quy chế chưa được ban hành nên các chi tiết có thể thay đổi.
+launchNote: Kế hoạch hằng năm đầu tiên của Quỹ được công bố tại lễ ra mắt Quỹ, trong khuôn khổ Tọa đàm “Nhịp cầu tri thức trẻ y khoa Việt Nam – Thế giới”.
+facts:
+  - value: 5+
+    label: đề tài được hỗ trợ mỗi năm
+  - value: 50+
+    label: triệu đồng kinh phí hỗ trợ mỗi năm
+  - value: 1+
+    label: du học sinh Việt Nam tại Australia trong mỗi đề tài
+  - value: 1+
+    label: bài báo khoa học từ mỗi đề tài
+goals:
+  - Hỗ trợ kinh phí ban đầu và kết nối cố vấn chuyên môn cho đề tài nghiên cứu khoa học, đổi mới sáng tạo của người học Trường Đại học Y Hà Nội và du học sinh Việt Nam tại Australia.
+  - Thúc đẩy hợp tác nghiên cứu giữa sinh viên, nhà khoa học trẻ của Trường với du học sinh, nhà khoa học trẻ người Việt Nam tại Australia; góp phần thu hút nguồn lực tri thức người Việt Nam ở nước ngoài hướng về Tổ quốc.
+  - Góp phần thực hiện chủ trương phát triển khoa học, công nghệ, đổi mới sáng tạo, chuyển đổi số quốc gia và bảo vệ, chăm sóc, nâng cao sức khỏe Nhân dân.
+requirements:
+  - Chủ nhiệm đề tài là sinh viên, học viên, nghiên cứu sinh của Trường Đại học Y Hà Nội hoặc du học sinh Việt Nam tại Australia.
+  - Có ít nhất một du học sinh Việt Nam tại Australia tham gia với nhiệm vụ cụ thể, trực tiếp hoặc trực tuyến.
+  - Có người hướng dẫn là giảng viên của Trường Đại học Y Hà Nội.
+  - Có ít nhất một bài báo khoa học được đăng hoặc được chấp nhận đăng trên tạp chí thuộc danh mục được Hội đồng Giáo sư nhà nước tính điểm, đúng ngành hoặc liên ngành của đề tài.
+benefits:
+  - Nhận kinh phí hỗ trợ và được kết nối cố vấn chuyên môn.
+  - Được giới thiệu báo cáo kết quả tại hội nghị khoa học, tọa đàm do Trường và Hội Sinh viên Việt Nam tại Australia tổ chức.
+  - Du học sinh Việt Nam tại Australia tham gia đề tài được Trường cấp giấy chứng nhận.
+  - Nhóm có kết quả xuất sắc được đề nghị khen thưởng, giới thiệu tham gia giải thưởng khoa học và kết nối với các nguồn tài trợ khác.
+fundingAllowed:
+  - Vật tư, hóa chất, sinh phẩm, dụng cụ
+  - Xét nghiệm, phân tích mẫu
+  - Khảo sát, thu thập và xử lý số liệu
+  - Bồi dưỡng đối tượng tham gia nghiên cứu
+  - Mua, thuê phần mềm, dữ liệu, tài nguyên tính toán
+  - Dịch thuật, hiệu đính, phí công bố kết quả nghiên cứu
+fundingNotAllowed:
+  - Mua sắm tài sản cố định
+  - Chi phí đi lại, lưu trú ở nước ngoài
+  - Chi phí tổ chức hội nghị, hội thảo, sự kiện
+  - Khoản chi không phục vụ trực tiếp đề tài
+  - Nội dung đã được cấp kinh phí từ nguồn khác
+steps:
+  - title: Kế hoạch hằng năm
+    text: Ban Điều hành Quỹ xây dựng, Hiệu trưởng phê duyệt và công bố công khai lĩnh vực ưu tiên, số đề tài, mức hỗ trợ, tiêu chí và quy trình xét chọn.
+  - title: Đăng ký và kết nối
+    text: Nhóm nghiên cứu chuẩn bị hồ sơ. Du học sinh Việt Nam tại Australia đăng ký qua Hội Sinh viên Việt Nam tại Australia để được kết nối với nhóm phù hợp.
+  - title: Xét chọn
+    text: Hội đồng xét chọn đánh giá khách quan theo chất lượng khoa học của hồ sơ. Hiệu trưởng phê duyệt và công bố kết quả.
+  - title: Cam kết và giải ngân
+    text: Chủ nhiệm đề tài ký cam kết thực hiện với Trường. Kinh phí được giải ngân theo Kế hoạch hằng năm và quy định tài chính của Trường.
+  - title: Thực hiện và báo cáo
+    text: Nhóm thực hiện đề tài đúng thuyết minh và tiến độ, sử dụng kinh phí đúng dự toán, nộp báo cáo và quyết toán theo quy định.
+  - title: Công bố
+    text: Mỗi đề tài có ít nhất một bài báo khoa học, ghi nhận sự hỗ trợ của Quỹ và đóng góp thực chất của từng thành viên.
+governance:
+  - title: Ban Điều hành Quỹ
+    text: Do Hiệu trưởng Trường Đại học Y Hà Nội thành lập. Trưởng ban là lãnh đạo Trường hoặc người được ủy quyền, Phó Trưởng ban là đại diện Hội Sinh viên Việt Nam tại Australia. Thành viên làm việc kiêm nhiệm, không hưởng thù lao từ Quỹ.
+  - title: Đơn vị thường trực
+    text: Đơn vị quản lý khoa học và công nghệ của Trường tiếp nhận hồ sơ, tổ chức xét chọn, theo dõi tiến độ đề tài và phối hợp giải ngân, quyết toán.
+  - title: Đầu mối phía Australia
+    text: Hội Sinh viên Việt Nam tại Australia bảo đảm kinh phí tối thiểu hằng năm, kết nối du học sinh với nhóm nghiên cứu và vận động tài trợ tại Australia.
+  - title: Hội đồng xét chọn
+    text: Do Hiệu trưởng thành lập, có đại diện của Trường và Hội Sinh viên Việt Nam tại Australia. Thành viên có xung đột lợi ích không đánh giá hồ sơ liên quan.
+ethics:
+  - Đề tài nghiên cứu trên người, trên mẫu sinh phẩm hoặc dữ liệu của người bệnh phải được Hội đồng đạo đức trong nghiên cứu y sinh học có thẩm quyền chấp thuận trước khi triển khai.
+  - Thành viên tham gia từ xa chỉ được tiếp cận dữ liệu công khai hoặc dữ liệu đã được khử định danh, trong phạm vi đề cương và văn bản chấp thuận của Hội đồng đạo đức.
+  - Việc chuyển dữ liệu cá nhân ra nước ngoài thực hiện theo pháp luật Việt Nam về bảo vệ dữ liệu cá nhân và quy định của Trường.
+  - Việc chuyển mẫu bệnh phẩm, mẫu sinh học ra nước ngoài không thuộc phạm vi hỗ trợ của Quỹ.
+sponsors:
+  - Trường Đại học Y Hà Nội tiếp nhận tài trợ qua tài khoản của Trường, hạch toán riêng và cấp giấy biên nhận.
+  - Nhà tài trợ có thể đề nghị khoản tài trợ dùng cho một lĩnh vực cụ thể hoặc đặt tên suất hỗ trợ theo tên mình, nếu phù hợp với mục tiêu và nguyên tắc của Quỹ.
+  - Nhà tài trợ không can thiệp vào việc xét chọn, nội dung khoa học và việc công bố kết quả; không có quyền sở hữu đối với kết quả nghiên cứu.
+  - Mỗi năm, Trường công khai danh sách nhà tài trợ, danh sách đề tài được hỗ trợ, tình hình thu chi và kết quả đánh giá hiệu quả của Quỹ.
+  - Chi phí quản lý và tổ chức xét chọn không trích từ khoản tài trợ, trừ khi nhà tài trợ đồng ý bằng văn bản.
+acknowledgementVi: Nghiên cứu được hỗ trợ bởi Quỹ Ươm mầm tri thức trẻ Y Hà Nội – Australia (MEDSEED).
+acknowledgementEn: This research was supported by the Hanoi Medical University – Australia Young Researchers Seed Fund (MEDSEED).

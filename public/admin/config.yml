@@ -283,6 +283,58 @@ collections:
       - { name: updated, label: Ngày cập nhật, widget: datetime, type: date, format: YYYY-MM-DD, required: false, i18n: duplicate }
       - { name: body, label: Nội dung, widget: markdown, i18n: true }
 
+  # ---------------------------------------------------------------- Quỹ MEDSEED
+  - name: medseed
+    label: Quỹ MEDSEED
+    description: Nội dung mục MEDSEED, mỗi ngôn ngữ một file. Nội dung tóm tắt từ Quy chế của Quỹ.
+    editor:
+      preview: false
+    files:
+      - name: vi
+        label: Tiếng Việt
+        file: src/content/medseed/vi.yml
+        fields: &medseed_fields
+          - { name: title, label: Tên ngắn, widget: string }
+          - { name: fullName, label: Tên đầy đủ, widget: string }
+          - { name: lede, label: Đoạn giới thiệu, widget: text }
+          - { name: statusNote, label: Ghi chú trạng thái (xoá khi Quy chế đã ban hành), widget: text, required: false }
+          - { name: launchNote, label: Ghi chú dưới phần Quy trình, widget: text, required: false }
+          - { name: registerUrl, label: Link đăng ký đề tài, widget: string, required: false }
+          - name: facts
+            label: Số liệu chính
+            label_singular: Số liệu
+            widget: list
+            fields:
+              - { name: value, label: Con số, widget: string }
+              - { name: label, label: Chú thích, widget: string }
+          - { name: goals, label: Mục tiêu, widget: list, field: { name: item, label: Mục tiêu, widget: text } }
+          - { name: requirements, label: Điều kiện đối với đề tài, widget: list, field: { name: item, label: Điều kiện, widget: text } }
+          - { name: benefits, label: Quyền lợi của nhóm nghiên cứu, widget: list, field: { name: item, label: Quyền lợi, widget: text } }
+          - { name: fundingAllowed, label: Kinh phí được dùng cho, widget: list, field: { name: item, label: Khoản chi, widget: string } }
+          - { name: fundingNotAllowed, label: Kinh phí không dùng cho, widget: list, field: { name: item, label: Khoản chi, widget: string } }
+          - name: steps
+            label: Quy trình
+            label_singular: Bước
+            widget: list
+            fields:
+              - { name: title, label: Tên bước, widget: string }
+              - { name: text, label: Mô tả, widget: text }
+          - name: governance
+            label: Tổ chức quản lý
+            label_singular: Đơn vị
+            widget: list
+            fields:
+              - { name: title, label: Tên, widget: string }
+              - { name: text, label: Mô tả, widget: text }
+          - { name: ethics, label: Đạo đức nghiên cứu và dữ liệu, widget: list, field: { name: item, label: Nội dung, widget: text } }
+          - { name: sponsors, label: Dành cho nhà tài trợ, widget: list, field: { name: item, label: Nội dung, widget: text } }
+          - { name: acknowledgementVi, label: Mẫu câu ghi nhận (tiếng Việt), widget: text, required: false }
+          - { name: acknowledgementEn, label: Mẫu câu ghi nhận (tiếng Anh), widget: text, required: false }
+      - name: en
+        label: English
+        file: src/content/medseed/en.yml
+        fields: *medseed_fields
+
   # ---------------------------------------------------------------- Cài đặt chung
   - name: settings
     label: Cài đặt chung

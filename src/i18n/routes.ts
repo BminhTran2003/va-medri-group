@@ -11,6 +11,7 @@ export type RouteKey =
   | 'people'
   | 'notes'
   | 'programs'
+  | 'medseed'
   | 'join'
   | 'about'
   | 'partners';
@@ -28,6 +29,7 @@ export const ROUTES: Record<RouteKey, { vi: string; en: string; ready: boolean }
   people: { vi: '/thanh-vien/', en: '/en/people/', ready: true },
   notes: { vi: '/ghi-chep/', en: '/en/notes/', ready: false },
   programs: { vi: '/chuong-trinh/', en: '/en/programs/', ready: false },
+  medseed: { vi: '/medseed/', en: '/en/medseed/', ready: true },
   join: { vi: '/tham-gia/', en: '/en/join/', ready: false },
   about: { vi: '/gioi-thieu/', en: '/en/about/', ready: true },
   partners: { vi: '/doi-tac/', en: '/en/partners/', ready: false },
@@ -52,4 +54,4 @@ export const stubRoutes = (lang: Lang) =>
     }));
 
 /** Menu chính, theo thứ tự trên header. */
-export const NAV: RouteKey[] = ['research', 'projects', 'outputs', 'people', 'notes', 'programs'];
+export const NAV: RouteKey[] = ['research', 'projects', 'outputs', 'people', 'notes', 'medseed'];

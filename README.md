@@ -42,6 +42,10 @@ scripts/                  copy CMS, kiểm tra nội dung
 - **Hạn nộp**: kỳ chương trình có `status: open` sẽ tự rời trang chủ sau ngày `deadline` (ở lần build kế tiếp; có build lại mỗi đêm).
 - **Nội dung mẫu**: toàn bộ nội dung hiện tại là mẫu, có ghi "(mẫu)" / "Nội dung mẫu". Khi thay bằng nội dung thật, tắt `sampleContent` trong cài đặt chung để bỏ dải thông báo.
 
+## Mục Quỹ MEDSEED
+
+Trang `/medseed/` (và `/en/medseed/`) lấy nội dung từ `src/content/medseed/vi.yml` và `en.yml`, tóm tắt từ Quy chế tổ chức và hoạt động của Quỹ. Hai file có cùng cấu trúc; sửa qua trang quản trị → Quỹ MEDSEED. Dòng `statusNote` đang ghi rõ nội dung theo bản dự thảo; xoá dòng này khi Quy chế đã ban hành và nội dung đã được rà lại. Điền `registerUrl` khi có link đăng ký đề tài để nút "Đăng ký đề tài" hiện ra.
+
 ## Mở một mục mới
 
 Các mục chưa làm (Nghiên cứu, Kết quả, Thành viên…) đang là trang "đang xây dựng" (noindex). Khi làm xong một mục:
