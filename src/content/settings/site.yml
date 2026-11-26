@@ -8,8 +8,8 @@ heroEyebrow_en: Vietnam–Australia Medical Research and Innovation Lab
 # \n là xuống dòng trong tiêu đề; \u00A0 là dấu cách không ngắt dòng, giữ các từ ghép trên cùng một dòng.
 heroTitle: "Kết\u00A0nối trí\u00A0tuệ Việt,\nKiến\u00A0tạo tương\u00A0lai\u00A0y\u00A0học."
 heroTitle_en: "Connecting Vietnamese\u00A0Minds.\nShaping the Future\u00A0of\u00A0Medicine."
-heroLede: VA-MedRI Lab kết nối sinh viên, bác sĩ và nhà nghiên cứu người Việt đang học tập và làm việc tại Việt Nam và Australia. Các nhóm nghiên cứu ứng dụng trí tuệ nhân tạo trong ung thư học, sàng lọc trước sinh và dự đoán mối liên hệ giữa RNA không mã hóa dài (lncRNA) và bệnh.
-heroLede_en: VA-MedRI Lab brings together Vietnamese students, clinicians and researchers in Vietnam and Australia. Its teams study applications of artificial intelligence in oncology and prenatal screening. They also develop models to predict associations between long non-coding RNAs (lncRNAs) and disease.
+heroLede: “Một câu hỏi bên giường bệnh ở Hà Nội có thể vượt đại dương đến một phòng nghiên cứu ở Australia. Chúng tôi cùng tìm lời đáp, mong một ngày người bệnh có thêm một lựa chọn.”
+heroLede_en: “A question asked at a patient’s bedside in Hanoi can travel across the ocean to a research lab in Australia. We look for answers together, in the hope that one day a patient will have one more option.”
 accent: '#C62127'
 currentTerm: '2026-2028'
 sampleContent: false
