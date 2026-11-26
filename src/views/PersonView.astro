@@ -206,12 +206,6 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
                 <dd>{statusLabel}</dd>
               </div>
             )}
-            {mainRole && (
-              <div>
-                <dt>{t(lang, 'person.term')}</dt>
-                <dd>{mainRole.term.replace('-', '–')}</dd>
-              </div>
-            )}
             {position && (
               <div>
                 <dt>{t(lang, 'person.position')}</dt>
@@ -731,6 +725,11 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
   .what {
     display: grid;
     gap: 2px;
+  }
+
+  /* Mục không ghi năm: nội dung chiếm cả hàng thay vì lọt vào cột năm 112px */
+  .what:first-child {
+    grid-column: 1 / -1;
   }
 
   .what h3 {
