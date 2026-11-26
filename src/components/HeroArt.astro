@@ -1,5 +1,5 @@
 ---
-// Minh hoạ cho hero trang chủ: địa cầu chấm điểm nhìn vào vùng Việt Nam – Australia,
+// Minh hoạ cho hero trang chủ: địa cầu (lưới kinh vĩ, không vẽ lớp chấm đất liền) nhìn vào vùng Việt Nam – Australia,
 // các cung nối Hà Nội với những thành phố có sinh viên Việt Nam tại Australia (đỏ = Việt Nam,
 // xanh = Australia, như hai cánh của logo), nhãn hai đầu cầu và thẻ lĩnh vực nghiên cứu.
 // Hình vẽ chỉ trang trí (aria-hidden); riêng thẻ lĩnh vực là link thật tới trang lĩnh vực.
@@ -104,8 +104,6 @@ const TAG_SPOTS = ['right: 11%; top: 17%', 'left: 13%; top: 74%', 'right: 6%; to
     <circle cx={C} cy={C} r={R * 1.3} fill="url(#globe-halo)"></circle>
     <circle cx={C} cy={C} r={R} fill="url(#globe-sphere)"></circle>
     <path d={globe.graticule} class="graticule"></path>
-    {globe.bands.map((d, i) => <path d={d} class={`land land--${i}`} />)}
-    <path d={globe.islets} class="land land--islet"></path>
     <circle cx={C} cy={C} r={R} fill="url(#globe-shade)"></circle>
     <circle cx={C} cy={C} r={R} class="rim"></circle>
 
@@ -235,42 +233,6 @@ const TAG_SPOTS = ['right: 11%; top: 17%', 'left: 13%; top: 74%', 'right: 6%; to
     stroke: var(--c-on-ink);
     stroke-opacity: 0.09;
     stroke-width: 1;
-  }
-
-  .land {
-    fill: none;
-    stroke: var(--c-on-ink);
-    stroke-linecap: round;
-  }
-
-  .land--0 {
-    stroke-width: 3.5;
-    stroke-opacity: 0.92;
-  }
-
-  .land--1 {
-    stroke-width: 3.3;
-    stroke-opacity: 0.8;
-  }
-
-  .land--2 {
-    stroke-width: 3;
-    stroke-opacity: 0.62;
-  }
-
-  .land--3 {
-    stroke-width: 2.6;
-    stroke-opacity: 0.42;
-  }
-
-  .land--4 {
-    stroke-width: 2.1;
-    stroke-opacity: 0.24;
-  }
-
-  .land--islet {
-    stroke-width: 2.6;
-    stroke-opacity: 0.85;
   }
 
   .rim {
