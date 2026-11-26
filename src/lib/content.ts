@@ -264,6 +264,14 @@ export function paragraphs(text: string): string[] {
     .filter(Boolean);
 }
 
+/** Đơn vị bảo trợ = đối tác hạng "patron" (ví dụ Đại sứ quán). */
+export async function getPatrons() {
+  const partners = await getCollection('partners');
+  return partners
+    .filter((partner) => partner.data.tier === 'patron')
+    .sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name, 'vi'));
+}
+
 export async function getFounders() {
   const partners = await getCollection('partners');
   return partners

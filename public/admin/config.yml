@@ -486,6 +486,7 @@ collections:
         widget: select
         default: academic
         options:
+          - { label: Đơn vị bảo trợ, value: patron }
           - { label: Đồng sáng lập lab, value: strategic }
           - { label: Học thuật, value: academic }
           - { label: Cộng đồng, value: community }

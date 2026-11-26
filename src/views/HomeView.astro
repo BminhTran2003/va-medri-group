@@ -5,7 +5,7 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroArt from '../components/HeroArt.astro';
-import PartnerLogos from '../components/PartnerLogos.astro';
+import PartnerGroups from '../components/PartnerGroups.astro';
 import Icon from '../components/Icon.astro';
 import PersonPhoto from '../components/PersonPhoto.astro';
 import ProjectArt from '../components/ProjectArt.astro';
@@ -16,6 +16,7 @@ import { t, type UIKey } from '../i18n/ui';
 import {
   getAreas,
   getFounders,
+  getPatrons,
   getHighlights,
   getLatestNotes,
   getMedseed,
@@ -56,6 +57,7 @@ const [areas, projects, people, stats, highlights, notes, openEditions, founders
 ]);
 
 const labName = loc(settings, 'labName', lang).text;
+const patrons = await getPatrons();
 const areaById = new Map(areas.map((area) => [area.id, area]));
 const featured = projects.filter((project) => project.data.featured);
 const shownProjects = (featured.length > 0 ? featured : projects).slice(0, 3);
@@ -281,7 +283,7 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     shownProjects.length > 0 && (
       <section class="section" aria-labelledby="projects-title">
         <div class="wrap">
-          <SectionHead title={t(lang, 'home.projectsTitle')} id="projects-title" lede={t(lang, 'home.projectsLede')} />
+          <SectionHead title={t(lang, 'projects.title')} id="projects-title" lede={t(lang, 'projects.lede')} />
           <ul class="grid-3" role="list">
             {shownProjects.map((project) => (
               <li>
@@ -519,15 +521,19 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     )
   }
 
-  {/* Đơn vị đồng sáng lập */}
+  {/* Đơn vị bảo trợ và đồng sáng lập */}
   {
-    founders.length > 0 && (
-      <section class="founders" aria-labelledby="founders-title">
+    (patrons.length > 0 || founders.length > 0) && (
+      <section class="founders" aria-label={t(lang, 'about.partners')}>
         <div class="wrap">
-          <h2 id="founders-title" class="founders-label">
-            {t(lang, 'home.founders')}
-          </h2>
-          <PartnerLogos partners={founders} lang={lang} size={112} />
+          <PartnerGroups
+            lang={lang}
+            size={112}
+            groups={[
+              { id: 'patrons', label: t(lang, 'home.patrons'), partners: patrons },
+              { id: 'founders', label: t(lang, 'home.founders'), partners: founders },
+            ]}
+          />
         </div>
       </section>
     )
@@ -1254,21 +1260,12 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     color: var(--c-text-3);
   }
 
-  /* ---------- Đơn vị đồng sáng lập ---------- */
+  /* ---------- Đơn vị bảo trợ và đồng sáng lập ---------- */
   .founders {
     padding-block: var(--sp-7);
     background: var(--c-paper-2);
   }
 
-  .founders-label {
-    margin-bottom: var(--sp-5);
-    font-size: var(--fs-small);
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-align: center;
-    text-transform: uppercase;
-    color: var(--c-text-3);
-  }
 
   /* ---------- Màn hình hẹp ---------- */
   @media (max-width: 1139px) {

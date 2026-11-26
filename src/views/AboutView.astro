@@ -7,23 +7,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import AreaCard from '../components/AreaCard.astro';
 import HeroArt from '../components/HeroArt.astro';
 import PageHero from '../components/PageHero.astro';
+import PartnerGroups from '../components/PartnerGroups.astro';
 import PartnerLogos from '../components/PartnerLogos.astro';
 import SectionHead from '../components/SectionHead.astro';
 import '../styles/prose.css';
 import { areaUrl, otherLang, route, type Lang } from '../i18n/routes';
 import { t } from '../i18n/ui';
-import { getAreas, getFounders, getPageText, getSettings, loc, paragraphs } from '../lib/content';
+import { getAreas, getFounders, getPageText, getPatrons, getSettings, loc, paragraphs } from '../lib/content';
 
 interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
-const [settings, page, areas, founders] = await Promise.all([
+const [settings, page, areas, founders, patrons] = await Promise.all([
   getSettings(),
   getPageText('gioi-thieu', lang),
   getAreas(),
   getFounders(),
+  getPatrons(),
 ]);
 const { Content } = await render(page.body);
 const tagline = loc(settings, 'heroTitle', lang);
@@ -82,11 +84,23 @@ const differs = (l: Lang) => (l !== lang ? l : undefined);
   </section>
 
   {
-    founders.length > 0 && (
+    (patrons.length > 0 || founders.length > 0) && (
       <section class="section section--alt" aria-labelledby="founders-title">
         <div class="wrap">
-          <SectionHead title={t(lang, 'home.founders')} id="founders-title" />
-          <PartnerLogos partners={founders} lang={lang} size={120} />
+          <SectionHead title={t(lang, patrons.length > 0 ? 'about.partners' : 'home.founders')} id="founders-title" />
+          {patrons.length > 0 ? (
+            <PartnerGroups
+              lang={lang}
+              size={120}
+              headingLevel={3}
+              groups={[
+                { id: 'patrons', label: t(lang, 'home.patrons'), partners: patrons },
+                { id: 'founders', label: t(lang, 'home.founders'), partners: founders },
+              ]}
+            />
+          ) : (
+            <PartnerLogos partners={founders} lang={lang} size={120} />
+          )}
         </div>
       </section>
     )

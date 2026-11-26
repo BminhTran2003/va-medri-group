@@ -328,7 +328,8 @@ const partners = defineCollection({
       /** Logo cho nền tối (footer). */
       logoDark: image().optional(),
       url: z.url().optional(),
-      tier: z.enum(['strategic', 'academic', 'community', 'supporter']),
+      /** patron = đơn vị bảo trợ, strategic = đồng sáng lập lab. */
+      tier: z.enum(['patron', 'strategic', 'academic', 'community', 'supporter']),
       blurb: z.string().optional(),
       blurb_en: z.string().optional(),
       order: z.number().default(0),

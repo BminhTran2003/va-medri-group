@@ -34,6 +34,8 @@ const vi = {
   'stats.papers': 'công bố khoa học',
   'stats.awards': 'giải thưởng',
 
+  'home.patrons': 'Đơn vị bảo trợ',
+  'about.partners': 'Bảo trợ và sáng lập',
   'home.founders': 'Đơn vị đồng sáng lập',
   'home.resultsTitle': 'Công bố và giải thưởng',
   'home.publications': 'Công bố',
@@ -46,7 +48,8 @@ const vi = {
   'research.lede': 'Các hướng nghiên cứu ứng dụng trí tuệ nhân tạo vào những bài toán y học cụ thể.',
   'research.projects': 'Dự án',
   'research.people': 'Người tham gia',
-  'projects.lede': 'Các dự án ứng dụng trí tuệ nhân tạo vào bài toán y học, do nhóm sinh viên và nhà nghiên cứu trẻ thực hiện cùng cố vấn chuyên môn.',
+  'projects.title': 'Dự án nghiên cứu',
+  'projects.lede': 'Các dự án nghiên cứu liên ngành được triển khai bởi đội ngũ nhà nghiên cứu trẻ dưới sự cố vấn của các chuyên gia, hướng tới phát triển những giải pháp khoa học và công nghệ có giá trị thực tiễn trong y học và khoa học sức khỏe.',
   'outputs.lede': 'Công bố khoa học và giải thưởng từ các dự án của lab.',
   'outputs.papers': 'Công bố khoa học',
   'outputs.preprints': 'Bản thảo công bố trước (preprint)',
@@ -72,8 +75,6 @@ const vi = {
   'people.intro':
     'VA-MedRI Lab là nơi hội tụ sinh viên, bác sĩ, chuyên gia và các nhà nghiên cứu tại Việt Nam và Australia, cùng chia sẻ tri thức, phát huy thế mạnh liên ngành và thúc đẩy những nghiên cứu có giá trị khoa học và thực tiễn trong lĩnh vực y học và khoa học sức khỏe.',
   'home.allPeople': 'Tất cả thành viên',
-  'home.projectsTitle': 'Dự án',
-  'home.projectsLede': 'Ứng dụng trí tuệ nhân tạo vào những bài toán y học cụ thể, từ ung thư vú đến sàng lọc trước sinh.',
   'home.newsTitle': 'Tin tức',
   'home.joinCta': 'Tham gia {name}',
   'home.news': 'Tin tức',
@@ -169,6 +170,7 @@ const vi = {
   'footer.updated': 'Cập nhật {date}',
   'footer.nav': 'Liên kết cuối trang',
   'footer.contact': 'Liên hệ',
+  'footer.patrons': 'Bảo trợ',
   'footer.founders': 'Đồng sáng lập',
   'footer.social': 'Mạng xã hội',
 
@@ -212,6 +214,8 @@ const en: Record<UIKey, string> = {
   'stats.papers': 'publications',
   'stats.awards': 'awards',
 
+  'home.patrons': 'Under the patronage of',
+  'about.partners': 'Patron and founding partners',
   'home.founders': 'Founding partners',
   'home.resultsTitle': 'Publications and awards',
   'home.publications': 'Publications',
@@ -224,7 +228,8 @@ const en: Record<UIKey, string> = {
   'research.lede': 'Our research areas apply artificial intelligence to concrete problems in medicine.',
   'research.projects': 'Projects',
   'research.people': 'People',
-  'projects.lede': 'Projects applying artificial intelligence to medical problems, carried out by student and early-career research teams with scientific advisors.',
+  'projects.title': 'Research Projects',
+  'projects.lede': 'Interdisciplinary research projects conducted by young researchers under the guidance of scientific advisors, advancing scientific and technological solutions to real-world challenges in medicine and health sciences.',
   'outputs.lede': 'Publications and awards from the lab’s projects.',
   'outputs.papers': 'Publications',
   'outputs.preprints': 'Preprints',
@@ -250,8 +255,6 @@ const en: Record<UIKey, string> = {
   'people.intro':
     'VA-MedRI Lab brings together students, physicians, experts and researchers across Vietnam and Australia to exchange knowledge, foster interdisciplinary collaboration and advance impactful research in medicine and health sciences.',
   'home.allPeople': 'All people',
-  'home.projectsTitle': 'Our projects',
-  'home.projectsLede': 'Applying artificial intelligence to concrete medical problems, from breast cancer to prenatal screening.',
   'home.newsTitle': 'News',
   'home.joinCta': 'Join {name}',
   'home.news': 'News',
@@ -347,6 +350,7 @@ const en: Record<UIKey, string> = {
   'footer.updated': 'Updated {date}',
   'footer.nav': 'Footer links',
   'footer.contact': 'Contact',
+  'footer.patrons': 'Under the patronage of',
   'footer.founders': 'Founded by',
   'footer.social': 'Social media',
 

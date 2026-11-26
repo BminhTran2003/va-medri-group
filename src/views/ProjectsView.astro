@@ -21,7 +21,7 @@ const groups = STATUSES.map((status) => ({
   status,
   items: projects.filter((project) => project.data.status === status),
 })).filter((group) => group.items.length > 0);
-const title = t(lang, 'nav.projects');
+const title = t(lang, 'projects.title');
 ---
 
 <BaseLayout lang={lang} title={title} description={t(lang, 'projects.lede')} alternate={route('projects', otherLang(lang))}>

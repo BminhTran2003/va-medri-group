@@ -1,0 +1,62 @@
+---
+// Các nhóm logo xếp chồng, mỗi nhóm có nhãn nhỏ phía trên: đơn vị bảo trợ, rồi đơn vị đồng sáng lập.
+// Nhóm trống thì ẩn.
+import type { CollectionEntry } from 'astro:content';
+import PartnerLogos from './PartnerLogos.astro';
+import type { Lang } from '../i18n/routes';
+
+interface Props {
+  groups: { id: string; label: string; partners: CollectionEntry<'partners'>[] }[];
+  lang: Lang;
+  size?: number;
+  /** Cấp thẻ của nhãn nhóm (h2 khi đứng riêng, h3 khi nằm dưới một tiêu đề mục). */
+  headingLevel?: 2 | 3;
+}
+
+const { groups, lang, size = 112, headingLevel = 2 } = Astro.props;
+const shown = groups.filter((group) => group.partners.length > 0);
+const Heading = headingLevel === 2 ? 'h2' : 'h3';
+---
+
+{
+  shown.length > 0 && (
+    <div class="partner-groups">
+      {shown.map((group) => (
+        <section class="partner-group" aria-labelledby={`partners-${group.id}`}>
+          <Heading id={`partners-${group.id}`} class="partner-group-label">
+            {group.label}
+          </Heading>
+          <PartnerLogos partners={group.partners} lang={lang} size={size} />
+        </section>
+      ))}
+    </div>
+  )
+}
+
+<style>
+  /* Xếp chồng: nhóm bảo trợ ở trên, nhóm đồng sáng lập bên dưới */
+  .partner-groups {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-7);
+  }
+
+  .partner-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 100%;
+  }
+
+  .partner-group-label {
+    margin-bottom: var(--sp-4);
+    font-size: var(--fs-small);
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--c-text-3);
+  }
+</style>
