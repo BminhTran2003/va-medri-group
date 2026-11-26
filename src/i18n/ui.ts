@@ -62,8 +62,8 @@ const vi = {
   'project.outputs': 'Kết quả của dự án',
   'home.aboutTitle': 'Về {name}',
   'home.aboutMore': 'Tìm hiểu thêm về {name}',
-  'home.peopleTitle': 'Đội ngũ nghiên cứu',
-  'home.peopleLede':
+  'people.title': 'Đội ngũ nghiên cứu',
+  'people.intro':
     'VA-MedRI Lab là nơi hội tụ sinh viên, bác sĩ, chuyên gia và các nhà nghiên cứu tại Việt Nam và Australia, cùng chia sẻ tri thức, phát huy thế mạnh liên ngành và thúc đẩy những nghiên cứu có giá trị khoa học và thực tiễn trong lĩnh vực y học và khoa học sức khỏe.',
   'home.allPeople': 'Tất cả thành viên',
   'home.projectsTitle': 'Dự án',
@@ -243,8 +243,8 @@ const en: Record<UIKey, string> = {
   'project.outputs': 'Project outputs',
   'home.aboutTitle': 'About {name}',
   'home.aboutMore': 'Learn more about {name}',
-  'home.peopleTitle': 'Our people',
-  'home.peopleLede':
+  'people.title': 'Our people',
+  'people.intro':
     'VA-MedRI Lab brings together students, physicians, experts and researchers across Vietnam and Australia to exchange knowledge, foster interdisciplinary collaboration and advance impactful research in medicine and health sciences.',
   'home.allPeople': 'All people',
   'home.projectsTitle': 'Our projects',

@@ -69,13 +69,24 @@ const personLinks = (person: Person) =>
   });
 ---
 
-<BaseLayout lang={lang} title={t(lang, 'nav.people')} alternate={route('people', otherLang(lang))}>
+<BaseLayout
+  lang={lang}
+  title={t(lang, 'people.title')}
+  description={t(lang, 'people.intro')}
+  alternate={route('people', otherLang(lang))}
+>
   <PageHero
     lang={lang}
-    title={t(lang, 'nav.people')}
+    title={t(lang, 'people.title')}
     lede={t(lang, 'people.lede', { term })}
     breadcrumb={[{ href: route('home', lang), label: t(lang, 'nav.home') }]}
   />
+
+  <section class="people-intro">
+    <div class="wrap">
+      <p>{t(lang, 'people.intro')}</p>
+    </div>
+  </section>
 
   {
     groups.map(({ group, items }) => (
@@ -205,6 +216,17 @@ const personLinks = (person: Person) =>
 </BaseLayout>
 
 <style>
+  .people-intro {
+    padding-top: var(--sp-6);
+  }
+
+  .people-intro p {
+    max-width: 90ch;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--c-text);
+  }
+
   .group {
     padding-block: var(--sp-6) var(--sp-5);
   }
