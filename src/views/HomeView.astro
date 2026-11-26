@@ -10,7 +10,7 @@ import PersonPhoto from '../components/PersonPhoto.astro';
 import ProjectArt from '../components/ProjectArt.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import SectionHead from '../components/SectionHead.astro';
-import { noteUrl, otherLang, projectUrl, route, type Lang } from '../i18n/routes';
+import { noteUrl, otherLang, personUrl, projectUrl, route, type Lang } from '../i18n/routes';
 import { t, type UIKey } from '../i18n/ui';
 import {
   getAreas,
@@ -193,7 +193,11 @@ const dateParts = (date: Date): [string, string] => {
                   <PersonPhoto person={person} />
                   <div class="person-body">
                     <p class="person-role">{t(lang, `people.group.${role.group}` as UIKey)}</p>
-                    <h3>{person.data.name}</h3>
+                    <h3>
+                      <a class="person-link" href={personUrl(person.id, lang)}>
+                        {person.data.name}
+                      </a>
+                    </h3>
                     {title && (
                       <p class="person-title" lang={differs(title.lang)}>
                         {title.text}
@@ -660,7 +664,23 @@ const dateParts = (date: Date): [string, string] => {
   }
 
   .person {
+    position: relative;
     flex: 0 1 calc((100% - (var(--per-row) - 1) * var(--gap)) / var(--per-row));
+  }
+
+  /* Cả ô (ảnh + tên) dẫn tới trang hồ sơ */
+  .person-link {
+    text-decoration: none;
+  }
+
+  .person-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .person-link:hover {
+    text-decoration: underline;
   }
 
   .person-body {

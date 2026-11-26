@@ -1,12 +1,12 @@
 ---
-import { getCollection, type CollectionEntry } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
 import PersonPhoto from '../components/PersonPhoto.astro';
-import { otherLang, route, type Lang } from '../i18n/routes';
+import { otherLang, personUrl, route, type Lang } from '../i18n/routes';
 import { t, type UIKey } from '../i18n/ui';
-import { getAreas, getSettings, loc, type Localized } from '../lib/content';
+import { getAreas, getPeople, getSettings, loc, type Localized } from '../lib/content';
 
 interface Props {
   lang: Lang;
@@ -17,7 +17,7 @@ interface Props {
 const { lang } = Astro.props;
 const settings = await getSettings();
 const term = settings.currentTerm;
-const [people, areas] = await Promise.all([getCollection('people'), getAreas()]);
+const [people, areas] = await Promise.all([getPeople(), getAreas()]);
 const areaName = new Map(areas.map((area) => [area.id, area.data]));
 
 type Person = CollectionEntry<'people'>;
@@ -92,10 +92,14 @@ const personLinks = (person: Person) =>
                 const bio = loc(person.data, 'bio', lang);
                 const links = personLinks(person);
                 return (
-                  <li class="feature">
+                  <li class="feature lift">
                     <PersonPhoto person={person} shape="landscape" />
                     <div class="feature-body">
-                      <h3 class="name">{person.data.name}</h3>
+                      <h3 class="name">
+                        <a class="profile-link" href={personUrl(person.id, lang)}>
+                          {person.data.name}
+                        </a>
+                      </h3>
                       {title && (
                         <p class="title" lang={differs(title.lang)}>
                           {title.text}
@@ -129,10 +133,14 @@ const personLinks = (person: Person) =>
               {items.map(({ person, role }) => {
                 const title = roleTitle(role);
                 return (
-                  <li class="card">
+                  <li class="card lift">
                     <PersonPhoto person={person} />
                     <div class="card-body">
-                      <h3 class="name">{person.data.name}</h3>
+                      <h3 class="name">
+                        <a class="profile-link" href={personUrl(person.id, lang)}>
+                          {person.data.name}
+                        </a>
+                      </h3>
                       {title && (
                         <p class="title" lang={differs(title.lang)}>
                           {title.text}
@@ -166,7 +174,9 @@ const personLinks = (person: Person) =>
                     const title = roleTitle(role);
                     return (
                       <li>
-                        <span class="alumni-name">{person.data.name}</span>
+                        <a class="alumni-name" href={personUrl(person.id, lang)}>
+                          {person.data.name}
+                        </a>
                         {title && <span lang={differs(title.lang)}> · {title.text}</span>}
                         {person.data.affiliation && <span class="affiliation"> · {person.data.affiliation}</span>}
                       </li>
@@ -226,6 +236,7 @@ const personLinks = (person: Person) =>
   }
 
   .feature {
+    position: relative;
     display: grid;
     grid-template-columns: 280px minmax(0, 1fr);
     overflow: hidden;
@@ -250,7 +261,10 @@ const personLinks = (person: Person) =>
     color: var(--c-text-2);
   }
 
+  /* Nằm trên lớp link phủ thẻ để vẫn bấm được */
   .person-links {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-wrap: wrap;
     gap: var(--sp-2) var(--sp-4);
@@ -279,6 +293,7 @@ const personLinks = (person: Person) =>
   }
 
   .card {
+    position: relative;
     flex: 0 1 calc((100% - (var(--per-row) - 1) * var(--gap)) / var(--per-row));
     overflow: hidden;
     background: var(--c-paper);
@@ -295,6 +310,22 @@ const personLinks = (person: Person) =>
   .name {
     font-size: 1.0625rem;
     color: var(--c-primary);
+  }
+
+  /* Cả thẻ dẫn tới trang hồ sơ: link ở tên phủ kín thẻ */
+  .profile-link {
+    text-decoration: none;
+  }
+
+  .profile-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .profile-link:hover,
+  .alumni-name:hover {
+    text-decoration: underline;
   }
 
   .title {
@@ -333,6 +364,7 @@ const personLinks = (person: Person) =>
   .alumni-name {
     font-weight: 600;
     color: var(--c-text);
+    text-decoration: none;
   }
 
   @media (max-width: 1023px) {

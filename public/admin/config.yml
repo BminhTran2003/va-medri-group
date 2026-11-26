@@ -221,8 +221,41 @@ collections:
         hint: Chỉ tải ảnh khi người đó đã đồng ý cho đăng, và bật ô bên dưới.
       - { name: photoConsent, label: Đã đồng ý cho đăng ảnh, widget: boolean, default: false }
       - { name: affiliation, label: Trường hoặc đơn vị, widget: string, required: false }
-      - { name: bio, label: Giới thiệu ngắn, widget: text, required: false }
-      - { name: bio_en, label: Giới thiệu ngắn (EN), widget: text, required: false }
+      - name: bio
+        label: Giới thiệu
+        widget: text
+        required: false
+        hint: 1–3 đoạn, để một dòng trống giữa các đoạn. Hiện ở trang hồ sơ. Không ghi email hay số điện thoại cá nhân.
+      - { name: bio_en, label: Giới thiệu (EN), widget: text, required: false }
+      - name: interests
+        label: Lĩnh vực quan tâm
+        widget: list
+        required: false
+        hint: Mỗi mục vài từ, ví dụ "Học sâu cho ảnh y khoa".
+        field: { name: item, label: Lĩnh vực, widget: string }
+      - name: interests_en
+        label: Lĩnh vực quan tâm (EN)
+        widget: list
+        required: false
+        field: { name: item, label: Interest, widget: string }
+      - name: education
+        label: Học vấn và đào tạo
+        label_singular: Mục học vấn
+        widget: list
+        required: false
+        hint: Mục mới nhất đặt ở trên.
+        fields:
+          - { name: degree, label: Bằng cấp hoặc chương trình, widget: string }
+          - { name: degree_en, label: Bằng cấp hoặc chương trình (EN), widget: string, required: false }
+          - { name: place, label: Trường hoặc đơn vị, widget: string }
+          - { name: place_en, label: Trường hoặc đơn vị (EN), widget: string, required: false }
+          - { name: period, label: Thời gian, widget: string, required: false, hint: Ví dụ 2020–2026 hoặc 2024–nay }
+      - name: sample
+        label: Hồ sơ mẫu
+        widget: boolean
+        default: false
+        required: false
+        hint: Chỉ bật cho hồ sơ mẫu "ho-so-mau". Hồ sơ mẫu không hiện trên web thật.
       - name: links
         label: Liên kết
         widget: object

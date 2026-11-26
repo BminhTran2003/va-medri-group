@@ -26,7 +26,7 @@ src/i18n/ui.ts            chữ giao diện hai ngôn ngữ
 src/lib/                  hàm đọc nội dung, ngày giờ, tương phản màu, icon
 src/styles/tokens.css     màu, chữ, khoảng cách (design tokens)
 src/components/           header, footer, thẻ dự án, nhãn trạng thái…
-src/views/                bố cục từng loại trang, dùng chung cho VI và EN
+src/views/                bố cục từng loại trang, dùng chung cho VI và EN (PersonView = trang hồ sơ thành viên)
 src/pages/                đường dẫn: tiếng Việt ở gốc, tiếng Anh trong en/
 public/admin/             trang quản trị (config.yml)
 scripts/                  copy CMS, kiểm tra nội dung
@@ -37,6 +37,7 @@ scripts/                  copy CMS, kiểm tra nội dung
 - **Bài dài** (dự án, ghi chép, chương trình, luyện công, trang tĩnh): mỗi mục là một thư mục `<slug>/` gồm `index.vi.md` (bắt buộc, chứa toàn bộ dữ liệu) và `index.en.md` (chỉ cần tiêu đề, tóm tắt, thân bài). Chưa có bản EN thì trang tiếng Anh hiện bản tiếng Việt kèm ghi chú.
 - **Dữ liệu ngắn** (hướng nghiên cứu, kết quả, các kỳ chương trình, sự kiện, đề bài): một file `<slug>.yml`; trường tiếng Anh đặt cạnh trường tiếng Việt với hậu tố `_en` (`name` / `name_en`).
 - **Thành viên, đối tác**: `<slug>/index.md` chỉ có frontmatter, ảnh đặt cùng thư mục. Ảnh chân dung chỉ hiện khi `photoConsent: true`.
+- **Trang hồ sơ thành viên**: mỗi thành viên có trang riêng ở `/thanh-vien/<slug>/` (và `/en/people/<slug>/`). Phần tự điền trong hồ sơ: giới thiệu (`bio`), lĩnh vực quan tâm (`interests`), học vấn (`education`), liên kết (`links`), vai trò theo nhiệm kỳ (`roles`). Dự án, công bố, giải thưởng và ghi chép tự gom từ các mục khác khi người đó được gắn tên ở đó. Mục nào trống thì ẩn. Mẫu điền đầy đủ: `src/content/people/ho-so-mau/index.md` (`sample: true`), xem khi chạy trên máy ở `http://localhost:4322/thanh-vien/ho-so-mau/`; hồ sơ mẫu không vào danh sách, số liệu hay bản build thật.
 - **Slug**: chữ thường không dấu, nối bằng gạch ngang (`dien-mat-troi`), dùng chung cho hai ngôn ngữ.
 - **Số liệu trang chủ** tự đếm từ nội dung; không gõ tay.
 - **Hạn nộp**: kỳ chương trình có `status: open` sẽ tự rời trang chủ sau ngày `deadline` (ở lần build kế tiếp; có build lại mỗi đêm).
