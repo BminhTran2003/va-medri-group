@@ -32,6 +32,7 @@ import {
   profileUrl,
 } from '../lib/content';
 import { formatDate, isoDate, yearOf } from '../lib/dates';
+import { outputNote, outputTitle, outputVenue } from '../lib/citation';
 
 interface Props {
   lang: Lang;
@@ -312,6 +313,9 @@ const dateParts = (date: Date): [string, string] => {
                 <ul role="list">
                   {papers.map((paper) => {
                     const href = outputHref(paper);
+                    const title = outputTitle(paper, lang);
+                    const venue = outputVenue(paper, lang);
+                    const note = outputNote(paper, lang);
                     return (
                       <li>
                         <span class="result-icon">
@@ -319,14 +323,16 @@ const dateParts = (date: Date): [string, string] => {
                         </span>
                         <span class="result-text">
                           {href ? (
-                            <a class="result-title" href={href}>
-                              {paper.data.title}
+                            <a class="result-title" href={href} lang={differs(title.lang)}>
+                              {title.text}
                             </a>
                           ) : (
-                            <span class="result-title">{paper.data.title}</span>
+                            <span class="result-title" lang={differs(title.lang)}>
+                              {title.text}
+                            </span>
                           )}
                           <span class="result-meta">
-                            {[paper.data.venue, yearOf(paper.data.date)].filter(Boolean).join(' · ')}
+                            {[venue?.text, yearOf(paper.data.date), note?.text].filter(Boolean).join(' · ')}
                           </span>
                           {paper.data.project && (
                             <a class="arrow-link result-link" href={projectUrl(paper.data.project.id, lang)}>
@@ -345,17 +351,25 @@ const dateParts = (date: Date): [string, string] => {
               <div class="results-col surface">
                 <h3 class="results-heading">{t(lang, 'home.awards')}</h3>
                 <ul role="list">
-                  {awards.map((award) => (
-                    <li>
-                      <span class="result-icon">
-                        <Icon name="award" size={20} />
-                      </span>
-                      <span class="result-text">
-                        <span class="result-title">{award.data.title}</span>
-                        {award.data.venue && <span class="result-meta">{award.data.venue}</span>}
-                      </span>
-                    </li>
-                  ))}
+                  {awards.map((award) => {
+                    const title = outputTitle(award, lang);
+                    const venue = outputVenue(award, lang);
+                    return (
+                      <li>
+                        <span class="result-icon">
+                          <Icon name="award" size={20} />
+                        </span>
+                        <span class="result-text">
+                          <span class="result-title" lang={differs(title.lang)}>
+                            {title.text}
+                          </span>
+                          <span class="result-meta" lang={venue && differs(venue.lang)}>
+                            {[venue?.text, yearOf(award.data.date)].filter(Boolean).join(' · ')}
+                          </span>
+                        </span>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             )}

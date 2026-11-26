@@ -14,7 +14,7 @@ mentors:
   - nguyen-thi-bich-van
   - tran-dang-hung
 featured: true
-updated: 2026-11-15
+updated: 2026-11-26
 ---
 
 ## Vấn đề
@@ -28,5 +28,6 @@ Nhóm xây dựng mô hình học sâu đa phương thức, kết hợp đồng 
 ## Kết quả
 
 - Bài báo *A Multimodal Deep Learning Framework for Breast Cancer Receptor Status Prediction* trong kỷ yếu Hội nghị quốc tế IUKM 2026, thuộc bộ *Lecture Notes in Artificial Intelligence* (Springer).
+- Giải Ba tại Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội và Giải Nhì tại Diễn đàn Trí thức trẻ Việt Nam tại Australia năm 2026.
 - Giải Khuyến khích tại Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII năm 2026.
-- Một bản thảo đánh giá mô hình trên nhiều nhóm dữ liệu khác nhau đang trong giai đoạn phản biện.
+- Bản thảo đánh giá mô hình trên nhiều nhóm dữ liệu độc lập, công bố trước trên bioRxiv và đang phản biện tại *Scientific Reports*.

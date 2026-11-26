@@ -90,7 +90,7 @@ const refs = (collection, field, target) => {
 };
 
 refs('projects', 'area', 'areas');
-refs('projects', 'lead', 'people');
+refs('projects', 'leads', 'people');
 refs('projects', 'members', 'people');
 refs('projects', 'mentors', 'people');
 refs('projects', 'partners', 'partners');
@@ -112,7 +112,7 @@ const noSample = (collection, field) => {
     }
   }
 };
-for (const field of ['lead', 'members', 'mentors']) noSample('projects', field);
+for (const field of ['leads', 'members', 'mentors']) noSample('projects', field);
 noSample('notes', 'authors');
 noSample('areas', 'lead');
 noSample('outputs', 'people');
@@ -121,6 +121,55 @@ for (const { file, value } of data.people.values()) {
   for (const role of asList(value.roles)) {
     if (role?.area && !data.areas.has(role.area)) fail(file, `roles.area: không tìm thấy "${role.area}" trong areas`);
   }
+}
+
+// Vai trò trong dự án phải khớp vai trò trong lab: cố vấn của dự án là người thuộc nhóm cố vấn
+// (hoặc trưởng nhóm, ban điều hành); chủ nhiệm không đồng thời nằm trong thành viên hay cố vấn.
+const SENIOR = new Set(['mentor', 'lead', 'committee']);
+for (const { file, value } of data.projects.values()) {
+  for (const id of asList(value.mentors)) {
+    const roles = asList(data.people.get(id)?.value.roles);
+    if (roles.length > 0 && !roles.some((role) => SENIOR.has(role?.group))) {
+      fail(file, `mentors: "${id}" không thuộc nhóm cố vấn trong hồ sơ (roles.group)`);
+    }
+  }
+  const leads = new Set(asList(value.leads));
+  for (const field of ['members', 'mentors']) {
+    for (const id of asList(value[field])) {
+      if (leads.has(id)) fail(file, `${field}: "${id}" đã là chủ nhiệm (leads), không ghi lại`);
+    }
+  }
+}
+
+// Đơn vị sáng lập Quỹ MEDSEED phải có trong partners.
+for (const name of await list(path.join(contentDir, 'medseed'), 'file')) {
+  if (!/\.ya?ml$/.test(name)) continue;
+  const file = path.join(contentDir, 'medseed', name);
+  const value = parse(await readFile(file, 'utf8')) ?? {};
+  for (const id of asList(value.founders)) {
+    if (!data.partners.has(id)) fail(file, `founders: không tìm thấy "${id}" trong partners`);
+  }
+}
+
+/* ---------- Đường dẫn ảnh và chữ tạm trong toàn bộ nội dung ---------- */
+
+const allFiles = async (dir) => {
+  const entries = await readdir(dir, { withFileTypes: true });
+  const nested = await Promise.all(
+    entries.map((e) => (e.isDirectory() ? allFiles(path.join(dir, e.name)) : [path.join(dir, e.name)])),
+  );
+  return nested.flat().filter((f) => /\.(md|ya?ml)$/.test(f));
+};
+const settingsValue = parse(await readFile(path.join(contentDir, 'settings/site.yml'), 'utf8').catch(() => '')) ?? {};
+const launch = settingsValue.sampleContent === false;
+const PLACEHOLDER = 'Nhóm nghiên cứu SVAU – Trường Đại học Y Hà Nội';
+for (const file of await allFiles(contentDir)) {
+  if (file.includes(`${path.sep}ho-so-mau${path.sep}`)) continue; // hồ sơ mẫu không lên web thật
+  const text = await readFile(file, 'utf8');
+  // Ảnh tải lên phải nằm cạnh nội dung (./anh.jpg); đường dẫn /uploads/ hỏng khi web chạy trong /va-medri-lab/.
+  if (/["'(\s]\/uploads\//.test(text)) fail(file, 'ảnh dùng đường dẫn /uploads/; đặt ảnh cạnh file nội dung và ghi ./ten-anh.jpg');
+  if (launch && /\bTODO\b/.test(text)) fail(file, 'còn ghi chú TODO (web đã tắt chế độ bản dựng thử)');
+  if (launch && text.includes(PLACEHOLDER)) fail(file, `còn tác giả tạm "${PLACEHOLDER}"`);
 }
 
 /* ---------- Cài đặt ---------- */

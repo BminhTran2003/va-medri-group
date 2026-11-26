@@ -19,7 +19,8 @@ import {
   paragraphs,
   type Localized,
 } from '../lib/content';
-import { formatDate, isoDate, yearOf } from '../lib/dates';
+import { formatDate, isoDate } from '../lib/dates';
+import { awardLine, formatCitation } from '../lib/citation';
 import type { IconName } from '../lib/icons';
 
 interface Props {
@@ -70,6 +71,7 @@ const roleAreas = [
 
 /* ---------- Nội dung tự điền ---------- */
 const position = data.position ? loc(data, 'position', lang) : undefined;
+const affiliation = data.affiliation ? loc(data, 'affiliation', lang) : undefined;
 const bio = loc(data, 'bio', lang);
 const bioParagraphs = paragraphs(bio.text);
 const interests: { items: string[]; lang: Lang } =
@@ -114,13 +116,10 @@ const notes = await Promise.all(work.notes.map(async (note) => ({ note, text: aw
    Ưu tiên danh sách tự điền trong hồ sơ (đủ cả công bố ngoài lab); không có thì
    lấy các mục Kết quả có gắn tên người này. */
 type ListItem = { text: string; href?: string; lang?: Lang };
-const outputLine = ({ output, href }: (typeof outputs)[number]): ListItem => {
-  const d = output.data;
-  const parts = output.data.type === 'award'
-    ? [`${yearOf(d.date)} · ${d.title}`, d.venue]
-    : [d.authors, `“${d.title}”`, d.venue, String(yearOf(d.date))];
-  return { text: parts.filter(Boolean).join(', '), href };
-};
+const outputLine = ({ output, href }: (typeof outputs)[number]): ListItem => ({
+  text: output.data.type === 'award' ? awardLine(output, lang) : formatCitation(output, lang),
+  href,
+});
 const publicationItems: ListItem[] =
   data.publications.length > 0
     ? data.publications.map((text) => ({ text }))
@@ -146,7 +145,7 @@ const withNameBold = (text: string) =>
   text.split(namePattern).map((part, i) => ({ text: part, bold: i % 2 === 1 }));
 
 const description =
-  bioParagraphs[0] ?? [data.name, mainTitle?.text, position?.text, data.affiliation].filter(Boolean).join(' – ');
+  bioParagraphs[0] ?? [data.name, mainTitle?.text, position?.text, affiliation?.text].filter(Boolean).join(' – ');
 ---
 
 <BaseLayout
@@ -185,7 +184,7 @@ const description =
       </div>
 
       {
-        (mainRole || position || data.affiliation) && (
+        (mainRole || position || affiliation) && (
           <dl class="facts surface">
             {mainRole && (
               <div>
@@ -205,10 +204,10 @@ const description =
                 <dd lang={differs(position.lang)}>{position.text}</dd>
               </div>
             )}
-            {data.affiliation && (
+            {affiliation && (
               <div>
                 <dt>{t(lang, 'person.affiliation')}</dt>
-                <dd>{data.affiliation}</dd>
+                <dd lang={differs(affiliation.lang)}>{affiliation.text}</dd>
               </div>
             )}
           </dl>

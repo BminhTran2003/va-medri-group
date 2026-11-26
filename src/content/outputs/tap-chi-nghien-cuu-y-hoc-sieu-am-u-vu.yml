@@ -1,7 +1,18 @@
-# TODO: thay bằng tiêu đề chính thức của bài, tác giả và ngày đăng.
+# Tiêu đề và tác giả theo danh sách công bố của Trần Bình Minh.
+# Cần bổ sung: tiêu đề tiếng Việt chính thức, số tạp chí, DOI.
 type: paper
-title: Ứng dụng học sâu định hướng vùng tổn thương u vú trên siêu âm (đã được chấp nhận đăng)
-authors: Nhóm nghiên cứu SVAU – Trường Đại học Y Hà Nội
+title: A Deep Learning Model to Support Classification and Lesion-Region Guidance of Breast Tumors on Ultrasound
+authors: T. B. V. Nguyen, N. M. H. Nguyen, B. M. Tran, Q. A. Dang, V. A. Nguyen
+people:
+  - nguyen-thi-bich-van
+  - nguyen-ngoc-minh-hai
+  - tran-binh-minh
+  - dang-quynh-anh
+  - nguyen-van-an
 venue: Tạp chí Nghiên cứu Y học
-date: 2026-11-15
+venue_en: Journal of Medical Research (Hanoi Medical University)
+note: đã được chấp nhận đăng
+note_en: accepted
+date: 2026-11-01
 project: hoc-sau-sieu-am-u-vu
+featured: true

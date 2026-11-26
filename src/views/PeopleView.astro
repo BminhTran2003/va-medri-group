@@ -122,7 +122,7 @@ const personLinks = (person: Person) =>
                           {title.text}
                         </p>
                       )}
-                      {person.data.affiliation && <p class="affiliation">{person.data.affiliation}</p>}
+                      {person.data.affiliation && <p class="affiliation" lang={differs(loc(person.data, 'affiliation', lang).lang)}>{loc(person.data, 'affiliation', lang).text}</p>}
                       {bio.text && (
                         <p class="bio" lang={differs(bio.lang)}>
                           {bio.text}
@@ -176,7 +176,7 @@ const personLinks = (person: Person) =>
                           {title.text}
                         </p>
                       )}
-                      {person.data.affiliation && <p class="affiliation">{person.data.affiliation}</p>}
+                      {person.data.affiliation && <p class="affiliation" lang={differs(loc(person.data, 'affiliation', lang).lang)}>{loc(person.data, 'affiliation', lang).text}</p>}
                       {url && (
                         <p class="profile-more" aria-hidden="true">
                           <span class="arrow-link">
@@ -221,7 +221,7 @@ const personLinks = (person: Person) =>
                           <span class="alumni-name">{person.data.name}</span>
                         )}
                         {title && <span lang={differs(title.lang)}> · {title.text}</span>}
-                        {person.data.affiliation && <span class="affiliation"> · {person.data.affiliation}</span>}
+                        {person.data.affiliation && <span class="affiliation" lang={differs(loc(person.data, 'affiliation', lang).lang)}> · {loc(person.data, 'affiliation', lang).text}</span>}
                       </li>
                     );
                   })}

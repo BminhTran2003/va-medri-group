@@ -3,7 +3,8 @@ name: Trần Bình Minh
 # Giới thiệu VI/EN: bản chính thức do Minh cung cấp (26/11/2026). Ảnh, học vấn, công bố, giải thưởng: trang cá nhân https://binhminhtran203.github.io/.
 photo: ./photo.jpg
 photoConsent: true
-affiliation: John Curtin School of Medical Research, Australian National University
+affiliation: Viện Nghiên cứu Y khoa John Curtin, Đại học Quốc gia Australia
+affiliation_en: John Curtin School of Medical Research, Australian National University
 position: Nghiên cứu viên khách mời, Trung tâm Khoa học Y sinh Tính toán
 position_en: Visiting Researcher, Centre for Computational Biomedical Sciences
 bio: |

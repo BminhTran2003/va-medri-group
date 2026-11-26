@@ -101,7 +101,8 @@ const vi = {
   'area.projectCount': '{n} dự án',
   'area.recruiting': 'Đang nhận người',
 
-  'project.lead': 'Trưởng nhóm',
+  'project.lead': 'Chủ nhiệm',
+  'project.colead': 'Đồng chủ nhiệm',
   'project.leadShort': 'Trưởng nhóm: {name}',
   'project.team': 'Nhóm thực hiện',
   'project.members': 'Thành viên',
@@ -112,9 +113,10 @@ const vi = {
   'project.apply': 'Ứng tuyển vào dự án',
   'project.period': 'Thời gian',
   'project.now': 'nay',
-  'project.coverAlt': 'Ảnh minh hoạ dự án {title}',
+  'project.coverAlt': 'Ảnh minh họa dự án {title}',
 
   'output.paper': 'Bài báo',
+  'output.preprint': 'Preprint',
   'output.poster': 'Poster',
   'output.award': 'Giải thưởng',
   'output.dataset': 'Dataset',
@@ -285,6 +287,7 @@ const en: Record<UIKey, string> = {
   'area.recruiting': 'Recruiting',
 
   'project.lead': 'Lead',
+  'project.colead': 'Co-lead',
   'project.leadShort': 'Lead: {name}',
   'project.team': 'Team',
   'project.members': 'Members',
@@ -298,6 +301,7 @@ const en: Record<UIKey, string> = {
   'project.coverAlt': 'Illustration for the project {title}',
 
   'output.paper': 'Paper',
+  'output.preprint': 'Preprint',
   'output.poster': 'Poster',
   'output.award': 'Award',
   'output.dataset': 'Dataset',

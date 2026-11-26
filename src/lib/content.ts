@@ -185,10 +185,11 @@ export async function getPersonWork(personId: string) {
   const has = (refs: { id: string }[]) => refs.some((ref) => ref.id === personId);
   return {
     projects: projects.flatMap((project) => {
-      const role =
-        project.data.lead?.id === personId
-          ? ('lead' as const)
-          : has(project.data.mentors)
+      const role = has(project.data.leads)
+        ? project.data.leads.length > 1
+          ? ('colead' as const)
+          : ('lead' as const)
+        : has(project.data.mentors)
             ? ('mentor' as const)
             : has(project.data.members)
               ? ('member' as const)

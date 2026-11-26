@@ -1,12 +1,13 @@
 ---
-title: AI ước tính xác suất cá thể hoá bất thường nhiễm sắc thể từ NIPT nguy cơ cao
+title: AI ước tính xác suất cá thể hóa bất thường nhiễm sắc thể từ NIPT nguy cơ cao
 summary: Phát triển và hiệu chuẩn mô hình AI ước tính xác suất chọc ối xác nhận đúng trisomy 21, 18 hoặc 13 cho từng thai phụ có kết quả NIPT nguy cơ cao, kèm nguyên mẫu ứng dụng web phục vụ nghiên cứu.
 status: active
 area: ai-sang-loc-truoc-sinh
 art: chromosome
-lead: nguyen-van-an
-members:
+leads:
+  - nguyen-van-an
   - tran-binh-minh
+members:
   - dang-quynh-anh
   - nguyen-the-duyet
   - nguyen-xuan-truong
@@ -19,18 +20,18 @@ featured: true
 updated: 2026-11-26
 ---
 
-Tên đề tài: *Phát triển và hiệu chuẩn mô hình trí tuệ nhân tạo (AI) ước tính xác suất cá thể hoá các bất thường thường gặp từ kết quả NIPT nguy cơ cao: Nghiên cứu đoàn hệ hồi cứu*. Đề tài nghiên cứu khoa học sinh viên cấp cơ sở của Trường Đại học Y Hà Nội, thực hiện trong 12 tháng (11/2026–11/2027) tại Trung tâm Sàng lọc, Chẩn đoán trước sinh và Sơ sinh, Bệnh viện Phụ sản Trung ương.
+Tên đề tài: *Phát triển và hiệu chuẩn mô hình trí tuệ nhân tạo (AI) ước tính xác suất cá thể hóa các bất thường thường gặp từ kết quả NIPT nguy cơ cao: Nghiên cứu đoàn hệ hồi cứu*. Đề tài nghiên cứu khoa học sinh viên cấp cơ sở của Trường Đại học Y Hà Nội, thực hiện trong 12 tháng (11/2026–11/2027) tại Trung tâm Sàng lọc, Chẩn đoán trước sinh và Sơ sinh, Bệnh viện Phụ sản Trung ương.
 
 ## Vấn đề
 
 Xét nghiệm sàng lọc trước sinh không xâm lấn (NIPT) phát hiện khoảng 99% trường hợp trisomy 21, nhưng vẫn chỉ là xét nghiệm sàng lọc: kết quả nguy cơ cao cần được xác nhận bằng chọc ối, thủ thuật có nguy cơ sảy thai khoảng 0,3%.
 
-Hiện phiếu kết quả chỉ ghi nhãn "nguy cơ cao", trong khi điều thai phụ cần biết là xác suất thai thực sự mắc trisomy. Xác suất này thay đổi theo loại trisomy, Z-score, tỷ lệ ADN thai tự do (FF) và nguy cơ nền của từng người. Các thông số hiệu năng in trên phiếu chủ yếu lấy từ y văn nước ngoài, và trong các tài liệu nhóm đã rà soát, chưa có nghiên cứu trong nước xây dựng và đánh giá hiệu chuẩn một mô hình xác suất cá thể hoá cho thai phụ Việt Nam.
+Hiện phiếu kết quả chỉ ghi nhãn “nguy cơ cao”, trong khi điều thai phụ cần biết là xác suất thai thực sự mắc trisomy. Xác suất này thay đổi theo loại trisomy, Z-score, tỷ lệ ADN thai tự do (FF) và nguy cơ nền của từng người. Các thông số hiệu năng in trên phiếu chủ yếu lấy từ y văn nước ngoài, và trong các tài liệu nhóm đã rà soát, chưa có nghiên cứu trong nước xây dựng và đánh giá hiệu chuẩn một mô hình xác suất cá thể hóa cho thai phụ Việt Nam.
 
 ## Mục tiêu
 
 1. Nhận xét kết quả chọc ối ở các trường hợp NIPT nguy cơ cao với các bất thường thường gặp (T21, T18, T13).
-2. Xây dựng và hiệu chuẩn mô hình AI tính xác suất cá thể hoá các bất thường này cho từng trường hợp NIPT nguy cơ cao.
+2. Xây dựng và hiệu chuẩn mô hình AI tính xác suất cá thể hóa các bất thường này cho từng trường hợp NIPT nguy cơ cao.
 
 ## Dữ liệu và phương pháp
 
@@ -48,6 +49,6 @@ Hiện phiếu kết quả chỉ ghi nhãn "nguy cơ cao", trong khi điều tha
 
 ## Phạm vi sử dụng và đạo đức
 
-Nghiên cứu chỉ dùng hồ sơ và kết quả xét nghiệm sẵn có, không tiếp xúc thai phụ và không can thiệp vào chẩn đoán hay quyết định thai kỳ. Đề tài chỉ triển khai sau khi được Hội đồng Đạo đức trong nghiên cứu y sinh học Trường Đại học Y Hà Nội chấp thuận và bệnh viện cho phép tiếp cận hồ sơ. Dữ liệu được mã hoá, loại bỏ thông tin định danh trước khi phân tích, và kết quả chỉ công bố ở dạng tổng hợp.
+Nghiên cứu chỉ dùng hồ sơ và kết quả xét nghiệm sẵn có, không tiếp xúc thai phụ và không can thiệp vào chẩn đoán hay quyết định thai kỳ. Đề tài chỉ triển khai sau khi được Hội đồng Đạo đức trong nghiên cứu y sinh học Trường Đại học Y Hà Nội chấp thuận và bệnh viện cho phép tiếp cận hồ sơ. Dữ liệu được mã hóa, loại bỏ thông tin định danh trước khi phân tích, và kết quả chỉ công bố ở dạng tổng hợp.
 
 Mô hình và ứng dụng web chỉ phục vụ nghiên cứu, chưa dùng trong tư vấn lâm sàng chính thức, không thay thế chẩn đoán xâm lấn và không dùng để quyết định chọc ối. Công cụ chưa được đánh giá cho đa thai và thể khảm. Ngoại kiểm đa trung tâm là bước tiếp theo trước khi xem xét ứng dụng lâm sàng.

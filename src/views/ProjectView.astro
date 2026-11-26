@@ -12,6 +12,7 @@ import { otherLang, projectUrl, route, type Lang } from '../i18n/routes';
 import { t, type UIKey } from '../i18n/ui';
 import { getPeopleById, getProjectOutputs, getProjectText, getSettings, loc, outputHref, profileUrl } from '../lib/content';
 import { yearOf } from '../lib/dates';
+import { outputNote, outputTitle, outputVenue } from '../lib/citation';
 import type { IconName } from '../lib/icons';
 
 interface Props {
@@ -29,9 +30,12 @@ const people = await getPeopleById();
 const outputs = await getProjectOutputs(project.id);
 
 type Person = CollectionEntry<'people'>;
-const lead = data.lead ? people.get(data.lead.id) : undefined;
+const leadRole = t(lang, data.leads.length > 1 ? 'project.colead' : 'project.lead');
 const team: { person: Person; role: string }[] = [
-  ...(lead ? [{ person: lead, role: t(lang, 'project.lead') }] : []),
+  ...data.leads.flatMap((ref) => {
+    const person = people.get(ref.id);
+    return person ? [{ person, role: leadRole }] : [];
+  }),
   ...data.members.flatMap((ref) => {
     const person = people.get(ref.id);
     return person ? [{ person, role: t(lang, 'project.member') }] : [];
@@ -142,7 +146,7 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
                     )}
                     <span class="person-role">
                       {role}
-                      {person.data.affiliation && ` · ${person.data.affiliation}`}
+                      {person.data.affiliation && ` · ${loc(person.data, 'affiliation', lang).text}`}
                     </span>
                   </span>
                 </li>
@@ -181,6 +185,9 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
             <ul class="outputs" role="list">
               {outputs.map((output) => {
                 const href = outputHref(output);
+                const title = outputTitle(output, lang);
+                const venue = outputVenue(output, lang);
+                const note = outputNote(output, lang);
                 return (
                   <li>
                     <span class="output-icon">
@@ -189,13 +196,17 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
                     <span class="output-text">
                       <span class="output-type">{t(lang, `output.${output.data.type}` as UIKey)}</span>
                       {href ? (
-                        <a class="output-title" href={href}>
-                          {output.data.title}
+                        <a class="output-title" href={href} lang={differs(title.lang)}>
+                          {title.text}
                         </a>
                       ) : (
-                        <span class="output-title">{output.data.title}</span>
+                        <span class="output-title" lang={differs(title.lang)}>
+                          {title.text}
+                        </span>
                       )}
-                      {output.data.venue && <span class="output-venue">{output.data.venue}</span>}
+                      <span class="output-venue">
+                        {[venue?.text, yearOf(output.data.date), note?.text].filter(Boolean).join(' · ')}
+                      </span>
                     </span>
                   </li>
                 );

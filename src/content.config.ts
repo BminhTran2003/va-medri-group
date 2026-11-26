@@ -39,7 +39,8 @@ const projects = defineCollection({
       summary: z.string(),
       status: z.enum(['recruiting', 'active', 'completed']),
       area: reference('areas'),
-      lead: reference('people').optional(),
+      /** Chủ nhiệm; từ hai người trở lên thì trang dự án ghi "Đồng chủ nhiệm". */
+      leads: z.array(reference('people')).default([]),
       members: z.array(reference('people')).default([]),
       mentors: z.array(reference('people')).default([]),
       partners: z.array(reference('partners')).default([]),
@@ -159,6 +160,7 @@ const people = defineCollection({
       /** Chỉ hiện ảnh khi đã có đồng ý của người đó. */
       photoConsent: z.boolean().default(false),
       affiliation: z.string().optional(),
+      affiliation_en: z.string().optional(),
       /** Chức vụ tại đơn vị công tác (ví dụ "Trưởng khoa Công nghệ phần mềm"); khác với vai trò tại lab trong `roles`. */
       position: z.string().optional(),
       position_en: z.string().optional(),
@@ -218,12 +220,21 @@ const people = defineCollection({
 const outputs = defineCollection({
   loader: dataFiles('outputs'),
   schema: z.object({
-    type: z.enum(['paper', 'poster', 'award', 'dataset', 'code', 'talk']),
-    /** Tiêu đề gốc, giữ nguyên ngôn ngữ công bố. */
+    /** preprint: bản thảo công bố trước (bioRxiv, medRxiv…), không tính vào số công bố. */
+    type: z.enum(['paper', 'preprint', 'poster', 'award', 'dataset', 'code', 'talk']),
+    /** Tiêu đề gốc, giữ nguyên ngôn ngữ công bố; title_en cho bài/giải có tên tiếng Việt. */
     title: z.string(),
-    authors: z.string(),
+    title_en: z.string().optional(),
+    /** Danh sách tác giả theo đúng thứ tự trên bài (ví dụ "B. M. Tran, D. H. Tran"). Giải thưởng có thể bỏ trống. */
+    authors: z.string().optional(),
     people: z.array(reference('people')).default([]),
     venue: z.string().optional(),
+    venue_en: z.string().optional(),
+    /** Tập, số, trang (ví dụ "LNAI 16918, Part I, Springer, pp. 102–114"). */
+    details: z.string().optional(),
+    /** Ghi chú ngắn, ví dụ "Đã được chấp nhận đăng" / "Accepted". */
+    note: z.string().optional(),
+    note_en: z.string().optional(),
     date: z.coerce.date(),
     doi: z.string().optional(),
     url: z.string().optional(),

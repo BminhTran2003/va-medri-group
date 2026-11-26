@@ -4,6 +4,7 @@ name: Trần Đăng Hưng
 photo: ./photo.jpg
 photoConsent: true
 affiliation: Trường Công nghệ Thông tin và Truyền thông, Đại học Công nghiệp Hà Nội
+affiliation_en: School of Information and Communications Technology, Hanoi University of Industry
 position: Trưởng khoa Công nghệ phần mềm
 position_en: Dean, Faculty of Software Engineering
 # Giới thiệu VI/EN: bản do lab cung cấp (26/11/2026).

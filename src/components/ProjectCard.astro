@@ -25,9 +25,9 @@ const text = await getProjectText(project, lang);
 const areaName = area ? loc(area.data, 'name', lang) : undefined;
 const differs = (l: Lang) => (l !== lang ? l : undefined);
 
-// Nhóm thực hiện: trưởng nhóm, thành viên, cố vấn (không trùng người).
+// Nhóm thực hiện: chủ nhiệm, thành viên, cố vấn (không trùng người).
 const team: Person[] = [];
-for (const ref of [data.lead, ...data.members, ...data.mentors]) {
+for (const ref of [...data.leads, ...data.members, ...data.mentors]) {
   const person = ref ? people.get(ref.id) : undefined;
   if (person && !team.includes(person)) team.push(person);
 }

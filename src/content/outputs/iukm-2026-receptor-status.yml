@@ -1,8 +1,17 @@
-# TODO: điền danh sách tác giả đúng thứ tự, DOI và ngày xuất bản chính xác.
+# Theo trích dẫn chính thức (năm của tập LNAI là 2027). Bổ sung DOI khi có.
 type: paper
 title: A Multimodal Deep Learning Framework for Breast Cancer Receptor Status Prediction
-authors: Nhóm nghiên cứu SVAU – Trường Đại học Y Hà Nội
-venue: IUKM 2026, Lecture Notes in Artificial Intelligence (Springer)
-date: 2026-11-15
+authors: B. M. Tran†, V. A. Nguyen†, L. H. Nguyen, Q. A. Dang, N. M. H. Nguyen, Q. A. Nguyen, H. N. Tran, T. B. V. Nguyen, D. H. Tran
+people:
+  - tran-binh-minh
+  - nguyen-van-an
+  - dang-quynh-anh
+  - nguyen-ngoc-minh-hai
+  - nguyen-quang-anh
+  - nguyen-thi-bich-van
+  - tran-dang-hung
+venue: IUKM 2026
+details: LNAI 16918, Part I, Springer, pp. 102–114
+date: 2027-01-01
 project: ai-trang-thai-thu-the-ung-thu-vu
 featured: true

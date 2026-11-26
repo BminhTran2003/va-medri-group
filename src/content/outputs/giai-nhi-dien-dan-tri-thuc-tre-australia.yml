@@ -1,6 +1,11 @@
-# TODO: điền tên đề tài đoạt giải, nhóm tác giả và ngày trao giải.
+# Theo trang cá nhân của Trần Bình Minh: báo cáo về dự đoán trạng thái thụ thể ung thư vú
+# tại Diễn đàn (Đại học Công nghệ Sydney, 6/2026). Cần xác nhận: nhóm tác giả và ngày trao giải.
 type: award
 title: Giải Nhì, Diễn đàn Trí thức trẻ Việt Nam tại Australia
-authors: Nhóm nghiên cứu SVAU – Trường Đại học Y Hà Nội
+title_en: Second Prize, Vietnamese Young Intellectuals Forum in Australia
+people:
+  - tran-binh-minh
 venue: Hội Sinh viên Việt Nam tại Australia
-date: 2026-11-15
+venue_en: Vietnamese Students’ Association in Australia
+date: 2026-06-01
+project: ai-trang-thai-thu-the-ung-thu-vu

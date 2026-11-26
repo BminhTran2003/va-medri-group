@@ -1,6 +1,11 @@
-# TODO: điền tên đề tài đoạt giải, nhóm tác giả và ngày trao giải.
+# Theo trang cá nhân của Trần Bình Minh (6/2026, nghiên cứu trạng thái thụ thể ung thư vú).
+# Cần xác nhận: nhóm tác giả và ngày trao giải.
 type: award
 title: Giải Ba, Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội
-authors: Nhóm nghiên cứu SVAU – Trường Đại học Y Hà Nội
+title_en: Third Prize, Hanoi Medical University Young Scientists Conference
+people:
+  - tran-binh-minh
 venue: Trường Đại học Y Hà Nội
-date: 2026-11-15
+venue_en: Hanoi Medical University
+date: 2026-06-01
+project: ai-trang-thai-thu-the-ung-thu-vu

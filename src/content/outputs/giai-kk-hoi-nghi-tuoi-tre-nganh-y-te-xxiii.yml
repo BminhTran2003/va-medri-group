@@ -1,5 +1,6 @@
 type: award
 title: Giải Khuyến khích, Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII
+title_en: Encouragement Award, 23rd National Young Scientists Conference in Health Sciences
 authors: Trần Bình Minh, Nguyễn Văn An, Đặng Quỳnh Anh, Nguyễn Quang Anh, Nguyễn Ngọc Minh Hải
 people:
   - tran-binh-minh
@@ -8,6 +9,7 @@ people:
   - nguyen-quang-anh
   - nguyen-ngoc-minh-hai
 venue: Bộ Y tế và Trung ương Đoàn TNCS Hồ Chí Minh, Trường Đại học Y Dược Hải Phòng
+venue_en: Ministry of Health and Ho Chi Minh Communist Youth Union, Hai Phong University of Medicine and Pharmacy
 date: 2026-11-13
 project: ai-trang-thai-thu-the-ung-thu-vu
 featured: true

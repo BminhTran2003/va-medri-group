@@ -14,5 +14,6 @@ The team built a multimodal deep learning model that combines clinical data, his
 ## Results
 
 - The paper *A Multimodal Deep Learning Framework for Breast Cancer Receptor Status Prediction* in the IUKM 2026 proceedings, part of *Lecture Notes in Artificial Intelligence* (Springer).
-- An honourable mention at the 23rd Youth Science and Technology Conference of the Vietnamese health sector, 2026.
-- A manuscript evaluating the model across different cohorts is under peer review.
+- Third Prize at the Hanoi Medical University Young Scientists Conference and Second Prize at the Vietnamese Young Intellectuals Forum in Australia, 2026.
+- Encouragement Award at the 23rd National Young Scientists Conference in Health Sciences, 2026.
+- A manuscript evaluating the model across independent cohorts, posted on bioRxiv and under revision at *Scientific Reports*.

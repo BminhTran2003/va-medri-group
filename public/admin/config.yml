@@ -71,13 +71,15 @@ collections:
         search_fields: [name]
         display_fields: [name]
         i18n: duplicate
-      - name: lead
-        label: Trưởng nhóm
+      - name: leads
+        label: Chủ nhiệm
+        hint: Hai người trở lên thì trang dự án ghi "Đồng chủ nhiệm".
         widget: relation
         collection: people
         value_field: '{{slug}}'
         search_fields: [name]
         display_fields: [name]
+        multiple: true
         required: false
         i18n: duplicate
       - name: members
