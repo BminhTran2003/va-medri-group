@@ -71,7 +71,7 @@ const differs = (l: Lang) => (l !== lang ? l : undefined);
   <section class="mission" aria-labelledby="mission-title">
     <div class="wrap mission-grid">
       <div class="mission-art">
-        <HeroArt />
+        <HeroArt lang={lang} />
       </div>
       <div>
         <SectionHead align="left" title={t(lang, 'about.mission')} id="mission-title" />

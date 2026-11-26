@@ -1,248 +1,476 @@
 ---
-// Minh hoạ cho hero trang chủ: mặt số kiểu máy quét, mạng nút dữ liệu và đường nhịp tim có quầng sáng.
-// Chỉ trang trí (aria-hidden); hình cố định ở mọi lần build nhờ hạt giống cố định.
-// Chuyển động (vẽ đường nhịp tim, vòng xoay, nút nhấp nháy) chỉ chạy khi người xem không tắt chuyển động.
-import { rng } from '../lib/seed';
+// Minh hoạ cho hero trang chủ: địa cầu chấm điểm nhìn vào vùng Việt Nam – Australia,
+// các cung nối Hà Nội với những thành phố có sinh viên Việt Nam tại Australia (đỏ = Việt Nam,
+// xanh = Australia, như hai cánh của logo), nhãn hai đầu cầu và thẻ lĩnh vực nghiên cứu.
+// Hình vẽ chỉ trang trí (aria-hidden); riêng thẻ lĩnh vực là link thật tới trang lĩnh vực.
+// Chuyển động (vẽ cung, xung chạy trên cung, nút nhấp nháy) chỉ chạy khi người xem không tắt chuyển động.
+import Icon from './Icon.astro';
+import type { Lang } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import type { IconName } from '../lib/icons';
+import { buildGlobe } from '../lib/globe';
 
-const W = 560;
-const H = 460;
-const cx = 280;
-const cy = 230;
-const rand = rng('va-medri-hero');
+interface Props {
+  lang: Lang;
+  /** Thẻ lĩnh vực nghiên cứu nổi quanh địa cầu (tối đa 3). */
+  tags?: { text: string; lang?: Lang; href: string; icon: IconName }[];
+}
+
+const { lang, tags = [] } = Astro.props;
+
+const SIZE = 800;
+const R = 300;
+const globe = buildGlobe({ size: SIZE, radius: R, lon0: 128, lat0: -8, step: 1.5 });
+const C = globe.center;
 const r1 = (n: number) => Math.round(n * 10) / 10;
+const pct = (n: number) => `${r1((n / SIZE) * 100)}%`;
 
-const rings = [92, 156, 212];
-const counts = [6, 9, 12];
-const nodes: { x: number; y: number; r: number; hot: boolean }[] = [];
-rings.forEach((radius, i) => {
-  const offset = rand() * Math.PI * 2;
-  for (let k = 0; k < counts[i]; k++) {
-    const angle = offset + (k / counts[i]) * Math.PI * 2 + (rand() - 0.5) * 0.3;
-    const rr = radius + (rand() - 0.5) * 16;
-    const x = cx + rr * Math.cos(angle);
-    const y = cy + rr * Math.sin(angle);
-    if (x < 14 || x > W - 14 || y < 14 || y > H - 14) continue;
-    nodes.push({ x: r1(x), y: r1(y), r: r1(1.8 + rand() * 1.8), hot: rand() > 0.84 });
-  }
+const hanoi = globe.project(105.85, 21.03);
+const saigon = globe.project(106.66, 10.78);
+
+/** Điểm đến tại Australia; `bow` là độ cong của cung (dương = võng về phía đông). */
+const cities = [
+  { name: 'Perth', lon: 115.86, lat: -31.95, bow: -0.2, main: false },
+  { name: 'Adelaide', lon: 138.6, lat: -34.93, bow: -0.08, main: false },
+  { name: 'Melbourne', lon: 144.96, lat: -37.81, bow: 0.05, main: false },
+  { name: 'Sydney', lon: 151.21, lat: -33.87, bow: 0.18, main: true },
+  { name: 'Brisbane', lon: 153.03, lat: -27.47, bow: 0.32, main: false },
+].map((city, i) => {
+  const p = globe.project(city.lon, city.lat);
+  const dx = p.x - hanoi.x;
+  const dy = p.y - hanoi.y;
+  const cx = (hanoi.x + p.x) / 2 + dy * city.bow;
+  const cy = (hanoi.y + p.y) / 2 - dx * city.bow;
+  return { ...city, ...p, i, d: `M${r1(hanoi.x)} ${r1(hanoi.y)}Q${r1(cx)} ${r1(cy)} ${r1(p.x)} ${r1(p.y)}` };
 });
+const sydney = cities.find((city) => city.main)!;
+/** Vẽ cung chính sau cùng để nằm trên các cung phụ. */
+const arcs = [...cities].sort((a, b) => Number(a.main) - Number(b.main));
 
-const links: { x1: number; y1: number; x2: number; y2: number }[] = [];
-const seen = new Set<string>();
-nodes.forEach((n, i) => {
-  nodes
-    .map((m, j) => ({ j, d: Math.hypot(m.x - n.x, m.y - n.y) }))
-    .filter((o) => o.j !== i)
-    .sort((a, b) => a.d - b.d)
-    .slice(0, 2)
-    .forEach(({ j }) => {
-      const key = i < j ? `${i}-${j}` : `${j}-${i}`;
-      if (seen.has(key)) return;
-      seen.add(key);
-      links.push({ x1: n.x, y1: n.y, x2: nodes[j].x, y2: nodes[j].y });
-    });
-});
+/** Các vòng đồng tâm quanh địa cầu (bội số của bán kính); mờ dần về phía cột chữ. */
+const rings = [1.16, 1.42, 1.8, 2.3];
 
-/** Vạch chia quanh vòng ngoài như mặt số; vạch dài mỗi 30°. */
-const TICK_R = 232;
-const ticks = Array.from({ length: 72 }, (_, k) => {
-  const a = (k / 72) * Math.PI * 2;
-  const long = k % 6 === 0;
-  const inner = TICK_R - (long ? 10 : 5);
-  return {
-    x1: r1(cx + inner * Math.cos(a)),
-    y1: r1(cy + inner * Math.sin(a)),
-    x2: r1(cx + TICK_R * Math.cos(a)),
-    y2: r1(cy + TICK_R * Math.sin(a)),
-    long,
-  };
-});
-
-const pulse = `M 20 ${cy} L 188 ${cy} L 210 ${cy - 24} L 232 ${cy + 38} L 258 ${cy - 86} L 284 ${cy + 32} L 302 ${cy} L 540 ${cy}`;
-const pluses = [
-  [70, 70],
-  [496, 86],
-  [480, 396],
-  [92, 384],
-];
+/** Vị trí thẻ lĩnh vực (theo % khung vẽ): vắt qua rìa địa cầu, chéo với trục Hà Nội – Sydney. */
+const TAG_SPOTS = ['right: 11%; top: 17%', 'left: 13%; top: 74%', 'right: 6%; top: 50%'];
 ---
 
-<svg class="hero-art" viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
-  <defs>
-    <radialGradient id="hero-art-glow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" class="stop-light" style="stop-opacity: 0.2"></stop>
-      <stop offset="0.55" class="stop-light" style="stop-opacity: 0.06"></stop>
-      <stop offset="1" class="stop-light" style="stop-opacity: 0"></stop>
-    </radialGradient>
-    <radialGradient id="hero-art-core" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" class="stop-hero" style="stop-opacity: 0.55"></stop>
-      <stop offset="1" class="stop-hero" style="stop-opacity: 0.12"></stop>
-    </radialGradient>
-    <linearGradient id="hero-art-pulse" x1="0" x2="1">
-      <stop offset="0" class="stop-light" style="stop-opacity: 0"></stop>
-      <stop offset="0.2" class="stop-light" style="stop-opacity: 1"></stop>
-      <stop offset="0.8" class="stop-light" style="stop-opacity: 1"></stop>
-      <stop offset="1" class="stop-light" style="stop-opacity: 0"></stop>
-    </linearGradient>
-    <linearGradient id="hero-art-pulse-glow" x1="0" x2="1">
-      <stop offset="0" class="stop-coral" style="stop-opacity: 0"></stop>
-      <stop offset="0.25" class="stop-coral" style="stop-opacity: 0.85"></stop>
-      <stop offset="0.75" class="stop-coral" style="stop-opacity: 0.85"></stop>
-      <stop offset="1" class="stop-coral" style="stop-opacity: 0"></stop>
-    </linearGradient>
-    <filter id="hero-art-blur" x="-10%" y="-60%" width="120%" height="220%">
-      <feGaussianBlur stdDeviation="5"></feGaussianBlur>
-    </filter>
-  </defs>
+<div class="hero-art">
+  <svg viewBox={`0 0 ${SIZE} ${SIZE}`} aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="globe-sphere" cx="0.34" cy="0.28" r="0.82">
+        <stop offset="0" class="stop-lit"></stop>
+        <stop offset="0.5" class="stop-mid"></stop>
+        <stop offset="1" class="stop-deep"></stop>
+      </radialGradient>
+      <radialGradient id="globe-halo" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0.7" class="stop-glow" style="stop-opacity: 0"></stop>
+        <stop offset="0.77" class="stop-glow" style="stop-opacity: 0.5"></stop>
+        <stop offset="1" class="stop-glow" style="stop-opacity: 0"></stop>
+      </radialGradient>
+      <radialGradient id="globe-shade" cx="0.3" cy="0.24" r="0.9">
+        <stop offset="0.55" class="stop-ink" style="stop-opacity: 0"></stop>
+        <stop offset="1" class="stop-ink" style="stop-opacity: 0.6"></stop>
+      </radialGradient>
+      <linearGradient id="globe-rim" x1="0.1" y1="0.05" x2="0.8" y2="0.9">
+        <stop offset="0" class="stop-light" style="stop-opacity: 0.75"></stop>
+        <stop offset="0.5" class="stop-light" style="stop-opacity: 0.18"></stop>
+        <stop offset="1" class="stop-light" style="stop-opacity: 0.04"></stop>
+      </linearGradient>
+      <linearGradient
+        id="globe-arc"
+        gradientUnits="userSpaceOnUse"
+        x1={r1(hanoi.x)}
+        y1={r1(hanoi.y)}
+        x2={r1(sydney.x)}
+        y2={r1(sydney.y)}
+      >
+        <stop offset="0" class="stop-vn"></stop>
+        <stop offset="0.42" class="stop-light"></stop>
+        <stop offset="1" class="stop-au"></stop>
+      </linearGradient>
+      <linearGradient id="globe-ring" gradientUnits="userSpaceOnUse" x1={C - R * 1.05} y1="0" x2={C + R * 0.3} y2="0">
+        <stop offset="0" class="stop-light" style="stop-opacity: 0"></stop>
+        <stop offset="1" class="stop-light" style="stop-opacity: 1"></stop>
+      </linearGradient>
+      <filter id="globe-blur" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="5"></feGaussianBlur>
+      </filter>
+    </defs>
 
-  <circle cx={cx} cy={cy} r="236" fill="url(#hero-art-glow)"></circle>
-  <circle cx={cx} cy={cy} r={rings[0] - 6} fill="url(#hero-art-core)"></circle>
+    <g class="rings">
+      {rings.map((k, i) => <circle cx={C} cy={C} r={r1(R * k)} class:list={['ring', i % 2 === 1 && 'ring--dashed']} />)}
+    </g>
 
-  <g class="ticks">
-    {ticks.map((t) => <line x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2} class:list={['tick', t.long && 'tick--long']} />)}
-  </g>
-  <circle cx={cx} cy={cy} r={rings[2]} class="ring ring--outer"></circle>
-  <circle cx={cx} cy={cy} r={rings[1]} class="ring ring--dashed spin"></circle>
-  <circle cx={cx} cy={cy} r={rings[0]} class="ring ring--inner"></circle>
+    <circle cx={C} cy={C} r={R * 1.3} fill="url(#globe-halo)"></circle>
+    <circle cx={C} cy={C} r={R} fill="url(#globe-sphere)"></circle>
+    <path d={globe.graticule} class="graticule"></path>
+    {globe.bands.map((d, i) => <path d={d} class={`land land--${i}`} />)}
+    <path d={globe.islets} class="land land--islet"></path>
+    <circle cx={C} cy={C} r={R} fill="url(#globe-shade)"></circle>
+    <circle cx={C} cy={C} r={R} class="rim"></circle>
 
-  <g class="links">
-    {links.map((l) => <line x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} />)}
-  </g>
+    <g class="arcs">
+      <path d={sydney.d} class="arc-glow" filter="url(#globe-blur)"></path>
+      {
+        arcs.map((arc) => (
+          <path d={arc.d} class:list={['arc', arc.main && 'arc--main']} pathLength="1" style={`--i: ${arc.i}`} />
+        ))
+      }
+      {
+        arcs.map((arc) => (
+          <path d={arc.d} class:list={['spark', arc.i % 2 === 1 && 'spark--back']} pathLength="1" style={`--i: ${arc.i}`} />
+        ))
+      }
+    </g>
 
-  <path d={pulse} class="pulse-glow" filter="url(#hero-art-blur)" pathLength="1"></path>
-  <path d={pulse} class="pulse" pathLength="1"></path>
+    <g class="nodes">
+      {
+        cities.map((city) => (
+          <g class="node node--au" style={`--i: ${city.i}`}>
+            <circle cx={r1(city.x)} cy={r1(city.y)} r={city.main ? 15 : 10} class="node-halo" />
+            <circle cx={r1(city.x)} cy={r1(city.y)} r={city.main ? 5 : 3.6} class="node-core" />
+          </g>
+        ))
+      }
+      <circle cx={r1(saigon.x)} cy={r1(saigon.y)} r="3.2" class="node-minor"></circle>
+      <g class="node node--vn">
+        <circle cx={r1(hanoi.x)} cy={r1(hanoi.y)} r="17" class="node-halo"></circle>
+        <circle cx={r1(hanoi.x)} cy={r1(hanoi.y)} r="6" class="node-core"></circle>
+        <circle cx={r1(hanoi.x)} cy={r1(hanoi.y)} r="2.2" class="node-eye"></circle>
+      </g>
+    </g>
+  </svg>
+
+  <p class="place place--vn" style={`left: ${pct(hanoi.x)}; top: ${pct(hanoi.y)}`} aria-hidden="true">
+    <strong>{t(lang, 'home.heroHanoi')}</strong>
+    <span>{t(lang, 'home.heroVietnam')}</span>
+  </p>
+  <p class="place place--au" style={`left: ${pct(sydney.x)}; top: ${pct(sydney.y)}`} aria-hidden="true">
+    <strong>Sydney</strong>
+    <span>Australia</span>
+  </p>
 
   {
-    nodes.map((n, i) =>
-      n.hot ? (
-        <g class="hot" style={`--delay: ${(i % 5) * 0.7}s`}>
-          <circle cx={n.x} cy={n.y} r="12" class="hot-halo" />
-          <circle cx={n.x} cy={n.y} r="4" class="hot-core" />
-        </g>
-      ) : (
-        <circle cx={n.x} cy={n.y} r={n.r} class="node" />
-      ),
+    tags.length > 0 && (
+      <ul class="tags" role="list" aria-label={t(lang, 'home.heroAreas')}>
+        {tags.slice(0, TAG_SPOTS.length).map((tag, i) => (
+          <li class="tag-spot" style={`${TAG_SPOTS[i]}; --i: ${i}`}>
+            <a class="tag" href={tag.href} lang={tag.lang}>
+              <span class="tag-icon">
+                <Icon name={tag.icon} size={18} />
+              </span>
+              {tag.text}
+            </a>
+          </li>
+        ))}
+      </ul>
     )
   }
-  {pluses.map(([x, y]) => <path d={`M ${x - 6} ${y} H ${x + 6} M ${x} ${y - 6} V ${y + 6}`} class="plus" />)}
-</svg>
+</div>
 
 <style>
   .hero-art {
-    display: block;
+    position: relative;
     width: 100%;
-    height: auto;
+    aspect-ratio: 1;
+  }
+
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     overflow: visible;
   }
 
-  .stop-light {
-    stop-color: var(--c-on-hero);
+  /* ---------- Quả cầu ---------- */
+  .stop-lit {
+    stop-color: color-mix(in srgb, var(--c-hero) 72%, #ffffff);
   }
 
-  .stop-hero {
+  .stop-mid {
     stop-color: var(--c-hero);
   }
 
-  .stop-coral {
+  .stop-deep {
+    stop-color: var(--c-hero-2);
+  }
+
+  .stop-glow {
+    stop-color: color-mix(in srgb, var(--c-hero) 60%, #ffffff);
+  }
+
+  .stop-ink {
+    stop-color: var(--c-ink);
+  }
+
+  .stop-light {
+    stop-color: var(--c-on-ink);
+  }
+
+  .stop-vn {
     stop-color: var(--c-coral);
   }
 
-  .tick {
-    stroke: var(--c-on-ink);
-    stroke-opacity: 0.16;
-    stroke-width: 1;
-  }
-
-  .tick--long {
-    stroke-opacity: 0.34;
+  .stop-au {
+    stop-color: color-mix(in srgb, var(--c-brand-au-on-ink) 55%, #ffffff);
   }
 
   .ring {
     fill: none;
-    stroke: var(--c-on-ink);
-  }
-
-  .ring--outer {
-    stroke-opacity: 0.12;
+    stroke: url(#globe-ring);
+    stroke-opacity: 0.14;
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
   }
 
   .ring--dashed {
-    stroke-opacity: 0.22;
-    stroke-dasharray: 2 8;
+    stroke-dasharray: 2 9;
     stroke-linecap: round;
-  }
-
-  .ring--inner {
     stroke-opacity: 0.3;
   }
 
-  .links line {
+  .graticule {
+    fill: none;
     stroke: var(--c-on-ink);
-    stroke-opacity: 0.16;
+    stroke-opacity: 0.09;
+    stroke-width: 1;
   }
 
-  .node {
-    fill: var(--c-on-ink);
-    fill-opacity: 0.85;
+  .land {
+    fill: none;
+    stroke: var(--c-on-ink);
+    stroke-linecap: round;
   }
 
-  .hot-halo {
-    fill: var(--c-coral);
-    fill-opacity: 0.2;
-    transform-box: fill-box;
-    transform-origin: center;
+  .land--0 {
+    stroke-width: 3.5;
+    stroke-opacity: 0.92;
   }
 
-  .spin {
-    transform-box: fill-box;
-    transform-origin: center;
+  .land--1 {
+    stroke-width: 3.3;
+    stroke-opacity: 0.8;
   }
 
-  .hot-core {
-    fill: var(--c-coral);
+  .land--2 {
+    stroke-width: 3;
+    stroke-opacity: 0.62;
   }
 
-  .pulse,
-  .pulse-glow {
+  .land--3 {
+    stroke-width: 2.6;
+    stroke-opacity: 0.42;
+  }
+
+  .land--4 {
+    stroke-width: 2.1;
+    stroke-opacity: 0.24;
+  }
+
+  .land--islet {
+    stroke-width: 2.6;
+    stroke-opacity: 0.85;
+  }
+
+  .rim {
+    fill: none;
+    stroke: url(#globe-rim);
+    stroke-width: 1.5;
+  }
+
+  /* ---------- Cung nối ---------- */
+  .arc,
+  .arc-glow,
+  .spark {
     fill: none;
     stroke-linecap: round;
-    stroke-linejoin: round;
   }
 
-  .pulse {
-    stroke: url(#hero-art-pulse);
-    stroke-width: 2.5;
+  .arc {
+    stroke: url(#globe-arc);
+    stroke-width: 1.4;
+    stroke-opacity: 0.75;
   }
 
-  .pulse-glow {
-    stroke: url(#hero-art-pulse-glow);
-    stroke-width: 7;
-    opacity: 0.7;
+  .arc--main {
+    stroke-width: 2.6;
+    stroke-opacity: 1;
   }
 
-  .plus {
+  .arc-glow {
     stroke: var(--c-on-ink);
-    stroke-opacity: 0.35;
+    stroke-width: 6;
+    stroke-opacity: 0.3;
+  }
+
+  /* Xung sáng chạy dọc cung; chỉ hiện khi có chuyển động */
+  .spark {
+    stroke: var(--c-on-ink);
+    stroke-width: 3;
+    stroke-dasharray: 0.05 1.4;
+    stroke-dashoffset: 0.06;
+    opacity: 0;
+  }
+
+  /* ---------- Nút thành phố ---------- */
+  .node-halo {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .node--vn .node-halo {
+    fill: var(--c-coral);
+    fill-opacity: 0.28;
+  }
+
+  .node--vn .node-core {
+    fill: var(--c-coral);
+    stroke: var(--c-on-ink);
     stroke-width: 1.5;
-    stroke-linecap: round;
   }
 
+  .node-eye {
+    fill: var(--c-on-ink);
+  }
+
+  .node--au .node-halo {
+    fill: var(--c-on-ink);
+    fill-opacity: 0.2;
+  }
+
+  .node--au .node-core {
+    fill: var(--c-on-ink);
+  }
+
+  .node-minor {
+    fill: var(--c-coral);
+    stroke: var(--c-on-ink);
+    stroke-width: 1;
+  }
+
+  /* ---------- Nhãn hai đầu cầu ---------- */
+  /* Ô nhỏ có vạch màu bên trái: đỏ cho Việt Nam, xanh cho Australia */
+  .place {
+    position: absolute;
+    display: grid;
+    gap: 1px;
+    padding: 6px 12px 6px 10px;
+    border-left: 3px solid;
+    background: color-mix(in srgb, var(--c-ink) 80%, transparent);
+    line-height: 1.25;
+    white-space: nowrap;
+    color: var(--c-on-ink);
+    pointer-events: none;
+  }
+
+  .place strong {
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  .place span {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c-on-ink-2);
+  }
+
+  .place--vn {
+    border-color: var(--c-coral);
+    transform: translate(calc(-100% - 16px), calc(-100% - 6px));
+  }
+
+  .place--au {
+    border-color: var(--c-brand-au-on-ink);
+    transform: translate(14px, 14px);
+  }
+
+  /* ---------- Thẻ lĩnh vực ---------- */
+  .tags {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tag-spot {
+    position: absolute;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 6px 16px 6px 6px;
+    border: 1px solid color-mix(in srgb, var(--c-on-ink) 24%, transparent);
+    background: color-mix(in srgb, var(--c-ink) 66%, transparent);
+    box-shadow: var(--shadow-md);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+    color: var(--c-on-ink);
+    text-decoration: none;
+    transition:
+      border-color 0.15s var(--ease),
+      background-color 0.15s var(--ease);
+  }
+
+  .tag:hover {
+    border-color: color-mix(in srgb, var(--c-on-ink) 60%, transparent);
+    background: color-mix(in srgb, var(--c-ink) 82%, transparent);
+  }
+
+  .tag-icon {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    background: color-mix(in srgb, var(--c-on-ink) 12%, transparent);
+    color: var(--c-coral-soft);
+  }
+
+  /* ---------- Chuyển động ---------- */
   @media (prefers-reduced-motion: no-preference) {
-    .pulse,
-    .pulse-glow {
+    .arc {
       stroke-dasharray: 1;
-      animation: hero-draw 2.4s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both;
+      animation: globe-draw 1.5s cubic-bezier(0.65, 0, 0.35, 1) calc(0.3s + var(--i) * 0.16s) both;
     }
 
-    .spin {
-      animation: hero-spin 90s linear infinite;
+    .arc-glow {
+      animation: globe-fade 1.2s ease-out 1.4s both;
     }
 
-    .hot-halo {
-      animation: hero-ping 3.2s ease-out var(--delay, 0s) infinite;
+    .spark {
+      animation: globe-spark 5.5s linear calc(2.2s + var(--i) * 1.1s) infinite;
+    }
+
+    .spark--back {
+      animation-name: globe-spark-back;
+    }
+
+    .node--au {
+      animation: globe-fade 0.5s ease-out calc(1.5s + var(--i) * 0.16s) both;
+    }
+
+    .node-halo {
+      animation: globe-ping 3.4s ease-out calc(var(--i, 0) * 0.5s) infinite;
+    }
+
+    .place--au {
+      animation: globe-fade 0.6s ease-out 2s both;
+    }
+
+    .tag-spot {
+      animation: globe-float 7s ease-in-out calc(var(--i) * -2.6s) infinite;
     }
   }
 
-  @keyframes hero-draw {
+  @keyframes globe-draw {
     from {
       stroke-dashoffset: 1;
     }
@@ -251,21 +479,63 @@ const pluses = [
     }
   }
 
-  @keyframes hero-spin {
-    to {
-      transform: rotate(360deg);
+  @keyframes globe-fade {
+    from {
+      opacity: 0;
     }
   }
 
-  @keyframes hero-ping {
+  @keyframes globe-spark {
     0% {
-      transform: scale(0.6);
-      fill-opacity: 0.35;
+      stroke-dashoffset: 0.06;
+      opacity: 0;
+    }
+    4% {
+      opacity: 0.95;
+    }
+    32% {
+      opacity: 0.95;
+    }
+    36%,
+    100% {
+      stroke-dashoffset: -1;
+      opacity: 0;
+    }
+  }
+
+  @keyframes globe-spark-back {
+    0% {
+      stroke-dashoffset: -1;
+      opacity: 0;
+    }
+    4% {
+      opacity: 0.95;
+    }
+    32% {
+      opacity: 0.95;
+    }
+    36%,
+    100% {
+      stroke-dashoffset: 0.06;
+      opacity: 0;
+    }
+  }
+
+  @keyframes globe-ping {
+    0% {
+      transform: scale(0.55);
+      opacity: 1;
     }
     70%,
     100% {
-      transform: scale(1.6);
-      fill-opacity: 0;
+      transform: scale(1.7);
+      opacity: 0;
+    }
+  }
+
+  @keyframes globe-float {
+    50% {
+      transform: translateY(-6px);
     }
   }
 </style>
