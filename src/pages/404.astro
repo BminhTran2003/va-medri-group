@@ -2,13 +2,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import { t } from '../i18n/ui';
+import { route } from '../i18n/routes';
 ---
 
 <BaseLayout lang="vi" title={t('vi', '404.title')} noindex>
   <PageHero lang="vi" title={t('vi', '404.title')} lede={t('vi', '404.body')} />
   <div class="wrap links">
-    <a class="btn btn--outline" href="/">{t('vi', 'stub.back')}</a>
-    <a class="btn btn--outline" href="/en/" lang="en">{t('en', 'stub.back')}</a>
+    <a class="btn btn--outline" href={route('home', 'vi')}>{t('vi', 'stub.back')}</a>
+    <a class="btn btn--outline" href={route('home', 'en')} lang="en">{t('en', 'stub.back')}</a>
   </div>
 </BaseLayout>
 

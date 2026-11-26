@@ -110,6 +110,41 @@ const outputs = await Promise.all(
 );
 const notes = await Promise.all(work.notes.map(async (note) => ({ note, text: await getNoteText(note, lang) })));
 
+/* ---------- Công bố tiêu biểu và giải thưởng: danh sách gạch đầu dòng ----------
+   Ưu tiên danh sách tự điền trong hồ sơ (đủ cả công bố ngoài lab); không có thì
+   lấy các mục Kết quả có gắn tên người này. */
+type ListItem = { text: string; href?: string; lang?: Lang };
+const outputLine = ({ output, href }: (typeof outputs)[number]): ListItem => {
+  const d = output.data;
+  const parts = output.data.type === 'award'
+    ? [`${yearOf(d.date)} · ${d.title}`, d.venue]
+    : [d.authors, `“${d.title}”`, d.venue, String(yearOf(d.date))];
+  return { text: parts.filter(Boolean).join(', '), href };
+};
+const publicationItems: ListItem[] =
+  data.publications.length > 0
+    ? data.publications.map((text) => ({ text }))
+    : outputs.filter(({ output }) => output.data.type !== 'award').map(outputLine);
+const awardItems: ListItem[] =
+  data.awards.length > 0
+    ? (lang === 'en' && data.awards_en.length > 0
+        ? data.awards_en.map((text) => ({ text }))
+        : data.awards.map((text) => ({ text, lang: 'vi' as Lang })))
+    : outputs.filter(({ output }) => output.data.type === 'award').map(outputLine);
+const hasEqual = publicationItems.some((item) => item.text.includes('†'));
+
+/* In đậm tên chủ hồ sơ trong danh sách tác giả: tên đầy đủ, dạng viết tắt suy từ họ tên
+   ("Trần Bình Minh" → "B. M. Tran") và các dạng khai trong citationNames. */
+const unaccent = (text: string) =>
+  text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
+const [family, ...given] = data.name.trim().split(/\s+/);
+const nameForms = [
+  ...new Set([data.name, ...(given.length > 0 ? [`${given.map((g) => `${unaccent(g)[0]}.`).join(' ')} ${unaccent(family)}`] : []), ...data.citationNames]),
+].sort((a, b) => b.length - a.length);
+const namePattern = new RegExp(`(${nameForms.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'g');
+const withNameBold = (text: string) =>
+  text.split(namePattern).map((part, i) => ({ text: part, bold: i % 2 === 1 }));
+
 const description =
   bioParagraphs[0] ?? [data.name, mainTitle?.text, position?.text, data.affiliation].filter(Boolean).join(' – ');
 ---
@@ -308,33 +343,27 @@ const description =
       }
 
       {
-        outputs.length > 0 && (
-          <section aria-labelledby="outputs-title">
-            <SectionHead title={t(lang, 'home.resultsTitle')} id="outputs-title" align="left" />
-            <ul class="rows" role="list">
-              {outputs.map(({ output, href, projectId, projectTitle: title }) => (
-                <li class="row surface">
-                  <span class="row-icon">
-                    <Icon name={output.data.type === 'award' ? 'award' : 'file-description'} size={22} />
-                  </span>
-                  <div class="row-body">
-                    <p class="row-meta">
-                      <span class="kicker">{t(lang, `output.${output.data.type}` as UIKey)}</span>
-                      <span class="year">{yearOf(output.data.date)}</span>
-                    </p>
-                    <h3>{href ? <a href={href}>{output.data.title}</a> : output.data.title}</h3>
-                    <p>{output.data.authors}</p>
-                    {output.data.venue && <p class="muted">{output.data.venue}</p>}
-                    {projectId && title && (
-                      <p class="muted">
-                        {t(lang, 'person.project')}:{' '}
-                        <a href={projectUrl(projectId, lang)} lang={differs(title.lang)}>
-                          {title.text}
-                        </a>
-                      </p>
-                    )}
-                  </div>
-                </li>
+        publicationItems.length > 0 && (
+          <section aria-labelledby="publications-title">
+            <SectionHead title={t(lang, 'person.publications')} id="publications-title" align="left" />
+            <ul class="bullets">
+              {publicationItems.map((item) => {
+                const parts = withNameBold(item.text).map((part) => (part.bold ? <strong>{part.text}</strong> : part.text));
+                return <li lang={item.lang && differs(item.lang)}>{item.href ? <a href={item.href}>{parts}</a> : parts}</li>;
+              })}
+            </ul>
+            {hasEqual && <p class="footnote">{t(lang, 'person.equal')}</p>}
+          </section>
+        )
+      }
+
+      {
+        awardItems.length > 0 && (
+          <section aria-labelledby="awards-title">
+            <SectionHead title={t(lang, 'person.awards')} id="awards-title" align="left" />
+            <ul class="bullets">
+              {awardItems.map((item) => (
+                <li lang={item.lang && differs(item.lang)}>{item.href ? <a href={item.href}>{item.text}</a> : item.text}</li>
               ))}
             </ul>
           </section>
@@ -546,6 +575,33 @@ const description =
     font-size: var(--fs-small);
     font-weight: 600;
     color: var(--c-primary);
+  }
+
+  /* Công bố tiêu biểu, giải thưởng: gạch đầu dòng */
+  .bullets {
+    display: grid;
+    gap: var(--sp-3);
+    padding-left: 1.25rem;
+    line-height: 1.6;
+  }
+
+  .bullets li::marker {
+    color: var(--accent);
+  }
+
+  .bullets a {
+    color: var(--c-primary);
+  }
+
+  .bullets strong {
+    font-weight: 700;
+    color: var(--c-ink);
+  }
+
+  .footnote {
+    margin-top: var(--sp-3);
+    font-size: var(--fs-small);
+    color: var(--c-text-3);
   }
 
   /* Hàng thẻ: hướng nghiên cứu, dự án, kết quả, ghi chép */

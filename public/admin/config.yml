@@ -1,24 +1,21 @@
 # Cấu hình trang quản trị VA-MedRI Lab (Sveltia CMS). Tài liệu: https://sveltiacms.app/docs
 #
-# TRƯỚC KHI DÙNG THẬT (xem README.md, mục "Trang quản trị"):
-#   1. Đổi `repo` thành repo GitHub của Ban (ví dụ ten-org/khcn-lab).
-#   2. Đổi `base_url` thành địa chỉ Worker chạy Sveltia CMS Authenticator.
-#   3. Đổi `site_url` / `display_url` thành địa chỉ web thật.
-# Khi chạy `npm run dev`, có thể sửa nội dung trên máy bằng nút "Work with Local Repository"
-# (Chrome/Edge) mà chưa cần các bước trên.
+# Đăng nhập: chọn "Sign In Using Access Token" và dán token GitHub (fine-grained, chỉ cấp cho
+# repo này, quyền Contents + Pull requests: Read and write). Người sửa phải được mời vào repo.
+# Muốn có nút "Sign In with GitHub" thì dựng Sveltia CMS Authenticator rồi thêm `base_url`.
+# Khi chạy `npm run dev`, có thể sửa nội dung trên máy bằng nút "Work with Local Repository" (Chrome/Edge).
 
 backend:
   name: github
-  repo: TEN-ORG/khcn-lab
+  repo: BminhTran2003/va-medri-lab
   branch: main
-  base_url: https://khcn-cms-auth.example.workers.dev
 
 # Mỗi lần lưu tạo một nhánh + PR có bản xem trước; trưởng nhóm duyệt rồi mới lên web.
 publish_mode: editorial_workflow
 
-site_url: https://khcn-lab.pages.dev
-display_url: https://khcn-lab.pages.dev
-logo_url: /favicon.svg
+site_url: https://bminhtran2003.github.io/va-medri-lab/
+display_url: https://bminhtran2003.github.io/va-medri-lab/
+logo_url: ../favicon.svg
 
 media_folder: public/uploads
 public_folder: /uploads
@@ -163,6 +160,11 @@ collections:
       - { name: name_en, label: Tên (EN), widget: string, required: false }
       - { name: summary, label: Mô tả ngắn, widget: text }
       - { name: summary_en, label: Mô tả ngắn (EN), widget: text, required: false }
+      - name: cover
+        label: Ảnh ô lĩnh vực (trang chủ)
+        widget: image
+        required: false
+        hint: Ảnh ngang khoảng 1600×1000, có quyền dùng (ví dụ Unsplash). Không có thì web dùng hình minh hoạ tự sinh.
       - name: icon
         label: Biểu tượng
         widget: select
@@ -244,6 +246,19 @@ collections:
         widget: list
         required: false
         field: { name: item, label: Interest, widget: string }
+      - name: publications
+        label: Công bố tiêu biểu
+        label_singular: Công bố
+        widget: list
+        required: false
+        hint: Mỗi mục một trích dẫn đầy đủ, giữ nguyên tiếng gốc, mới nhất ở trên. Có danh sách này thì trang hồ sơ dùng nó thay cho công bố tự gom từ mục Kết quả.
+      - name: awards
+        label: Giải thưởng
+        label_singular: Giải thưởng
+        widget: list
+        required: false
+        hint: 'Mỗi mục một dòng, ví dụ "2026 · Giải Ba, Hội nghị …", mới nhất ở trên.'
+      - { name: awards_en, label: Giải thưởng (EN), label_singular: Giải thưởng, widget: list, required: false }
       - name: education
         label: Học vấn và đào tạo
         label_singular: Mục học vấn

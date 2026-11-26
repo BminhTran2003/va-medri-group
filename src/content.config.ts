@@ -135,16 +135,19 @@ const pagesEn = defineCollection({
 
 const areas = defineCollection({
   loader: dataFiles('areas'),
-  schema: z.object({
-    name: z.string(),
-    name_en: z.string().optional(),
-    summary: z.string(),
-    summary_en: z.string().optional(),
-    icon: icon.default('flask'),
-    lead: reference('people').optional(),
-    recruiting: z.boolean().default(false),
-    order: z.number().default(0),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      name_en: z.string().optional(),
+      summary: z.string(),
+      summary_en: z.string().optional(),
+      icon: icon.default('flask'),
+      /** Ảnh ô lĩnh vực ở trang chủ (ngang, ~1600×1000). Không có thì dùng hình minh hoạ tự sinh. */
+      cover: image().optional(),
+      lead: reference('people').optional(),
+      recruiting: z.boolean().default(false),
+      order: z.number().default(0),
+    }),
 });
 
 const people = defineCollection({
@@ -165,6 +168,15 @@ const people = defineCollection({
       /** Lĩnh vực quan tâm, mỗi mục vài từ. Thiếu bản EN thì trang tiếng Anh hiện bản VI. */
       interests: z.array(z.string()).default([]),
       interests_en: z.array(z.string()).default([]),
+      /** Công bố tiêu biểu tự điền: mỗi mục một trích dẫn đầy đủ, giữ nguyên ngôn ngữ gốc, mới nhất ở trên.
+       *  Có danh sách này thì trang hồ sơ dùng nó thay cho các công bố tự gom từ mục Kết quả. */
+      publications: z.array(z.string()).default([]),
+      /** Cách tên người này xuất hiện trong danh sách tác giả, để in đậm (ví dụ "B. M. Tran").
+       *  Bỏ trống thì tự suy từ họ tên: "Trần Bình Minh" → "B. M. Tran"; tên đầy đủ luôn được in đậm. */
+      citationNames: z.array(z.string()).default([]),
+      /** Giải thưởng tự điền, mỗi mục một dòng (ví dụ "2026 · Giải Ba, …"), mới nhất ở trên. */
+      awards: z.array(z.string()).default([]),
+      awards_en: z.array(z.string()).default([]),
       /** Học vấn và đào tạo, mục mới nhất ở trên. */
       education: z
         .array(
