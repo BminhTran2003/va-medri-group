@@ -361,10 +361,10 @@ collections:
       - { name: affiliation_en, label: Trường hoặc đơn vị (EN), widget: string, required: false }
       - name: position
         label: Chức vụ tại đơn vị
-        widget: string
+        widget: text
         required: false
-        hint: Ví dụ "Trưởng khoa Công nghệ phần mềm". Vai trò tại lab ghi ở mục Vai trò theo nhiệm kỳ.
-      - { name: position_en, label: Chức vụ tại đơn vị (EN), widget: string, required: false }
+        hint: Ví dụ "Trưởng khoa Công nghệ phần mềm". Nhiều chức vụ thì mỗi chức vụ một dòng. Vai trò tại lab ghi ở mục Vai trò theo nhiệm kỳ.
+      - { name: position_en, label: Chức vụ tại đơn vị (EN), widget: text, required: false, hint: Mỗi chức vụ một dòng, cùng thứ tự với bản tiếng Việt. }
       - name: bio
         label: Giới thiệu
         widget: text

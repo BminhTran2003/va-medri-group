@@ -6,8 +6,18 @@ photoConsent: false
 # Chức vụ ghi theo hồ sơ (đến 6/2026). Không đưa ngày sinh, số căn cước, quê quán, địa chỉ, chức vụ Đảng,
 # số quyết định và nội dung đề nghị xét tặng danh hiệu. Tên luận án theo thông báo bảo vệ của Phòng Đào tạo
 # Sau đại học, Trường ĐH Y Hà Nội (2022). Chưa có ảnh.
-position: Giảng viên chính, Bộ môn Phụ sản, Trường Đại học Y Hà Nội
-position_en: Senior Lecturer, Department of Obstetrics and Gynaecology, Hanoi Medical University
+position: |
+  Giảng viên chính (hạng II), Bộ môn Phụ sản, Trường Đại học Y Hà Nội
+  Trưởng phòng Thanh tra – Pháp chế, Trường Đại học Y Hà Nội
+  Phó Trưởng khoa Phụ sản, Bệnh viện Đại học Y Hà Nội
+  Phó Trưởng khoa Điều trị theo yêu cầu, Bệnh viện Phụ sản Trung ương
+  Phó Giám đốc Trung tâm Sàng lọc, chẩn đoán trước sinh và sơ sinh, Bệnh viện Phụ sản Trung ương
+position_en: |
+  Senior Lecturer (Grade II), Department of Obstetrics and Gynaecology, Hanoi Medical University
+  Head, Department of Inspection and Legal Affairs, Hanoi Medical University
+  Deputy Head, Department of Obstetrics and Gynaecology, Hanoi Medical University Hospital
+  Deputy Head, On-Demand Care Department, National Hospital of Obstetrics and Gynaecology
+  Deputy Director, Prenatal and Neonatal Screening and Diagnosis Centre, National Hospital of Obstetrics and Gynaecology
 affiliation: Trường Đại học Y Hà Nội; Bệnh viện Phụ sản Trung ương; Bệnh viện Đại học Y Hà Nội
 affiliation_en: Hanoi Medical University; National Hospital of Obstetrics and Gynaecology; Hanoi Medical University Hospital
 bio: |

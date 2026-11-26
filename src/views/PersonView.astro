@@ -73,6 +73,8 @@ const roleAreas = [
 
 /* ---------- Nội dung tự điền ---------- */
 const position = data.position ? loc(data, 'position', lang) : undefined;
+/** Nhiều chức vụ: mỗi chức vụ một dòng trong trường position. */
+const positionLines = position ? position.text.split('\n').map((line) => line.trim()).filter(Boolean) : [];
 const affiliation = data.affiliation ? loc(data, 'affiliation', lang) : undefined;
 const bio = loc(data, 'bio', lang);
 const bioParagraphs = paragraphs(bio.text);
@@ -147,13 +149,13 @@ const withNameBold = (text: string) =>
   text.split(namePattern).map((part, i) => ({ text: part, bold: i % 2 === 1 }));
 
 const description =
-  bioParagraphs[0] ?? [data.name, mainTitle?.text, position?.text, affiliation?.text].filter(Boolean).join(' – ');
+  bioParagraphs[0] ?? [data.name, mainTitle?.text, positionLines.join('; '), affiliation?.text].filter(Boolean).join(' – ');
 
 /* Dữ liệu có cấu trúc: ảnh chỉ khi người đó đã đồng ý. */
 const ogPhoto = data.photo && data.photoConsent ? await getImage({ src: data.photo, width: 600 }) : undefined;
 const jsonLd = personJsonLd(person, lang, Astro.site!, {
   image: ogPhoto?.src,
-  jobTitle: position?.text ?? mainTitle?.text,
+  jobTitle: positionLines[0] ?? mainTitle?.text,
   affiliation: affiliation?.text,
   labName: loc(settings, 'labName', lang).text,
 });
@@ -213,7 +215,17 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
             {position && (
               <div>
                 <dt>{t(lang, 'person.position')}</dt>
-                <dd lang={differs(position.lang)}>{position.text}</dd>
+                <dd lang={differs(position.lang)}>
+                  {positionLines.length > 1 ? (
+                    <ul class="fact-lines" role="list">
+                      {positionLines.map((line) => (
+                        <li>{line}</li>
+                      ))}
+                    </ul>
+                  ) : (
+                    positionLines[0]
+                  )}
+                </dd>
               </div>
             )}
             {affiliation && (
@@ -517,6 +529,14 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
     font-weight: 600;
     line-height: 1.45;
     color: var(--c-primary);
+  }
+
+  .fact-lines {
+    display: grid;
+    gap: var(--sp-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
   .links {
