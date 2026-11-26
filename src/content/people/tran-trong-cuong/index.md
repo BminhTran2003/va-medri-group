@@ -8,7 +8,7 @@ photoConsent: true
 affiliation: Đại học Sydney
 affiliation_en: The University of Sydney
 bio: |
-  Trần Trọng Cường hiện đang theo học chương trình Cử nhân Điện toán nâng cao, chuyên ngành Khoa học dữ liệu tính toán (Computational Data Science) tại Đại học Sydney, dự kiến hoàn thành chương trình vào tháng 12/2026. Cường đang thực hiện nghiên cứu khóa luận danh dự (Honours Thesis) tại Khoa Khoa học Máy tính của Đại học Sydney. Trước đó, Cường từng theo học lớp chuyên Vật lý tại Trường Trung học phổ thông Chuyên Khoa học Tự nhiên, Trường Đại học Khoa học Tự nhiên, Đại học Quốc gia Hà Nội.
+  Trần Trọng Cường hiện đang theo học chương trình Cử nhân Khoa học Máy tính Nâng cao, chuyên ngành Khoa học dữ liệu tính toán (Computational Data Science) tại Đại học Sydney, dự kiến hoàn thành chương trình vào tháng 12/2026. Cường đang thực hiện nghiên cứu khóa luận danh dự (Honours Thesis) tại Khoa Khoa học Máy tính của Đại học Sydney. Trước đó, Cường từng theo học lớp chuyên Vật lý tại Trường Trung học phổ thông Chuyên Khoa học Tự nhiên, Trường Đại học Khoa học Tự nhiên, Đại học Quốc gia Hà Nội.
 
   Các hướng nghiên cứu chính bao gồm thị giác máy tính, mô hình thị giác – ngôn ngữ, phân đoạn ngữ nghĩa, thích ứng miền, học đa phương thức và đánh giá thực nghiệm các mô hình học sâu. Công trình nghiên cứu với tư cách tác giả duy nhất về sự tương thích giữa điểm lưu mô hình và độ phân giải trong các mô hình thị giác – ngôn ngữ đã được chấp nhận trình bày tại Hội nghị quốc tế về Kỹ thuật và Ứng dụng Điện toán hình ảnh số (DICTA 2026).
 
@@ -42,7 +42,7 @@ awards_en:
   - 2023 · Vice-Chancellor’s International Scholarship, The University of Sydney
   - 2019–2022 · Outstanding Academic Achievement Award, HUS High School for Gifted Students
 education:
-  - degree: Cử nhân Điện toán nâng cao, Khoa học dữ liệu tính toán (hệ Danh dự, đang học)
+  - degree: Cử nhân Khoa học Máy tính Nâng cao, Khoa học dữ liệu tính toán (hệ Danh dự, đang học)
     degree_en: Bachelor of Advanced Computing, Computational Data Science (Honours, in progress)
     place: Đại học Sydney
     place_en: The University of Sydney
