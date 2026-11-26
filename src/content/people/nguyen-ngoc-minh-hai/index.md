@@ -1,23 +1,29 @@
 ---
 name: Nguyễn Ngọc Minh Hải
-# Nguồn: CV do lab cung cấp (26/11/2026). Chưa có ảnh trong repo.
-photoConsent: false
+# Nguồn: CV và giới thiệu VI/EN chính thức do lab cung cấp (26/11/2026).
+# Ảnh: cắt từ ảnh thông báo của Trường Đại học Y Hà Nội do lab gửi; dùng với sự đồng ý của BS Minh Hải.
+photo: ./photo.jpg
+photoConsent: true
 affiliation: Trường Đại học Y Hà Nội; Bệnh viện Đại học Y Hà Nội
 affiliation_en: Hanoi Medical University; Hanoi Medical University Hospital
-position: Bác sĩ Sản phụ khoa, hỗ trợ chuyên môn tại Trung tâm Y tế khu vực Lục Yên (từ 10/2025)
-position_en: Obstetrician and gynaecologist, on clinical secondment to Luc Yen Regional Health Centre (since October 2025)
+position: Hỗ trợ chuyên môn tại Khoa Chăm sóc sức khỏe sinh sản và Phụ sản, Trung tâm Y tế khu vực Lục Yên (từ 10/2025)
+position_en: Clinical support, Department of Reproductive Health and Obstetrics & Gynaecology, Luc Yen Regional Medical Centre (since October 2025)
 bio: |
-  BS Nguyễn Ngọc Minh Hải là bác sĩ Sản phụ khoa, tốt nghiệp Trường Đại học Y Hà Nội và hoàn thành chương trình đào tạo sau đại học chuyên ngành Sản phụ khoa (2022–2025) tại Trường Đại học Y Hà Nội và Bệnh viện Phụ sản Trung ương. Từ tháng 10/2025, BS Minh Hải được điều động hỗ trợ chuyên môn tại Trung tâm Y tế khu vực Lục Yên.
+  BS. Nguyễn Ngọc Minh Hải là bác sĩ chuyên ngành Sản phụ khoa, tốt nghiệp Trường Đại học Y Hà Nội và hoàn thành chương trình đào tạo sau đại học chuyên ngành Sản phụ khoa giai đoạn 2022–2025 tại Trường Đại học Y Hà Nội và Bệnh viện Phụ sản Trung ương. Từ tháng 10/2025, BS. Nguyễn Ngọc Minh Hải được điều động hỗ trợ chuyên môn tại Trung tâm Y tế khu vực Lục Yên.
 
-  BS Minh Hải đạt Huy chương Đồng Olympic Sinh học Quốc tế năm 2016 và được tuyển thẳng vào Trường Đại học Y Hà Nội. Trong thời gian học tập, BS Minh Hải là Ủy viên Ban Thường vụ Đoàn Thanh niên, Phó Chủ tịch Hội Sinh viên Trường, Trưởng ban Truyền thông, và tham gia dẫn dắt các đoàn hỗ trợ phòng chống COVID-19 tại Hà Nội và Bình Dương.
+  Với nền tảng học thuật nổi bật, BS. Nguyễn Ngọc Minh Hải từng đạt Huy chương Đồng Olympic Sinh học Quốc tế (IBO) năm 2016 và được tuyển thẳng vào Trường Đại học Y Hà Nội. Trong quá trình học tập, anh từng đảm nhiệm các vị trí Ủy viên Ban Thường vụ Đoàn Thanh niên, Phó Chủ tịch Hội Sinh viên Trường và Trưởng ban Truyền thông, đồng thời tham gia dẫn dắt các đoàn hỗ trợ công tác phòng, chống dịch COVID-19 tại Hà Nội và Bình Dương.
 
-  BS Minh Hải có một bài báo quốc tế và bốn bài báo trên các tạp chí được Hội đồng Giáo sư nhà nước công nhận (ba bài là tác giả chính), đồng thời tham gia ba đề tài khoa học cấp cơ sở. Tại VA-MedRI Lab, BS Minh Hải đóng góp chuyên môn lâm sàng sản phụ khoa cho các dự án ứng dụng trí tuệ nhân tạo trong ung thư vú và sàng lọc trước sinh.
+  Bên cạnh hoạt động chuyên môn lâm sàng, BS. Nguyễn Ngọc Minh Hải tích cực tham gia nghiên cứu khoa học với 01 bài báo quốc tế và 04 bài báo trên các tạp chí thuộc danh mục tính điểm của Hội đồng Giáo sư nhà nước, trong đó có 03 bài với vai trò tác giả chính, đồng thời tham gia 03 đề tài nghiên cứu khoa học cấp cơ sở.
+
+  Tại VA-MedRI Lab, BS. Nguyễn Ngọc Minh Hải đóng góp chuyên môn lâm sàng trong lĩnh vực sản phụ khoa, tham gia phát triển các nghiên cứu liên ngành kết hợp y học và trí tuệ nhân tạo, tập trung vào ung thư vú, sàng lọc trước sinh và các ứng dụng công nghệ trong chăm sóc sức khỏe bà mẹ và thai nhi.
 bio_en: |
-  Dr Nguyen Ngoc Minh Hai is an obstetrician and gynaecologist who graduated from Hanoi Medical University and completed postgraduate training in obstetrics and gynaecology (2022–2025) at Hanoi Medical University and the National Hospital of Obstetrics and Gynaecology. Since October 2025, Dr Minh Hai has been on clinical secondment to Luc Yen Regional Health Centre.
+  Dr Ngoc Minh Hai Nguyen is a physician specialising in Obstetrics and Gynaecology. He graduated from Hanoi Medical University and completed his postgraduate training in Obstetrics and Gynaecology (2022–2025) at Hanoi Medical University and the National Hospital of Obstetrics and Gynecology. Since October 2025, he has been assigned to provide clinical support at Luc Yen Regional Medical Centre.
 
-  Dr Minh Hai won a bronze medal at the International Biology Olympiad in 2016 and was admitted directly to Hanoi Medical University. As a student, Dr Minh Hai served on the Standing Committee of the university’s Youth Union, as Vice President of the Students’ Association and head of its communications team, and helped lead COVID-19 support teams in Hanoi and Binh Duong.
+  With a distinguished academic background, Dr Nguyen received a Bronze Medal at the International Biology Olympiad (IBO) in 2016 and was subsequently granted direct admission to Hanoi Medical University. During his medical training, he served as a Standing Committee Member of the Youth Union, Vice President of the University’s Students’ Association and Head of Communications. He also contributed to leading COVID-19 response teams in Hanoi and Binh Duong.
 
-  Dr Minh Hai has one international journal paper and four papers in journals recognised by Vietnam’s State Council for Professorship (three as lead author), and has taken part in three institutional research projects. At VA-MedRI Lab, Dr Minh Hai brings clinical expertise in obstetrics and gynaecology to the lab’s projects on artificial intelligence in breast cancer and prenatal screening.
+  Alongside his clinical practice, Dr Nguyen actively engages in scientific research. His academic contributions include one international publication and four articles in journals listed by Vietnam’s State Council of Professors, three of which as lead author, as well as participation in three institutional research projects.
+
+  At VA-MedRI Lab, Dr Nguyen contributes clinical expertise in obstetrics and gynaecology to interdisciplinary research integrating medicine and artificial intelligence, with a focus on breast cancer, prenatal screening and technology-enabled maternal and fetal healthcare.
 interests:
   - Sản phụ khoa
   - Siêu âm sản khoa
