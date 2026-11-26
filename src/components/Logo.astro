@@ -13,7 +13,7 @@ interface Props {
 }
 
 const { name, tagline, href, variant = 'default' } = Astro.props;
-// "VA-MedRI Lab" → "VA-MedRI" đậm, "Lab" nét mảnh.
+// "VA-MedRI Lab" → "VA-MedRI" đậm, "Lab" nét mảnh màu đỏ.
 const match = name.match(/^(.*?)(\s+Lab)$/i);
 const main = match ? match[1] : name;
 const suffix = match ? match[2].trim() : '';
@@ -70,6 +70,15 @@ const suffix = match ? match[2].trim() : '';
 
   .logo--inverse .name {
     color: var(--c-on-ink);
+  }
+
+  /* "Lab" màu đỏ như cánh Việt Nam của ký hiệu (bản trên nền navy dùng đỏ sáng, đạt 4.5:1) */
+  .logo--default .suffix {
+    color: var(--c-brand-vn);
+  }
+
+  .logo--inverse .suffix {
+    color: var(--c-brand-vn-on-ink);
   }
 
   .logo--inverse .tagline {

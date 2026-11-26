@@ -151,11 +151,11 @@ NAME_TRK = -10
 SPACE = 0.22  # khoảng cách "VA-MedRI" – "Lab", tính theo em
 
 SCHEMES = {
-    #           cánh dọc  cánh ngang  phần giao | tên    dòng phụ
-    'color':   ((VN,      AU,         INK),     (INK,   SLATE)),
-    'reverse': ((VN_INK,  AU_INK,     WHITE),   (WHITE, TAG_INK)),
-    'white':   ((WHITE,   None,       None),    (WHITE, WHITE)),
-    'navy':    ((INK,     None,       None),    (INK,   INK)),
+    #           cánh dọc  cánh ngang  phần giao | tên    "Lab"   dòng phụ
+    'color':   ((VN,      AU,         INK),     (INK,   VN,     SLATE)),
+    'reverse': ((VN_INK,  AU_INK,     WHITE),   (WHITE, VN_INK, TAG_INK)),
+    'white':   ((WHITE,   None,       None),    (WHITE, WHITE,  WHITE)),
+    'navy':    ((INK,     None,       None),    (INK,   INK,    INK)),
 }
 
 
@@ -166,7 +166,7 @@ def mark_for(scheme, uid='m'):
 
 def words(x, top, cap_h, gap, scheme, align='left'):
     """Tên + dòng phụ; cỡ dòng phụ chọn để dài đúng bằng tên. Trả về (svg, bề ngang, đáy, tỉ lệ cỡ)."""
-    c_name, c_tag = SCHEMES[scheme][1]
+    c_name, c_lab, c_tag = SCHEMES[scheme][1]
     size = cap_h / cap(NAME_W)
     _, w1 = text(NAME, size, 0, 0, NAME_W, NAME_TRK)
     _, w2 = text(LAB, size, 0, 0, LAB_W, NAME_TRK)
@@ -179,7 +179,8 @@ def words(x, top, cap_h, gap, scheme, align='left'):
     d1, _ = text(NAME, size, x0, nb, NAME_W, NAME_TRK)
     d2, _ = text(LAB, size, x0 + w1 + SPACE * size, nb, LAB_W, NAME_TRK)
     d3, _ = text(TAG, tsize, x0, tb, TAG_W)
-    body = f'<path d="{d1}{d2}" fill="{c_name}"/><path d="{d3}" fill="{c_tag}"/>'
+    # "Lab" màu đỏ (cánh Việt Nam) ở bản màu; bản một màu giữ nguyên một màu
+    body = f'<path d="{d1}" fill="{c_name}"/><path d="{d2}" fill="{c_lab}"/><path d="{d3}" fill="{c_tag}"/>'
     return body, name_w, tb, tsize / size
 
 
