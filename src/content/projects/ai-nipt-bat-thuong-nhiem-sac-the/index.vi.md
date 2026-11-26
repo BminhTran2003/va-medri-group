@@ -1,6 +1,6 @@
 ---
-title: AI ước tính xác suất cá thể hóa bất thường nhiễm sắc thể từ NIPT nguy cơ cao
-summary: Phát triển và hiệu chuẩn mô hình AI ước tính xác suất chọc ối xác nhận đúng trisomy 21, 18 hoặc 13 cho từng thai phụ có kết quả NIPT nguy cơ cao, kèm nguyên mẫu ứng dụng web phục vụ nghiên cứu.
+title: Ước tính xác suất bất thường nhiễm sắc thể sau kết quả NIPT nguy cơ cao bằng trí tuệ nhân tạo
+summary: Nhóm phát triển và hiệu chuẩn mô hình ước tính xác suất xét nghiệm dịch ối xác nhận thể ba nhiễm 21, 18 hoặc 13 ở từng thai kỳ có kết quả NIPT nguy cơ cao. Sản phẩm dự kiến gồm một ứng dụng web phục vụ nghiên cứu.
 status: active
 area: ai-sang-loc-truoc-sinh
 art: chromosome
@@ -20,35 +20,35 @@ featured: true
 updated: 2026-11-26
 ---
 
-Tên đề tài: *Phát triển và hiệu chuẩn mô hình trí tuệ nhân tạo (AI) ước tính xác suất cá thể hóa các bất thường thường gặp từ kết quả NIPT nguy cơ cao: Nghiên cứu đoàn hệ hồi cứu*. Đề tài nghiên cứu khoa học sinh viên cấp cơ sở của Trường Đại học Y Hà Nội, thực hiện trong 12 tháng (11/2026–11/2027) tại Trung tâm Sàng lọc, Chẩn đoán trước sinh và Sơ sinh, Bệnh viện Phụ sản Trung ương.
+Đề tài *Phát triển và hiệu chuẩn mô hình trí tuệ nhân tạo (AI) ước tính xác suất cá thể hóa các bất thường thường gặp từ kết quả NIPT nguy cơ cao: Nghiên cứu đoàn hệ hồi cứu* là đề tài nghiên cứu khoa học sinh viên cấp cơ sở của Trường Đại học Y Hà Nội. Thời gian thực hiện dự kiến là 12 tháng, từ tháng 11/2026 đến tháng 11/2027, tại Trung tâm Sàng lọc, Chẩn đoán trước sinh và Sơ sinh, Bệnh viện Phụ sản Trung ương.
 
-## Vấn đề
+## Bối cảnh
 
-Xét nghiệm sàng lọc trước sinh không xâm lấn (NIPT) phát hiện khoảng 99% trường hợp trisomy 21, nhưng vẫn chỉ là xét nghiệm sàng lọc: kết quả nguy cơ cao cần được xác nhận bằng chọc ối, thủ thuật có nguy cơ sảy thai khoảng 0,3%.
+Xét nghiệm sàng lọc trước sinh không xâm lấn (NIPT) phát hiện khoảng 99% trường hợp thể ba nhiễm 21. Ở những thai kỳ có kết quả nguy cơ cao, xét nghiệm nhiễm sắc thể từ mẫu dịch ối giúp xác nhận bất thường. Nguy cơ sảy thai liên quan đến thủ thuật chọc ối ước tính khoảng 0,3%.
 
-Hiện phiếu kết quả chỉ ghi nhãn “nguy cơ cao”, trong khi điều thai phụ cần biết là xác suất thai thực sự mắc trisomy. Xác suất này thay đổi theo loại trisomy, Z-score, tỷ lệ ADN thai tự do (FF) và nguy cơ nền của từng người. Các thông số hiệu năng in trên phiếu chủ yếu lấy từ y văn nước ngoài, và trong các tài liệu nhóm đã rà soát, chưa có nghiên cứu trong nước xây dựng và đánh giá hiệu chuẩn một mô hình xác suất cá thể hóa cho thai phụ Việt Nam.
+Trong số các trường hợp có kết quả NIPT “nguy cơ cao”, xác suất xét nghiệm dịch ối xác nhận bất thường vẫn khác nhau giữa các thai kỳ. Xác suất này phụ thuộc vào loại thể ba nhiễm, điểm Z (Z-score), tỷ lệ ADN tự do có nguồn gốc thai (fetal fraction, FF) và nguy cơ nền của từng thai kỳ. Các thông số về hiệu năng xét nghiệm trên phiếu kết quả chủ yếu dựa trên y văn quốc tế. Trong phạm vi tài liệu đã rà soát, nhóm chưa ghi nhận nghiên cứu trong nước nào xây dựng và đánh giá độ hiệu chuẩn của mô hình ước tính xác suất này ở thai phụ Việt Nam.
 
 ## Mục tiêu
 
-1. Nhận xét kết quả chọc ối ở các trường hợp NIPT nguy cơ cao với các bất thường thường gặp (T21, T18, T13).
-2. Xây dựng và hiệu chuẩn mô hình AI tính xác suất cá thể hóa các bất thường này cho từng trường hợp NIPT nguy cơ cao.
+1. Mô tả kết quả xét nghiệm nhiễm sắc thể từ dịch ối ở những thai kỳ có kết quả NIPT nguy cơ cao đối với thể ba nhiễm 21, 18 hoặc 13.
+2. Xây dựng và hiệu chuẩn mô hình AI để ước tính xác suất xét nghiệm dịch ối xác nhận thể ba nhiễm tương ứng ở từng thai kỳ.
 
 ## Dữ liệu và phương pháp
 
-- **Thiết kế**: nghiên cứu đoàn hệ hồi cứu trên hồ sơ chẩn đoán trước sinh giai đoạn 2021–2025, thiết kế và báo cáo theo hướng dẫn TRIPOD+AI, tự đánh giá bằng PROBAST+AI.
-- **Đối tượng**: thai phụ mang đơn thai có kết quả NIPT nguy cơ cao, có Z-score và FF định lượng, và có karyotype dịch ối. Cỡ mẫu tối thiểu 500 ca, tính theo phương pháp của Riley.
-- **Biến dự báo**: tín hiệu NIPT (loại trisomy, Z-score, FF), đặc điểm thai kỳ (tuổi mẹ, BMI, tuổi thai khi lấy máu, phương pháp thụ thai) và siêu âm trước thủ thuật (độ mờ da gáy, dấu hiệu mềm, bất thường cấu trúc).
-- **Mô hình**: so sánh bốn tầng trên cùng quy trình nội kiểm, từ phân dải Z-score theo y văn, hồi quy logistic tối giản và hồi quy logistic có phạt với spline Z-score, đến các thuật toán học máy (gradient boosting, rừng ngẫu nhiên).
-- **Đánh giá**: nội kiểm bằng bootstrap ít nhất 500 lần, lặp lại toàn bộ quy trình. Tiêu chí chọn mô hình ưu tiên **hiệu chuẩn**, tức xác suất mô hình dự báo phải sát với tỷ lệ xác nhận thực tế (đồ thị hiệu chuẩn, hệ số chặn, độ dốc, ICI), sau đó mới xét điểm Brier và AUC.
+- **Thiết kế nghiên cứu.** Nhóm sử dụng hồ sơ chẩn đoán trước sinh giai đoạn 2021–2025 để thực hiện nghiên cứu đoàn hệ hồi cứu. Nhóm áp dụng hướng dẫn TRIPOD+AI khi thiết kế và báo cáo nghiên cứu, đồng thời sử dụng PROBAST+AI để tự đánh giá nguy cơ sai lệch.
+- **Đối tượng nghiên cứu.** Nhóm chọn hồ sơ của các thai phụ mang đơn thai có kết quả NIPT nguy cơ cao, có số liệu định lượng về điểm Z và FF, đồng thời có kết quả nhiễm sắc thể đồ từ dịch ối. Cỡ mẫu mục tiêu là ít nhất 500 trường hợp, xác định theo phương pháp Riley.
+- **Biến dự báo.** Các biến gồm loại thể ba nhiễm, điểm Z và FF từ NIPT, cùng với tuổi mẹ, chỉ số khối cơ thể, tuổi thai khi lấy máu và phương pháp thụ thai. Các đặc điểm siêu âm trước thủ thuật gồm độ mờ da gáy, dấu hiệu mềm và bất thường cấu trúc.
+- **Mô hình.** Nhóm so sánh bốn cách tiếp cận theo cùng một quy trình thẩm định nội bộ. Các cách tiếp cận gồm phân nhóm theo khoảng điểm Z trong y văn, hồi quy logistic tối giản, hồi quy logistic có phạt sử dụng hàm spline cho điểm Z và các thuật toán học máy (gradient boosting, rừng ngẫu nhiên).
+- **Đánh giá.** Nhóm lặp lại toàn bộ quy trình phân tích trên ít nhất 500 mẫu bootstrap. Tiêu chí lựa chọn chính là độ hiệu chuẩn, tức mức độ phù hợp giữa xác suất dự báo và tỷ lệ xác nhận quan sát được. Nhóm đánh giá tiêu chí này qua đồ thị hiệu chuẩn, hệ số chặn, độ dốc và chỉ số hiệu chuẩn tích hợp (ICI), sau đó xem xét điểm Brier và diện tích dưới đường cong ROC (AUC).
 
 ## Sản phẩm dự kiến
 
-- Một nguyên mẫu ứng dụng web (R Shiny): nhập loại trisomy, Z-score, FF và thông tin thai kỳ, trả về xác suất karyotype dịch ối xác nhận đúng trisomy mà NIPT báo nguy cơ cao, kèm khoảng dao động và giới hạn sử dụng. Công cụ không trả kết quả khi thiếu thông số bắt buộc hoặc nằm ngoài phạm vi đã đánh giá.
-- Một bài báo trên tạp chí được Hội đồng Giáo sư Nhà nước tính điểm và một báo cáo tại hội nghị khoa học.
-- Bộ công cụ trích xuất dữ liệu, từ điển dữ liệu và mã phân tích R có thể tái lập.
+- Một nguyên mẫu ứng dụng web trên nền tảng R Shiny. Từ loại thể ba nhiễm, điểm Z, FF và đặc điểm thai kỳ, ứng dụng sẽ ước tính xác suất xét nghiệm dịch ối xác nhận bất thường tương ứng, kèm khoảng bất định và giới hạn sử dụng. Ứng dụng chỉ trả kết quả khi có đủ dữ liệu bắt buộc và các giá trị nằm trong phạm vi đã đánh giá.
+- Một bài báo trên tạp chí thuộc danh mục tính điểm của Hội đồng Giáo sư nhà nước và một báo cáo tại hội nghị khoa học.
+- Bộ công cụ trích xuất dữ liệu, từ điển dữ liệu và mã nguồn R để tái lập quy trình phân tích.
 
-## Phạm vi sử dụng và đạo đức
+## Đạo đức nghiên cứu và phạm vi sử dụng
 
-Nghiên cứu chỉ dùng hồ sơ và kết quả xét nghiệm sẵn có, không tiếp xúc thai phụ và không can thiệp vào chẩn đoán hay quyết định thai kỳ. Đề tài chỉ triển khai sau khi được Hội đồng Đạo đức trong nghiên cứu y sinh học Trường Đại học Y Hà Nội chấp thuận và bệnh viện cho phép tiếp cận hồ sơ. Dữ liệu được mã hóa, loại bỏ thông tin định danh trước khi phân tích, và kết quả chỉ công bố ở dạng tổng hợp.
+Nghiên cứu sử dụng hồ sơ và kết quả xét nghiệm sẵn có. Nhóm không tiếp xúc với thai phụ và không can thiệp vào quá trình chẩn đoán hoặc các quyết định liên quan đến thai kỳ. Nghiên cứu chỉ được triển khai sau khi Hội đồng Đạo đức trong nghiên cứu y sinh học Trường Đại học Y Hà Nội chấp thuận và bệnh viện cho phép tiếp cận hồ sơ. Nhóm mã hóa dữ liệu, loại bỏ thông tin định danh trước khi phân tích và chỉ công bố kết quả tổng hợp.
 
-Mô hình và ứng dụng web chỉ phục vụ nghiên cứu, chưa dùng trong tư vấn lâm sàng chính thức, không thay thế chẩn đoán xâm lấn và không dùng để quyết định chọc ối. Công cụ chưa được đánh giá cho đa thai và thể khảm. Ngoại kiểm đa trung tâm là bước tiếp theo trước khi xem xét ứng dụng lâm sàng.
+Mô hình và ứng dụng web chỉ phục vụ nghiên cứu. Công cụ chưa được sử dụng trong tư vấn lâm sàng, không thay thế xét nghiệm chẩn đoán xâm lấn và không được dùng làm căn cứ quyết định chọc ối. Phạm vi đánh giá chưa bao gồm đa thai và thể khảm. Mô hình cần được thẩm định ngoài tại nhiều trung tâm trước khi xem xét ứng dụng lâm sàng.

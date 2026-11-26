@@ -1,7 +1,7 @@
 name: AI trong ung thư học
 name_en: AI in oncology
-summary: Học sâu trên dữ liệu lâm sàng, ảnh mô bệnh học, siêu âm và biểu hiện gene để hỗ trợ chẩn đoán và định hướng điều trị ung thư vú.
-summary_en: Deep learning on clinical data, histopathology, ultrasound and gene expression to support breast cancer diagnosis and treatment planning.
+summary: Nhóm nghiên cứu các phương pháp học sâu sử dụng dữ liệu lâm sàng, hình ảnh mô bệnh học, ảnh siêu âm và dữ liệu biểu hiện gen nhằm hỗ trợ chẩn đoán và định hướng điều trị ung thư vú.
+summary_en: The team studies deep learning methods that use clinical data, histopathology images, ultrasound images and gene expression data to support breast cancer diagnosis and treatment planning.
 icon: microscope
 # Ảnh: "Breast Cancer (Ductal Carcinoma)", National Cancer Institute, Unsplash (Unsplash License)
 # https://unsplash.com/photos/I-F4ibaAtLA

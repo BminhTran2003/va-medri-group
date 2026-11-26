@@ -1,7 +1,7 @@
-name: AI dự đoán liên hệ lncRNA – bệnh
-name_en: AI for lncRNA–disease association
-summary: Học sâu trên đồ thị để dự đoán mối liên hệ giữa RNA không mã hóa dài (lncRNA) và bệnh, giúp ưu tiên những cặp lncRNA–bệnh đáng kiểm chứng bằng thực nghiệm.
-summary_en: Graph deep learning that predicts associations between long non-coding RNAs (lncRNAs) and diseases, helping prioritise lncRNA–disease pairs for experimental validation.
+name: Dự đoán liên hệ lncRNA–bệnh
+name_en: Predicting lncRNA–disease associations
+summary: Nhóm sử dụng học sâu trên đồ thị để dự đoán mối liên hệ giữa RNA không mã hóa dài (lncRNA) và bệnh, từ đó lựa chọn các cặp ưu tiên cho nghiên cứu thực nghiệm.
+summary_en: The team uses graph deep learning to predict associations between long non-coding RNAs (lncRNAs) and diseases and prioritise individual pairs for experimental validation.
 icon: atom
 # Ảnh: "dna double helix render on blue", Braňo, Unsplash (Unsplash License)
 # https://unsplash.com/photos/Mm1VIPqd0OA

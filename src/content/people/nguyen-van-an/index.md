@@ -8,21 +8,21 @@ photoConsent: true
 affiliation: Trường Đại học Y Hà Nội
 affiliation_en: Hanoi Medical University
 bio: |
-  Nguyễn Văn An hiện là sinh viên năm thứ năm ngành Y khoa tại Trường Đại học Y Hà Nội. Các hướng nghiên cứu tập trung vào ứng dụng trí tuệ nhân tạo trong y học, nghiên cứu lâm sàng, sàng lọc trước sinh và y học chính xác, đặc biệt chú trọng kết hợp kiến thức chuyên môn y khoa với các phương pháp phân tích dữ liệu hiện đại.
+  Nguyễn Văn An là sinh viên năm thứ năm ngành Y khoa tại Trường Đại học Y Hà Nội. An quan tâm đến nghiên cứu lâm sàng, ứng dụng trí tuệ nhân tạo trong y học, sàng lọc trước sinh và y học chính xác. Trong các nghiên cứu này, An kết hợp kiến thức y khoa với các phương pháp phân tích dữ liệu.
 
-  Nguyễn Văn An là chủ nhiệm đề tài nghiên cứu khoa học cấp cơ sở của Trường Đại học Y Hà Nội: “Phát triển và hiệu chuẩn mô hình trí tuệ nhân tạo (AI) ước tính xác suất cá thể hóa các bất thường thường gặp từ kết quả NIPT nguy cơ cao: Nghiên cứu đoàn hệ hồi cứu”. Đề tài hướng tới phát triển mô hình hỗ trợ đánh giá xác suất xác nhận bất thường nhiễm sắc thể thai nhi, góp phần cung cấp thêm bằng chứng khoa học phục vụ tư vấn và chẩn đoán trước sinh.
+  Tại Trường Đại học Y Hà Nội, An chủ nhiệm đề tài cấp cơ sở “Phát triển và hiệu chuẩn mô hình trí tuệ nhân tạo (AI) ước tính xác suất cá thể hóa các bất thường thường gặp từ kết quả NIPT nguy cơ cao: Nghiên cứu đoàn hệ hồi cứu”. Đề tài nhằm ước tính, cho từng thai phụ có kết quả sàng lọc nguy cơ cao, xác suất xét nghiệm chẩn đoán xác nhận bất thường nhiễm sắc thể ở thai nhi. Mục tiêu là bổ sung bằng chứng cho tư vấn và chẩn đoán trước sinh.
 
-  Tại VA-MedRI Lab, Nguyễn Văn An đảm nhiệm vai trò nghiên cứu viên chính, đồng chủ nhiệm dự án ứng dụng trí tuệ nhân tạo trong sàng lọc trước sinh. An đồng thời là đồng tác giả thứ nhất (co-first author) của công trình nghiên cứu về ứng dụng học sâu đa phương thức trong dự đoán trạng thái thụ thể sinh học ở bệnh nhân ung thư vú, được công bố tại Hội nghị khoa học quốc tế IUKM 2026. Nghiên cứu của nhóm đã được trao Giải Ba tại Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội năm 2026.
+  Tại VA-MedRI Lab, An là nghiên cứu viên chính và đồng chủ nhiệm dự án ứng dụng trí tuệ nhân tạo trong sàng lọc trước sinh. An cũng là đồng tác giả thứ nhất của công trình ứng dụng học sâu đa phương thức để dự đoán trạng thái thụ thể trong ung thư vú, công bố trong kỷ yếu hội nghị quốc tế IUKM 2026. Năm 2026, nghiên cứu của nhóm đạt Giải Ba tại Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội.
 
-  Bên cạnh hoạt động học thuật và nghiên cứu khoa học, Nguyễn Văn An tích cực tham gia công tác Đoàn, Hội và phong trào sinh viên, được công nhận danh hiệu Sinh viên 5 tốt cấp Thành phố.
+  An tham gia công tác Đoàn, Hội và phong trào sinh viên, đồng thời được công nhận danh hiệu Sinh viên 5 tốt cấp Thành phố.
 bio_en: |
-  Van An Nguyen is a fifth-year medical student at Hanoi Medical University. His research interests include artificial intelligence in medicine, clinical research, prenatal screening and precision medicine, with a particular focus on integrating medical expertise with advanced data analysis methodologies.
+  Van An Nguyen is a fifth-year medical student at Hanoi Medical University. His interests include clinical research, artificial intelligence in medicine, prenatal screening and precision medicine. His research combines clinical knowledge with data analysis.
 
-  He is the Principal Investigator of an institutional research project at Hanoi Medical University focusing on the development and calibration of an artificial intelligence model for individualised probability estimation of common chromosomal abnormalities following high-risk non-invasive prenatal testing (NIPT), using a retrospective cohort study design. The project aims to support individualised risk assessment and provide additional scientific evidence to inform prenatal counselling and diagnosis.
+  An leads an institutional research project at Hanoi Medical University on the development and calibration of an artificial intelligence model using retrospective cohort data. For an individual pregnancy with a high-risk non-invasive prenatal testing (NIPT) result, the model aims to estimate the probability that diagnostic testing will confirm the suspected fetal chromosomal abnormality. The study aims to provide evidence for prenatal counselling and diagnosis.
 
-  At VA-MedRI Lab, An serves as a Lead Researcher and co-leads the Artificial Intelligence in Prenatal Screening project. He is also a co-first author of a research paper on multimodal deep learning for breast cancer receptor status prediction, published at the 2026 International Conference on Integrated Uncertainty in Knowledge Modelling and Decision Making (IUKM). His research team received Third Prize at the Hanoi Medical University Young Scientists Conference in 2026.
+  At VA-MedRI Lab, An is a lead researcher and co-leads the project on artificial intelligence in prenatal screening. He is also a co-first author of a paper on multimodal deep learning for breast cancer receptor status prediction published in the proceedings of the 2026 International Conference on Integrated Uncertainty in Knowledge Modelling and Decision Making (IUKM). His team received Third Prize at the Hanoi Medical University Young Scientists Conference in 2026.
 
-  Beyond his academic and research activities, An actively contributes to student association initiatives and has been awarded the Vietnamese Student of Five Merits title at the municipal level.
+  An contributes to Youth Union and Students’ Association activities. He received the Vietnamese Student of Five Merits title at the municipal level.
 interests:
   - Trí tuệ nhân tạo trong y học
   - Nghiên cứu lâm sàng

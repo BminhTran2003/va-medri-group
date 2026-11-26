@@ -1,15 +1,13 @@
 ---
 title: Giới thiệu
 lede: |-
-  VA-MedRI Lab (Vietnam–Australia Medical Research and Innovation Lab) là sáng kiến hợp tác nghiên cứu khoa học và đổi mới sáng tạo liên ngành do Hội Sinh viên Việt Nam tại Australia (SVAU) và Hội Sinh viên Việt Nam Trường Đại học Y Hà Nội đồng khởi xướng.
+  Hội Sinh viên Việt Nam tại Australia (SVAU) và Hội Sinh viên Việt Nam Trường Đại học Y Hà Nội đồng khởi xướng VA-MedRI Lab (Vietnam–Australia Medical Research and Innovation Lab) nhằm thúc đẩy hợp tác nghiên cứu và đổi mới sáng tạo trong y học.
 
-  Với định hướng kết nối y học, khoa học và công nghệ, VA-MedRI Lab xây dựng môi trường học thuật quốc tế dành cho sinh viên và các nhà nghiên cứu trẻ, thúc đẩy hợp tác nghiên cứu liên ngành, phát triển năng lực khoa học và chuyển hóa tri thức thành các giải pháp có giá trị thực tiễn, góp phần nâng cao sức khỏe cộng đồng và phát triển nền y học Việt Nam.
-updated: 2026-11-26
+  Tại đây, sinh viên và nhà nghiên cứu trẻ ở Việt Nam và Australia cùng làm việc trong các nhóm liên ngành. Thông qua từng đề tài, thành viên học cách đặt câu hỏi từ thực tiễn y học, lựa chọn phương pháp phù hợp và đánh giá ý nghĩa của kết quả đối với công tác chăm sóc sức khỏe tại Việt Nam.
+updated: 2026-11-27
 ---
 
-Lab hoạt động theo bốn hướng:
-
-- **Kết nối:** đưa sinh viên, bác sĩ và nhà nghiên cứu trẻ Việt Nam ở trong nước và tại Australia vào cùng các nhóm nghiên cứu liên ngành.
-- **Nghiên cứu:** thực hiện các dự án ứng dụng trí tuệ nhân tạo vào những bài toán y học cụ thể, với cố vấn chuyên môn đồng hành từ đầu đến khi công bố.
-- **Đào tạo:** rèn luyện cho người trẻ kỹ năng nghiên cứu, từ đặt câu hỏi, thiết kế nghiên cứu, xử lý dữ liệu đến viết và công bố bài báo.
-- **Chuyển hóa:** đưa kết quả nghiên cứu thành giải pháp có giá trị thực tiễn cho chẩn đoán, điều trị và chăm sóc sức khỏe cộng đồng.
+- **Hợp tác học thuật.** Kết nối sinh viên, bác sĩ và nhà nghiên cứu trẻ Việt Nam tại hai nước thông qua các đề tài chung.
+- **Nghiên cứu liên ngành.** Kết hợp chuyên môn y học và khoa học dữ liệu để nghiên cứu ứng dụng của trí tuệ nhân tạo, với sự tham gia của cố vấn khoa học từ khi hình thành đề tài đến khi công bố kết quả.
+- **Đào tạo nghiên cứu.** Hướng dẫn thành viên xây dựng câu hỏi nghiên cứu, thiết kế nghiên cứu, phân tích dữ liệu và viết bài báo khoa học.
+- **Ứng dụng kết quả.** Hướng tới phát triển các phương pháp có thể hỗ trợ chẩn đoán, điều trị và chăm sóc sức khỏe cộng đồng.

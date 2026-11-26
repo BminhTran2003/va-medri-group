@@ -1,15 +1,10 @@
 ---
-title: One year of medical AI research between SVAU and Hanoi Medical University
-summary: Bao Tin tuc (Vietnam News Agency) reviews the team’s publications and awards after one year of cross-border research collaboration.
+title: A year of collaborative research on AI in medicine between SVAU and Hanoi Medical University
+summary: Báo Tin tức (Vietnam News Agency) reports on the publications, awards and new project arising from the first year of research collaboration between students in Vietnam and Australia.
 ---
 
-On 15 November 2026, Bao Tin tuc, published by the Vietnam News Agency, reported on the first year of research collaboration between the Vietnamese Students’ Association in Australia and the Students’ Association and Youth Union of Hanoi Medical University.
+On 15 November 2026, *Báo Tin tức* (Vietnam News Agency) reported on the first year of research collaboration between the Vietnamese Students’ Association in Australia and the Students’ Association and Youth Union of Hanoi Medical University. The teams studied applications of artificial intelligence in breast cancer and prenatal screening.
 
-Highlights from the article:
+In breast cancer research, the team published its study of a multimodal deep learning model for classifying receptor status in the IUKM 2026 proceedings (Springer). The work received an Encouragement Award at the 23rd National Young Scientists Conference in Health Sciences. The *Journal of Medical Research* accepted a separate study on identifying regions of interest in breast ultrasound images.
 
-- A multimodal deep learning model for breast cancer receptor status, published in the IUKM 2026 proceedings (Springer) and awarded an Encouragement Award at the 23rd National Young Scientists Conference in Health Sciences.
-- A study on localising breast lesions on ultrasound, accepted by the Journal of Medical Research.
-- A new funded project on AI for non-invasive prenatal testing (NIPT).
-- Third Prize at the Hanoi Medical University Young Scientists Conference and Second Prize at the Vietnamese Young Intellectuals Forum in Australia.
-
-The full article (in Vietnamese) is linked in the references below.
+The article also reported Third Prize at the Hanoi Medical University Young Scientists Conference and Second Prize at the Vietnamese Young Intellectuals Forum in Australia. In prenatal screening, a new project on AI for non-invasive prenatal testing (NIPT) received approval and funding.

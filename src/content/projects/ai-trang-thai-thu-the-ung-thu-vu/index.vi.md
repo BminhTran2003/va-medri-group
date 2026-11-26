@@ -1,10 +1,10 @@
 ---
-title: AI đa phương thức phân loại trạng thái thụ thể ung thư vú
-summary: Mô hình học sâu kết hợp dữ liệu lâm sàng, ảnh mô bệnh học và biểu hiện gene để phân loại trạng thái thụ thể ER, PR và HER2 trong ung thư vú.
+title: Phân loại trạng thái thụ thể trong ung thư vú bằng mô hình AI đa phương thức
+summary: Nhóm kết hợp dữ liệu lâm sàng, hình ảnh mô bệnh học và dữ liệu biểu hiện gen trong một mô hình học sâu để phân loại trạng thái của ba thụ thể ER, PR và HER2.
 status: active
 area: ai-ung-thu-hoc
 cover: ./kien-truc-mo-hinh.webp
-coverAlt: Sơ đồ kiến trúc mạng đa phương thức đa nhiệm dự đoán trạng thái thụ thể ER, PR và HER2 từ biểu hiện gene, dữ liệu lâm sàng và ảnh mô bệnh học toàn tiêu bản
+coverAlt: Kiến trúc mạng học sâu đa nhiệm kết hợp dữ liệu biểu hiện gen, dữ liệu lâm sàng và ảnh mô bệnh học toàn tiêu bản để dự đoán trạng thái ER, PR và HER2
 art: cells
 members:
   - tran-binh-minh
@@ -19,18 +19,16 @@ featured: true
 updated: 2026-11-26
 ---
 
-## Vấn đề
+## Bối cảnh
 
-Trạng thái các thụ thể ER, PR và HER2 là những dấu ấn sinh học then chốt để đánh giá đặc điểm khối u và định hướng phác đồ điều trị ung thư vú.
+Trong ung thư vú, trạng thái của thụ thể estrogen (ER), thụ thể progesterone (PR) và HER2 giúp xác định đặc điểm sinh học của khối u và định hướng lựa chọn phương pháp điều trị.
 
-## Cách tiếp cận
+## Phương pháp
 
-Nhóm xây dựng mô hình học sâu đa phương thức, kết hợp đồng bộ dữ liệu lâm sàng, hình ảnh mô bệnh học và thông tin biểu hiện gene để phân loại các trạng thái thụ thể.
-
+Nhóm xây dựng mô hình học sâu đa phương thức để dự đoán trạng thái của từng thụ thể. Mô hình tích hợp ba nguồn thông tin về khối u gồm dữ liệu lâm sàng, hình ảnh mô bệnh học toàn tiêu bản và dữ liệu biểu hiện gen.
 
 ## Kết quả
 
-- Bài báo *A Multimodal Deep Learning Framework for Breast Cancer Receptor Status Prediction* trong kỷ yếu Hội nghị quốc tế IUKM 2026, thuộc bộ *Lecture Notes in Artificial Intelligence* (Springer).
-- Giải Ba tại Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội và Giải Nhì tại Diễn đàn Trí thức trẻ Việt Nam tại Australia năm 2026.
-- Giải Khuyến khích tại Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII năm 2026.
-- Bản thảo đánh giá mô hình trên nhiều nhóm dữ liệu độc lập, công bố trước trên bioRxiv và đang phản biện tại *Scientific Reports*.
+- Bài báo *A Multimodal Deep Learning Framework for Breast Cancer Receptor Status Prediction* được công bố trong kỷ yếu IUKM 2026, thuộc bộ sách *Lecture Notes in Artificial Intelligence* của Springer.
+- Năm 2026, nghiên cứu đạt giải Ba tại Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội, giải Nhì tại Diễn đàn Trí thức trẻ Việt Nam tại Australia và giải Khuyến khích tại Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII.
+- Nhóm đã đăng bản thảo đánh giá mô hình trên các đoàn hệ độc lập lên bioRxiv. Bản thảo đang trong quá trình chỉnh sửa theo phản biện tại *Scientific Reports*.

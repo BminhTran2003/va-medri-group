@@ -8,8 +8,8 @@ heroEyebrow_en: Vietnam–Australia Medical Research and Innovation Lab
 # \n là xuống dòng trong tiêu đề; \u00A0 là dấu cách không ngắt dòng, giữ các từ ghép trên cùng một dòng.
 heroTitle: "Kết\u00A0nối trí\u00A0tuệ Việt,\nKiến\u00A0tạo tương\u00A0lai\u00A0y\u00A0học."
 heroTitle_en: "Connecting Vietnamese\u00A0Minds.\nShaping the Future\u00A0of\u00A0Medicine."
-heroLede: VA-MedRI Lab là nơi hội tụ trí tuệ, khát vọng và tinh thần đổi mới sáng tạo của thế hệ trí thức trẻ Việt Nam tại Việt Nam và Australia. Thông qua nghiên cứu khoa học liên ngành và hợp tác quốc tế, chúng tôi hướng tới chuyển hóa tri thức thành những đột phá trong y học, kiến tạo giá trị bền vững vì sức khỏe con người.
-heroLede_en: VA-MedRI Lab brings together the intellect, aspirations and innovative spirit of a new generation of Vietnamese researchers across Vietnam and Australia. Through interdisciplinary research and international collaboration, we aspire to transform scientific knowledge into medical breakthroughs and create lasting impact on human health.
+heroLede: VA-MedRI Lab kết nối sinh viên, bác sĩ và nhà nghiên cứu người Việt đang học tập và làm việc tại Việt Nam và Australia. Các nhóm nghiên cứu ứng dụng trí tuệ nhân tạo trong ung thư học, sàng lọc trước sinh và dự đoán mối liên hệ giữa RNA không mã hóa dài (lncRNA) và bệnh.
+heroLede_en: VA-MedRI Lab brings together Vietnamese students, clinicians and researchers in Vietnam and Australia. Its teams study applications of artificial intelligence in oncology and prenatal screening. They also develop models to predict associations between long non-coding RNAs (lncRNAs) and disease.
 accent: '#C62127'
 currentTerm: '2026-2028'
 sampleContent: false
@@ -17,16 +17,16 @@ joinTracks:
   - icon: seedling
     title: Sinh viên, học viên
     title_en: Students and trainees
-    text: Tham gia nhóm thực hiện một dự án của lab, ở Việt Nam hoặc tại Australia, dưới sự hướng dẫn của cố vấn chuyên môn.
-    text_en: Join a project team in Vietnam or Australia and work alongside the lab’s scientific advisors.
+    text: Sinh viên và học viên tại Việt Nam hoặc Australia có thể tham gia các dự án nghiên cứu dưới sự hướng dẫn của cố vấn khoa học.
+    text_en: Students and trainees in Vietnam and Australia can join a research team and work under the guidance of a scientific advisor.
   - icon: flask
     title: Đề xuất đề tài
     title_en: Propose a project
-    text: Nhóm có ý tưởng nghiên cứu có thể đăng ký hỗ trợ từ Quỹ MEDSEED và được kết nối cố vấn chuyên môn.
-    text_en: Teams with a research idea can apply for support from the MEDSEED Fund and be matched with scientific advisors.
+    text: Các nhóm có ý tưởng nghiên cứu có thể tìm hiểu điều kiện nhận kinh phí và hỗ trợ chuyên môn của Quỹ MEDSEED. Quỹ công bố thông tin đăng ký trong kế hoạch hằng năm.
+    text_en: Prospective teams can review the MEDSEED Fund’s criteria for seed funding and academic mentorship. The Fund publishes application details in its annual plan.
   - icon: stethoscope
     title: Cố vấn, chuyên gia
     title_en: Scientific advisors and experts
-    text: Bác sĩ, giảng viên và nhà khoa học đồng hành cùng các nhóm, định hướng chuyên môn và hướng dẫn công bố.
-    text_en: Doctors, lecturers and scientists who guide teams on scientific direction, study design and publication.
+    text: Bác sĩ, giảng viên và nhà khoa học có thể hướng dẫn các nhóm xác định câu hỏi nghiên cứu, thiết kế nghiên cứu và chuẩn bị bản thảo để công bố.
+    text_en: Clinicians, lecturers and scientists can advise teams on research questions, study design and manuscript preparation.
 socials: []

@@ -8,21 +8,21 @@ photoConsent: true
 affiliation: Đại học New South Wales (UNSW Sydney)
 affiliation_en: University of New South Wales (UNSW Sydney)
 bio: |
-  Trần Hải Nam hiện đang theo học chương trình Cử nhân Khoa học máy tính, chuyên ngành Trí tuệ nhân tạo tại Đại học New South Wales (UNSW Sydney), dự kiến tốt nghiệp vào năm 2027. Nam đồng thời là Kỹ sư phần mềm AI bán thời gian tại JARVIX (Sydney), tham gia nghiên cứu và phát triển các ứng dụng tích hợp trí tuệ nhân tạo. Trước đó, Nam từng thực tập tại Trung tâm Trí tuệ nhân tạo (AIC) của FPT Software, tập trung vào huấn luyện và tối ưu hóa các mô hình phân đoạn hình ảnh dựa trên kiến trúc YOLO nhằm phát hiện tình trạng ăn mòn trên hình ảnh công nghiệp.
+  Trần Hải Nam theo học chương trình Cử nhân Khoa học máy tính, chuyên ngành Trí tuệ nhân tạo tại Đại học New South Wales (UNSW Sydney), dự kiến tốt nghiệp năm 2027. Nam làm việc bán thời gian tại JARVIX (Sydney) với vai trò Kỹ sư phần mềm AI, tham gia nghiên cứu và phát triển các ứng dụng tích hợp trí tuệ nhân tạo. Trong kỳ thực tập tại Trung tâm Trí tuệ nhân tạo (AIC) của FPT Software, Nam đã huấn luyện và tối ưu hóa các mô hình phân đoạn ảnh dựa trên kiến trúc YOLO để phát hiện dấu hiệu ăn mòn trên ảnh công nghiệp.
 
-  Các lĩnh vực chuyên môn và hướng nghiên cứu quan tâm bao gồm trí tuệ nhân tạo, học sâu, thị giác máy tính, xử lý ngôn ngữ tự nhiên, tác tử AI (AI Agents) và kỹ thuật phần mềm. Nam đặc biệt quan tâm đến phát triển các giải pháp công nghệ có khả năng ứng dụng thực tiễn.
+  Nam quan tâm đến ứng dụng của học sâu, thị giác máy tính, xử lý ngôn ngữ tự nhiên, tác tử AI và kỹ thuật phần mềm.
 
-  Trần Hải Nam đã đạt nhiều thành tích tại các cuộc thi công nghệ và đổi mới sáng tạo, tiêu biểu là Giải Nhất UAVS Hackathon 2026 với dự án AstraOS – tác tử AI hỗ trợ người bán; Giải Ba Hack2Heal 2025 do AI Society UNSW tổ chức với dự án RehabMax AI+ – nền tảng hỗ trợ phục hồi chức năng tích hợp phân tích bài tập theo thời gian thực; và Giải Bình chọn của khán giả tại SYNCS Hack 2025 với dự án CitySense – hệ thống phân tích cảm xúc trên mạng xã hội dựa trên xử lý ngôn ngữ tự nhiên.
+  Năm 2026, Nam đạt Giải Nhất UAVS Hackathon với AstraOS, một tác tử AI hỗ trợ người bán. Năm 2025, dự án RehabMax AI+ của Nam đạt Giải Ba tại Hack2Heal do AI Society UNSW tổ chức. Nền tảng này hỗ trợ phục hồi chức năng bằng cách phân tích bài tập theo thời gian thực. Cùng năm, Nam đạt Giải Bình chọn của khán giả tại SYNCS Hack với CitySense, hệ thống ứng dụng xử lý ngôn ngữ tự nhiên để phân tích cảm xúc trên mạng xã hội.
 
-  Tại VA-MedRI Lab, Trần Hải Nam tham gia với vai trò nghiên cứu viên, đóng góp chuyên môn về trí tuệ nhân tạo, thị giác máy tính và kỹ thuật phần mềm vào các dự án nghiên cứu liên ngành và phát triển giải pháp công nghệ trong lĩnh vực y học và khoa học sức khỏe.
+  Tại VA-MedRI Lab, Nam là nghiên cứu viên, đóng góp chuyên môn về trí tuệ nhân tạo, thị giác máy tính và kỹ thuật phần mềm cho các dự án y học và khoa học sức khỏe.
 bio_en: |
-  Hai Nam Tran is pursuing a Bachelor’s degree in Computer Science, specialising in Artificial Intelligence, at the University of New South Wales (UNSW Sydney), with expected graduation in 2027. He concurrently works as a part-time AI Software Engineer at JARVIX in Sydney, contributing to the development of AI-powered applications. Previously, he interned at the Artificial Intelligence Centre (AIC) of FPT Software, where he focused on training and optimising YOLO-based image segmentation models for corrosion detection in industrial imagery.
+  Hai Nam Tran is studying computer science with a specialisation in artificial intelligence at the University of New South Wales (UNSW Sydney). He expects to complete his bachelor’s degree in 2027. As a part-time AI Software Engineer at JARVIX in Sydney, he contributes to research and development of AI applications. During an internship at FPT Software’s Artificial Intelligence Centre (AIC), he trained and optimised YOLO-based image segmentation models to detect corrosion in industrial images.
 
-  His technical and research interests include artificial intelligence, deep learning, computer vision, natural language processing, AI agents and software engineering, with a particular interest in developing AI-driven solutions for real-world applications.
+  His interests include applications of deep learning, computer vision, natural language processing, AI agents and software engineering.
 
-  Nam has received several awards in technology and innovation competitions, including First Prize at the UAVS Hackathon 2026 for AstraOS, an AI agent designed to support sellers; Third Prize at Hack2Heal 2025, organised by the UNSW AI Society, for RehabMax AI+, a rehabilitation platform featuring real-time exercise analysis; and the People’s Choice Award at SYNCS Hack 2025 for CitySense, a natural language processing system for social media sentiment analysis.
+  Nam received First Prize at the UAVS Hackathon 2026 for AstraOS, an AI agent that supports sellers. In 2025, he received Third Prize at Hack2Heal, organised by the UNSW AI Society, for RehabMax AI+, a rehabilitation platform that analyses exercises in real time. That year he also received the People’s Choice Award at SYNCS Hack for CitySense, which uses natural language processing to analyse sentiment on social media.
 
-  At VA-MedRI Lab, Nam serves as an Investigator, contributing his expertise in artificial intelligence, computer vision and software engineering to interdisciplinary research and the development of technology-driven solutions in medicine and health sciences.
+  At VA-MedRI Lab, Nam is an investigator contributing expertise in artificial intelligence, computer vision and software engineering to research in medicine and the health sciences.
 interests:
   - Trí tuệ nhân tạo
   - Học sâu

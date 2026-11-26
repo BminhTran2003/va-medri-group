@@ -1,6 +1,6 @@
 ---
-title: Học sâu hỗ trợ phân loại và định hướng vùng tổn thương u vú trên siêu âm
-summary: Mô hình học sâu phân loại u vú lành tính hay ác tính trên ảnh siêu âm và chỉ ra vùng tổn thương để bác sĩ đối chiếu.
+title: Học sâu hỗ trợ phân loại u vú và xác định vùng tổn thương trên ảnh siêu âm
+summary: Mô hình học sâu hỗ trợ phân loại tổn thương vú lành tính hoặc ác tính trên ảnh siêu âm và làm nổi bật vùng ảnh làm cơ sở cho từng dự đoán.
 status: active
 area: ai-ung-thu-hoc
 art: ultrasound
@@ -18,8 +18,8 @@ updated: 2026-11-26
 
 ## Mục tiêu
 
-Siêu âm là phương tiện đầu tay để đánh giá khối u vú, nhưng việc đọc ảnh phụ thuộc nhiều vào kinh nghiệm của người làm. Nhóm xây dựng mô hình học sâu hỗ trợ phân loại tổn thương lành tính và ác tính, đồng thời đánh dấu vùng tổn thương mà mô hình dựa vào, để bác sĩ kiểm tra lại kết quả.
+Siêu âm là phương tiện thường được sử dụng trong đánh giá ban đầu các khối ở vú. Việc diễn giải hình ảnh phụ thuộc nhiều vào kinh nghiệm của người thực hiện. Nhóm phát triển mô hình học sâu nhằm hỗ trợ bác sĩ phân biệt tổn thương lành tính và ác tính. Với mỗi dự đoán, mô hình đánh dấu vùng ảnh làm cơ sở cho kết quả phân loại để bác sĩ có thể đối chiếu trực tiếp trên ảnh siêu âm.
 
 ## Kết quả
 
-Bài báo về mô hình đã được chấp nhận đăng trên Tạp chí Nghiên cứu Y học (Trường Đại học Y Hà Nội) năm 2026.
+Năm 2026, *Tạp chí Nghiên cứu Y học* (Trường Đại học Y Hà Nội) đã chấp nhận đăng bài báo trình bày kết quả nghiên cứu.

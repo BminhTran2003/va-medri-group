@@ -1,21 +1,19 @@
 ---
-title: Multimodal AI for breast cancer receptor status
+title: Multimodal AI for classifying receptor status in breast cancer
 coverAlt: Architecture of the multimodal multitask network that predicts ER, PR and HER2 status from gene expression, clinical data and whole-slide histopathology images
-summary: A deep learning model that combines clinical data, histopathology images and gene expression to classify ER, PR and HER2 receptor status in breast cancer.
+summary: The team developed a deep learning model that integrates clinical data, histopathology images and gene expression data to classify ER, PR and HER2 status in breast cancer.
 ---
 
-## Problem
+## Background
 
-ER, PR and HER2 receptor status are key biomarkers for characterising breast tumours and choosing a treatment plan.
+Oestrogen receptor (ER), progesterone receptor (PR) and HER2 status help characterise breast tumours and guide treatment selection.
 
-## Approach
+## Methods
 
-The team built a multimodal deep learning model that combines clinical data, histopathology images and gene expression to classify receptor status.
-
+The team developed a multimodal deep learning model to predict the status of each receptor. The model integrates clinical data, whole-slide histopathology images and gene expression data.
 
 ## Results
 
-- The paper *A Multimodal Deep Learning Framework for Breast Cancer Receptor Status Prediction* in the IUKM 2026 proceedings, part of *Lecture Notes in Artificial Intelligence* (Springer).
-- Third Prize at the Hanoi Medical University Young Scientists Conference and Second Prize at the Vietnamese Young Intellectuals Forum in Australia, 2026.
-- Encouragement Award at the 23rd National Young Scientists Conference in Health Sciences, 2026.
-- A manuscript evaluating the model across independent cohorts, posted on bioRxiv and under revision at *Scientific Reports*.
+- The paper *A Multimodal Deep Learning Framework for Breast Cancer Receptor Status Prediction* appeared in the IUKM 2026 proceedings in Springer’s *Lecture Notes in Artificial Intelligence* series.
+- In 2026, the study received Third Prize at the Hanoi Medical University Young Scientists Conference, Second Prize at the Vietnamese Young Intellectuals Forum in Australia and an Encouragement Award at the 23rd National Young Scientists Conference in Health Sciences.
+- The team posted its evaluation of the model across independent cohorts as a preprint on bioRxiv. The manuscript is under revision at *Scientific Reports*.

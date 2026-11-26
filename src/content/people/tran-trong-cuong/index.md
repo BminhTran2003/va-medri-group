@@ -8,17 +8,17 @@ photoConsent: true
 affiliation: Đại học Sydney
 affiliation_en: The University of Sydney
 bio: |
-  Trần Trọng Cường hiện đang theo học chương trình Cử nhân Khoa học Máy tính Nâng cao, chuyên ngành Khoa học dữ liệu tính toán (Computational Data Science) tại Đại học Sydney, dự kiến hoàn thành chương trình vào tháng 12/2026. Cường đang thực hiện nghiên cứu khóa luận danh dự (Honours Thesis) tại Khoa Khoa học Máy tính của Đại học Sydney. Trước đó, Cường từng theo học lớp chuyên Vật lý tại Trường Trung học phổ thông Chuyên Khoa học Tự nhiên, Trường Đại học Khoa học Tự nhiên, Đại học Quốc gia Hà Nội.
+  Trần Trọng Cường theo học chương trình Cử nhân Khoa học Máy tính Nâng cao, chuyên ngành Khoa học dữ liệu tính toán tại Đại học Sydney. Cường đang thực hiện khóa luận danh dự tại Khoa Khoa học Máy tính và dự kiến hoàn thành chương trình vào tháng 12/2026. Trước đó, Cường theo học lớp chuyên Vật lý tại Trường Trung học phổ thông Chuyên Khoa học Tự nhiên, Trường Đại học Khoa học Tự nhiên, Đại học Quốc gia Hà Nội.
 
-  Các hướng nghiên cứu chính bao gồm thị giác máy tính, mô hình thị giác – ngôn ngữ, phân đoạn ngữ nghĩa, thích ứng miền, học đa phương thức và đánh giá thực nghiệm các mô hình học sâu. Công trình nghiên cứu với tư cách tác giả duy nhất về sự tương thích giữa điểm lưu mô hình và độ phân giải trong các mô hình thị giác – ngôn ngữ đã được chấp nhận trình bày tại Hội nghị quốc tế về Kỹ thuật và Ứng dụng Điện toán hình ảnh số (DICTA 2026).
+  Cường nghiên cứu thị giác máy tính, mô hình thị giác – ngôn ngữ, phân đoạn ngữ nghĩa, thích ứng miền, học đa phương thức và đánh giá thực nghiệm các mô hình học sâu. Cường là tác giả duy nhất của công trình đánh giá sự tương thích giữa điểm lưu mô hình và độ phân giải ảnh trong các mô hình thị giác – ngôn ngữ. Công trình đã được chấp nhận trình bày tại Hội nghị quốc tế về Kỹ thuật và Ứng dụng Điện toán hình ảnh số (DICTA 2026).
 
-  Tại VA-MedRI Lab, Trần Trọng Cường đóng góp chuyên môn về thị giác máy tính và học sâu vào các nghiên cứu liên ngành kết hợp trí tuệ nhân tạo, y học và khoa học sức khỏe.
+  Tại VA-MedRI Lab, Cường áp dụng các phương pháp thị giác máy tính và học sâu vào nghiên cứu y học và khoa học sức khỏe.
 bio_en: |
-  Trong Cuong Tran is pursuing a Bachelor of Advanced Computing, majoring in Computational Data Science, at the University of Sydney, with expected completion in December 2026. He is currently undertaking his honours research at the School of Computer Science. Prior to his university studies, he completed the specialised physics programme at HUS High School for Gifted Students, VNU University of Science, Hanoi.
+  Trong Cuong Tran is pursuing a Bachelor of Advanced Computing with a major in Computational Data Science at the University of Sydney. He is undertaking his honours research at the School of Computer Science and expects to complete his degree in December 2026. He previously studied physics at HUS High School for Gifted Students, VNU University of Science, Hanoi.
 
-  His research interests include computer vision, vision–language models, semantic segmentation, domain adaptation, multimodal learning and empirical evaluation of deep learning models. His sole-authored research on checkpoint–resolution alignment in vision–language models has been accepted for presentation at the 2026 International Conference on Digital Image Computing: Techniques and Applications (DICTA).
+  His research interests include computer vision, vision–language models, semantic segmentation, domain adaptation, multimodal learning and the empirical evaluation of deep learning models. He is the sole author of a study examining how model checkpoints align with image resolution in vision–language models. The paper has been accepted for presentation at the 2026 International Conference on Digital Image Computing: Techniques and Applications (DICTA).
 
-  At VA-MedRI Lab, Cuong contributes his expertise in computer vision and deep learning to interdisciplinary research at the intersection of artificial intelligence, medicine and health sciences.
+  At VA-MedRI Lab, Cuong applies computer vision and deep learning methods to research in medicine and the health sciences.
 interests:
   - Thị giác máy tính
   - Mô hình thị giác – ngôn ngữ

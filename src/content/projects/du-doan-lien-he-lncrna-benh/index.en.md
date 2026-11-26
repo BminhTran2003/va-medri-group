@@ -1,17 +1,19 @@
 ---
-title: Graph deep learning for lncRNA–disease association prediction
-summary: Graph neural network models that predict associations between long non-coding RNAs (lncRNAs) and diseases, helping prioritise lncRNA–disease pairs for experimental validation.
+title: Graph deep learning for predicting lncRNA–disease associations
+summary: The team uses graph neural networks to rank potential associations between long non-coding RNAs (lncRNAs) and diseases and identify candidates for experimental validation.
 ---
 
-## Problem
+## Background
 
-Long non-coding RNAs (lncRNAs) help regulate gene expression and are linked to many diseases, including cancer. Most lncRNA–disease associations remain unverified, and confirming each pair in the laboratory is slow and costly. Computational models can rank the most likely lncRNA–disease pairs so that experiments focus on the strongest candidates.
+Long non-coding RNAs (lncRNAs) help regulate gene expression and are associated with many diseases, including cancer. Most potential lncRNA–disease associations remain unverified. Because experimental validation of individual pairs is costly and time-consuming, the team uses computational models to identify promising candidates.
 
-## Approach
+## Methods
 
-The team represents lncRNAs and diseases on a graph and develops two representation-learning approaches to predict missing associations: a variational graph neural network with multi-view integration, and dual-stream contrastive graph representation learning. The work builds on earlier lncRNA–disease prediction research by Assoc. Prof. Tran Dang Hung, including CFGANLDA, which combines collaborative filtering with a graph attention network (*Computers, Materials & Continua*, 2025).
+The team represents lncRNAs and diseases as nodes in a graph and develops two methods for predicting previously unrecorded associations. The first integrates multiple views of the data through a variational graph neural network. The second derives graph representations through dual-stream contrastive learning.
+
+The study builds on Associate Professor Tran Dang Hung’s work on lncRNA–disease association prediction, including CFGANLDA, a model that combines collaborative filtering with a graph attention network (*Computers, Materials & Continua*, 2025).
 
 ## Results
 
-- The paper *A Variational Graph Neural Network with Multi-view Integration for Predicting LncRNA–Disease Associations* at ACIIDS 2026, published in *Communications in Computer and Information Science* (CCIS 2964, Springer).
-- The paper *Dual-Stream Contrastive Graph Representation Learning for lncRNA–Disease Association Prediction* in the proceedings of the FISU Joint Conference on Artificial Intelligence (FJCAI 2026).
+- The ACIIDS 2026 paper *A Variational Graph Neural Network with Multi-view Integration for Predicting LncRNA–Disease Associations* appeared in Springer’s *Communications in Computer and Information Science* series (volume 2964).
+- The paper *Dual-Stream Contrastive Graph Representation Learning for lncRNA–Disease Association Prediction* appeared in the proceedings of the FISU Joint Conference on Artificial Intelligence (FJCAI 2026).
