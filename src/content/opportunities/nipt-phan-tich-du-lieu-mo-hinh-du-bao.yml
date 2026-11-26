@@ -1,7 +1,7 @@
 # Bản soạn ngày 27/11/2026 theo nội dung trang dự án NIPT; nhóm dự án cần rà lại nhiệm vụ, yêu cầu,
 # hình thức và thời gian tham gia.
-title: Nghiên cứu viên – Phân tích dữ liệu và xây dựng mô hình dự báo
-title_en: Researcher in data analysis and prediction modelling
+title: Cộng tác viên Học máy
+title_en: Machine Learning Collaborator
 project: ai-nipt-bat-thuong-nhiem-sac-the
 status: open
 summary: Thành viên cùng nhóm xây dựng và hiệu chuẩn mô hình cho các thai kỳ có kết quả sàng lọc trước sinh không xâm lấn (NIPT) nguy cơ cao đối với thể ba nhiễm 21, 18 hoặc 13. Mô hình ước tính xác suất xét nghiệm nhiễm sắc thể từ dịch ối xác nhận bất thường tương ứng ở từng thai kỳ.

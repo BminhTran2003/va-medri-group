@@ -3,7 +3,7 @@
 title: Nghiên cứu viên – Học sâu trên đồ thị
 title_en: Researcher in graph deep learning
 project: du-doan-lien-he-lncrna-benh
-status: open
+status: closed
 summary: Thành viên cùng nhóm phát triển và đánh giá các mạng nơ-ron đồ thị để dự đoán mối liên hệ giữa RNA không mã hóa dài (lncRNA) và bệnh. Kết quả dự đoán giúp nhóm lựa chọn các cặp lncRNA–bệnh để ưu tiên kiểm chứng bằng thực nghiệm.
 summary_en: Team members develop and evaluate graph neural networks to predict associations between long non-coding RNAs (lncRNAs) and diseases. The predictions help the team prioritise lncRNA–disease pairs for experimental validation.
 audience: Sinh viên và học viên ngành khoa học máy tính, khoa học dữ liệu hoặc tin sinh học
