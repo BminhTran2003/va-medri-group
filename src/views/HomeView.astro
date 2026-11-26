@@ -1253,6 +1253,11 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
       border-top: 1px solid var(--c-line-strong);
     }
 
+    /* Số ô lẻ: ô cuối trải hết hàng thay vì đứng lẻ một nửa */
+    .stat:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
     .people {
       --per-row: 2;
       --gap: var(--sp-4);

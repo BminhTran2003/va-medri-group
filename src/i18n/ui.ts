@@ -33,7 +33,7 @@ const vi = {
 
   'stats.projects': 'dự án',
   'stats.people': 'thành viên',
-  'stats.universities': 'trường đại học',
+  'stats.universities': 'cơ sở nghiên cứu',
   'stats.papers': 'công bố khoa học',
   'stats.awards': 'giải thưởng',
 
@@ -217,7 +217,7 @@ const en: Record<UIKey, string> = {
 
   'stats.projects': 'projects',
   'stats.people': 'members',
-  'stats.universities': 'universities',
+  'stats.universities': 'institutions',
   'stats.papers': 'publications',
   'stats.awards': 'awards',
 

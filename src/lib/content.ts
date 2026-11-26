@@ -222,18 +222,21 @@ export async function getStats(settings: Settings): Promise<{ key: UIKey; value:
     getCollection('outputs'),
   ]);
   const current = people.filter((person) => isCurrent(person, settings.currentTerm));
-  const universities = new Set(current.map((person) => person.data.affiliation?.trim()).filter(Boolean));
+  // Số cơ sở (viện, trường, bệnh viện) của thành viên: một người ghi nhiều đơn vị cách nhau bằng dấu ";".
+  const institutions = new Set(
+    current.flatMap((person) => (person.data.affiliation ?? '').split(';').map((unit) => unit.trim())).filter(Boolean),
+  );
   const count = (type: string) => outputs.filter((output) => output.data.type === type).length;
 
   const stats: { key: UIKey; value: number }[] = [
     { key: 'stats.projects', value: projects.length },
     { key: 'stats.people', value: current.length },
+    { key: 'stats.universities', value: institutions.size },
     { key: 'stats.papers', value: count('paper') },
     { key: 'stats.awards', value: count('award') },
-    { key: 'stats.universities', value: universities.size },
   ];
-  // Tối đa 4 ô, bỏ ô bằng 0.
-  return stats.filter((stat) => stat.value > 0).slice(0, 4);
+  // Tối đa 5 ô, bỏ ô bằng 0.
+  return stats.filter((stat) => stat.value > 0).slice(0, 5);
 }
 
 /* ---------- Kết quả, ghi chép, chương trình ---------- */
