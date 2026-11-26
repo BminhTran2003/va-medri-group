@@ -1,0 +1,361 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import PersonPhoto from '../components/PersonPhoto.astro';
+import { otherLang, route, type Lang } from '../i18n/routes';
+import { t, type UIKey } from '../i18n/ui';
+import { getAreas, getSettings, loc, type Localized } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+
+// Bố cục theo trang People của VinUni CEI: nhóm lãnh đạo là thẻ ngang (ảnh trái, chữ phải),
+// các nhóm khác là lưới thẻ dọc; mỗi nhóm mở đầu bằng nhãn ở giữa có gạch chân.
+const { lang } = Astro.props;
+const settings = await getSettings();
+const term = settings.currentTerm;
+const [people, areas] = await Promise.all([getCollection('people'), getAreas()]);
+const areaName = new Map(areas.map((area) => [area.id, area.data]));
+
+type Person = CollectionEntry<'people'>;
+type Role = Person['data']['roles'][number];
+type Group = Role['group'];
+const GROUPS: Group[] = ['committee', 'lead', 'mentor', 'member'];
+const byName = (a: { person: Person }, b: { person: Person }) =>
+  a.person.data.name.localeCompare(b.person.data.name, 'vi');
+
+/** Một người có nhiều vai trò trong cùng nhiệm kỳ thì xếp vào nhóm cao nhất. */
+const current = people.flatMap((person) => {
+  const roles = person.data.roles
+    .filter((role) => role.term === term)
+    .sort((a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group));
+  return roles.length > 0 ? [{ person, role: roles[0] }] : [];
+});
+const groups = GROUPS.map((group) => ({
+  group,
+  items: current.filter((item) => item.role.group === group).sort(byName),
+})).filter((g) => g.items.length > 0);
+
+/** Cựu thành viên: không có vai trò trong nhiệm kỳ hiện tại; gom theo nhiệm kỳ gần nhất. */
+const alumni = people.flatMap((person) => {
+  if (person.data.roles.length === 0 || person.data.roles.some((role) => role.term === term)) return [];
+  const last = [...person.data.roles].sort((a, b) => b.term.localeCompare(a.term))[0];
+  return [{ person, role: last }];
+});
+const alumniTerms = [...new Set(alumni.map((item) => item.role.term))]
+  .sort((a, b) => b.localeCompare(a))
+  .map((value) => ({ term: value, items: alumni.filter((item) => item.role.term === value).sort(byName) }));
+
+const roleTitle = (role: Role): Localized | undefined => {
+  if (role.title) return loc(role, 'title', lang);
+  if (role.area) {
+    const area = areaName.get(role.area.id);
+    if (area) return loc(area, 'name', lang);
+  }
+  return undefined;
+};
+const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
+
+const LINKS = ['website', 'linkedin', 'github', 'scholar', 'orcid'] as const;
+const personLinks = (person: Person) =>
+  LINKS.flatMap((key) => {
+    const value = person.data.links[key];
+    if (!value) return [];
+    const href = key === 'orcid' && !value.startsWith('http') ? `https://orcid.org/${value}` : value;
+    return [{ href, label: t(lang, `link.${key}` as UIKey) }];
+  });
+---
+
+<BaseLayout lang={lang} title={t(lang, 'nav.people')} alternate={route('people', otherLang(lang))}>
+  <PageHero
+    lang={lang}
+    title={t(lang, 'nav.people')}
+    lede={t(lang, 'people.lede', { term })}
+    breadcrumb={[{ href: route('home', lang), label: t(lang, 'nav.home') }]}
+  />
+
+  {
+    groups.map(({ group, items }) => (
+      <section class="group" aria-labelledby={`group-${group}`}>
+        <div class="wrap">
+          <h2 id={`group-${group}`} class="group-title">
+            {t(lang, `people.group.${group}` as UIKey)}
+          </h2>
+
+          {group === 'committee' ? (
+            <ul class="features" role="list">
+              {items.map(({ person, role }) => {
+                const title = roleTitle(role);
+                const bio = loc(person.data, 'bio', lang);
+                const links = personLinks(person);
+                return (
+                  <li class="feature">
+                    <PersonPhoto person={person} shape="landscape" />
+                    <div class="feature-body">
+                      <h3 class="name">{person.data.name}</h3>
+                      {title && (
+                        <p class="title" lang={differs(title.lang)}>
+                          {title.text}
+                        </p>
+                      )}
+                      {person.data.affiliation && <p class="affiliation">{person.data.affiliation}</p>}
+                      {bio.text && (
+                        <p class="bio" lang={differs(bio.lang)}>
+                          {bio.text}
+                        </p>
+                      )}
+                      {links.length > 0 && (
+                        <ul class="person-links" role="list" aria-label={t(lang, 'people.links', { name: person.data.name })}>
+                          {links.map((link) => (
+                            <li>
+                              <a href={link.href} rel="noopener">
+                                {link.label}
+                                <Icon name="arrow-up-right" size={14} />
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <ul class="cards" role="list">
+              {items.map(({ person, role }) => {
+                const title = roleTitle(role);
+                return (
+                  <li class="card">
+                    <PersonPhoto person={person} />
+                    <div class="card-body">
+                      <h3 class="name">{person.data.name}</h3>
+                      {title && (
+                        <p class="title" lang={differs(title.lang)}>
+                          {title.text}
+                        </p>
+                      )}
+                      {person.data.affiliation && <p class="affiliation">{person.data.affiliation}</p>}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+      </section>
+    ))
+  }
+
+  {
+    alumniTerms.length > 0 && (
+      <section class="group group--alumni" aria-labelledby="group-alumni">
+        <div class="wrap">
+          <h2 id="group-alumni" class="group-title">
+            {t(lang, 'people.alumni')}
+          </h2>
+          <div class="alumni">
+            {alumniTerms.map(({ term: alumniTerm, items }) => (
+              <div class="alumni-term">
+                <h3 class="mono">{t(lang, 'people.term', { term: alumniTerm })}</h3>
+                <ul role="list">
+                  {items.map(({ person, role }) => {
+                    const title = roleTitle(role);
+                    return (
+                      <li>
+                        <span class="alumni-name">{person.data.name}</span>
+                        {title && <span lang={differs(title.lang)}> · {title.text}</span>}
+                        {person.data.affiliation && <span class="affiliation"> · {person.data.affiliation}</span>}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .group {
+    padding-block: var(--sp-8) var(--sp-4);
+  }
+
+  .group:last-of-type {
+    padding-bottom: var(--section-pad);
+  }
+
+  .group--alumni {
+    margin-top: var(--sp-7);
+    padding-top: var(--sp-8);
+    background: var(--c-paper-2);
+  }
+
+  /* Nhãn nhóm ở giữa, gạch chân màu nhấn (kiểu CEI) */
+  .group-title {
+    margin-bottom: var(--sp-6);
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--c-text);
+  }
+
+  .group-title::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 3px;
+    margin: var(--sp-3) auto 0;
+    background: var(--accent);
+  }
+
+  /* Thẻ ngang: ban điều hành */
+  .features {
+    display: grid;
+    gap: var(--sp-5);
+    max-width: 920px;
+    margin-inline: auto;
+    list-style: none;
+  }
+
+  .feature {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    overflow: hidden;
+    background: var(--c-paper);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+  }
+
+  .feature-body {
+    display: grid;
+    align-content: center;
+    gap: var(--sp-1);
+    padding: var(--sp-5) var(--sp-6);
+  }
+
+  .feature .name {
+    font-size: 1.25rem;
+  }
+
+  .bio {
+    margin-top: var(--sp-2);
+    max-width: 60ch;
+    color: var(--c-text-2);
+  }
+
+  .person-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2) var(--sp-4);
+    margin-top: var(--sp-3);
+    list-style: none;
+  }
+
+  .person-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: var(--fs-small);
+    font-weight: 600;
+  }
+
+  /* Lưới thẻ dọc: các nhóm còn lại */
+  /* Flex thay vì grid để nhóm ít người vẫn nằm giữa, thẳng hàng với nhãn nhóm */
+  .cards {
+    --per-row: 4;
+    --gap: var(--sp-5);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--gap);
+    list-style: none;
+  }
+
+  .card {
+    flex: 0 1 calc((100% - (var(--per-row) - 1) * var(--gap)) / var(--per-row));
+    overflow: hidden;
+    background: var(--c-paper);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+  }
+
+  .card-body {
+    display: grid;
+    gap: 2px;
+    padding: var(--sp-4) var(--sp-4) var(--sp-5);
+    text-align: center;
+  }
+
+  .name {
+    font-size: 1.0625rem;
+  }
+
+  .title {
+    font-size: var(--fs-small);
+    color: var(--c-text-2);
+  }
+
+  .affiliation {
+    font-size: var(--fs-small);
+    color: var(--c-text-3);
+  }
+
+  /* Cựu thành viên: danh sách gọn theo nhiệm kỳ */
+  .alumni {
+    display: grid;
+    gap: var(--sp-6);
+    max-width: 920px;
+    margin-inline: auto;
+  }
+
+  .alumni-term h3 {
+    margin-bottom: var(--sp-3);
+    padding-bottom: var(--sp-2);
+    border-bottom: 1px solid var(--c-line-strong);
+    color: var(--c-text-3);
+  }
+
+  .alumni-term ul {
+    display: grid;
+    gap: var(--sp-2);
+    list-style: none;
+    font-size: var(--fs-small);
+    color: var(--c-text-2);
+  }
+
+  .alumni-name {
+    font-weight: 600;
+    color: var(--c-text);
+  }
+
+  @media (max-width: 1023px) {
+    .cards {
+      --per-row: 3;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .cards {
+      --per-row: 2;
+      --gap: var(--sp-3);
+    }
+
+    .feature {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .feature-body {
+      padding: var(--sp-4) var(--sp-4) var(--sp-5);
+    }
+  }
+</style>

@@ -1,0 +1,345 @@
+import { defineCollection, reference } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+import { contrastRatio, DARK_BG, MIN_CONTRAST } from './lib/contrast';
+import { CONTENT_ICONS } from './lib/icon-names';
+
+/*
+ * Quy ước nội dung
+ * - Bài dài (dự án, ghi chép, chương trình, luyện công, trang tĩnh):
+ *   <slug>/index.vi.md + <slug>/index.en.md. Bản VI giữ toàn bộ dữ liệu có cấu trúc;
+ *   bản EN chỉ cần phần chữ (tiêu đề, tóm tắt, thân bài).
+ * - Dữ liệu ngắn (hướng nghiên cứu, kết quả, các kỳ chương trình…): <slug>.yml,
+ *   trường tiếng Anh đặt cạnh trường tiếng Việt với hậu tố _en (name / name_en).
+ * - Thành viên, đối tác: <slug>/index.md (chỉ frontmatter) để ảnh nằm cạnh file.
+ * - Slug: chữ thường không dấu, nối bằng gạch ngang, dùng chung cho hai ngôn ngữ.
+ */
+
+const bySlugFolder = ({ entry }: { entry: string }) => entry.split('/')[0];
+const byFileName = ({ entry }: { entry: string }) => entry.replace(/\.ya?ml$/, '');
+
+const longForm = (folder: string, lang: 'vi' | 'en') =>
+  glob({ pattern: `*/index.${lang}.md`, base: `./src/content/${folder}`, generateId: bySlugFolder });
+const dataFiles = (folder: string) =>
+  glob({ pattern: '*.yml', base: `./src/content/${folder}`, generateId: byFileName });
+const frontmatterOnly = (folder: string) =>
+  glob({ pattern: '*/index.md', base: `./src/content/${folder}`, generateId: bySlugFolder });
+
+const term = z.string().regex(/^\d{4}-\d{4}$/, 'Nhiệm kỳ ghi dạng 2026-2028');
+const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Màu ghi dạng #rrggbb');
+const icon = z.enum(CONTENT_ICONS);
+
+/* ---------- Bài dài, hai ngôn ngữ ---------- */
+
+const projects = defineCollection({
+  loader: longForm('projects', 'vi'),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      summary: z.string(),
+      status: z.enum(['recruiting', 'active', 'completed']),
+      area: reference('areas'),
+      lead: reference('people').optional(),
+      members: z.array(reference('people')).default([]),
+      mentors: z.array(reference('people')).default([]),
+      partners: z.array(reference('partners')).default([]),
+      startDate: z.coerce.date().optional(),
+      endDate: z.coerce.date().optional(),
+      cover: image().optional(),
+      coverAlt: z.string().optional(),
+      featured: z.boolean().default(false),
+      joinUrl: z.url().optional(),
+      links: z
+        .object({
+          paper: z.string().optional(),
+          code: z.string().optional(),
+          data: z.string().optional(),
+          poster: z.string().optional(),
+        })
+        .default({}),
+      updated: z.coerce.date().optional(),
+    }),
+});
+
+const projectsEn = defineCollection({
+  loader: longForm('projects', 'en'),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string().optional(),
+    coverAlt: z.string().optional(),
+  }),
+});
+
+const notes = defineCollection({
+  loader: longForm('notes', 'vi'),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      date: z.coerce.date(),
+      updated: z.coerce.date().optional(),
+      summary: z.string().optional(),
+      authors: z.array(reference('people')).default([]),
+      tags: z.array(z.string()).default([]),
+      area: reference('areas').optional(),
+      projects: z.array(reference('projects')).default([]),
+      cover: image().optional(),
+      references: z
+        .array(z.object({ text: z.string(), doi: z.string().optional(), url: z.string().optional() }))
+        .default([]),
+    }),
+});
+
+const notesEn = defineCollection({
+  loader: longForm('notes', 'en'),
+  schema: z.object({ title: z.string(), summary: z.string().optional() }),
+});
+
+const programs = defineCollection({
+  loader: longForm('programs', 'vi'),
+  schema: z.object({
+    title: z.string(),
+    lede: z.string(),
+    order: z.number().default(0),
+    coOrganisers: z.array(z.string()).default([]),
+  }),
+});
+
+const programsEn = defineCollection({
+  loader: longForm('programs', 'en'),
+  schema: z.object({ title: z.string(), lede: z.string().optional() }),
+});
+
+const training = defineCollection({
+  loader: longForm('training', 'vi'),
+  schema: z.object({ title: z.string(), lede: z.string().optional(), order: z.number().default(0) }),
+});
+
+const trainingEn = defineCollection({
+  loader: longForm('training', 'en'),
+  schema: z.object({ title: z.string(), lede: z.string().optional() }),
+});
+
+const pages = defineCollection({
+  loader: longForm('pages', 'vi'),
+  schema: z.object({ title: z.string(), lede: z.string().optional(), updated: z.coerce.date().optional() }),
+});
+
+const pagesEn = defineCollection({
+  loader: longForm('pages', 'en'),
+  schema: z.object({ title: z.string(), lede: z.string().optional() }),
+});
+
+/* ---------- Dữ liệu ngắn ---------- */
+
+const areas = defineCollection({
+  loader: dataFiles('areas'),
+  schema: z.object({
+    name: z.string(),
+    name_en: z.string().optional(),
+    summary: z.string(),
+    summary_en: z.string().optional(),
+    icon: icon.default('flask'),
+    lead: reference('people').optional(),
+    recruiting: z.boolean().default(false),
+    order: z.number().default(0),
+  }),
+});
+
+const people = defineCollection({
+  loader: frontmatterOnly('people'),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      photo: image().optional(),
+      /** Chỉ hiện ảnh khi đã có đồng ý của người đó. */
+      photoConsent: z.boolean().default(false),
+      affiliation: z.string().optional(),
+      bio: z.string().optional(),
+      bio_en: z.string().optional(),
+      links: z
+        .object({
+          website: z.url().optional(),
+          linkedin: z.url().optional(),
+          github: z.url().optional(),
+          scholar: z.url().optional(),
+          orcid: z.string().optional(),
+        })
+        .default({}),
+      roles: z
+        .array(
+          z.object({
+            term,
+            group: z.enum(['committee', 'lead', 'member', 'mentor']),
+            title: z.string().optional(),
+            title_en: z.string().optional(),
+            area: reference('areas').optional(),
+          }),
+        )
+        .default([]),
+    }),
+});
+
+const outputs = defineCollection({
+  loader: dataFiles('outputs'),
+  schema: z.object({
+    type: z.enum(['paper', 'poster', 'award', 'dataset', 'code', 'talk']),
+    /** Tiêu đề gốc, giữ nguyên ngôn ngữ công bố. */
+    title: z.string(),
+    authors: z.string(),
+    people: z.array(reference('people')).default([]),
+    venue: z.string().optional(),
+    date: z.coerce.date(),
+    doi: z.string().optional(),
+    url: z.string().optional(),
+    pdf: z.string().optional(),
+    codeUrl: z.string().optional(),
+    dataUrl: z.string().optional(),
+    project: reference('projects').optional(),
+    featured: z.boolean().default(false),
+  }),
+});
+
+const editions = defineCollection({
+  loader: dataFiles('editions'),
+  schema: z.object({
+    program: reference('programs'),
+    year: z.number().int(),
+    title: z.string().optional(),
+    title_en: z.string().optional(),
+    status: z.enum(['upcoming', 'open', 'closed', 'done']),
+    deadline: z.coerce.date().optional(),
+    timeline: z
+      .array(z.object({ label: z.string(), label_en: z.string().optional(), date: z.coerce.date() }))
+      .default([]),
+    rulesPdf: z.string().optional(),
+    submitUrl: z.string().optional(),
+    faq: z
+      .array(
+        z.object({
+          q: z.string(),
+          q_en: z.string().optional(),
+          a: z.string(),
+          a_en: z.string().optional(),
+        }),
+      )
+      .default([]),
+    results: z
+      .array(
+        z.object({
+          award: z.string(),
+          award_en: z.string().optional(),
+          project: z.string(),
+          team: z.string().optional(),
+          university: z.string().optional(),
+        }),
+      )
+      .default([]),
+  }),
+});
+
+const events = defineCollection({
+  loader: dataFiles('events'),
+  schema: z.object({
+    title: z.string(),
+    title_en: z.string().optional(),
+    program: reference('programs').optional(),
+    start: z.coerce.date(),
+    end: z.coerce.date().optional(),
+    place: z.string().optional(),
+    speakers: z.string().optional(),
+    registerUrl: z.string().optional(),
+    recordingUrl: z.string().optional(),
+  }),
+});
+
+const problems = defineCollection({
+  loader: dataFiles('problems'),
+  schema: z.object({
+    title: z.string(),
+    title_en: z.string().optional(),
+    summary: z.string(),
+    summary_en: z.string().optional(),
+    proposer: z.string(),
+    area: reference('areas').optional(),
+    status: z.enum(['open', 'matched', 'closed']),
+    deadline: z.coerce.date().optional(),
+    briefPdf: z.string().optional(),
+    contactUrl: z.string().optional(),
+  }),
+});
+
+const partners = defineCollection({
+  loader: frontmatterOnly('partners'),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      logo: image().optional(),
+      url: z.url().optional(),
+      tier: z.enum(['strategic', 'academic', 'community', 'supporter']),
+      blurb: z.string().optional(),
+      blurb_en: z.string().optional(),
+      order: z.number().default(0),
+    }),
+});
+
+const settings = defineCollection({
+  loader: glob({ pattern: 'site.yml', base: './src/content/settings', generateId: byFileName }),
+  schema: z.object({
+    labName: z.string(),
+    labName_en: z.string().optional(),
+    affiliation: z.string(),
+    affiliation_en: z.string().optional(),
+    heroEyebrow: z.string(),
+    heroEyebrow_en: z.string().optional(),
+    heroTitle: z.string(),
+    heroTitle_en: z.string().optional(),
+    heroLede: z.string(),
+    heroLede_en: z.string().optional(),
+    accent: hex.refine(
+      (value) => contrastRatio(value, DARK_BG) >= MIN_CONTRAST,
+      `Màu nhấn phải có độ tương phản ≥ ${MIN_CONTRAST}:1 trên nền tối ${DARK_BG}`,
+    ),
+    currentTerm: term,
+    /** Bật khi trang còn dùng nội dung mẫu: hiện dải thông báo trên đầu mọi trang. */
+    sampleContent: z.boolean().default(false),
+    joinTracks: z
+      .array(
+        z.object({
+          icon: icon,
+          title: z.string(),
+          title_en: z.string().optional(),
+          text: z.string(),
+          text_en: z.string().optional(),
+          url: z.string().optional(),
+        }),
+      )
+      .max(3)
+      .default([]),
+    forms: z
+      .object({ join: z.string().optional(), proposal: z.string().optional(), contact: z.string().optional() })
+      .default({}),
+    contactEmail: z.email().optional(),
+    socials: z.array(z.object({ name: z.string(), url: z.url() })).default([]),
+  }),
+});
+
+export const collections = {
+  projects,
+  projectsEn,
+  notes,
+  notesEn,
+  programs,
+  programsEn,
+  training,
+  trainingEn,
+  pages,
+  pagesEn,
+  areas,
+  people,
+  outputs,
+  editions,
+  events,
+  problems,
+  partners,
+  settings,
+};

@@ -1,0 +1,70 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import StatusBadge from './StatusBadge.astro';
+import type { Lang } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import { loc } from '../lib/content';
+
+interface Props {
+  area: CollectionEntry<'areas'>;
+  projectCount: number;
+  href: string;
+  lang: Lang;
+}
+
+const { area, projectCount, href, lang } = Astro.props;
+const name = loc(area.data, 'name', lang);
+---
+
+<a class="area" href={href}>
+  <span class="icon-wrap"><Icon name={area.data.icon} size={22} /></span>
+  <span class="name" lang={name.lang !== lang ? name.lang : undefined}>{name.text}</span>
+  <span class="count mono">{t(lang, 'area.projectCount', { n: projectCount })}</span>
+  {area.data.recruiting && <StatusBadge status="recruiting" lang={lang} label={t(lang, 'area.recruiting')} />}
+</a>
+
+<style>
+  .area {
+    display: grid;
+    justify-items: start;
+    align-content: start;
+    gap: var(--sp-2);
+    height: 100%;
+    padding: var(--sp-4) var(--sp-4) var(--sp-5);
+    background: var(--c-paper);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    text-decoration: none;
+  }
+
+  .area:hover {
+    border-color: var(--c-line-strong);
+  }
+
+  .area:hover .name {
+    text-decoration: underline;
+  }
+
+  .icon-wrap {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: var(--sp-1);
+    border-radius: var(--radius-sm);
+    background: var(--c-ink);
+    color: var(--accent);
+  }
+
+  .name {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.0625rem;
+    line-height: var(--lh-heading);
+  }
+
+  .count {
+    color: var(--c-text-3);
+  }
+</style>

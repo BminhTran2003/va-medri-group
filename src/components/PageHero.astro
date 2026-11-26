@@ -1,0 +1,83 @@
+---
+import type { Lang } from '../i18n/routes';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  /** Ngôn ngữ thật của tiêu đề (khác `lang` khi đang hiện bản VI trên trang EN). */
+  titleLang?: Lang;
+  lede?: string;
+  ledeLang?: Lang;
+  breadcrumb?: { href: string; label: string }[];
+}
+
+const { lang, title, titleLang, lede, ledeLang, breadcrumb = [] } = Astro.props;
+---
+
+<section class="page-hero">
+  <div class="wrap">
+    {
+      breadcrumb.length > 0 && (
+        <nav aria-label={t(lang, 'breadcrumb')}>
+          <ol class="crumbs mono">
+            {breadcrumb.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+    <slot name="meta" />
+    <h1 lang={titleLang && titleLang !== lang ? titleLang : undefined}>{title}</h1>
+    {
+      lede && (
+        <p class="lede" lang={ledeLang && ledeLang !== lang ? ledeLang : undefined}>
+          {lede}
+        </p>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    background: var(--c-ink);
+    color: var(--c-on-ink);
+    padding-block: var(--sp-7) var(--sp-8);
+  }
+
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: var(--sp-5);
+    list-style: none;
+    color: var(--c-on-ink-2);
+  }
+
+  .crumbs li + li::before {
+    content: '/';
+    margin-right: 4px;
+  }
+
+  .crumbs a {
+    color: var(--c-on-ink-2);
+  }
+
+  h1 {
+    max-width: 22ch;
+    margin-top: var(--sp-4);
+    font-size: var(--fs-h1);
+    color: #ffffff;
+  }
+
+  .lede {
+    max-width: 60ch;
+    margin-top: var(--sp-4);
+    font-size: var(--fs-lead);
+    color: var(--c-on-ink-2);
+  }
+</style>

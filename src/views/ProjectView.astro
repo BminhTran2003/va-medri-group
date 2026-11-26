@@ -1,0 +1,265 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Avatar from '../components/Avatar.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import '../styles/prose.css';
+import { otherLang, projectUrl, route, type Lang } from '../i18n/routes';
+import { t, type UIKey } from '../i18n/ui';
+import { getPeopleById, getProjectText, getSettings, loc } from '../lib/content';
+import { yearOf } from '../lib/dates';
+import type { IconName } from '../lib/icons';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  lang: Lang;
+}
+
+const { project, lang } = Astro.props;
+const { data } = project;
+const settings = await getSettings();
+const text = await getProjectText(project, lang);
+const { Content } = await render(text.body);
+const area = await getEntry(data.area);
+const people = await getPeopleById();
+
+type Person = CollectionEntry<'people'>;
+const lead = data.lead ? people.get(data.lead.id) : undefined;
+const team: { person: Person; role: string }[] = [
+  ...(lead ? [{ person: lead, role: t(lang, 'project.lead') }] : []),
+  ...data.members.flatMap((ref) => {
+    const person = people.get(ref.id);
+    return person ? [{ person, role: t(lang, 'project.member') }] : [];
+  }),
+  ...data.mentors.flatMap((ref) => {
+    const person = people.get(ref.id);
+    return person ? [{ person, role: t(lang, 'project.mentor') }] : [];
+  }),
+];
+
+const period = data.startDate
+  ? (() => {
+      const start = yearOf(data.startDate);
+      const end = data.endDate ? yearOf(data.endDate) : undefined;
+      if (end === start) return String(start);
+      return `${start}–${end ?? t(lang, 'project.now')}`;
+    })()
+  : undefined;
+
+const linkDefs: { key: keyof typeof data.links; icon: IconName }[] = [
+  { key: 'paper', icon: 'file-description' },
+  { key: 'code', icon: 'code' },
+  { key: 'data', icon: 'database' },
+  { key: 'poster', icon: 'presentation' },
+];
+const links = linkDefs.flatMap(({ key, icon }) => {
+  const href = data.links[key];
+  return href ? [{ href, icon, label: t(lang, `link.${key}` as UIKey) }] : [];
+});
+
+const applyHref = data.status === 'recruiting' ? (data.joinUrl ?? settings.forms.join ?? route('join', lang)) : undefined;
+const areaName = area ? loc(area.data, 'name', lang) : undefined;
+const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
+---
+
+<BaseLayout
+  lang={lang}
+  title={text.title.text}
+  description={text.summary?.text}
+  alternate={projectUrl(project.id, otherLang(lang))}
+>
+  <PageHero
+    lang={lang}
+    title={text.title.text}
+    titleLang={text.title.lang}
+    lede={text.summary?.text}
+    ledeLang={text.summary?.lang}
+    breadcrumb={[
+      { href: route('home', lang), label: t(lang, 'nav.home') },
+      { href: route('projects', lang), label: t(lang, 'nav.projects') },
+    ]}
+  >
+    <div slot="meta" class="hero-meta">
+      <StatusBadge status={data.status} lang={lang} />
+      {areaName && <span class="mono" lang={differs(areaName.lang)}>{areaName.text}</span>}
+      {period && <span class="mono">{period}</span>}
+    </div>
+  </PageHero>
+
+  {
+    !text.translated && (
+      <div class="wrap">
+        <p class="notice">{t(lang, 'untranslated')}</p>
+      </div>
+    )
+  }
+
+  <div class="wrap layout">
+    <div class="main">
+      {
+        data.cover && (
+          <Image
+            class="cover"
+            src={data.cover}
+            alt={data.coverAlt ?? t(lang, 'project.coverAlt', { title: text.title.text })}
+            widths={[640, 1280]}
+            sizes="(min-width: 1024px) 760px, 100vw"
+          />
+        )
+      }
+      <article class="prose" lang={differs(text.bodyLang)}>
+        <Content />
+      </article>
+    </div>
+
+    <aside class="side">
+      {
+        team.length > 0 && (
+          <section aria-labelledby="team-title">
+            <h2 id="team-title" class="side-title">
+              {t(lang, 'project.team')}
+            </h2>
+            <ul class="people" role="list">
+              {team.map(({ person, role }) => (
+                <li>
+                  <Avatar person={person} size={40} />
+                  <span class="person">
+                    <span class="person-name">{person.data.name}</span>
+                    <span class="person-role">
+                      {role}
+                      {person.data.affiliation && ` · ${person.data.affiliation}`}
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        links.length > 0 && (
+          <section aria-labelledby="links-title">
+            <h2 id="links-title" class="side-title">
+              {t(lang, 'project.links')}
+            </h2>
+            <ul class="links" role="list">
+              {links.map((link) => (
+                <li>
+                  <a href={link.href}>
+                    <Icon name={link.icon} size={18} />
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        applyHref && (
+          <a class="btn btn--dark apply" href={applyHref}>
+            {t(lang, 'project.apply')}
+            <Icon name="arrow-right" size={16} />
+          </a>
+        )
+      }
+    </aside>
+  </div>
+</BaseLayout>
+
+<style>
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-2) var(--sp-4);
+    color: var(--c-on-ink-2);
+  }
+
+  .notice {
+    margin-top: var(--sp-5);
+    padding: var(--sp-3) var(--sp-4);
+    background: var(--c-paper-2);
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-small);
+    color: var(--c-text-2);
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: var(--sp-8);
+    padding-block: var(--sp-7) var(--section-pad);
+  }
+
+  .main :global(.cover) {
+    width: 100%;
+    height: auto;
+    margin-bottom: var(--sp-6);
+    border-radius: var(--radius);
+  }
+
+  .side {
+    display: grid;
+    align-content: start;
+    gap: var(--sp-6);
+  }
+
+  .side-title {
+    margin-bottom: var(--sp-3);
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--c-text-3);
+  }
+
+  .people,
+  .links {
+    display: grid;
+    gap: var(--sp-3);
+    list-style: none;
+  }
+
+  .people li {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+  }
+
+  .person {
+    display: grid;
+  }
+
+  .person-name {
+    font-weight: 600;
+  }
+
+  .person-role {
+    font-size: var(--fs-small);
+    color: var(--c-text-3);
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-weight: 600;
+  }
+
+  .apply {
+    justify-self: start;
+  }
+
+  @media (max-width: 1023px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--sp-7);
+    }
+  }
+</style>

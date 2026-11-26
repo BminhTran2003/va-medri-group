@@ -1,0 +1,172 @@
+import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import type { Lang } from '../i18n/routes';
+import type { UIKey } from '../i18n/ui';
+import { BUILD_TIME, isPast } from './dates';
+
+export type Localized = { text: string; lang: Lang };
+
+/** Đọc trường song ngữ dạng `name` / `name_en`. Thiếu bản EN thì trả về bản VI (kèm lang để gắn thuộc tính lang). */
+export function loc(data: object, field: string, lang: Lang): Localized {
+  const record = data as Record<string, unknown>;
+  const en = record[`${field}_en`];
+  if (lang === 'en' && typeof en === 'string' && en.trim()) return { text: en, lang: 'en' };
+  const vi = record[field];
+  return { text: typeof vi === 'string' ? vi : '', lang: 'vi' };
+}
+
+/* ---------- Cài đặt ---------- */
+
+export async function getSettings() {
+  const entry = await getEntry('settings', 'site');
+  if (!entry) throw new Error('Thiếu file src/content/settings/site.yml');
+  return entry.data;
+}
+
+export type Settings = Awaited<ReturnType<typeof getSettings>>;
+
+/* ---------- Hướng nghiên cứu, dự án ---------- */
+
+export async function getAreas() {
+  const areas = await getCollection('areas');
+  return areas.sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name, 'vi'));
+}
+
+const STATUS_ORDER = { recruiting: 0, active: 1, completed: 2 } as const;
+
+export async function getProjects() {
+  const projects = await getCollection('projects');
+  return projects.sort(
+    (a, b) =>
+      Number(b.data.featured) - Number(a.data.featured) ||
+      STATUS_ORDER[a.data.status] - STATUS_ORDER[b.data.status] ||
+      (b.data.updated?.getTime() ?? 0) - (a.data.updated?.getTime() ?? 0),
+  );
+}
+
+type TextOf<C extends 'projectsEn' | 'notesEn' | 'programsEn' | 'pagesEn'> = {
+  title: Localized;
+  summary?: Localized;
+  /** Entry chứa thân bài sẽ hiển thị (bản EN nếu có, nếu không là bản VI). */
+  body: CollectionEntry<C> | CollectionEntry<'projects' | 'notes' | 'programs' | 'pages'>;
+  bodyLang: Lang;
+  /** false khi đang xem tiếng Anh nhưng chưa có bản dịch. */
+  translated: boolean;
+};
+
+/** Phần chữ của một dự án theo ngôn ngữ; chưa có bản EN thì dùng bản VI. */
+// Bản dịch là tuỳ chọn: tìm trong collection thay vì getEntry để không sinh cảnh báo khi chưa dịch.
+export async function getProjectText(project: CollectionEntry<'projects'>, lang: Lang): Promise<TextOf<'projectsEn'>> {
+  const en = lang === 'en' ? (await getCollection('projectsEn')).find((entry) => entry.id === project.id) : undefined;
+  if (en) {
+    return {
+      title: { text: en.data.title, lang: 'en' },
+      summary: en.data.summary ? { text: en.data.summary, lang: 'en' } : { text: project.data.summary, lang: 'vi' },
+      body: en,
+      bodyLang: 'en',
+      translated: true,
+    };
+  }
+  return {
+    title: { text: project.data.title, lang: 'vi' },
+    summary: { text: project.data.summary, lang: 'vi' },
+    body: project,
+    bodyLang: 'vi',
+    translated: lang === 'vi',
+  };
+}
+
+export async function getNoteText(note: CollectionEntry<'notes'>, lang: Lang): Promise<TextOf<'notesEn'>> {
+  const en = lang === 'en' ? (await getCollection('notesEn')).find((entry) => entry.id === note.id) : undefined;
+  const viSummary = note.data.summary ? { text: note.data.summary, lang: 'vi' as Lang } : undefined;
+  if (en) {
+    return {
+      title: { text: en.data.title, lang: 'en' },
+      summary: en.data.summary ? { text: en.data.summary, lang: 'en' } : viSummary,
+      body: en,
+      bodyLang: 'en',
+      translated: true,
+    };
+  }
+  return { title: { text: note.data.title, lang: 'vi' }, summary: viSummary, body: note, bodyLang: 'vi', translated: lang === 'vi' };
+}
+
+export async function getProgramTitle(programId: string, lang: Lang): Promise<Localized> {
+  if (lang === 'en') {
+    const en = (await getCollection('programsEn')).find((entry) => entry.id === programId);
+    if (en) return { text: en.data.title, lang: 'en' };
+  }
+  const vi = await getEntry('programs', programId);
+  return { text: vi?.data.title ?? programId, lang: 'vi' };
+}
+
+/* ---------- Thành viên ---------- */
+
+export async function getPeopleById() {
+  const people = await getCollection('people');
+  return new Map(people.map((person) => [person.id, person]));
+}
+
+export function isCurrent(person: CollectionEntry<'people'>, term: string): boolean {
+  return person.data.roles.some((role) => role.term === term);
+}
+
+/** Chữ cái đầu cho ô thay ảnh: họ + tên ("Nguyễn Văn A" → "NA"). */
+export function initials(name: string): string {
+  const words = name.trim().split(/\s+/);
+  const first = words[0]?.charAt(0) ?? '';
+  const last = words.length > 1 ? words[words.length - 1].charAt(0) : '';
+  return (first + last).toLocaleUpperCase('vi');
+}
+
+/* ---------- Số liệu trang chủ (tự đếm, không gõ tay) ---------- */
+
+export async function getStats(settings: Settings): Promise<{ key: UIKey; value: number }[]> {
+  const [projects, people, editions] = await Promise.all([
+    getCollection('projects'),
+    getCollection('people'),
+    getCollection('editions'),
+  ]);
+  const current = people.filter((person) => isCurrent(person, settings.currentTerm));
+  const universities = new Set(current.map((person) => person.data.affiliation?.trim()).filter(Boolean));
+  const auroraProjects = editions
+    .filter((edition) => edition.data.program.id === 'aurora')
+    .reduce((sum, edition) => sum + edition.data.results.length, 0);
+
+  const stats: { key: UIKey; value: number }[] = [
+    { key: 'stats.projects', value: projects.length },
+    { key: 'stats.people', value: current.length },
+    { key: 'stats.universities', value: universities.size },
+    { key: 'stats.aurora', value: auroraProjects },
+  ];
+  return stats.filter((stat) => stat.value > 0);
+}
+
+/* ---------- Kết quả, ghi chép, chương trình ---------- */
+
+export async function getLatestOutputs(limit = 3) {
+  const outputs = await getCollection('outputs');
+  return outputs.sort((a, b) => b.data.date.getTime() - a.data.date.getTime()).slice(0, limit);
+}
+
+export function outputHref(output: CollectionEntry<'outputs'>): string | undefined {
+  if (output.data.doi) return `https://doi.org/${output.data.doi}`;
+  return output.data.url ?? output.data.pdf;
+}
+
+export async function getLatestNotes(lang: Lang, limit = 3) {
+  const notes = (await getCollection('notes'))
+    .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+    .slice(0, limit);
+  return Promise.all(notes.map(async (note) => ({ note, text: await getNoteText(note, lang) })));
+}
+
+/** Các kỳ đang mở nhận bài. Kỳ đã qua hạn tự rời trang chủ ở lần build kế tiếp. */
+export async function getOpenEditions(now: Date = BUILD_TIME) {
+  const editions = await getCollection('editions');
+  return editions
+    .filter((edition) => edition.data.status === 'open' && !(edition.data.deadline && isPast(edition.data.deadline, now)))
+    .sort(
+      (a, b) =>
+        (a.data.deadline?.getTime() ?? Number.POSITIVE_INFINITY) - (b.data.deadline?.getTime() ?? Number.POSITIVE_INFINITY),
+    );
+}

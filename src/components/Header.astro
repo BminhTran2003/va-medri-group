@@ -1,0 +1,279 @@
+---
+import Icon from './Icon.astro';
+import { LANGS, NAV, route, type Lang } from '../i18n/routes';
+import { t, type UIKey } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  labName: string;
+  /** Đường dẫn cùng trang ở ngôn ngữ kia. */
+  alternate?: string;
+}
+
+const { lang, labName, alternate } = Astro.props;
+const path = Astro.url.pathname;
+const home = route('home', lang);
+const items = NAV.map((key) => ({
+  href: route(key, lang),
+  label: t(lang, `nav.${key}` as UIKey),
+}));
+const isCurrent = (href: string) => href !== home && path.startsWith(href);
+const langName = { vi: 'Tiếng Việt', en: 'English' } as const;
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href={home}>
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>{labName}</span>
+    </a>
+
+    <nav class="nav-desktop" aria-label={t(lang, 'nav.main')}>
+      <ul>
+        {
+          items.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="tools">
+      <div class="lang-switch" role="group" aria-label={t(lang, 'nav.language')}>
+        {
+          LANGS.map((code, index) => (
+            <>
+              {index > 0 && <span aria-hidden="true">|</span>}
+              {code === lang ? (
+                <span class="current" aria-current="true">
+                  <span aria-hidden="true">{code.toUpperCase()}</span>
+                  <span class="sr-only">{langName[code]}</span>
+                </span>
+              ) : alternate ? (
+                <a href={alternate} hreflang={code} lang={code}>
+                  <span aria-hidden="true">{code.toUpperCase()}</span>
+                  <span class="sr-only">{langName[code]}</span>
+                </a>
+              ) : null}
+            </>
+          ))
+        }
+      </div>
+
+      <a class="btn btn--ghost-dark join" href={route('join', lang)}>{t(lang, 'nav.join')}</a>
+
+      <details class="nav-mobile">
+        <summary>
+          <span class="i-open"><Icon name="menu" size={22} /></span>
+          <span class="i-close"><Icon name="close" size={22} /></span>
+          <span class="sr-only">{t(lang, 'nav.menu')}</span>
+        </summary>
+        <nav aria-label={t(lang, 'nav.main')}>
+          <ul>
+            {
+              items.map((item) => (
+                <li>
+                  <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+            <li>
+              <a href={route('join', lang)}>{t(lang, 'nav.join')}</a>
+            </li>
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Esc đóng menu điện thoại và trả focus về nút menu.
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const menu = document.querySelector<HTMLDetailsElement>('.nav-mobile[open]');
+    if (!menu) return;
+    menu.open = false;
+    menu.querySelector('summary')?.focus();
+  });
+</script>
+
+<style>
+  .site-header {
+    position: relative;
+    z-index: 20;
+    background: var(--c-ink);
+    color: var(--c-on-ink);
+    border-bottom: 1px solid var(--c-ink-line);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-6);
+    min-height: 64px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    color: #ffffff;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .brand-mark {
+    width: 4px;
+    height: 22px;
+    background: var(--accent);
+  }
+
+  .nav-desktop {
+    flex: 1;
+  }
+
+  .nav-desktop ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--sp-5);
+    list-style: none;
+  }
+
+  .nav-desktop a {
+    display: inline-block;
+    padding-block: 20px;
+    color: var(--c-on-ink-2);
+    font-size: var(--fs-small);
+    text-decoration: none;
+  }
+
+  .nav-desktop a:hover,
+  .nav-desktop a[aria-current='page'] {
+    color: #ffffff;
+  }
+
+  .nav-desktop a[aria-current='page'] {
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
+
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    margin-left: auto;
+  }
+
+  .lang-switch {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    color: var(--c-on-ink-2);
+  }
+
+  .lang-switch a {
+    display: inline-grid;
+    place-items: center;
+    min-width: 32px;
+    min-height: 44px;
+    color: var(--c-on-ink-2);
+    text-decoration: none;
+  }
+
+  .lang-switch a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+  }
+
+  .lang-switch .current {
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .join {
+    min-height: 38px;
+    padding: 6px 14px;
+  }
+
+  .nav-mobile {
+    display: none;
+  }
+
+  .nav-mobile summary {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    color: #ffffff;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .nav-mobile summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .nav-mobile .i-close,
+  .nav-mobile[open] .i-open {
+    display: none;
+  }
+
+  .nav-mobile[open] .i-close {
+    display: block;
+  }
+
+  .nav-mobile nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: var(--sp-2) var(--gutter) var(--sp-5);
+    background: var(--c-ink);
+    border-bottom: 1px solid var(--c-ink-line);
+  }
+
+  .nav-mobile ul {
+    list-style: none;
+  }
+
+  .nav-mobile a {
+    display: block;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--c-ink-line);
+    color: var(--c-on-ink);
+    font-size: 1.0625rem;
+    text-decoration: none;
+  }
+
+  .nav-mobile a[aria-current='page'] {
+    color: var(--accent);
+  }
+
+  @media (max-width: 1023px) {
+    .nav-desktop {
+      display: none;
+    }
+
+    .nav-mobile {
+      display: block;
+    }
+  }
+
+  @media (max-width: 479px) {
+    .join {
+      display: none;
+    }
+  }
+</style>

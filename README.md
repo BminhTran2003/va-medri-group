@@ -1,0 +1,71 @@
+# KHCN Lab
+
+Website của Ban Khoa học Công nghệ – Hội Sinh viên Việt Nam tại Australia, trình bày theo kiểu một research lab: hướng nghiên cứu, dự án, kết quả, con người, ghi chép. Site tĩnh dựng bằng Astro 7, nội dung sửa qua trang quản trị Sveltia CMS, chạy trên Cloudflare Pages.
+
+> Tên "KHCN Lab" là tên tạm, đổi trong `src/content/settings/site.yml` (hoặc trang quản trị → Cài đặt chung).
+
+## Chạy trên máy
+
+Cần Node 24 (xem `.node-version`).
+
+```bash
+npm install
+npm run dev        # http://localhost:4322
+npm run verify     # kiểm tra kiểu + nội dung + build, giống CI
+```
+
+Các lệnh khác: `npm run check` (kiểu và schema), `npm run check:content` (slug, bản dịch, tham chiếu, màu nhấn), `npm run build` (ra thư mục `dist/`), `npm run preview`.
+
+## Cấu trúc
+
+```
+src/content.config.ts     schema của mọi loại nội dung
+src/content/              toàn bộ nội dung (trang quản trị ghi vào đây)
+src/i18n/routes.ts        bản đồ đường dẫn VI ↔ EN, mục nào đã mở
+src/i18n/ui.ts            chữ giao diện hai ngôn ngữ
+src/lib/                  hàm đọc nội dung, ngày giờ, tương phản màu, icon
+src/styles/tokens.css     màu, chữ, khoảng cách (design tokens)
+src/components/           header, footer, thẻ dự án, nhãn trạng thái…
+src/views/                bố cục từng loại trang, dùng chung cho VI và EN
+src/pages/                đường dẫn: tiếng Việt ở gốc, tiếng Anh trong en/
+public/admin/             trang quản trị (config.yml)
+scripts/                  copy CMS, kiểm tra nội dung
+```
+
+## Quy ước nội dung
+
+- **Bài dài** (dự án, ghi chép, chương trình, luyện công, trang tĩnh): mỗi mục là một thư mục `<slug>/` gồm `index.vi.md` (bắt buộc, chứa toàn bộ dữ liệu) và `index.en.md` (chỉ cần tiêu đề, tóm tắt, thân bài). Chưa có bản EN thì trang tiếng Anh hiện bản tiếng Việt kèm ghi chú.
+- **Dữ liệu ngắn** (hướng nghiên cứu, kết quả, các kỳ chương trình, sự kiện, đề bài): một file `<slug>.yml`; trường tiếng Anh đặt cạnh trường tiếng Việt với hậu tố `_en` (`name` / `name_en`).
+- **Thành viên, đối tác**: `<slug>/index.md` chỉ có frontmatter, ảnh đặt cùng thư mục. Ảnh chân dung chỉ hiện khi `photoConsent: true`.
+- **Slug**: chữ thường không dấu, nối bằng gạch ngang (`dien-mat-troi`), dùng chung cho hai ngôn ngữ.
+- **Số liệu trang chủ** tự đếm từ nội dung; không gõ tay.
+- **Hạn nộp**: kỳ chương trình có `status: open` sẽ tự rời trang chủ sau ngày `deadline` (ở lần build kế tiếp; có build lại mỗi đêm).
+- **Nội dung mẫu**: toàn bộ nội dung hiện tại là mẫu, có ghi "(mẫu)" / "Nội dung mẫu". Khi thay bằng nội dung thật, tắt `sampleContent` trong cài đặt chung để bỏ dải thông báo.
+
+## Mở một mục mới
+
+Các mục chưa làm (Nghiên cứu, Kết quả, Thành viên…) đang là trang "đang xây dựng" (noindex). Khi làm xong một mục:
+
+1. Tạo trang thật trong `src/pages/` (và `src/pages/en/`), dùng chung một view trong `src/views/`.
+2. Đổi `ready` của mục đó thành `true` trong `src/i18n/routes.ts`.
+3. Xoá đường dẫn của mục khỏi `STUB_PATHS` trong `astro.config.mjs`.
+
+## Trang quản trị
+
+Địa chỉ: `/admin/`. Khi chạy trên máy: `http://localhost:4322/admin/index.html`, chọn **Work with Local Repository** (Chrome hoặc Edge) rồi chọn thư mục dự án để sửa nội dung trực tiếp mà chưa cần đăng nhập.
+
+Để biên tập viên dùng được trên web thật (Ban tự làm, cần tài khoản của tổ chức):
+
+1. Đưa repo lên GitHub organization của Ban; tạo team `khcn-editors` (quyền Write) cho biên tập viên.
+2. Dựng [Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth) trên Cloudflare Workers, kèm ứng dụng OAuth của GitHub do org sở hữu.
+3. Sửa `public/admin/config.yml`: `repo`, `base_url`, `site_url`, `display_url`.
+
+Mỗi lần biên tập viên lưu, CMS tạo một nhánh và PR có bản xem trước; trưởng nhóm duyệt PR rồi bấm Publish.
+
+Phiên bản Sveltia được ghim trong `package.json` (`@sveltia/cms`) và copy vào `public/admin/` mỗi lần `dev`/`build`. Nâng cấp CMS = nâng phiên bản trong `package.json`, thử trên bản xem trước rồi mới merge.
+
+## Deploy (Cloudflare Pages)
+
+- Build command: `npm run build` · Output: `dist` · Biến môi trường: `SITE_URL` = địa chỉ chính thức (ví dụ `https://<tên-project>.pages.dev`), `NODE_VERSION` = `24`.
+- Build lại mỗi đêm: tạo deploy hook trong Pages, lưu vào secret `PAGES_DEPLOY_HOOK` của repo (workflow `.github/workflows/nightly.yml`).
+- CI (`.github/workflows/ci.yml`) chạy kiểm tra kiểu, kiểm tra nội dung và build cho mỗi PR.

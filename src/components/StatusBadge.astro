@@ -1,0 +1,49 @@
+---
+import Icon from './Icon.astro';
+import type { Lang } from '../i18n/routes';
+import { t, type UIKey } from '../i18n/ui';
+
+interface Props {
+  status: 'recruiting' | 'active' | 'completed';
+  lang: Lang;
+  /** Ghi đè chữ hiển thị (ví dụ "Đang nhận người" cho hướng nghiên cứu). */
+  label?: string;
+}
+
+const { status, lang, label } = Astro.props;
+const icon = { recruiting: 'user-plus', active: 'activity', completed: 'circle-check' } as const;
+---
+
+<span class:list={['badge', `badge--${status}`]}>
+  <Icon name={icon[status]} size={14} />
+  {label ?? t(lang, `status.${status}` as UIKey)}
+</span>
+
+<style>
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px 3px 7px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+
+  .badge--recruiting {
+    background: var(--c-recruit-bg);
+    color: var(--c-recruit-fg);
+  }
+
+  .badge--active {
+    background: var(--c-active-bg);
+    color: var(--c-active-fg);
+  }
+
+  .badge--completed {
+    background: var(--c-done-bg);
+    color: var(--c-done-fg);
+  }
+</style>

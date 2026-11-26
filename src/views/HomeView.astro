@@ -1,0 +1,468 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AreaCard from '../components/AreaCard.astro';
+import Icon from '../components/Icon.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { noteUrl, otherLang, route, type Lang } from '../i18n/routes';
+import { t, type UIKey } from '../i18n/ui';
+import {
+  getAreas,
+  getLatestNotes,
+  getLatestOutputs,
+  getOpenEditions,
+  getPeopleById,
+  getProgramTitle,
+  getProjects,
+  getSettings,
+  getStats,
+  loc,
+  outputHref,
+} from '../lib/content';
+import { formatDate, isoDate, yearOf } from '../lib/dates';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const settings = await getSettings();
+const [areas, projects, people, stats, outputs, notes, openEditions] = await Promise.all([
+  getAreas(),
+  getProjects(),
+  getPeopleById(),
+  getStats(settings),
+  getLatestOutputs(3),
+  getLatestNotes(lang, 3),
+  getOpenEditions(),
+]);
+
+const areaById = new Map(areas.map((area) => [area.id, area]));
+const featured = projects.filter((project) => project.data.featured);
+const shownProjects = (featured.length > 0 ? featured : projects).slice(0, 3);
+const projectCount = (areaId: string) => projects.filter((project) => project.data.area.id === areaId).length;
+
+const edition = openEditions[0];
+const programTitle = edition ? await getProgramTitle(edition.data.program.id, lang) : undefined;
+
+const eyebrow = loc(settings, 'heroEyebrow', lang);
+const heroTitle = loc(settings, 'heroTitle', lang);
+const heroLede = loc(settings, 'heroLede', lang);
+const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
+---
+
+<BaseLayout lang={lang} alternate={route('home', otherLang(lang))}>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="eyebrow" lang={differs(eyebrow.lang)}>{eyebrow.text}</p>
+      <h1 id="hero-title" lang={differs(heroTitle.lang)}>{heroTitle.text}</h1>
+      <p class="lede" lang={differs(heroLede.lang)}>{heroLede.text}</p>
+      <div class="ctas">
+        <a class="btn btn--light" href={route('projects', lang)}>
+          {t(lang, 'home.ctaProjects')}
+          <Icon name="arrow-right" size={16} />
+        </a>
+        <a class="btn btn--ghost-dark" href={route('join', lang)}>{t(lang, 'home.ctaJoin')}</a>
+      </div>
+      {
+        stats.length > 0 && (
+          <>
+            <h2 class="sr-only">{t(lang, 'home.stats')}</h2>
+            <dl class="stats">
+              {stats.map((stat) => (
+                <div class="stat">
+                  <dt>{t(lang, stat.key)}</dt>
+                  <dd>{stat.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </>
+        )
+      }
+    </div>
+  </section>
+
+  {
+    areas.length > 0 && (
+      <section class="section" aria-labelledby="areas-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="areas-title">{t(lang, 'home.areas')}</h2>
+            <a class="more-link" href={route('research', lang)}>
+              {t(lang, 'home.allAreas')}
+              <Icon name="arrow-right" size={16} />
+            </a>
+          </div>
+          <ul class="grid grid--4" role="list">
+            {areas.map((area) => (
+              <li>
+                <AreaCard area={area} projectCount={projectCount(area.id)} href={route('research', lang)} lang={lang} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    shownProjects.length > 0 && (
+      <section class="section section--alt" aria-labelledby="projects-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="projects-title">{t(lang, 'home.featured')}</h2>
+            <a class="more-link" href={route('projects', lang)}>
+              {t(lang, 'home.allProjects')}
+              <Icon name="arrow-right" size={16} />
+            </a>
+          </div>
+          <ul class="grid grid--3" role="list">
+            {shownProjects.map((project) => (
+              <li>
+                <ProjectCard
+                  project={project}
+                  area={areaById.get(project.data.area.id)}
+                  lead={project.data.lead ? people.get(project.data.lead.id) : undefined}
+                  lang={lang}
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    (outputs.length > 0 || notes.length > 0) && (
+      <section class="section">
+        <div class="wrap split">
+          {outputs.length > 0 && (
+            <div>
+              <div class="section-head section-head--sm">
+                <h2>{t(lang, 'home.outputs')}</h2>
+                <a class="more-link" href={route('outputs', lang)}>
+                  {t(lang, 'home.allOutputs')}
+                  <Icon name="arrow-right" size={16} />
+                </a>
+              </div>
+              <ul class="feed" role="list">
+                {outputs.map((output) => {
+                  const href = outputHref(output);
+                  return (
+                    <li>
+                      <span class="mono feed-meta">
+                        {t(lang, `output.${output.data.type}` as UIKey)} · {yearOf(output.data.date)}
+                      </span>
+                      {href ? (
+                        <a class="feed-title" href={href}>
+                          {output.data.title}
+                        </a>
+                      ) : (
+                        <span class="feed-title">{output.data.title}</span>
+                      )}
+                      {output.data.venue && <span class="feed-sub">{output.data.venue}</span>}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+          {notes.length > 0 && (
+            <div>
+              <div class="section-head section-head--sm">
+                <h2>{t(lang, 'home.notes')}</h2>
+                <a class="more-link" href={route('notes', lang)}>
+                  {t(lang, 'home.allNotes')}
+                  <Icon name="arrow-right" size={16} />
+                </a>
+              </div>
+              <ul class="feed" role="list">
+                {notes.map(({ note, text }) => (
+                  <li>
+                    <time class="mono feed-meta" datetime={isoDate(note.data.date)}>
+                      {formatDate(note.data.date, lang)}
+                    </time>
+                    <a class="feed-title" href={noteUrl(note.id, lang)} lang={differs(text.title.lang)}>
+                      {text.title.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    edition && programTitle && (
+      <section class="band-section" aria-labelledby="program-title">
+        <div class="wrap">
+          <div class="band">
+            <span class="icon-wrap">
+              <Icon name="calendar-event" size={22} />
+            </span>
+            <div class="band-text">
+              <h2 id="program-title" class="band-title">
+                {t(lang, 'home.programOpen', { program: programTitle.text })}
+              </h2>
+              {edition.data.deadline && (
+                <p class="band-sub mono">{t(lang, 'home.deadline', { date: formatDate(edition.data.deadline, lang) })}</p>
+              )}
+            </div>
+            <a class="btn btn--dark" href={route('programs', lang)}>
+              {t(lang, 'home.programCta')}
+            </a>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    settings.joinTracks.length > 0 && (
+      <section class="section section--alt" aria-labelledby="join-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="join-title">{t(lang, 'home.join')}</h2>
+          </div>
+          <ul class="grid grid--3" role="list">
+            {settings.joinTracks.map((track) => {
+              const title = loc(track, 'title', lang);
+              const text = loc(track, 'text', lang);
+              return (
+                <li>
+                  <a class="track" href={track.url ?? route('join', lang)}>
+                    <span class="icon-wrap">
+                      <Icon name={track.icon} size={22} />
+                    </span>
+                    <span class="track-title" lang={differs(title.lang)}>
+                      {title.text}
+                    </span>
+                    <span class="track-text" lang={differs(text.lang)}>
+                      {text.text}
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .hero {
+    background: var(--c-ink);
+    color: var(--c-on-ink);
+    padding-block: clamp(56px, 9vw, 112px) clamp(40px, 6vw, 72px);
+  }
+
+  .hero h1 {
+    max-width: 16ch;
+    margin-top: var(--sp-4);
+    font-size: var(--fs-display);
+    line-height: 1.15;
+    color: #ffffff;
+  }
+
+  .lede {
+    max-width: 52ch;
+    margin-top: var(--sp-5);
+    font-size: var(--fs-lead);
+    color: var(--c-on-ink-2);
+  }
+
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    margin-top: var(--sp-6);
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--sp-5);
+    margin: var(--sp-8) 0 0;
+    padding-top: var(--sp-5);
+    border-top: 1px solid var(--c-ink-line);
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 2px;
+  }
+
+  .stat dd {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: #ffffff;
+  }
+
+  .stat dt {
+    font-size: var(--fs-small);
+    color: var(--c-on-ink-2);
+  }
+
+  .grid {
+    display: grid;
+    gap: var(--sp-4);
+    list-style: none;
+  }
+
+  .grid--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .section-head--sm h2 {
+    font-size: 1.25rem;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-7);
+  }
+
+  .feed {
+    list-style: none;
+    border-top: 1px solid var(--c-line);
+  }
+
+  .feed li {
+    display: grid;
+    gap: 2px;
+    padding-block: var(--sp-4);
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .feed-meta {
+    color: var(--c-text-3);
+  }
+
+  .feed-title {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  a.feed-title:hover {
+    text-decoration: underline;
+  }
+
+  .feed-sub {
+    font-size: var(--fs-small);
+    color: var(--c-text-3);
+  }
+
+  .band-section {
+    padding-bottom: var(--section-pad);
+  }
+
+  .band {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-4) var(--sp-5);
+    padding: var(--sp-5);
+    border: 1px solid var(--c-line-strong);
+    border-radius: var(--radius);
+  }
+
+  .band-text {
+    flex: 1 1 260px;
+  }
+
+  .band-title {
+    font-size: 1.125rem;
+  }
+
+  .band-sub {
+    margin-top: 2px;
+    color: var(--c-text-3);
+  }
+
+  .icon-wrap {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    background: var(--c-ink);
+    color: var(--accent);
+  }
+
+  .track {
+    display: grid;
+    justify-items: start;
+    align-content: start;
+    gap: var(--sp-2);
+    height: 100%;
+    padding: var(--sp-5);
+    background: var(--c-paper);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    text-decoration: none;
+  }
+
+  .track:hover {
+    border-color: var(--c-line-strong);
+  }
+
+  .track:hover .track-title {
+    text-decoration: underline;
+  }
+
+  .track-title {
+    margin-top: var(--sp-1);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.0625rem;
+  }
+
+  .track-text {
+    font-size: var(--fs-small);
+    color: var(--c-text-2);
+  }
+
+  @media (max-width: 1023px) {
+    .grid--4,
+    .grid--3 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 767px) {
+    .stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .split {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .grid--3 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 479px) {
+    .grid--4 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

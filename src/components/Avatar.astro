@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { initials } from '../lib/content';
+
+interface Props {
+  person: CollectionEntry<'people'>;
+  size?: number;
+}
+
+const { person, size = 40 } = Astro.props;
+// Chỉ hiện ảnh khi người đó đã đồng ý; nếu không, hiện chữ cái đầu tên.
+const photo = person.data.photoConsent ? person.data.photo : undefined;
+const style = `width:${size}px;height:${size}px;font-size:${Math.round(size * 0.36)}px`;
+---
+
+{
+  photo ? (
+    <Image src={photo} alt="" width={size * 2} height={size * 2} class="avatar" style={style} />
+  ) : (
+    <span class="avatar avatar--initials" style={style} aria-hidden="true">
+      {initials(person.data.name)}
+    </span>
+  )
+}
+
+<style>
+  .avatar {
+    flex: none;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .avatar--initials {
+    display: inline-grid;
+    place-items: center;
+    background: var(--c-ink);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-weight: 600;
+  }
+</style>

@@ -1,0 +1,312 @@
+# Cấu hình trang quản trị (Sveltia CMS). Tài liệu: https://sveltiacms.app/docs
+#
+# TRƯỚC KHI DÙNG THẬT (xem README.md, mục "Trang quản trị"):
+#   1. Đổi `repo` thành repo GitHub của Ban (ví dụ ten-org/khcn-lab).
+#   2. Đổi `base_url` thành địa chỉ Worker chạy Sveltia CMS Authenticator.
+#   3. Đổi `site_url` / `display_url` thành địa chỉ web thật.
+# Khi chạy `npm run dev`, có thể sửa nội dung trên máy bằng nút "Work with Local Repository"
+# (Chrome/Edge) mà chưa cần các bước trên.
+
+backend:
+  name: github
+  repo: TEN-ORG/khcn-lab
+  branch: main
+  base_url: https://khcn-cms-auth.example.workers.dev
+
+# Mỗi lần lưu tạo một nhánh + PR có bản xem trước; trưởng nhóm duyệt rồi mới lên web.
+publish_mode: editorial_workflow
+
+site_url: https://khcn-lab.pages.dev
+display_url: https://khcn-lab.pages.dev
+logo_url: /favicon.svg
+
+media_folder: public/uploads
+public_folder: /uploads
+
+i18n:
+  structure: multiple_files
+  locales: [vi, en]
+  default_locale: vi
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+output:
+  omit_empty_optional_fields: true
+
+collections:
+  # ---------------------------------------------------------------- Dự án
+  - name: projects
+    label: Dự án
+    label_singular: Dự án
+    description: Mỗi dự án có bản tiếng Việt (bắt buộc) và bản tiếng Anh. Ảnh bìa lưu cùng thư mục với bài.
+    folder: src/content/projects
+    path: '{{slug}}/index'
+    extension: md
+    format: frontmatter
+    create: true
+    i18n: true
+    media_folder: ''
+    public_folder: ''
+    preview_path: /du-an/{{slug}}/
+    summary: '{{title}}'
+    sortable_fields: [title, updated]
+    editor:
+      preview: false
+    fields:
+      - { name: title, label: Tên dự án, widget: string, i18n: true }
+      - { name: summary, label: Tóm tắt (1–2 câu), widget: text, i18n: true }
+      - name: status
+        label: Trạng thái
+        widget: select
+        i18n: duplicate
+        default: active
+        options:
+          - { label: Đang tuyển, value: recruiting }
+          - { label: Đang chạy, value: active }
+          - { label: Đã xong, value: completed }
+      - name: area
+        label: Hướng nghiên cứu
+        widget: relation
+        collection: areas
+        value_field: '{{slug}}'
+        search_fields: [name]
+        display_fields: [name]
+        i18n: duplicate
+      - name: lead
+        label: Trưởng nhóm
+        widget: relation
+        collection: people
+        value_field: '{{slug}}'
+        search_fields: [name]
+        display_fields: [name]
+        required: false
+        i18n: duplicate
+      - name: members
+        label: Thành viên
+        widget: relation
+        collection: people
+        value_field: '{{slug}}'
+        search_fields: [name]
+        display_fields: [name]
+        multiple: true
+        required: false
+        i18n: duplicate
+      - name: mentors
+        label: Cố vấn
+        widget: relation
+        collection: people
+        value_field: '{{slug}}'
+        search_fields: [name]
+        display_fields: [name]
+        multiple: true
+        required: false
+        i18n: duplicate
+      - { name: startDate, label: Ngày bắt đầu, widget: datetime, type: date, format: YYYY-MM-DD, required: false, i18n: duplicate }
+      - { name: endDate, label: Ngày kết thúc, widget: datetime, type: date, format: YYYY-MM-DD, required: false, i18n: duplicate }
+      - name: cover
+        label: Ảnh bìa
+        widget: image
+        required: false
+        i18n: duplicate
+        hint: Ảnh ngang, rộng tối thiểu 1600px. Chỉ dùng ảnh nhóm có quyền sử dụng.
+      - { name: coverAlt, label: Mô tả ảnh bìa cho người khiếm thị, widget: string, required: false, i18n: true }
+      - { name: featured, label: Nổi bật trên trang chủ, widget: boolean, default: false, i18n: duplicate }
+      - name: joinUrl
+        label: Link form ứng tuyển
+        widget: string
+        required: false
+        i18n: duplicate
+        hint: Bỏ trống để dùng form tham gia chung trong Cài đặt chung.
+      - name: links
+        label: Liên kết kết quả
+        widget: object
+        required: false
+        i18n: duplicate
+        fields:
+          - { name: paper, label: Bài báo (DOI hoặc URL), widget: string, required: false }
+          - { name: code, label: Mã nguồn, widget: string, required: false }
+          - { name: data, label: Dữ liệu, widget: string, required: false }
+          - { name: poster, label: Poster, widget: string, required: false }
+      - { name: updated, label: Ngày cập nhật, widget: datetime, type: date, format: YYYY-MM-DD, required: false, i18n: duplicate }
+      - name: body
+        label: Nội dung
+        widget: markdown
+        i18n: true
+        default: "## Vấn đề\n\n## Cách tiếp cận\n\n## Kết quả\n"
+
+  # ---------------------------------------------------------------- Hướng nghiên cứu
+  - name: areas
+    label: Hướng nghiên cứu
+    label_singular: Hướng nghiên cứu
+    folder: src/content/areas
+    extension: yml
+    format: yaml
+    create: true
+    identifier_field: name
+    sortable_fields: [order, name]
+    editor:
+      preview: false
+    fields:
+      - { name: name, label: Tên, widget: string }
+      - { name: name_en, label: Tên (EN), widget: string, required: false }
+      - { name: summary, label: Mô tả ngắn, widget: text }
+      - { name: summary_en, label: Mô tả ngắn (EN), widget: text, required: false }
+      - name: icon
+        label: Biểu tượng
+        widget: select
+        default: flask
+        options: &icons
+          - { label: Nước, value: droplet }
+          - { label: Cây trồng, value: plant }
+          - { label: Lá cây, value: leaf }
+          - { label: Y sinh, value: heartbeat }
+          - { label: Kính hiển vi, value: microscope }
+          - { label: Máy tính, value: cpu }
+          - { label: Nguyên tử, value: atom }
+          - { label: Năng lượng, value: bolt }
+          - { label: Đô thị, value: building }
+          - { label: Thí nghiệm, value: flask }
+          - { label: Mầm cây, value: seedling }
+          - { label: Giáo dục, value: school }
+          - { label: Cộng đồng, value: users-group }
+      - name: lead
+        label: Trưởng nhóm
+        widget: relation
+        collection: people
+        value_field: '{{slug}}'
+        search_fields: [name]
+        display_fields: [name]
+        required: false
+      - { name: recruiting, label: Đang nhận người, widget: boolean, default: false }
+      - { name: order, label: Thứ tự hiển thị, widget: number, value_type: int, default: 0 }
+
+  # ---------------------------------------------------------------- Thành viên
+  - name: people
+    label: Thành viên
+    label_singular: Thành viên
+    folder: src/content/people
+    path: '{{slug}}/index'
+    extension: md
+    format: frontmatter
+    create: true
+    identifier_field: name
+    media_folder: ''
+    public_folder: ''
+    summary: '{{name}}'
+    editor:
+      preview: false
+    fields:
+      - { name: name, label: Họ tên, widget: string }
+      - name: photo
+        label: Ảnh chân dung
+        widget: image
+        required: false
+        hint: Chỉ tải ảnh khi người đó đã đồng ý cho đăng, và bật ô bên dưới.
+      - { name: photoConsent, label: Đã đồng ý cho đăng ảnh, widget: boolean, default: false }
+      - { name: affiliation, label: Trường hoặc đơn vị, widget: string, required: false }
+      - { name: bio, label: Giới thiệu ngắn, widget: text, required: false }
+      - { name: bio_en, label: Giới thiệu ngắn (EN), widget: text, required: false }
+      - name: links
+        label: Liên kết
+        widget: object
+        required: false
+        hint: Đường dẫn đầy đủ, bắt đầu bằng https://
+        fields:
+          - { name: website, label: Trang cá nhân, widget: string, required: false }
+          - { name: linkedin, label: LinkedIn, widget: string, required: false }
+          - { name: github, label: GitHub, widget: string, required: false }
+          - { name: scholar, label: Google Scholar, widget: string, required: false }
+          - { name: orcid, label: ORCID iD, widget: string, required: false }
+      - name: roles
+        label: Vai trò theo nhiệm kỳ
+        label_singular: Vai trò
+        widget: list
+        required: false
+        fields:
+          - name: term
+            label: Nhiệm kỳ
+            widget: string
+            pattern: ['^\d{4}-\d{4}$', 'Ghi dạng 2026-2028']
+          - name: group
+            label: Nhóm
+            widget: select
+            options:
+              - { label: Ban điều hành, value: committee }
+              - { label: Trưởng nhóm nghiên cứu, value: lead }
+              - { label: Thành viên, value: member }
+              - { label: Cố vấn, value: mentor }
+          - { name: title, label: Chức danh, widget: string, required: false }
+          - { name: title_en, label: Chức danh (EN), widget: string, required: false }
+          - name: area
+            label: Hướng nghiên cứu
+            widget: relation
+            collection: areas
+            value_field: '{{slug}}'
+            search_fields: [name]
+            display_fields: [name]
+            required: false
+
+  # ---------------------------------------------------------------- Cài đặt chung
+  - name: settings
+    label: Cài đặt chung
+    editor:
+      preview: false
+    files:
+      - name: site
+        label: Trang web
+        file: src/content/settings/site.yml
+        fields:
+          - { name: labName, label: Tên lab, widget: string }
+          - { name: labName_en, label: Tên lab (EN), widget: string, required: false }
+          - { name: affiliation, label: Dòng trực thuộc, widget: string }
+          - { name: affiliation_en, label: Dòng trực thuộc (EN), widget: string, required: false }
+          - { name: heroEyebrow, label: Dòng nhỏ trên tiêu đề trang chủ, widget: string }
+          - { name: heroEyebrow_en, label: Dòng nhỏ trên tiêu đề (EN), widget: string, required: false }
+          - { name: heroTitle, label: Câu tuyên bố trên trang chủ, widget: string }
+          - { name: heroTitle_en, label: Câu tuyên bố (EN), widget: string, required: false }
+          - { name: heroLede, label: Mô tả một câu, widget: text }
+          - { name: heroLede_en, label: Mô tả một câu (EN), widget: text, required: false }
+          - name: accent
+            label: Màu nhấn
+            widget: color
+            allowInput: true
+            hint: Phải đọc rõ trên nền đen. Build sẽ báo lỗi nếu độ tương phản dưới 4.5:1.
+          - name: currentTerm
+            label: Nhiệm kỳ hiện tại
+            widget: string
+            pattern: ['^\d{4}-\d{4}$', 'Ghi dạng 2026-2028']
+          - name: sampleContent
+            label: Hiện dải thông báo "nội dung mẫu"
+            widget: boolean
+            default: false
+          - name: joinTracks
+            label: Ba lộ trình tham gia
+            label_singular: Lộ trình
+            widget: list
+            max: 3
+            fields:
+              - { name: icon, label: Biểu tượng, widget: select, options: *icons }
+              - { name: title, label: Tên, widget: string }
+              - { name: title_en, label: Tên (EN), widget: string, required: false }
+              - { name: text, label: Mô tả, widget: text }
+              - { name: text_en, label: Mô tả (EN), widget: text, required: false }
+              - { name: url, label: Link (bỏ trống = trang Tham gia), widget: string, required: false }
+          - name: forms
+            label: Link các form (Tally hoặc Google Forms của Ban)
+            widget: object
+            required: false
+            fields:
+              - { name: join, label: Form tham gia lab, widget: string, required: false }
+              - { name: proposal, label: Form đề xuất đề tài, widget: string, required: false }
+              - { name: contact, label: Form liên hệ, widget: string, required: false }
+          - { name: contactEmail, label: Email liên hệ của Ban, widget: string, required: false }
+          - name: socials
+            label: Mạng xã hội
+            label_singular: Mạng xã hội
+            widget: list
+            required: false
+            fields:
+              - { name: name, label: Tên, widget: string }
+              - { name: url, label: Đường dẫn, widget: string }

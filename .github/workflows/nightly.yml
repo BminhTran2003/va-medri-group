@@ -1,0 +1,25 @@
+# Build lại mỗi đêm để các mục đã quá hạn (ví dụ hạn nộp AURORA) tự rời trang chủ.
+# Cần secret PAGES_DEPLOY_HOOK: Cloudflare Pages → Settings → Builds → Deploy hooks.
+name: Build lại mỗi đêm
+
+on:
+  schedule:
+    - cron: '5 14 * * *' # 00:05 giờ Sydney (AEST), 01:05 khi có giờ mùa hè
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Gọi deploy hook của Cloudflare Pages
+        env:
+          HOOK: ${{ secrets.PAGES_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "Chưa đặt secret PAGES_DEPLOY_HOOK, bỏ qua."
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK" > /dev/null
+          echo "Đã yêu cầu build lại."

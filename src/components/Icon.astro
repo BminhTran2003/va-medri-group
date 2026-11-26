@@ -1,0 +1,25 @@
+---
+import { ICONS, type IconName } from '../lib/icons';
+
+interface Props {
+  name: IconName;
+  size?: number;
+  /** Có nhãn → icon mang nghĩa (role="img"); không có → chỉ trang trí (ẩn với trình đọc màn hình). */
+  label?: string;
+  class?: string;
+}
+
+const { name, size = 20, label, class: className = '' } = Astro.props;
+const a11y = label
+  ? `role="img" aria-label="${label.replace(/"/g, '&quot;')}"`
+  : 'aria-hidden="true" focusable="false"';
+
+const svg = ICONS[name]
+  .replace(/\s+class="[^"]*"/, '')
+  .replace(/width="24"/, `width="${size}"`)
+  .replace(/height="24"/, `height="${size}"`)
+  .replace(/stroke-width="2"/, 'stroke-width="1.6"')
+  .replace('<svg', `<svg class="icon ${className}" ${a11y}`);
+---
+
+<Fragment set:html={svg} />

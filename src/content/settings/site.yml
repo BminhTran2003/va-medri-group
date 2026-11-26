@@ -1,0 +1,30 @@
+# Cài đặt chung. Sửa qua trang quản trị: /admin/ → Cài đặt chung.
+labName: KHCN Lab
+affiliation: Thuộc Ban Khoa học Công nghệ – Hội Sinh viên Việt Nam tại Australia
+affiliation_en: Part of the Science & Technology Committee, Vietnamese Students' Association in Australia
+heroEyebrow: Ban Khoa học Công nghệ · Hội Sinh viên Việt Nam tại Australia
+heroEyebrow_en: Science & Technology Committee · Vietnamese Students' Association in Australia
+heroTitle: Nghiên cứu vì Việt Nam, từ Australia.
+heroTitle_en: Research for Vietnam, from Australia.
+heroLede: Nhóm nghiên cứu liên ngành của sinh viên Việt Nam tại các trường đại học ở Úc.
+heroLede_en: An interdisciplinary research group of Vietnamese students at Australian universities.
+accent: '#5DCAA5'
+currentTerm: '2026-2028'
+sampleContent: true
+joinTracks:
+  - icon: seedling
+    title: Mới bắt đầu
+    title_en: Just starting
+    text: Học qua Luyện công, vào nhóm đọc paper hằng tuần.
+    text_en: Learn with our training guides and join the weekly paper-reading group.
+  - icon: flask
+    title: Làm dự án
+    title_en: Join a project
+    text: Ứng tuyển vào một dự án đang tuyển người.
+    text_en: Apply to a project that is recruiting.
+  - icon: school
+    title: Cố vấn
+    title_en: Mentor
+    text: Nghiên cứu sinh, nhà khoa học hướng dẫn các nhóm.
+    text_en: PhD candidates and researchers who guide project teams.
+socials: []

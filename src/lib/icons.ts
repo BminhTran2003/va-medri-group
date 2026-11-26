@@ -1,0 +1,67 @@
+// Icon nét mảnh từ Tabler Icons (giấy phép MIT), nhúng trực tiếp dạng SVG.
+import droplet from '@tabler/icons/outline/droplet.svg?raw';
+import plant from '@tabler/icons/outline/plant.svg?raw';
+import leaf from '@tabler/icons/outline/leaf.svg?raw';
+import heartbeat from '@tabler/icons/outline/heartbeat.svg?raw';
+import microscope from '@tabler/icons/outline/microscope.svg?raw';
+import cpu from '@tabler/icons/outline/cpu.svg?raw';
+import atom from '@tabler/icons/outline/atom.svg?raw';
+import bolt from '@tabler/icons/outline/bolt.svg?raw';
+import building from '@tabler/icons/outline/building.svg?raw';
+import flask from '@tabler/icons/outline/flask.svg?raw';
+import seedling from '@tabler/icons/outline/seedling.svg?raw';
+import school from '@tabler/icons/outline/school.svg?raw';
+import usersGroup from '@tabler/icons/outline/users-group.svg?raw';
+import userPlus from '@tabler/icons/outline/user-plus.svg?raw';
+import activity from '@tabler/icons/outline/activity.svg?raw';
+import circleCheck from '@tabler/icons/outline/circle-check.svg?raw';
+import calendarEvent from '@tabler/icons/outline/calendar-event.svg?raw';
+import arrowRight from '@tabler/icons/outline/arrow-right.svg?raw';
+import arrowUpRight from '@tabler/icons/outline/arrow-up-right.svg?raw';
+import menu from '@tabler/icons/outline/menu-2.svg?raw';
+import close from '@tabler/icons/outline/x.svg?raw';
+import mail from '@tabler/icons/outline/mail.svg?raw';
+import world from '@tabler/icons/outline/world.svg?raw';
+import fileDescription from '@tabler/icons/outline/file-description.svg?raw';
+import database from '@tabler/icons/outline/database.svg?raw';
+import code from '@tabler/icons/outline/code.svg?raw';
+import presentation from '@tabler/icons/outline/presentation.svg?raw';
+import award from '@tabler/icons/outline/award.svg?raw';
+import type { ContentIcon } from './icon-names';
+
+const contentIcons: Record<ContentIcon, string> = {
+  droplet,
+  plant,
+  leaf,
+  heartbeat,
+  microscope,
+  cpu,
+  atom,
+  bolt,
+  building,
+  flask,
+  seedling,
+  school,
+  'users-group': usersGroup,
+};
+
+export const ICONS = {
+  ...contentIcons,
+  'user-plus': userPlus,
+  activity,
+  'circle-check': circleCheck,
+  'calendar-event': calendarEvent,
+  'arrow-right': arrowRight,
+  'arrow-up-right': arrowUpRight,
+  menu,
+  close,
+  mail,
+  world,
+  'file-description': fileDescription,
+  database,
+  code,
+  presentation,
+  award,
+} as const;
+
+export type IconName = keyof typeof ICONS;

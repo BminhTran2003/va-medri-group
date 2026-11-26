@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Sveltia CMS được copy từ node_modules mỗi lần dev/build (scripts/copy-cms.mjs)
+public/admin/sveltia-cms.js
+public/admin/chunks/
