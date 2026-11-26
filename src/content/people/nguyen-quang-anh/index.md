@@ -46,7 +46,7 @@ awards:
   - 2026 · Giải Khuyến khích, Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII (nhóm nghiên cứu)
   - 2026 · Giải Ba, Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội (nhóm nghiên cứu)
   - 2026 · Giải Nhì, Diễn đàn Trí thức trẻ Việt Nam tại Australia (nhóm nghiên cứu)
-  - 2026 · Vô địch, UAVS Hackathon Sydney 2026
+  - 2026 · Giải Nhất, UAVS Hackathon 2026
   - 2026 · Top 30, Cuộc thi Data for Life 2026
   - 2026 · Bằng khen của Ban Chấp hành Trung ương Hội Sinh viên Việt Nam
   - 2026 · Giấy khen của Đại sứ Việt Nam tại Australia về thành tích học tập và nghiên cứu khoa học, và về công tác Hội và phong trào sinh viên
@@ -55,7 +55,7 @@ awards_en:
   - 2026 · Encouragement Award, 23rd National Young Scientists Conference in Health Sciences (research team)
   - 2026 · Third Prize, Hanoi Medical University Young Scientists Conference (research team)
   - 2026 · Second Prize, Vietnamese Young Intellectuals Forum in Australia (research team)
-  - 2026 · Winner, UAVS Hackathon Sydney 2026
+  - 2026 · First Prize, UAVS Hackathon 2026
   - 2026 · Top 30, Data for Life Competition 2026
   - 2026 · Certificate of Merit, Central Committee of the Vietnam National Union of Students
   - 2026 · Certificates of Merit from the Ambassador of Vietnam to Australia for academic and research achievement and for student association work
