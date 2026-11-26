@@ -23,7 +23,7 @@ const gradients = [
 const background = gradients[hashString(person.id) % gradients.length];
 ---
 
-<div class:list={['photo', `photo--${shape}`]} style={photo ? undefined : `background-image: ${background}`}>
+<div class:list={['photo', `photo--${shape}`, !photo && 'photo--empty']} style={photo ? undefined : `background-image: ${background}`}>
   {
     photo ? (
       <Image src={photo} alt="" widths={[320, 640]} sizes={sizes} />
@@ -44,8 +44,8 @@ const background = gradients[hashString(person.id) % gradients.length];
     background-color: var(--c-ink);
   }
 
-  /* Lưới chấm mờ phủ lên nền chuyển màu */
-  .photo::after {
+  /* Lưới chấm mờ chỉ phủ lên nền chuyển màu của ô chữ cái đầu tên, không phủ lên ảnh thật */
+  .photo--empty::after {
     content: '';
     position: absolute;
     inset: 0;
