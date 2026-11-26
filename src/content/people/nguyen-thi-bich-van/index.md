@@ -2,7 +2,11 @@
 name: Nguyễn Thị Bích Vân
 photoConsent: false
 # Nguồn: thông báo bảo vệ luận án tiến sĩ của Phòng Đào tạo Sau đại học, Trường ĐH Y Hà Nội (2022),
-# và bài trên Tạp chí Nghiên cứu Y học 194(9), 2025 (tra ngày 26/11/2026). Chưa có nguồn ghi đơn vị công tác.
+# và bài trên Tạp chí Nghiên cứu Y học 194(9), 2025 (tra ngày 26/11/2026).
+# Đơn vị: theo phần tác giả của bài trên Tạp chí Nghiên cứu Y học 194(9), 2025 (doi:10.52852/tcncyh.v194i9.3777)
+# và bài trên Tạp chí Phụ sản 22(4), 2024. Chưa có ảnh.
+affiliation: Bệnh viện Phụ sản Trung ương; Trường Đại học Y Hà Nội
+affiliation_en: National Hospital of Obstetrics and Gynaecology; Hanoi Medical University
 bio: |
   TS.BS Nguyễn Thị Bích Vân là bác sĩ chuyên ngành Sản phụ khoa. Cô bảo vệ luận án tiến sĩ tại Trường Đại học Y Hà Nội năm 2022 với đề tài về mối liên quan giữa một số yếu tố nguy cơ và tình trạng rối loạn nhiễm sắc thể trước chuyển phôi.
 
