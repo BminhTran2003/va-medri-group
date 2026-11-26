@@ -297,6 +297,7 @@ collections:
           - { name: title, label: Tên ngắn, widget: string }
           - { name: fullName, label: Tên đầy đủ, widget: string }
           - { name: lede, label: Đoạn giới thiệu, widget: text }
+          - { name: founders, label: Đơn vị sáng lập Quỹ, widget: list, required: false, hint: 'Mã đơn vị trong src/content/partners, ví dụ dai-hoc-y-ha-noi, svau.' }
           - { name: statusNote, label: Ghi chú trạng thái (xoá khi Quy chế đã ban hành), widget: text, required: false }
           - { name: launchNote, label: Ghi chú dưới phần Quy trình, widget: text, required: false }
           - { name: registerUrl, label: Link đăng ký đề tài, widget: string, required: false }
@@ -353,10 +354,10 @@ collections:
           - { name: affiliation_en, label: Dòng trực thuộc (EN), widget: string, required: false }
           - { name: heroEyebrow, label: Dòng nhỏ trên tiêu đề trang chủ, widget: string }
           - { name: heroEyebrow_en, label: Dòng nhỏ trên tiêu đề (EN), widget: string, required: false }
-          - { name: heroTitle, label: Câu tuyên bố trên trang chủ, widget: string }
-          - { name: heroTitle_en, label: Câu tuyên bố (EN), widget: string, required: false }
-          - { name: heroLede, label: Mô tả một câu, widget: text }
-          - { name: heroLede_en, label: Mô tả một câu (EN), widget: text, required: false }
+          - { name: heroTitle, label: Câu tuyên bố trên trang chủ, widget: text, hint: 'Xuống dòng để tách thành hai dòng trên hero.' }
+          - { name: heroTitle_en, label: Câu tuyên bố (EN), widget: text, required: false }
+          - { name: heroLede, label: Đoạn giới thiệu ngắn, widget: text }
+          - { name: heroLede_en, label: Đoạn giới thiệu ngắn (EN), widget: text, required: false }
           - name: accent
             label: Màu nhấn
             widget: color

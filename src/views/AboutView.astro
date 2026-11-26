@@ -7,11 +7,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import AreaCard from '../components/AreaCard.astro';
 import HeroArt from '../components/HeroArt.astro';
 import PageHero from '../components/PageHero.astro';
+import PartnerMark from '../components/PartnerMark.astro';
 import SectionHead from '../components/SectionHead.astro';
 import '../styles/prose.css';
 import { otherLang, route, type Lang } from '../i18n/routes';
 import { t } from '../i18n/ui';
-import { getAreas, getFounders, getPageText, getSettings, initials, loc } from '../lib/content';
+import { getAreas, getFounders, getPageText, getSettings, loc, paragraphs } from '../lib/content';
 
 interface Props {
   lang: Lang;
@@ -29,7 +30,7 @@ const tagline = loc(settings, 'heroTitle', lang);
 const differs = (l: Lang) => (l !== lang ? l : undefined);
 ---
 
-<BaseLayout lang={lang} title={page.title.text} description={page.lede?.text} alternate={route('about', otherLang(lang))}>
+<BaseLayout lang={lang} title={page.title.text} description={page.lede ? paragraphs(page.lede.text)[0] : undefined} alternate={route('about', otherLang(lang))}>
   <PageHero
     lang={lang}
     title={page.title.text}
@@ -44,9 +45,11 @@ const differs = (l: Lang) => (l !== lang ? l : undefined);
       <SectionHead align="left" title={t(lang, 'about.title')} id="about-title" />
       {
         page.lede && (
-          <p class="intro" lang={differs(page.lede.lang)}>
-            {page.lede.text}
-          </p>
+          <div class="intro" lang={differs(page.lede.lang)}>
+            {paragraphs(page.lede.text).map((para) => (
+              <p>{para}</p>
+            ))}
+          </div>
         )
       }
       {
@@ -88,9 +91,7 @@ const differs = (l: Lang) => (l !== lang ? l : undefined);
               const name = loc(founder.data, 'name', lang);
               return (
                 <li class="founder surface">
-                  <span class="founder-badge" aria-hidden="true">
-                    {founder.data.shortName ?? initials(founder.data.name)}
-                  </span>
+                  <PartnerMark partner={founder} height={72} />
                   {founder.data.url ? (
                     <a class="founder-name" href={founder.data.url} lang={differs(name.lang)}>
                       {name.text}
@@ -116,6 +117,8 @@ const differs = (l: Lang) => (l !== lang ? l : undefined);
   }
 
   .intro {
+    display: grid;
+    gap: var(--sp-3);
     max-width: 90ch;
   }
 
@@ -174,19 +177,6 @@ const differs = (l: Lang) => (l !== lang ? l : undefined);
     align-items: center;
     gap: var(--sp-4);
     padding: var(--sp-5);
-  }
-
-  .founder-badge {
-    display: grid;
-    place-items: center;
-    flex: none;
-    min-width: 76px;
-    height: 52px;
-    padding: 0 12px;
-    background: var(--c-primary);
-    color: #ffffff;
-    font-family: var(--font-heading);
-    font-weight: 800;
   }
 
   .founder-name {

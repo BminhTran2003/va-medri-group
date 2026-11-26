@@ -4,6 +4,7 @@
 // công bố và giải thưởng → dải kêu gọi tham gia → tin tức → đơn vị đồng sáng lập.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroArt from '../components/HeroArt.astro';
+import PartnerMark from '../components/PartnerMark.astro';
 import Icon from '../components/Icon.astro';
 import PersonPhoto from '../components/PersonPhoto.astro';
 import ProjectArt from '../components/ProjectArt.astro';
@@ -24,7 +25,7 @@ import {
   getProjects,
   getSettings,
   getStats,
-  initials,
+  paragraphs,
   loc,
   outputHref,
 } from '../lib/content';
@@ -105,7 +106,9 @@ const dateParts = (date: Date): [string, string] => {
     <div class="wrap hero-inner">
       <div class="hero-text">
         <p class="hero-kicker" lang={differs(eyebrow.lang)}>{eyebrow.text}</p>
-        <h1 id="hero-title" lang={differs(heroTitle.lang)}>{heroTitle.text}</h1>
+        <h1 id="hero-title" lang={differs(heroTitle.lang)}>
+          {heroTitle.text.split('\n').map((line, i) => (i === 0 ? line : [<br />, line]))}
+        </h1>
         <p class="hero-lede" lang={differs(heroLede.lang)}>{heroLede.text}</p>
         <div class="ctas">
           <a class="btn btn--light" href={route('projects', lang)}>{t(lang, 'home.ctaProjects')}</a>
@@ -142,9 +145,11 @@ const dateParts = (date: Date): [string, string] => {
       <SectionHead title={t(lang, 'home.aboutTitle', { name: labName })} id="about-title" />
       {
         about.lede && (
-          <p class="about-text" lang={differs(about.lede.lang)}>
-            {about.lede.text}
-          </p>
+          <div class="about-text" lang={differs(about.lede.lang)}>
+            {paragraphs(about.lede.text).map((para) => (
+              <p>{para}</p>
+            ))}
+          </div>
         )
       }
       {
@@ -240,7 +245,7 @@ const dateParts = (date: Date): [string, string] => {
           <div class="fund-text">
             <p class="fund-kicker">{fund.data.fullName}</p>
             <h2 id="fund-title">{fund.data.title}</h2>
-            <p class="fund-lede clamp-4">{fund.data.lede}</p>
+            <p class="fund-lede clamp-4">{paragraphs(fund.data.lede)[0]}</p>
             <a class="btn btn--light" href={route('medseed', lang)}>
               {t(lang, 'medseed.more')}
             </a>
@@ -452,9 +457,7 @@ const dateParts = (date: Date): [string, string] => {
               const name = loc(founder.data, 'name', lang);
               return (
                 <li>
-                  <span class="founder-badge" aria-hidden="true">
-                    {founder.data.shortName ?? initials(founder.data.name)}
-                  </span>
+                  <PartnerMark partner={founder} height={64} />
                   {founder.data.url ? (
                     <a class="founder-name" href={founder.data.url} lang={differs(name.lang)}>
                       {name.text}
@@ -520,7 +523,7 @@ const dateParts = (date: Date): [string, string] => {
   }
 
   .hero-text {
-    max-width: 540px;
+    max-width: 600px;
   }
 
   .hero-kicker {
@@ -592,6 +595,8 @@ const dateParts = (date: Date): [string, string] => {
 
   /* ---------- Giới thiệu + ô lĩnh vực ---------- */
   .about-text {
+    display: grid;
+    gap: var(--sp-3);
     max-width: 900px;
     margin: 0 auto var(--sp-6);
     text-align: center;
@@ -1061,19 +1066,6 @@ const dateParts = (date: Date): [string, string] => {
     display: flex;
     align-items: center;
     gap: var(--sp-3);
-  }
-
-  .founder-badge {
-    display: grid;
-    place-items: center;
-    min-width: 68px;
-    height: 44px;
-    padding: 0 10px;
-    background: var(--c-primary);
-    color: #ffffff;
-    font-family: var(--font-heading);
-    font-size: 0.875rem;
-    font-weight: 800;
   }
 
   .founder-name {

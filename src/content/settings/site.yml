@@ -1,15 +1,15 @@
 # Cài đặt chung. Sửa qua trang quản trị: /admin/ → Cài đặt chung.
 labName: VA-MedRI Lab
 tagline: Medical Research & Innovation
-affiliation: Lab nghiên cứu khoa học và đổi mới sáng tạo liên ngành giữa Hội Sinh viên Việt Nam tại Australia (SVAU) và Hội Sinh viên Việt Nam Trường Đại học Y Hà Nội.
-affiliation_en: An interdisciplinary research and innovation lab of the Vietnamese Students' Association in Australia (SVAU) and the Vietnamese Students' Association of Hanoi Medical University.
+affiliation: Sáng kiến hợp tác nghiên cứu khoa học và đổi mới sáng tạo liên ngành do Hội Sinh viên Việt Nam tại Australia (SVAU) và Hội Sinh viên Việt Nam Trường Đại học Y Hà Nội đồng khởi xướng.
+affiliation_en: An interdisciplinary research and innovation initiative jointly established by the Vietnamese Students’ Association in Australia (SVAU) and the Vietnamese Students’ Association of Hanoi Medical University.
 heroEyebrow: Vietnam–Australia Medical Research and Innovation Lab
 heroEyebrow_en: Vietnam–Australia Medical Research and Innovation Lab
-# \u00A0 là dấu cách không ngắt dòng, giữ các từ ghép ("y học", "kết nối", "Việt Nam") trên cùng một dòng.
-heroTitle: "Nghiên cứu y\u00A0học, kết\u00A0nối Việt\u00A0Nam và\u00A0Australia."
-heroTitle_en: Medical research connecting Vietnam and Australia.
-heroLede: Sinh viên y khoa và các ngành liên quan ở hai nước cùng làm nghiên cứu và đổi mới sáng tạo vì sức khoẻ cộng đồng.
-heroLede_en: Medical and health students in both countries doing research and innovation for community health, together.
+# \n là xuống dòng trong tiêu đề; \u00A0 là dấu cách không ngắt dòng, giữ các từ ghép trên cùng một dòng.
+heroTitle: "Kết\u00A0nối trí\u00A0tuệ Việt,\nKiến\u00A0tạo tương\u00A0lai\u00A0y\u00A0học."
+heroTitle_en: "Connecting Vietnamese\u00A0Minds.\nShaping the Future\u00A0of\u00A0Medicine."
+heroLede: VA-MedRI Lab là sáng kiến hợp tác nghiên cứu khoa học liên ngành và đổi mới sáng tạo, kết nối thế hệ trí thức trẻ Việt Nam tại Việt Nam và Australia, hướng tới phát triển các giải pháp khoa học và công nghệ vì sức khỏe con người.
+heroLede_en: VA-MedRI Lab is a collaborative research and innovation initiative connecting young Vietnamese talents across Vietnam and Australia to advance interdisciplinary research and develop science-driven solutions for human health.
 accent: '#C62127'
 currentTerm: '2026-2028'
 sampleContent: true

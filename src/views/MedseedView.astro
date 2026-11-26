@@ -3,10 +3,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
+import PartnerMark from '../components/PartnerMark.astro';
 import SectionHead from '../components/SectionHead.astro';
 import { otherLang, route, type Lang } from '../i18n/routes';
 import { t } from '../i18n/ui';
-import { getMedseed } from '../lib/content';
+import { getEntries } from 'astro:content';
+import { getMedseed, loc, paragraphs } from '../lib/content';
 
 interface Props {
   lang: Lang;
@@ -16,11 +18,12 @@ const { lang } = Astro.props;
 const fund = await getMedseed(lang);
 if (!fund) throw new Error('Thiếu file src/content/medseed/vi.yml');
 const { data } = fund;
+const founders = await getEntries(data.founders);
 /** Gắn lang cho khối nội dung khi đang hiện bản tiếng Việt trên trang tiếng Anh. */
 const contentLang = fund.lang !== lang ? fund.lang : undefined;
 ---
 
-<BaseLayout lang={lang} title={data.title} description={data.lede} alternate={route('medseed', otherLang(lang))}>
+<BaseLayout lang={lang} title={data.title} description={paragraphs(data.lede)[0]} alternate={route('medseed', otherLang(lang))}>
   <PageHero
     lang={lang}
     title={data.title}
@@ -43,7 +46,31 @@ const contentLang = fund.lang !== lang ? fund.lang : undefined;
           )
         }
         <SectionHead align="left" title={t(lang, 'medseed.about')} id="fund-about" />
-        <p class="lede">{data.lede}</p>
+        <div class="lede">
+          {paragraphs(data.lede).map((para) => (
+            <p>{para}</p>
+          ))}
+        </div>
+        {
+          founders.length > 0 && (
+            <div class="founders">
+              <h3 class="founders-label" lang={contentLang ? lang : undefined}>{t(lang, 'medseed.founders')}</h3>
+              <ul class="founders-list" role="list">
+                {founders.map((founder) => {
+                  const name = loc(founder.data, 'name', lang);
+                  return (
+                    <li>
+                      <PartnerMark partner={founder} height={64} />
+                      <span class="founder-name" lang={name.lang !== lang ? name.lang : undefined}>
+                        {name.text}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )
+        }
         {
           data.facts.length > 0 && (
             <ul class="facts" role="list">
@@ -301,7 +328,45 @@ const contentLang = fund.lang !== lang ? fund.lang : undefined;
   }
 
   .lede {
+    display: grid;
+    gap: var(--sp-3);
     max-width: 90ch;
+  }
+
+  .founders {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-3) var(--sp-6);
+    margin-top: var(--sp-5);
+  }
+
+  .founders-label {
+    font-size: var(--fs-small);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--c-text-3);
+  }
+
+  .founders-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-4) var(--sp-7);
+    list-style: none;
+  }
+
+  .founders-list li {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+  }
+
+  .founder-name {
+    max-width: 24ch;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--c-primary);
   }
 
   .facts {

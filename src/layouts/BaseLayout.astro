@@ -22,7 +22,7 @@ const { lang, title, description, alternate, noindex = false } = Astro.props;
 const settings = await getSettings();
 const labName = loc(settings, 'labName', lang).text;
 const tagline = settings.tagline ? loc(settings, 'tagline', lang).text : undefined;
-const pageTitle = title ? `${title} · ${labName}` : `${labName} — ${loc(settings, 'heroTitle', lang).text}`;
+const pageTitle = title ? `${title} · ${labName}` : `${labName} — ${loc(settings, 'heroTitle', lang).text.replace(/\s*\n\s*/g, ' ')}`;
 const desc = description ?? t(lang, 'meta.description');
 
 const canonical = new URL(Astro.url.pathname, Astro.site);

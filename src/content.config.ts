@@ -310,6 +310,8 @@ const medseed = defineCollection({
     governance: titled,
     ethics: z.array(z.string()).default([]),
     sponsors: z.array(z.string()).default([]),
+    /** Đơn vị sáng lập Quỹ (id trong collection partners), hiện logo ở đầu trang. */
+    founders: z.array(reference('partners')).default([]),
     acknowledgementVi: z.string().optional(),
     acknowledgementEn: z.string().optional(),
   }),

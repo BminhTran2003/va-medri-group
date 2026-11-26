@@ -2,9 +2,14 @@
 # Khi Quy chế được ban hành: rà lại nội dung rồi xoá dòng statusNote.
 title: Quỹ MEDSEED
 fullName: Quỹ Ươm mầm tri thức trẻ Y Hà Nội – Australia
-lede: MEDSEED hỗ trợ kinh phí ban đầu và kết nối cố vấn chuyên môn cho đề tài nghiên cứu khoa học, đổi mới sáng tạo của sinh viên, học viên, nghiên cứu sinh Trường Đại học Y Hà Nội và du học sinh Việt Nam tại Australia. Quỹ do Trường Đại học Y Hà Nội và Hội Sinh viên Việt Nam tại Australia đồng sáng lập, hoạt động dưới sự quản lý của Trường và không vì mục đích lợi nhuận.
+lede: |-
+  MEDSEED là Quỹ hỗ trợ nghiên cứu khoa học và đổi mới sáng tạo, được đồng sáng lập bởi Trường Đại học Y Hà Nội và Hội Sinh viên Việt Nam tại Australia (SVAU), hoạt động dưới sự quản lý của Trường Đại học Y Hà Nội và không vì mục đích lợi nhuận.
+
+  Với sứ mệnh ươm mầm tài năng khoa học trẻ, MEDSEED cung cấp nguồn kinh phí khởi tạo, kết nối mạng lưới chuyên gia và cố vấn học thuật, hỗ trợ sinh viên, học viên và nghiên cứu sinh phát triển các ý tưởng nghiên cứu tiềm năng thành những công trình khoa học và giải pháp có giá trị thực tiễn trong lĩnh vực y học và khoa học sức khỏe.
 statusNote: Nội dung trang này tóm tắt từ Dự thảo lần 4 Quy chế tổ chức và hoạt động của Quỹ (tháng 11/2026). Quy chế chưa được ban hành nên các chi tiết có thể thay đổi.
 launchNote: Kế hoạch hằng năm đầu tiên của Quỹ được công bố tại lễ ra mắt Quỹ, trong khuôn khổ Tọa đàm “Nhịp cầu tri thức trẻ y khoa Việt Nam – Thế giới”.
+# Đơn vị sáng lập Quỹ (id trong src/content/partners), hiện logo ở đầu trang.
+founders: [dai-hoc-y-ha-noi, svau]
 facts:
   - value: 5+
     label: đề tài được hỗ trợ mỗi năm

@@ -204,6 +204,14 @@ export async function getProjectOutputs(projectId: string) {
 }
 
 /** Đơn vị đồng sáng lập = đối tác hạng "strategic". */
+/** Tách đoạn văn theo dòng trống (dùng cho các trường text nhiều đoạn như lede). */
+export function paragraphs(text: string): string[] {
+  return text
+    .split(/\n\s*\n/)
+    .map((para) => para.trim())
+    .filter(Boolean);
+}
+
 export async function getFounders() {
   const partners = await getCollection('partners');
   return partners

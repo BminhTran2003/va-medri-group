@@ -1,6 +1,9 @@
 ---
 title: About
-lede: VA-MedRI Lab (Vietnam–Australia Medical Research and Innovation Lab) is an interdisciplinary research and innovation lab of the Vietnamese Students' Association in Australia (SVAU) and the Vietnamese Students' Association of Hanoi Medical University.
+lede: |-
+  VA-MedRI Lab (Vietnam–Australia Medical Research and Innovation Lab) is an interdisciplinary research and innovation initiative jointly established by the Vietnamese Students’ Association in Australia (SVAU) and the Vietnamese Students’ Association of Hanoi Medical University.
+
+  Bridging medicine, science and technology, VA-MedRI Lab aims to foster an international academic environment for students and early-career researchers, promote interdisciplinary collaboration, develop research capabilities and translate scientific knowledge into practical solutions that advance human health and contribute to the development of medicine in Vietnam.
 ---
 
 VA-MedRI Lab was set up so that Vietnamese students and young researchers in both countries can do rigorous medical research together.
