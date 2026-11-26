@@ -12,7 +12,7 @@ heroLede: VA-MedRI Lab là sáng kiến hợp tác nghiên cứu khoa học liê
 heroLede_en: VA-MedRI Lab is a collaborative research and innovation initiative connecting young Vietnamese talents across Vietnam and Australia to advance interdisciplinary research and develop science-driven solutions for human health.
 accent: '#C62127'
 currentTerm: '2026-2028'
-sampleContent: true
+sampleContent: false
 joinTracks:
   - icon: seedling
     title: Sinh viên, học viên
