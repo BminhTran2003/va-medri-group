@@ -135,16 +135,19 @@ const pagesEn = defineCollection({
 
 const areas = defineCollection({
   loader: dataFiles('areas'),
-  schema: z.object({
-    name: z.string(),
-    name_en: z.string().optional(),
-    summary: z.string(),
-    summary_en: z.string().optional(),
-    icon: icon.default('flask'),
-    lead: reference('people').optional(),
-    recruiting: z.boolean().default(false),
-    order: z.number().default(0),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      name_en: z.string().optional(),
+      summary: z.string(),
+      summary_en: z.string().optional(),
+      icon: icon.default('flask'),
+      /** Ảnh ô lĩnh vực ở trang chủ (ngang, ~1600×1000). Không có thì dùng hình minh hoạ tự sinh. */
+      cover: image().optional(),
+      lead: reference('people').optional(),
+      recruiting: z.boolean().default(false),
+      order: z.number().default(0),
+    }),
 });
 
 const people = defineCollection({
