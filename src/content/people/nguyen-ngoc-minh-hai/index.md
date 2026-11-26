@@ -1,7 +1,7 @@
 ---
 name: Nguyễn Ngọc Minh Hải
 # Nguồn: CV và giới thiệu VI/EN chính thức do lab cung cấp (26/11/2026).
-# Ảnh: cắt từ ảnh thông báo của Trường Đại học Y Hà Nội do lab gửi; dùng với sự đồng ý của BS Minh Hải.
+# Ảnh: chân dung do lab gửi (27/11/2026), cắt 4:5; dùng với sự đồng ý của BS Minh Hải.
 photo: ./photo.jpg
 photoConsent: true
 affiliation: Trường Đại học Y Hà Nội; Bệnh viện Đại học Y Hà Nội
