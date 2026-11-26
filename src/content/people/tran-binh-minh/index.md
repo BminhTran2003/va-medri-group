@@ -1,10 +1,60 @@
 ---
 name: Trần Bình Minh
-photoConsent: false
+# Nguồn: trang cá nhân https://binhminhtran203.github.io/ (tra ngày 26/11/2026); ảnh lấy từ cùng trang.
+photo: ./photo.jpg
+photoConsent: true
+affiliation: John Curtin School of Medical Research, Australian National University
+position: Nghiên cứu viên thỉnh giảng, Trung tâm Khoa học Y sinh Tính toán
+position_en: Visiting Researcher, Centre for Computational Biomedical Sciences
+bio: |
+  Trần Bình Minh là nghiên cứu viên thỉnh giảng tại Trung tâm Khoa học Y sinh Tính toán (Centre for Computational Biomedical Sciences), Viện Nghiên cứu Y khoa John Curtin, Đại học Quốc gia Australia (ANU), nghiên cứu cách học sâu đa phương thức đưa bằng chứng epitranscriptomic vào diễn giải biến thể di truyền. Minh tốt nghiệp Cử nhân Điện toán nâng cao (hệ Danh dự) tại Đại học Sydney và sẽ bắt đầu chương trình Tiến sĩ tại ANU năm 2027. Minh đồng thời là nghiên cứu viên AI y sinh tại Viện Nghiên cứu Dữ liệu lớn VinUni.
+
+  Hướng nghiên cứu chính của Minh là phát triển phương pháp trí tuệ nhân tạo cho y sinh học, đặc biệt là học trên đồ thị và học đa phương thức, để tìm mối liên hệ giữa tín hiệu phân tử, cấu trúc mô và kết cục lâm sàng. Mục tiêu là các mô hình đáng tin cậy, diễn giải được và dùng được trong y học chính xác. Các công trình gần đây gồm dự đoán trạng thái thụ thể ER, PR, HER2 và tiên lượng sống còn trong ung thư vú (IUKM 2026, IEEE SSCI 2027), cùng dự đoán liên kết lncRNA với bệnh (ACIIDS 2026, FJCAI 2026).
+
+  Tại VA-MedRI Lab, Minh là thành viên hướng AI trong ung thư học và đồng chủ nhiệm đề tài AI ước tính xác suất bất thường nhiễm sắc thể sau kết quả NIPT nguy cơ cao, hợp tác với Trường Đại học Y Hà Nội. Nghiên cứu về trạng thái thụ thể ung thư vú của nhóm đạt giải Ba Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội và giải Khuyến khích Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII (2026).
+bio_en: |
+  Binh Minh Tran is a Visiting Researcher at the Centre for Computational Biomedical Sciences, John Curtin School of Medical Research, Australian National University (ANU), investigating how multimodal deep learning can incorporate epitranscriptomic evidence into genetic variant interpretation. Binh Minh completed a Bachelor of Advanced Computing (Honours) at the University of Sydney and will begin a PhD at ANU in 2027, and is also a Biomedical AI Researcher at the VinUni Big Data Research Institute.
+
+  Binh Minh’s research develops artificial intelligence methods for biomedicine, particularly graph learning and multimodal learning, to explore the relationships between molecular signals, tissue structure and clinical outcomes, with the aim of building trustworthy, interpretable models that are useful in precision medicine. Recent work covers ER, PR and HER2 receptor-status prediction and survival prediction in breast cancer (IUKM 2026, IEEE SSCI 2027) and lncRNA–disease association prediction (ACIIDS 2026, FJCAI 2026).
+
+  At VA-MedRI Lab, Binh Minh is a member of the AI in oncology area and co-principal investigator of the project on individualised probabilities of chromosomal abnormalities after a high-risk NIPT result, in collaboration with Hanoi Medical University. The team’s breast cancer receptor-status research won a Third Prize at the Hanoi Medical University Youth Science and Technology Conference and a Fourth Prize at the 23rd Youth Science and Technology Conference of the Vietnamese Health Sector (2026).
+interests:
+  - AI y sinh, học đa phương thức và học biểu diễn đồ thị
+  - Phân tích ảnh y khoa, bệnh học tính toán và omics không gian
+  - Sinh học RNA tính toán và epitranscriptomics
+  - Hệ gen học tính toán và diễn giải biến thể di truyền
+  - Phát hiện dấu ấn sinh học ung thư và dự đoán kết cục lâm sàng
+interests_en:
+  - Biomedical AI, multimodal learning and graph representation learning
+  - Medical image analysis, computational pathology and spatial omics
+  - Computational RNA biology and epitranscriptomics
+  - Computational genomics and genetic variant interpretation
+  - Cancer biomarker discovery and clinical outcome prediction
+education:
+  - degree: Tiến sĩ Khoa học Y học (sắp nhập học), sinh học RNA tính toán
+    degree_en: PhD in Medical Science (incoming), computational RNA biology
+    place: Viện Nghiên cứu Y khoa John Curtin, Đại học Quốc gia Australia
+    place_en: John Curtin School of Medical Research, Australian National University
+    period: 2027–2031
+  - degree: Cử nhân Điện toán nâng cao (hệ Danh dự), Khoa học dữ liệu tính toán
+    degree_en: Bachelor of Advanced Computing (Honours), Computational Data Science
+    place: Đại học Sydney
+    place_en: The University of Sydney
+    period: 2023–2026
+  - degree: Chuyên Vật lý
+    degree_en: Specialised Physics Programme
+    place: Trường THPT Chuyên Khoa học Tự nhiên, Trường Đại học Khoa học Tự nhiên, ĐHQG Hà Nội
+    place_en: HUS High School for Gifted Students, VNU University of Science, Hanoi
+    period: 2019–2022
+links:
+  website: https://binhminhtran203.github.io/
+  scholar: https://scholar.google.com/citations?user=AYgkeCkAAAAJ
+  orcid: 0009-0009-5601-6531
+  linkedin: https://www.linkedin.com/in/binhminh2003
 roles:
   - term: '2026-2028'
     group: member
-    title: Sinh viên
-    title_en: Student
+    title: Nghiên cứu viên AI y sinh
+    title_en: Biomedical AI researcher
     area: ai-ung-thu-hoc
 ---
