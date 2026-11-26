@@ -1,168 +1,836 @@
 ---
-// Trang Giới thiệu theo bố cục About Us của VinUni CEI:
-// banner có câu khẩu hiệu → đường dẫn → "Về chúng tôi" + các thẻ lĩnh vực →
-// "Sứ mệnh" (hình bên trái, chữ bên phải) → đơn vị đồng sáng lập.
-import { render } from 'astro:content';
+// Trang Giới thiệu, 7 phần:
+// 01 banner (tên đầy đủ, câu khẩu hiệu, ba trụ cột) → 02 Về chúng tôi (kèm số liệu tự đếm) →
+// 03 Tầm nhìn và sứ mệnh (dải navy) → 04 Giá trị cốt lõi → 05 Định hướng hoạt động →
+// 06 Bối cảnh và định hướng chiến lược (văn bản định hướng) → 07 Đơn vị đồng sáng lập (và bảo trợ).
+// Nội dung ở src/content/about-page/about.yml; câu khẩu hiệu và tên đầy đủ lấy từ Cài đặt chung.
+// Mục trống thì ẩn.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import AreaCard from '../components/AreaCard.astro';
-import HeroArt from '../components/HeroArt.astro';
+import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
 import PartnerGroups from '../components/PartnerGroups.astro';
-import PartnerLogos from '../components/PartnerLogos.astro';
+import PartnerMark from '../components/PartnerMark.astro';
 import SectionHead from '../components/SectionHead.astro';
-import '../styles/prose.css';
-import { areaUrl, otherLang, route, type Lang } from '../i18n/routes';
-import { t } from '../i18n/ui';
-import { getAreas, getFounders, getPageText, getPatrons, getSettings, loc, paragraphs } from '../lib/content';
+import { otherLang, route, type Lang } from '../i18n/routes';
+import { t, type UIKey } from '../i18n/ui';
+import { asWritten, getAboutPage, getFounders, getPatrons, getSettings, getStats, loc, locList, paragraphs } from '../lib/content';
+import { aboutJsonLd } from '../lib/seo';
 
 interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
-const [settings, page, areas, founders, patrons] = await Promise.all([
-  getSettings(),
-  getPageText('gioi-thieu', lang),
-  getAreas(),
-  getFounders(),
-  getPatrons(),
-]);
-const { Content } = await render(page.body);
-const tagline = loc(settings, 'heroTitle', lang);
+const [settings, about, founders, patrons] = await Promise.all([getSettings(), getAboutPage(), getFounders(), getPatrons()]);
+const stats = await getStats(settings);
 const differs = (l: Lang) => (l !== lang ? l : undefined);
+
+const eyebrow = asWritten(loc(settings, 'heroEyebrow', lang));
+const slogan = loc(settings, 'heroTitle', lang);
+const pillars = locList(about, 'pillars', lang);
+const description = loc(about, 'description', lang);
+const intro = loc(about, 'intro', lang);
+const [introLead, ...introRest] = paragraphs(intro.text);
+const alignment = about.alignment ? loc(about, 'alignment', lang) : undefined;
+const themes = locList(about, 'themes', lang);
+const themesLabel = about.themesLabel ? loc(about, 'themesLabel', lang) : undefined;
+const foundersText = about.founders ? loc(about, 'founders', lang) : undefined;
+
+/** Trên trang tiếng Việt, tên tiếng Anh hiện nhỏ dưới tên mục, theo lối song ngữ của các nhóm nghiên cứu quốc tế. */
+const card = <T extends { title: string; title_en?: string; text: string; text_en?: string }>(item: T) => ({
+  ...item,
+  heading: loc(item, 'title', lang),
+  subtitle: lang === 'vi' ? item.title_en : undefined,
+  body: loc(item, 'text', lang),
+});
+const values = about.values.map(card);
+const focus = about.focus.map(card);
+const statements = [
+  { key: 'vision', icon: 'eye', text: loc(about, 'vision', lang) },
+  { key: 'mission', icon: 'target', text: loc(about, 'mission', lang) },
+] as const;
+const documents = about.documents.map((doc) => ({
+  name: loc(doc, 'name', lang),
+  issuer: doc.issuer ? loc(doc, 'issuer', lang) : undefined,
+  text: loc(doc, 'text', lang),
+}));
+
+const title = t(lang, 'nav.about');
+const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: description.text, founders });
 ---
 
-<BaseLayout lang={lang} title={page.title.text} description={page.lede ? paragraphs(page.lede.text)[0] : undefined} alternate={route('about', otherLang(lang))}>
+<BaseLayout lang={lang} title={title} description={description.text} alternate={route('about', otherLang(lang))} jsonLd={jsonLd}>
+  {/* 01. Banner */}
   <PageHero
     lang={lang}
-    title={page.title.text}
-    titleLang={page.title.lang}
-    lede={tagline.text}
-    ledeLang={tagline.lang}
+    feature
+    eyebrow={eyebrow.text}
+    eyebrowLang={eyebrow.lang}
+    title={slogan.text}
+    titleLang={slogan.lang}
+    tags={pillars.items}
+    tagsLang={pillars.lang}
+    crumb={title}
     breadcrumb={[{ href: route('home', lang), label: t(lang, 'nav.home') }]}
   />
 
+  {/* 02. Về chúng tôi */}
   <section class="about" aria-labelledby="about-title">
-    <div class="wrap">
-      <SectionHead align="left" title={t(lang, 'about.title')} id="about-title" />
+    <div class="wrap about-grid">
+      <div class="about-text" lang={differs(intro.lang)}>
+        <SectionHead align="left" title={t(lang, 'about.title')} id="about-title" />
+        {introLead && <p class="about-lead">{introLead}</p>}
+        {introRest.map((para) => <p>{para}</p>)}
+      </div>
       {
-        page.lede && (
-          <div class="intro" lang={differs(page.lede.lang)}>
-            {paragraphs(page.lede.text).map((para) => (
-              <p>{para}</p>
-            ))}
-          </div>
+        stats.length > 0 && (
+          <aside class="glance" aria-labelledby="glance-title">
+            <h3 id="glance-title" class="glance-title">
+              {t(lang, 'about.glance')}
+            </h3>
+            <dl class="glance-list">
+              {stats.map((stat) => (
+                <div class="glance-item">
+                  <dt>{t(lang, stat.key)}</dt>
+                  <dd>{stat.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
         )
       }
-      {
-        areas.length > 0 && (
-          <ul class="pillars" role="list" aria-label={t(lang, 'about.focus')}>
-            {areas.map((area) => (
-              <li>
-                <AreaCard area={area} lang={lang} href={areaUrl(area.id, lang)} />
+    </div>
+  </section>
+
+  {/* 03. Tầm nhìn và sứ mệnh */}
+  <section class="section vm" aria-labelledby="vm-title">
+    <div class="wrap">
+      <SectionHead align="left" tone="dark" title={t(lang, 'about.visionMission')} id="vm-title" />
+      <div class="vm-grid">
+        {
+          statements.map((item) => (
+            <article class:list={['vm-item', `vm-item--${item.key}`]} aria-labelledby={`vm-${item.key}`}>
+              <span class="vm-icon">
+                <Icon name={item.icon} size={28} />
+              </span>
+              <div>
+                <h3 id={`vm-${item.key}`} class="vm-label">
+                  {t(lang, `about.${item.key}` as UIKey)}
+                </h3>
+                {lang === 'vi' && (
+                  <p class="vm-sub" lang="en">
+                    {t('en', `about.${item.key}` as UIKey)}
+                  </p>
+                )}
+                <p class="vm-text" lang={differs(item.text.lang)}>
+                  {item.text.text}
+                </p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* 04. Giá trị cốt lõi */}
+  {
+    values.length > 0 && (
+      <section class="section" aria-labelledby="values-title">
+        <div class="wrap">
+          <SectionHead align="left" title={t(lang, 'about.values')} id="values-title" />
+          <ol class="values" role="list">
+            {values.map((value, index) => (
+              <li class="value">
+                <div class="value-top">
+                  <span class="value-icon">
+                    <Icon name={value.icon} size={26} />
+                  </span>
+                  <span class="value-num" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                </div>
+                <h3 class="value-title" lang={differs(value.heading.lang)}>
+                  {value.heading.text}
+                </h3>
+                {value.subtitle && (
+                  <p class="item-sub" lang="en">
+                    {value.subtitle}
+                  </p>
+                )}
+                <p class="value-text" lang={differs(value.body.lang)}>
+                  {value.body.text}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    )
+  }
+
+  {/* 05. Định hướng hoạt động */}
+  {
+    focus.length > 0 && (
+      <section class="section section--alt" aria-labelledby="focus-title">
+        <div class="wrap">
+          <SectionHead align="left" title={t(lang, 'about.focus')} id="focus-title" />
+          <ul class="grid-3 focus" role="list">
+            {focus.map((item) => (
+              <li class="focus-card surface">
+                <span class="focus-icon">
+                  <Icon name={item.icon} size={24} />
+                </span>
+                <h3 class="focus-title" lang={differs(item.heading.lang)}>
+                  {item.heading.text}
+                </h3>
+                {item.subtitle && (
+                  <p class="item-sub" lang="en">
+                    {item.subtitle}
+                  </p>
+                )}
+                <p class="focus-text" lang={differs(item.body.lang)}>
+                  {item.body.text}
+                </p>
+                {item.link && (
+                  <a class="arrow-link focus-link" href={route(item.link, lang)}>
+                    {t(lang, `nav.${item.link}` as UIKey)}
+                    <Icon name="arrow-right" size={16} />
+                  </a>
+                )}
               </li>
             ))}
           </ul>
-        )
-      }
-    </div>
-  </section>
-
-  <section class="mission" aria-labelledby="mission-title">
-    <div class="wrap mission-grid">
-      <div class="mission-art">
-        <HeroArt lang={lang} />
-      </div>
-      <div>
-        <SectionHead align="left" title={t(lang, 'about.mission')} id="mission-title" />
-        {!page.translated && <p class="notice">{t(lang, 'untranslated')}</p>}
-        <div class="prose" lang={differs(page.bodyLang)}>
-          <Content />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  {
-    (patrons.length > 0 || founders.length > 0) && (
-      <section class="section section--alt" aria-labelledby="founders-title">
-        <div class="wrap">
-          <SectionHead title={t(lang, patrons.length > 0 ? 'about.partners' : 'home.founders')} id="founders-title" />
-          {patrons.length > 0 ? (
-            <PartnerGroups
-              lang={lang}
-              size={120}
-              headingLevel={3}
-              groups={[
-                { id: 'patrons', label: t(lang, 'home.patrons'), partners: patrons },
-                { id: 'founders', label: t(lang, 'home.founders'), partners: founders },
-              ]}
-            />
-          ) : (
-            <PartnerLogos partners={founders} lang={lang} size={120} />
-          )}
         </div>
       </section>
+    )
+  }
+
+  {/* 06. Bối cảnh và định hướng chiến lược */}
+  {
+    (alignment || documents.length > 0) && (
+      <section class="section" aria-labelledby="alignment-title">
+        <div class="wrap align-grid">
+          <div class="align-text">
+            <SectionHead align="left" title={t(lang, 'about.alignment')} id="alignment-title" />
+            {alignment && (
+              <div class="align-paras" lang={differs(alignment.lang)}>
+                {paragraphs(alignment.text).map((para) => (
+                  <p>{para}</p>
+                ))}
+              </div>
+            )}
+          </div>
+          {documents.length > 0 && (
+            <div class="docs surface">
+              <h3 class="docs-title">{t(lang, 'about.documents')}</h3>
+              <ol class="docs-list" role="list">
+                {documents.map((doc) => (
+                  <li class="doc">
+                    <span class="doc-icon">
+                      <Icon name="file-certificate" size={22} />
+                    </span>
+                    <div>
+                      <h4 class="doc-name" lang={differs(doc.name.lang)}>
+                        {doc.name.text}
+                      </h4>
+                      {doc.issuer && (
+                        <p class="doc-issuer" lang={differs(doc.issuer.lang)}>
+                          {doc.issuer.text}
+                        </p>
+                      )}
+                      <p class="doc-text" lang={differs(doc.text.lang)}>
+                        {doc.text.text}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+        </div>
+        {themes.items.length > 0 && (
+          <div class="wrap themes">
+            {themesLabel && (
+              <p class="themes-label" lang={differs(themesLabel.lang)}>
+                {themesLabel.text}
+              </p>
+            )}
+            <ul class="themes-list" role="list" lang={differs(themes.lang)}>
+              {themes.items.map((theme) => (
+                <li>
+                  <Icon name="circle-check" size={18} />
+                  {theme}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
+    )
+  }
+
+  {/* 07. Đơn vị đồng sáng lập (và đơn vị bảo trợ) */}
+  {
+    (founders.length > 0 || patrons.length > 0) && (
+      <div class="section section--alt partners">
+        {founders.length > 0 && (
+          <section class="wrap" aria-labelledby="founders-title">
+            <SectionHead align="left" title={t(lang, 'about.founders')} id="founders-title" />
+            {foundersText && (
+              <p class="founders-lede" lang={differs(foundersText.lang)}>
+                {foundersText.text}
+              </p>
+            )}
+            <ul class="founder-list" role="list">
+              {founders.map((partner) => {
+                const name = loc(partner.data, 'name', lang);
+                const blurb = partner.data.blurb ? loc(partner.data, 'blurb', lang) : undefined;
+                return (
+                  <li class="founder surface">
+                    <span class="founder-mark">
+                      <PartnerMark partner={partner} size={104} />
+                    </span>
+                    <div class="founder-body">
+                      <h3 class="founder-name" lang={differs(name.lang)}>
+                        {name.text}
+                      </h3>
+                      {blurb && (
+                        <p class="founder-blurb" lang={differs(blurb.lang)}>
+                          {blurb.text}
+                        </p>
+                      )}
+                      {partner.data.url && (
+                        <a class="arrow-link founder-link" href={partner.data.url} rel="noopener">
+                          {t(lang, 'about.website')}
+                          <Icon name="arrow-up-right" size={16} />
+                        </a>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
+        {patrons.length > 0 && (
+          <div class="wrap patrons">
+            <PartnerGroups
+              lang={lang}
+              size={96}
+              headingLevel={2}
+              groups={[{ id: 'patrons', label: t(lang, 'home.patrons'), partners: patrons }]}
+            />
+          </div>
+        )}
+      </div>
     )
   }
 </BaseLayout>
 
 <style>
+  /* Chữ tiếng Anh nhỏ dưới tên mục trên trang tiếng Việt */
+  .item-sub {
+    margin-top: 2px;
+    font-size: var(--fs-small);
+    font-weight: 500;
+    color: var(--c-text-3);
+  }
+
+  /* ---------- 02. Về chúng tôi ---------- */
   .about {
-    padding-block: var(--sp-5) var(--sp-7);
+    padding-block: var(--sp-5) var(--section-pad);
   }
 
-  .intro {
+  .about-grid {
     display: grid;
-    gap: var(--sp-3);
-    max-width: 90ch;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    align-items: start;
+    gap: var(--sp-8);
   }
 
-  /* Các thẻ lĩnh vực nằm giữa, mỗi thẻ rộng cố định như trên CEI */
-  .pillars {
+  .about-text {
+    display: grid;
+    gap: var(--sp-4);
+    max-width: 75ch;
+  }
+
+  .about-text :global(.head) {
+    margin-bottom: var(--sp-2);
+  }
+
+  .about-lead {
+    font-size: 1.1875rem;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--c-primary);
+  }
+
+  .about-text p {
+    line-height: 1.75;
+  }
+
+  /* Số liệu tự đếm từ nội dung */
+  .glance {
+    position: sticky;
+    top: 100px;
+    padding: var(--sp-5) var(--sp-5) var(--sp-3);
+    background: var(--c-ink);
+    color: var(--c-on-ink);
+  }
+
+  .glance-title {
+    padding-bottom: var(--sp-3);
+    border-bottom: 1px solid var(--c-ink-line);
+    font-size: var(--fs-small);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--c-on-ink-2);
+  }
+
+  .glance-item {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    align-items: baseline;
+    gap: var(--sp-3);
+    padding-block: var(--sp-3);
+  }
+
+  .glance-item + .glance-item {
+    border-top: 1px solid var(--c-ink-line);
+  }
+
+  .glance-item dd {
+    min-width: 2ch;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--c-on-ink);
+  }
+
+  .glance-item dt {
+    font-size: var(--fs-small);
+    font-weight: 600;
+    color: var(--c-on-ink-2);
+  }
+
+  /* ---------- 03. Tầm nhìn và sứ mệnh ---------- */
+  .vm {
+    background: var(--c-ink);
+    color: var(--c-on-ink);
+  }
+
+  .vm-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vm-item {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    align-items: start;
+    gap: var(--sp-5);
+    padding-block: var(--sp-3);
+  }
+
+  .vm-item + .vm-item {
+    padding-left: var(--sp-7);
+    border-left: 1px solid var(--c-ink-line);
+  }
+
+  .vm-item--vision {
+    padding-right: var(--sp-7);
+  }
+
+  /* Đỏ – xanh theo hai đầu Việt Nam – Australia của logo */
+  .vm-icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border: 2px solid var(--c-brand-vn-on-ink);
+    border-radius: 50%;
+    color: var(--c-on-ink);
+  }
+
+  .vm-item--mission .vm-icon {
+    border-color: var(--c-brand-au-on-ink);
+  }
+
+  .vm-label {
+    font-size: var(--fs-title);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.3;
+    text-transform: uppercase;
+    color: var(--c-on-ink);
+  }
+
+  .vm-sub {
+    margin-top: 2px;
+    font-size: var(--fs-small);
+    color: var(--c-on-ink-2);
+  }
+
+  .vm-text {
+    margin-top: var(--sp-4);
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.65;
+    color: var(--c-on-ink);
+  }
+
+  /* ---------- 04. Giá trị cốt lõi ---------- */
+  .values {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: var(--sp-6);
-    margin-top: var(--sp-7);
+    gap: var(--sp-5);
     list-style: none;
   }
 
-  .pillars li {
-    flex: 0 1 300px;
+  .value {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-top: var(--sp-4);
+    border-top: 3px solid var(--c-line);
   }
 
-  .mission {
-    padding-block: var(--sp-6) var(--section-pad);
+  .value:first-child,
+  .value:hover {
+    border-top-color: var(--accent);
   }
 
-  .mission-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  .value {
+    transition: border-color 0.2s var(--ease);
+  }
+
+  .value-top {
+    display: flex;
     align-items: center;
-    gap: var(--sp-7);
+    justify-content: space-between;
+    margin-bottom: var(--sp-4);
   }
 
-  .mission-art {
+  .value-icon {
     display: grid;
     place-items: center;
-    aspect-ratio: 4 / 3;
-    padding: var(--sp-5);
-    overflow: hidden;
-    background: linear-gradient(135deg, var(--c-ink) 0%, var(--c-hero) 100%);
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--c-primary-soft);
+    color: var(--c-primary);
   }
 
-  .notice {
+  .value-num {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--c-line-strong);
+  }
+
+  .value-title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--c-primary);
+  }
+
+  .value-text {
+    margin-top: var(--sp-3);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--c-text-2);
+  }
+
+  /* ---------- 05. Định hướng hoạt động ---------- */
+  .focus-card {
+    display: flex;
+    flex-direction: column;
+    padding: var(--sp-5);
+  }
+
+  .focus-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
     margin-bottom: var(--sp-4);
-    padding: var(--sp-3) var(--sp-4);
-    background: var(--c-paper-2);
+    background: var(--c-primary);
+    color: var(--c-on-ink);
+  }
+
+  .focus-title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--c-primary);
+  }
+
+  .focus-text {
+    margin-top: var(--sp-3);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--c-text-2);
+  }
+
+  .focus-link {
+    align-self: flex-start;
+    min-height: 44px;
+    margin-top: auto;
+    padding-top: var(--sp-3);
     font-size: var(--fs-small);
   }
 
-  @media (max-width: 899px) {
-    .mission-grid {
+  /* ---------- 06. Bối cảnh và định hướng chiến lược ---------- */
+  .align-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: var(--sp-7);
+  }
+
+  .align-paras {
+    display: grid;
+    gap: var(--sp-4);
+  }
+
+  .align-paras p {
+    line-height: 1.75;
+  }
+
+  .docs {
+    padding: var(--sp-5) var(--sp-6);
+  }
+
+  .docs-title {
+    padding-bottom: var(--sp-3);
+    border-bottom: 1px solid var(--c-line);
+    font-size: var(--fs-small);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--c-text-3);
+  }
+
+  .doc {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: var(--sp-4);
+    padding-block: var(--sp-4);
+  }
+
+  .doc + .doc {
+    border-top: 1px solid var(--c-line);
+  }
+
+  .doc-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    background: var(--c-primary-soft);
+    color: var(--c-primary);
+  }
+
+  .doc-name {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--c-primary);
+  }
+
+  .doc-issuer {
+    margin-top: 2px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .doc-text {
+    margin-top: var(--sp-1);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--c-text-2);
+  }
+
+  .themes {
+    margin-top: var(--sp-7);
+  }
+
+  .themes-label {
+    margin-bottom: var(--sp-4);
+    font-weight: 600;
+    color: var(--c-text);
+  }
+
+  .themes-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    list-style: none;
+  }
+
+  .themes-list li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: 10px 16px;
+    background: var(--c-primary-soft);
+    font-size: var(--fs-small);
+    font-weight: 600;
+    color: var(--c-primary);
+  }
+
+  /* ---------- 07. Đơn vị đồng sáng lập ---------- */
+  .founders-lede {
+    max-width: 75ch;
+    margin-bottom: var(--sp-6);
+    line-height: 1.75;
+  }
+
+  .founder-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-5);
+    list-style: none;
+  }
+
+  .founder {
+    display: grid;
+    grid-template-columns: 152px minmax(0, 1fr);
+    align-items: center;
+    gap: var(--sp-5);
+    padding: var(--sp-5);
+  }
+
+  .founder-mark {
+    display: grid;
+    place-items: center;
+    height: 132px;
+    border-right: 1px solid var(--c-line);
+    padding-right: var(--sp-5);
+  }
+
+  .founder-name {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--c-primary);
+  }
+
+  .founder-blurb {
+    margin-top: var(--sp-2);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--c-text-2);
+  }
+
+  .founder-link {
+    min-height: 44px;
+    margin-top: var(--sp-2);
+    font-size: var(--fs-small);
+  }
+
+  .patrons {
+    margin-top: var(--sp-8);
+  }
+
+  /* ---------- Màn hình nhỏ ---------- */
+  @media (max-width: 1139px) {
+    .values {
+      justify-content: flex-start;
+    }
+
+    .value {
+      flex: 0 1 calc((100% - 2 * var(--sp-5)) / 3);
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .about-grid,
+    .align-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--sp-7);
+    }
+
+    .glance {
+      position: static;
+    }
+
+    .glance-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      column-gap: var(--sp-5);
+    }
+
+    .glance-item + .glance-item {
+      border-top: 0;
+    }
+
+    .glance-item {
+      border-bottom: 1px solid var(--c-ink-line);
+    }
+
+    .vm-grid {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--sp-6);
+    }
+
+    .vm-item + .vm-item {
+      padding-top: var(--sp-6);
+      padding-left: 0;
+      border-top: 1px solid var(--c-ink-line);
+      border-left: 0;
+    }
+
+    .vm-item--vision {
+      padding-right: 0;
+    }
+
+    .founder-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .value {
+      flex: 0 1 calc((100% - var(--sp-5)) / 2);
+    }
+  }
+
+  @media (max-width: 539px) {
+    .value {
+      flex: 1 1 100%;
+    }
+
+    .vm-item {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--sp-4);
+    }
+
+    .vm-text {
+      font-size: 1.0625rem;
+    }
+
+    .docs {
+      padding: var(--sp-4);
+    }
+
+    .founder {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      text-align: center;
+    }
+
+    .founder-mark {
+      height: auto;
+      padding: 0 0 var(--sp-4);
+      border-right: 0;
+      border-bottom: 1px solid var(--c-line);
+      width: 100%;
     }
   }
 </style>

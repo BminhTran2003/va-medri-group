@@ -323,6 +323,14 @@ collections:
           - { label: Mầm cây, value: seedling }
           - { label: Giáo dục, value: school }
           - { label: Cộng đồng, value: users-group }
+          - { label: Liêm chính (khiên), value: shield-check }
+          - { label: Ý tưởng (bóng đèn), value: bulb }
+          - { label: Liên ngành (mảnh ghép), value: puzzle }
+          - { label: Quốc tế (địa cầu), value: world }
+          - { label: Mạng lưới, value: affiliate }
+          - { label: Phụng sự cộng đồng, value: heart-handshake }
+          - { label: Ươm tạo (tên lửa), value: rocket }
+          - { label: Lan tỏa (loa), value: speakerphone }
       - name: lead
         label: Trưởng nhóm
         widget: relation
@@ -495,27 +503,85 @@ collections:
       - { name: blurb_en, label: Mô tả ngắn (EN), widget: text, required: false }
       - { name: order, label: Thứ tự, widget: number, default: 0, value_type: int }
 
-  # ---------------------------------------------------------------- Trang tĩnh
-  - name: pages
-    label: Trang tĩnh
-    label_singular: Trang
-    description: Trang Giới thiệu (thư mục gioi-thieu). Thân bài là phần "Sứ mệnh".
-    folder: src/content/pages
-    path: '{{slug}}/index'
-    extension: md
-    format: frontmatter
-    create: false
-    i18n: true
-    media_folder: ''
-    public_folder: ''
-    summary: '{{title}}'
+  # ---------------------------------------------------------------- Trang Giới thiệu
+  - name: aboutPage
+    label: Trang Giới thiệu
+    description: Nội dung 7 phần của trang Giới thiệu. Câu khẩu hiệu và tên đầy đủ trên banner sửa ở Cài đặt chung (dùng chung với trang chủ); logo đơn vị đồng sáng lập và bảo trợ sửa ở mục Đối tác.
     editor:
       preview: false
-    fields:
-      - { name: title, label: Tiêu đề, widget: string, i18n: true }
-      - { name: lede, label: Đoạn giới thiệu ngắn, widget: text, required: false, i18n: true }
-      - { name: updated, label: Ngày cập nhật, widget: datetime, type: date, format: YYYY-MM-DD, required: false, i18n: duplicate }
-      - { name: body, label: Nội dung, widget: markdown, i18n: true }
+    files:
+      - name: about
+        label: Trang Giới thiệu
+        file: src/content/about-page/about.yml
+        fields:
+          - { name: description, label: Mô tả ngắn cho Google và khi chia sẻ link (tối đa 160 ký tự), widget: string }
+          - { name: description_en, label: Mô tả ngắn (EN), widget: string, required: false }
+          - { name: pillars, label: Các cụm ngắn trên banner, widget: list, required: false, field: { name: item, label: Cụm, widget: string } }
+          - { name: pillars_en, label: Các cụm ngắn trên banner (EN), widget: list, required: false, field: { name: item, label: Pillar, widget: string } }
+          - { name: intro, label: Về chúng tôi, widget: text, hint: 'Mỗi đoạn cách nhau một dòng trống. Đoạn đầu in đậm hơn; hai đoạn đầu cũng hiện ở trang chủ.' }
+          - { name: intro_en, label: Về chúng tôi (EN), widget: text, required: false }
+          - { name: vision, label: Tầm nhìn, widget: text }
+          - { name: vision_en, label: Tầm nhìn (EN), widget: text, required: false }
+          - { name: mission, label: Sứ mệnh, widget: text }
+          - { name: mission_en, label: Sứ mệnh (EN), widget: text, required: false }
+          - name: values
+            label: Giá trị cốt lõi
+            label_singular: Giá trị
+            widget: list
+            required: false
+            summary: '{{fields.title}}'
+            fields:
+              - { name: icon, label: Biểu tượng, widget: select, options: *icons }
+              - { name: title, label: Tên, widget: string }
+              - { name: title_en, label: Tên (EN), widget: string, required: false, hint: Trên trang tiếng Việt, tên tiếng Anh hiện nhỏ bên dưới tên. }
+              - { name: text, label: Mô tả, widget: text }
+              - { name: text_en, label: Mô tả (EN), widget: text, required: false }
+          - name: focus
+            label: Định hướng hoạt động
+            label_singular: Định hướng
+            widget: list
+            required: false
+            summary: '{{fields.title}}'
+            fields:
+              - { name: icon, label: Biểu tượng, widget: select, options: *icons }
+              - { name: title, label: Tên, widget: string }
+              - { name: title_en, label: Tên (EN), widget: string, required: false, hint: Trên trang tiếng Việt, tên tiếng Anh hiện nhỏ bên dưới tên. }
+              - { name: text, label: Mô tả, widget: text }
+              - { name: text_en, label: Mô tả (EN), widget: text, required: false }
+              - name: link
+                label: Liên kết tới trang
+                widget: select
+                required: false
+                options:
+                  - { label: Nghiên cứu, value: research }
+                  - { label: Dự án, value: projects }
+                  - { label: Kết quả, value: outputs }
+                  - { label: Thành viên, value: people }
+                  - { label: Tin tức, value: notes }
+                  - { label: Cơ hội, value: opportunities }
+                  - { label: Quỹ MEDSEED, value: medseed }
+                  - { label: Tham gia, value: join }
+          - { name: alignment, label: Bối cảnh và định hướng chiến lược, widget: text, required: false, hint: Mỗi đoạn cách nhau một dòng trống. }
+          - { name: alignment_en, label: Bối cảnh và định hướng chiến lược (EN), widget: text, required: false }
+          - name: documents
+            label: Văn bản định hướng
+            label_singular: Văn bản
+            widget: list
+            required: false
+            summary: '{{fields.name}}'
+            fields:
+              - { name: name, label: Tên văn bản, widget: string }
+              - { name: name_en, label: Tên văn bản (EN), widget: string, required: false }
+              - { name: issuer, label: Cơ quan ban hành và ngày, widget: string, required: false, hint: 'Ví dụ: Bộ Chính trị · 22/12/2024' }
+              - { name: issuer_en, label: Cơ quan ban hành và ngày (EN), widget: string, required: false }
+              - { name: text, label: Nội dung định hướng, widget: string }
+              - { name: text_en, label: Nội dung định hướng (EN), widget: string, required: false }
+          - { name: themesLabel, label: Câu dẫn trước các trọng tâm chung, widget: string, required: false }
+          - { name: themesLabel_en, label: Câu dẫn (EN), widget: string, required: false }
+          - { name: themes, label: Trọng tâm chung, widget: list, required: false, field: { name: item, label: Trọng tâm, widget: string } }
+          - { name: themes_en, label: Trọng tâm chung (EN), widget: list, required: false, field: { name: item, label: Theme, widget: string } }
+          - { name: founders, label: Đơn vị đồng sáng lập – đoạn giới thiệu, widget: text, required: false, hint: 'Logo và tên lấy từ mục Đối tác (hạng "Đồng sáng lập").' }
+          - { name: founders_en, label: Đơn vị đồng sáng lập – đoạn giới thiệu (EN), widget: text, required: false }
 
   # ---------------------------------------------------------------- Quỹ MEDSEED
   - name: medseed

@@ -6,7 +6,7 @@ import { CONTENT_ICONS } from './lib/icon-names';
 
 /*
  * Quy ước nội dung
- * - Bài dài (dự án, ghi chép, chương trình, luyện công, trang tĩnh):
+ * - Bài dài (dự án, ghi chép, chương trình, luyện công):
  *   <slug>/index.vi.md + <slug>/index.en.md. Bản VI giữ toàn bộ dữ liệu có cấu trúc;
  *   bản EN chỉ cần phần chữ (tiêu đề, tóm tắt, thân bài).
  * - Dữ liệu ngắn (hướng nghiên cứu, kết quả, các kỳ chương trình…): <slug>.yml,
@@ -119,16 +119,6 @@ const training = defineCollection({
 
 const trainingEn = defineCollection({
   loader: longForm('training', 'en'),
-  schema: z.object({ title: z.string(), lede: z.string().optional() }),
-});
-
-const pages = defineCollection({
-  loader: longForm('pages', 'vi'),
-  schema: z.object({ title: z.string(), lede: z.string().optional(), updated: z.coerce.date().optional() }),
-});
-
-const pagesEn = defineCollection({
-  loader: longForm('pages', 'en'),
   schema: z.object({ title: z.string(), lede: z.string().optional() }),
 });
 
@@ -402,6 +392,64 @@ const opportunities = defineCollection({
 });
 
 /** Nội dung chung của trang Cơ hội: mỗi ngôn ngữ một file (vi.yml, en.yml) cùng cấu trúc. */
+/** Trang Giới thiệu: một file, trường tiếng Anh đặt cạnh trường tiếng Việt (hậu tố _en). */
+const aboutItem = z.object({
+  icon,
+  title: z.string(),
+  title_en: z.string().optional(),
+  text: z.string(),
+  text_en: z.string().optional(),
+});
+const aboutPage = defineCollection({
+  loader: glob({ pattern: 'about.yml', base: './src/content/about-page', generateId: byFileName }),
+  schema: z.object({
+    /** Mô tả ngắn (≤ 160 ký tự) cho Google và khi chia sẻ link. */
+    description: z.string().max(170),
+    description_en: z.string().max(170).optional(),
+    /** Các cụm ngắn dưới câu khẩu hiệu trên banner. */
+    pillars: z.array(z.string()).default([]),
+    pillars_en: z.array(z.string()).default([]),
+    /** Về chúng tôi: các đoạn cách nhau một dòng trống; hai đoạn đầu cũng hiện ở trang chủ. */
+    intro: z.string(),
+    intro_en: z.string().optional(),
+    vision: z.string(),
+    vision_en: z.string().optional(),
+    mission: z.string(),
+    mission_en: z.string().optional(),
+    values: z.array(aboutItem).default([]),
+    /** Định hướng hoạt động; link = trang liên quan trên web. */
+    focus: z
+      .array(
+        aboutItem.extend({
+          link: z.enum(['research', 'projects', 'outputs', 'people', 'notes', 'opportunities', 'medseed', 'join']).optional(),
+        }),
+      )
+      .default([]),
+    alignment: z.string().optional(),
+    alignment_en: z.string().optional(),
+    documents: z
+      .array(
+        z.object({
+          name: z.string(),
+          name_en: z.string().optional(),
+          /** Cơ quan ban hành và ngày, ví dụ "Bộ Chính trị · 22/12/2024". */
+          issuer: z.string().optional(),
+          issuer_en: z.string().optional(),
+          text: z.string(),
+          text_en: z.string().optional(),
+        }),
+      )
+      .default([]),
+    themesLabel: z.string().optional(),
+    themesLabel_en: z.string().optional(),
+    themes: z.array(z.string()).default([]),
+    themes_en: z.array(z.string()).default([]),
+    /** Đoạn giới thiệu ở mục Đơn vị đồng sáng lập (logo, tên lấy từ Đối tác hạng strategic). */
+    founders: z.string().optional(),
+    founders_en: z.string().optional(),
+  }),
+});
+
 const opportunitiesPage = defineCollection({
   loader: glob({ pattern: '*.yml', base: './src/content/opportunities-page', generateId: byFileName }),
   schema: z.object({
@@ -471,8 +519,6 @@ export const collections = {
   programsEn,
   training,
   trainingEn,
-  pages,
-  pagesEn,
   areas,
   people,
   outputs,
@@ -483,5 +529,6 @@ export const collections = {
   medseed,
   opportunities,
   opportunitiesPage,
+  aboutPage,
   settings,
 };

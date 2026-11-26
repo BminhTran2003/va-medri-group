@@ -1,33 +1,76 @@
 ---
 // Đầu trang con theo CEI / Smart Health: banner xanh có tiêu đề căn giữa,
 // bên dưới là hàng đường dẫn "Trang chủ / … / trang hiện tại".
+// Trang Giới thiệu dùng bản lớn (`feature`): dòng tên đầy đủ phía trên, câu khẩu hiệu làm tiêu đề,
+// các cụm ngắn (`tags`) bên dưới.
 import type { Lang } from '../i18n/routes';
 import { t } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
+  /** Tiêu đề h1; ký tự xuống dòng tách thành nhiều dòng. */
   title: string;
   /** Ngôn ngữ thật của tiêu đề (khác `lang` khi đang hiện bản VI trên trang EN). */
   titleLang?: Lang;
   lede?: string;
   ledeLang?: Lang;
+  /** Dòng nhỏ phía trên tiêu đề (ví dụ tên đầy đủ của lab). */
+  eyebrow?: string;
+  eyebrowLang?: Lang;
+  /** Các cụm ngắn dưới tiêu đề, ngăn bằng dấu chấm giữa. */
+  tags?: string[];
+  tagsLang?: Lang;
+  /** Nhãn trang hiện tại trên hàng đường dẫn khi khác tiêu đề (tiêu đề là câu khẩu hiệu). */
+  crumb?: string;
+  /** Banner lớn hơn, tiêu đề cỡ lớn. */
+  feature?: boolean;
   /** Các trang cha; trang hiện tại được thêm tự động ở cuối. */
   breadcrumb?: { href: string; label: string }[];
 }
 
-const { lang, title, titleLang, lede, ledeLang, breadcrumb = [] } = Astro.props;
+const {
+  lang,
+  title,
+  titleLang,
+  lede,
+  ledeLang,
+  eyebrow,
+  eyebrowLang,
+  tags = [],
+  tagsLang,
+  crumb,
+  feature = false,
+  breadcrumb = [],
+} = Astro.props;
 const differs = (l?: Lang) => (l && l !== lang ? l : undefined);
+const lines = title.split('\n');
 ---
 
-<section class="banner">
+<section class:list={['banner', { 'banner--feature': feature }]}>
   <div class="wrap banner-inner">
     <slot name="meta" />
-    <h1 lang={differs(titleLang)}>{title}</h1>
+    {
+      eyebrow && (
+        <p class="eyebrow" lang={differs(eyebrowLang)}>
+          {eyebrow}
+        </p>
+      )
+    }
+    <h1 lang={differs(titleLang)}>{lines.map((line, i) => (i === 0 ? line : [<br />, line]))}</h1>
     {
       lede && (
         <p class="lede" lang={differs(ledeLang)}>
           {lede}
         </p>
+      )
+    }
+    {
+      tags.length > 0 && (
+        <ul class="tags" role="list" lang={differs(tagsLang)}>
+          {tags.map((tag) => (
+            <li>{tag}</li>
+          ))}
+        </ul>
       )
     }
   </div>
@@ -42,8 +85,8 @@ const differs = (l?: Lang) => (l && l !== lang ? l : undefined);
             <a href={item.href}>{item.label}</a>
           </li>
         ))}
-        <li aria-current="page" lang={differs(titleLang)}>
-          {title}
+        <li aria-current="page" lang={crumb ? undefined : differs(titleLang)}>
+          {crumb ?? lines.join(' ')}
         </li>
       </ol>
     </nav>
@@ -84,6 +127,47 @@ const differs = (l?: Lang) => (l && l !== lang ? l : undefined);
     color: var(--c-on-hero-2);
   }
 
+  .eyebrow {
+    font-size: var(--fs-small);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--c-on-hero-2);
+  }
+
+  /* Ba cụm ngắn ngăn bằng dấu chấm giữa, phía trên có vạch mảnh */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--sp-2) 0;
+    margin-top: var(--sp-2);
+    padding-top: var(--sp-4);
+    border-top: 1px solid var(--c-hero-line);
+    list-style: none;
+    font-size: var(--fs-lead);
+    font-weight: 600;
+    color: var(--c-on-hero);
+  }
+
+  .tags li + li::before {
+    content: '·';
+    margin-inline: var(--sp-3);
+    color: var(--c-on-hero-2);
+  }
+
+  .banner--feature .banner-inner {
+    min-height: 360px;
+    padding-block: var(--sp-8);
+  }
+
+  .banner--feature h1 {
+    max-width: none;
+    font-size: var(--fs-display);
+    font-weight: 600;
+    line-height: 1.22;
+    letter-spacing: 0.01em;
+  }
+
   .crumbs-bar {
     padding-block: var(--sp-4);
   }
@@ -119,5 +203,27 @@ const differs = (l?: Lang) => (l && l !== lang ? l : undefined);
   .crumbs [aria-current='page'] {
     font-weight: 600;
     color: var(--c-primary);
+  }
+
+  @media (max-width: 639px) {
+    .banner--feature .banner-inner {
+      min-height: 300px;
+      padding-block: var(--sp-7);
+    }
+
+    .banner--feature h1 {
+      font-size: clamp(1.75rem, 1.2rem + 3vw, 2.25rem);
+    }
+
+    /* Các cụm xếp dọc, không để dấu chấm giữa rơi xuống đầu dòng */
+    .tags {
+      flex-direction: column;
+      gap: var(--sp-1);
+      font-size: var(--fs-body);
+    }
+
+    .tags li + li::before {
+      content: none;
+    }
   }
 </style>

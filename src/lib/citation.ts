@@ -2,23 +2,19 @@
 // trang dự án và trang hồ sơ.
 import type { CollectionEntry } from 'astro:content';
 import type { Lang } from '../i18n/routes';
-import { loc, type Localized } from './content';
+import { asWritten, loc, type Localized } from './content';
 import { yearOf } from './dates';
 
 type Output = CollectionEntry<'outputs'>;
 type Person = CollectionEntry<'people'>;
 
 /**
- * Tiêu đề bài báo và tên hội nghị thường ghi nguyên tiếng Anh ở trường gốc (không có `_en`).
- * Chữ lấy từ trường gốc mà không có dấu tiếng Việt thì coi là tiếng Anh, để thuộc tính `lang` đúng.
+ * Tiêu đề, nơi công bố, ghi chú theo ngôn ngữ trang (thiếu bản EN thì dùng bản VI). Tiêu đề bài báo và
+ * tên hội nghị thường ghi nguyên tiếng Anh ở trường gốc: asWritten() gắn lang đúng.
  */
-const original = (text: Localized): Localized =>
-  text.lang === 'vi' && !/[\u00C0-\u1EF9]/.test(text.text) ? { ...text, lang: 'en' } : text;
-
-/** Tiêu đề, nơi công bố, ghi chú theo ngôn ngữ trang (thiếu bản EN thì dùng bản VI). */
-export const outputTitle = (output: Output, lang: Lang): Localized => original(loc(output.data, 'title', lang));
+export const outputTitle = (output: Output, lang: Lang): Localized => asWritten(loc(output.data, 'title', lang));
 export const outputVenue = (output: Output, lang: Lang): Localized | undefined =>
-  output.data.venue ? original(loc(output.data, 'venue', lang)) : undefined;
+  output.data.venue ? asWritten(loc(output.data, 'venue', lang)) : undefined;
 export const outputNote = (output: Output, lang: Lang): Localized | undefined =>
   output.data.note ? loc(output.data, 'note', lang) : undefined;
 

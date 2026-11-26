@@ -41,7 +41,7 @@ scripts/                  copy CMS, kiểm tra nội dung và dist/, ảnh chia 
 
 ## Quy ước nội dung
 
-- **Bài dài** (dự án, tin tức, trang tĩnh): mỗi mục là một thư mục `<slug>/` gồm `index.vi.md` (bắt buộc, chứa toàn bộ dữ liệu) và `index.en.md` (chỉ cần tiêu đề, tóm tắt, thân bài). Chưa có bản EN thì trang tiếng Anh hiện bản tiếng Việt kèm ghi chú.
+- **Bài dài** (dự án, tin tức): mỗi mục là một thư mục `<slug>/` gồm `index.vi.md` (bắt buộc, chứa toàn bộ dữ liệu) và `index.en.md` (chỉ cần tiêu đề, tóm tắt, thân bài). Chưa có bản EN thì trang tiếng Anh hiện bản tiếng Việt kèm ghi chú.
 - **Dữ liệu ngắn** (hướng nghiên cứu, kết quả): một file `<slug>.yml`; trường tiếng Anh đặt cạnh trường tiếng Việt với hậu tố `_en` (`name` / `name_en`).
 - **Thành viên, đối tác**: `<slug>/index.md` chỉ có frontmatter, ảnh đặt cùng thư mục. Ảnh chân dung chỉ hiện khi `photoConsent: true`.
 - **Trang hồ sơ thành viên** (`/thanh-vien/<slug>/`, `/en/people/<slug>/`) chỉ sinh cho người đã tự điền ít nhất một mục: chức vụ (`position`), giới thiệu (`bio`), ảnh đã đồng ý, lĩnh vực quan tâm (`interests`), học vấn (`education`), công bố tiêu biểu (`publications`), giải thưởng (`awards`), liên kết (`links`). Người chỉ có tên và vai trò vẫn hiện trong danh sách nhưng không có trang và nút "Xem hồ sơ" (`hasProfile()` trong `src/lib/content.ts`). Dự án và ghi chép tự gom từ các mục khác khi người đó được gắn tên ở đó. Mục nào trống thì ẩn. Mẫu điền đầy đủ: `src/content/people/ho-so-mau/index.md` (`sample: true`), xem khi chạy trên máy ở `http://localhost:4322/thanh-vien/ho-so-mau/`; hồ sơ mẫu không vào danh sách, số liệu hay bản build thật.
@@ -50,6 +50,16 @@ scripts/                  copy CMS, kiểm tra nội dung và dist/, ảnh chia 
 - **Kết quả** (`src/content/outputs/`) là danh sách chính thức các công bố và giải thưởng của lab: trang Kết quả, khối "Công bố và giải thưởng" trên trang chủ, số liệu, trang dự án và hồ sơ đều đọc từ đây. Tác giả ghi đúng thứ tự trên bài (`B. M. Tran, D. H. Tran`); tiêu đề giữ ngôn ngữ gốc, thêm `title_en` khi tiêu đề là tiếng Việt; bài preprint dùng `type: preprint` (không tính vào số công bố). Danh sách `publications`/`awards` trong hồ sơ là phần tự chọn của từng người, có thể gồm cả công bố ngoài lab. Trên trang Kết quả, tác giả nào có trong `people` thì tên tự gắn link hồ sơ (so theo dạng viết tắt suy từ họ tên hoặc `citationNames`), `note` hiện thành nhãn trạng thái, `doi` thành link ở tiêu đề; tên giải thưởng ghi dạng `Hạng giải, Tên hội nghị` để thẻ giải tách hạng giải làm nhãn.
 - **Dự án**: `leads` là chủ nhiệm (hai người trở lên thì ghi "Đồng chủ nhiệm"); cố vấn của dự án phải thuộc nhóm cố vấn trong hồ sơ (`roles.group: mentor`).
 - **Bản dựng thử**: `sampleContent: true` trong cài đặt chung hiện dải "Bản dựng thử" trên mọi trang. Khi tắt, `npm run verify` coi `TODO` trong nội dung và chữ tạm trên trang là lỗi.
+
+## Trang Giới thiệu
+
+Trang `/gioi-thieu/` (và `/en/about/`) gồm 7 phần: banner → Về chúng tôi → Tầm nhìn và sứ mệnh → Giá trị cốt lõi → Định hướng hoạt động → Bối cảnh và định hướng chiến lược → Đơn vị đồng sáng lập (kèm đơn vị bảo trợ).
+
+- **Nội dung**: một file `src/content/about-page/about.yml`, trường tiếng Anh đặt cạnh trường tiếng Việt với hậu tố `_en`. Sửa qua trang quản trị → Trang Giới thiệu. Mục nào để trống thì ẩn.
+- **Banner**: câu khẩu hiệu (`heroTitle`) và tên đầy đủ (`heroEyebrow`) lấy từ Cài đặt chung, dùng chung với trang chủ; các cụm ngắn bên dưới là `pillars`.
+- **Về chúng tôi** (`intro`): đoạn đầu in đậm hơn; hai đoạn đầu cũng hiện ở mục giới thiệu trên trang chủ. Ô "Một số con số" bên cạnh tự đếm từ nội dung.
+- **Giá trị cốt lõi, định hướng hoạt động**: trên trang tiếng Việt, tên tiếng Anh (`title_en`) hiện nhỏ dưới tên mục. `link` của định hướng hoạt động là trang liên quan trên web.
+- **Đơn vị đồng sáng lập, bảo trợ**: logo và tên lấy từ mục Đối tác (`tier: strategic`, `tier: patron`).
 
 ## Trang Cơ hội
 

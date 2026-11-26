@@ -10,7 +10,7 @@ const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const contentDir = path.join(root, 'src/content');
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const LONG_FORM = ['projects', 'notes', 'programs', 'training', 'pages'];
+const LONG_FORM = ['projects', 'notes', 'programs', 'training'];
 const FRONTMATTER_ONLY = ['people', 'partners'];
 const DATA_FILES = ['areas', 'outputs', 'editions', 'events', 'problems', 'opportunities'];
 const BASE_BG = '#ffffff';

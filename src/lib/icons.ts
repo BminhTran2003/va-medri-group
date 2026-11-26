@@ -38,6 +38,16 @@ import brandLinkedin from '@tabler/icons/outline/brand-linkedin.svg?raw';
 import brandGithub from '@tabler/icons/outline/brand-github.svg?raw';
 import id from '@tabler/icons/outline/id.svg?raw';
 import notebook from '@tabler/icons/outline/notebook.svg?raw';
+import shieldCheck from '@tabler/icons/outline/shield-check.svg?raw';
+import bulb from '@tabler/icons/outline/bulb.svg?raw';
+import puzzle from '@tabler/icons/outline/puzzle.svg?raw';
+import affiliate from '@tabler/icons/outline/affiliate.svg?raw';
+import heartHandshake from '@tabler/icons/outline/heart-handshake.svg?raw';
+import rocket from '@tabler/icons/outline/rocket.svg?raw';
+import speakerphone from '@tabler/icons/outline/speakerphone.svg?raw';
+import eye from '@tabler/icons/outline/eye.svg?raw';
+import target from '@tabler/icons/outline/target.svg?raw';
+import fileCertificate from '@tabler/icons/outline/file-certificate.svg?raw';
 import type { ContentIcon } from './icon-names';
 
 const contentIcons: Record<ContentIcon, string> = {
@@ -59,6 +69,14 @@ const contentIcons: Record<ContentIcon, string> = {
   seedling,
   school,
   'users-group': usersGroup,
+  'shield-check': shieldCheck,
+  bulb,
+  puzzle,
+  world,
+  affiliate,
+  'heart-handshake': heartHandshake,
+  rocket,
+  speakerphone,
 };
 
 export const ICONS = {
@@ -78,12 +96,14 @@ export const ICONS = {
   menu,
   close,
   mail,
-  world,
   'file-description': fileDescription,
   database,
   code,
   presentation,
   award,
+  eye,
+  target,
+  'file-certificate': fileCertificate,
 } as const;
 
 export type IconName = keyof typeof ICONS;

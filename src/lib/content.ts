@@ -14,6 +14,13 @@ export function loc(data: object, field: string, lang: Lang): Localized {
   return { text: typeof vi === 'string' ? vi : '', lang: 'vi' };
 }
 
+/**
+ * Chữ lấy từ trường tiếng Việt nhưng không có dấu tiếng Việt (tên riêng tiếng Anh, tiêu đề bài báo)
+ * thì coi là tiếng Anh, để thuộc tính `lang` đúng.
+ */
+export const asWritten = (text: Localized): Localized =>
+  text.lang === 'vi' && !/[\u00C0-\u1EF9]/.test(text.text) ? { ...text, lang: 'en' } : text;
+
 /* ---------- Cài đặt ---------- */
 
 export async function getSettings() {
@@ -43,11 +50,11 @@ export async function getProjects() {
   );
 }
 
-type TextOf<C extends 'projectsEn' | 'notesEn' | 'programsEn' | 'pagesEn'> = {
+type TextOf<C extends 'projectsEn' | 'notesEn' | 'programsEn'> = {
   title: Localized;
   summary?: Localized;
   /** Entry chứa thân bài sẽ hiển thị (bản EN nếu có, nếu không là bản VI). */
-  body: CollectionEntry<C> | CollectionEntry<'projects' | 'notes' | 'programs' | 'pages'>;
+  body: CollectionEntry<C> | CollectionEntry<'projects' | 'notes' | 'programs'>;
   bodyLang: Lang;
   /** false khi đang xem tiếng Anh nhưng chưa có bản dịch. */
   translated: boolean;
@@ -90,28 +97,11 @@ export async function getNoteText(note: CollectionEntry<'notes'>, lang: Lang): P
   return { title: { text: note.data.title, lang: 'vi' }, summary: viSummary, body: note, bodyLang: 'vi', translated: lang === 'vi' };
 }
 
-/** Trang tĩnh (Giới thiệu…): tiêu đề, đoạn mở đầu và thân bài theo ngôn ngữ, thiếu bản EN thì dùng bản VI. */
-export async function getPageText(pageId: string, lang: Lang) {
-  const vi = await getEntry('pages', pageId);
-  if (!vi) throw new Error(`Thiếu trang src/content/pages/${pageId}/index.vi.md`);
-  const en = lang === 'en' ? (await getCollection('pagesEn')).find((entry) => entry.id === pageId) : undefined;
-  const viLede: Localized | undefined = vi.data.lede ? { text: vi.data.lede, lang: 'vi' } : undefined;
-  if (en) {
-    return {
-      title: { text: en.data.title, lang: 'en' } as Localized,
-      lede: en.data.lede ? ({ text: en.data.lede, lang: 'en' } as Localized) : viLede,
-      body: en,
-      bodyLang: 'en' as Lang,
-      translated: true,
-    };
-  }
-  return {
-    title: { text: vi.data.title, lang: 'vi' } as Localized,
-    lede: viLede,
-    body: vi,
-    bodyLang: 'vi' as Lang,
-    translated: lang === 'vi',
-  };
+/** Nội dung trang Giới thiệu (src/content/about-page/about.yml). */
+export async function getAboutPage() {
+  const entry = await getEntry('aboutPage', 'about');
+  if (!entry) throw new Error('Thiếu src/content/about-page/about.yml');
+  return entry.data;
 }
 
 /** Vị trí đang mở: status open và chưa quá hạn nộp; xếp theo order rồi hạn nộp. */

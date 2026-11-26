@@ -95,3 +95,35 @@ export function outputsJsonLd(
     },
   };
 }
+
+/** Trang Giới thiệu: AboutPage, nội dung chính là tổ chức nghiên cứu cùng các đơn vị đồng sáng lập. */
+export function aboutJsonLd(
+  settings: Settings,
+  lang: Lang,
+  site: URL,
+  options: { description: string; founders: CollectionEntry<'partners'>[] },
+): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    url: abs(route('about', lang), site),
+    inLanguage: lang,
+    description: options.description,
+    mainEntity: {
+      '@type': 'ResearchOrganization',
+      name: loc(settings, 'labName', lang).text,
+      alternateName: 'Vietnam–Australia Medical Research and Innovation Lab',
+      url: abs(route('home', lang), site),
+      logo: abs(withBase('/brand/va-medri-icon-512.png'), site),
+      ...(options.founders.length > 0
+        ? {
+            founder: options.founders.map((partner) => ({
+              '@type': 'Organization',
+              name: loc(partner.data, 'name', lang).text,
+              ...(partner.data.url ? { url: partner.data.url } : {}),
+            })),
+          }
+        : {}),
+    },
+  };
+}

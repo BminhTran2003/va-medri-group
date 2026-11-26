@@ -14,22 +14,23 @@ import SectionHead from '../components/SectionHead.astro';
 import { areaUrl, noteUrl, otherLang, projectUrl, route, type Lang } from '../i18n/routes';
 import { t, type UIKey } from '../i18n/ui';
 import {
+  asWritten,
+  getAboutPage,
   getAreas,
   getFounders,
-  getPatrons,
   getHighlights,
   getLatestNotes,
   getMedseed,
   getOpenEditions,
-  getPageText,
+  getPatrons,
   getPeopleById,
   getProgramTitle,
   getProjects,
   getSettings,
   getStats,
-  paragraphs,
   loc,
   outputHref,
+  paragraphs,
   profileUrl,
 } from '../lib/content';
 import { dateParts as datePartsOf, formatDate, isoDate, yearOf } from '../lib/dates';
@@ -52,11 +53,13 @@ const [areas, projects, people, stats, highlights, notes, openEditions, founders
   getLatestNotes(lang, 4),
   getOpenEditions(),
   getFounders(),
-  getPageText('gioi-thieu', lang),
+  getAboutPage(),
   getMedseed(lang),
 ]);
 
 const labName = loc(settings, 'labName', lang).text;
+/** Giới thiệu ngắn: hai đoạn đầu của mục "Về chúng tôi" trên trang Giới thiệu. */
+const aboutIntro = loc(about, 'intro', lang);
 const patrons = await getPatrons();
 const areaById = new Map(areas.map((area) => [area.id, area]));
 const featured = projects.filter((project) => project.data.featured);
@@ -93,7 +96,7 @@ const [leadNote, ...otherNotes] = notes;
 const edition = openEditions[0];
 const programTitle = edition ? await getProgramTitle(edition.data.program.id, lang) : undefined;
 
-const eyebrow = loc(settings, 'heroEyebrow', lang);
+const eyebrow = asWritten(loc(settings, 'heroEyebrow', lang));
 const heroTitle = loc(settings, 'heroTitle', lang);
 const heroLede = loc(settings, 'heroLede', lang);
 const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
@@ -161,11 +164,13 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     <div class="wrap">
       <SectionHead title={t(lang, 'home.aboutTitle', { name: labName })} id="about-title" />
       {
-        about.lede && (
-          <div class="about-text" lang={differs(about.lede.lang)}>
-            {paragraphs(about.lede.text).map((para) => (
-              <p>{para}</p>
-            ))}
+        aboutIntro.text && (
+          <div class="about-text" lang={differs(aboutIntro.lang)}>
+            {paragraphs(aboutIntro.text)
+              .slice(0, 2)
+              .map((para) => (
+                <p>{para}</p>
+              ))}
           </div>
         )
       }
