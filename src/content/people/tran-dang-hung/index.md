@@ -1,6 +1,6 @@
 ---
 name: Trần Đăng Hưng
-# Ảnh: trang cán bộ Khoa CNTT, Trường ĐHSP Hà Nội (fit.hnue.edu.vn), 264×264 px; thầy đã đồng ý cho dùng (26/11/2026). Thay bằng ảnh gốc lớn hơn khi có.
+# Ảnh: trang cán bộ HaUI-SICT (sict.haui.edu.vn/vn/html/can-bo-giang-vien/pgs-ts-tran-dang-hung), 1086×1448 px; thầy đã đồng ý cho dùng (26/11/2026).
 photo: ./photo.jpg
 photoConsent: true
 affiliation: Trường Công nghệ Thông tin và Truyền thông, Đại học Công nghiệp Hà Nội
