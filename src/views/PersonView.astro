@@ -43,7 +43,7 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
 
 /* ---------- Vai trò ---------- */
 type Role = (typeof data.roles)[number];
-const GROUPS: Role['group'][] = ['committee', 'lead', 'mentor', 'member'];
+const GROUPS: Role['group'][] = ['committee', 'mentor', 'lead', 'member'];
 // Nhiệm kỳ mới nhất lên trước; trong một nhiệm kỳ, nhóm cao nhất lên trước.
 const roles = [...data.roles].sort(
   (a, b) => b.term.localeCompare(a.term) || GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group),

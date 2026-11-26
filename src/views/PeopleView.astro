@@ -23,7 +23,7 @@ const areaName = new Map(areas.map((area) => [area.id, area.data]));
 type Person = CollectionEntry<'people'>;
 type Role = Person['data']['roles'][number];
 type Group = Role['group'];
-const GROUPS: Group[] = ['committee', 'lead', 'mentor', 'member'];
+const GROUPS: Group[] = ['committee', 'mentor', 'lead', 'member'];
 const byName = (a: { person: Person }, b: { person: Person }) =>
   a.person.data.name.localeCompare(b.person.data.name, 'vi');
 
