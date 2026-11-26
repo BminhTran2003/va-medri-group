@@ -1,5 +1,6 @@
 ---
-// Trang Cơ hội: các vị trí đang mở theo từng dự án (collection opportunities), quyền lợi, yêu cầu chung,
+// Trang Cơ hội: các vị trí đang mở theo từng dự án (collection opportunities), mỗi vị trí là một mục
+// đóng mở (details; link #id từ trang dự án tự mở mục đó), quyền lợi, yêu cầu chung,
 // hồ sơ và quy trình ứng tuyển (collection opportunitiesPage, mỗi ngôn ngữ một file).
 // Nút nộp hồ sơ tự hiện khi Cài đặt chung có forms.join hoặc contactEmail; chưa có thì hiện applyNote.
 import { getEntry } from 'astro:content';
@@ -84,72 +85,74 @@ const positions = await Promise.all(
           <ul class="positions" role="list">
             {positions.map((position) => (
               <li>
-                <article class="position surface" id={position.id} aria-labelledby={`${position.id}-title`}>
-                  <header class="position-head">
-                    <p class="badge">
-                      <Icon name="user-plus" size={14} />
-                      {t(lang, 'opp.status')}
-                    </p>
-                    {position.project && (
-                      <p class="position-project">
-                        <span class="label">{t(lang, 'opp.project')}</span>
-                        <a href={position.project.href} lang={differs(position.project.title.lang)}>
-                          {position.project.title.text}
-                        </a>
-                      </p>
-                    )}
-                    <h3 id={`${position.id}-title`} lang={differs(position.title.lang)}>
-                      {position.title.text}
-                    </h3>
+                <details class="position surface" id={position.id}>
+                  <summary class="position-head">
+                    <span class="position-heading">
+                      <span class="badge">
+                        <Icon name="user-plus" size={14} />
+                        {t(lang, 'opp.status')}
+                      </span>
+                      <h3 lang={differs(position.title.lang)}>{position.title.text}</h3>
+                      {position.project && (
+                        <span class="position-project">
+                          <span class="label">{t(lang, 'opp.project')}</span>
+                          <span lang={differs(position.project.title.lang)}>{position.project.title.text}</span>
+                        </span>
+                      )}
+                    </span>
+                    <span class="toggle" aria-hidden="true" />
+                  </summary>
+
+                  <div class="position-body">
                     <p class="position-summary" lang={differs(position.summary.lang)}>
                       {position.summary.text}
                     </p>
-                  </header>
 
-                  <dl class="position-meta">
-                    {position.meta.map((row) => (
+                    <dl class="position-meta">
+                      {position.meta.map((row) => (
+                        <div>
+                          <dt>{t(lang, row.key)}</dt>
+                          <dd lang={differs(row.value.lang)}>{row.value.text}</dd>
+                        </div>
+                      ))}
                       <div>
-                        <dt>{t(lang, row.key)}</dt>
-                        <dd lang={differs(row.value.lang)}>{row.value.text}</dd>
+                        <dt>{t(lang, 'opp.deadline')}</dt>
+                        <dd>
+                          {position.deadline ? (
+                            <time datetime={isoDate(position.deadline)}>{formatDate(position.deadline, lang)}</time>
+                          ) : (
+                            t(lang, 'opp.untilFilled')
+                          )}
+                        </dd>
                       </div>
-                    ))}
-                    <div>
-                      <dt>{t(lang, 'opp.deadline')}</dt>
-                      <dd>
-                        {position.deadline ? (
-                          <time datetime={isoDate(position.deadline)}>{formatDate(position.deadline, lang)}</time>
-                        ) : (
-                          t(lang, 'opp.untilFilled')
-                        )}
-                      </dd>
+                    </dl>
+
+                    <div class="position-lists">
+                      {position.lists.map((group) => (
+                        <div lang={differs(group.list.lang)}>
+                          <h4>{t(lang, group.key)}</h4>
+                          <ul class="bullets">
+                            {group.list.items.map((item) => (
+                              <li>{item}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
                     </div>
-                  </dl>
 
-                  <div class="position-lists">
-                    {position.lists.map((group) => (
-                      <div lang={differs(group.list.lang)}>
-                        <h4>{t(lang, group.key)}</h4>
-                        <ul class="bullets">
-                          {group.list.items.map((item) => (
-                            <li>{item}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-
-                  <footer class="position-foot">
-                    <a class="btn btn--primary btn--sm" href="#apply">
-                      {t(lang, 'opp.howLink')}
-                    </a>
-                    {position.project && (
-                      <a class="arrow-link" href={position.project.href}>
-                        {t(lang, 'opp.viewProject')}
-                        <Icon name="arrow-right" size={16} />
+                    <div class="position-foot">
+                      <a class="btn btn--primary btn--sm" href="#apply">
+                        {t(lang, 'opp.howLink')}
                       </a>
-                    )}
-                  </footer>
-                </article>
+                      {position.project && (
+                        <a class="arrow-link" href={position.project.href}>
+                          {t(lang, 'opp.viewProject')}
+                          <Icon name="arrow-right" size={16} />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </details>
               </li>
             ))}
           </ul>
@@ -281,23 +284,45 @@ const positions = await Promise.all(
 </BaseLayout>
 
 <style>
-  /* ---------- Vị trí ---------- */
+  /* ---------- Vị trí: mỗi vị trí là một mục đóng mở (details) ---------- */
   .positions {
     display: grid;
-    gap: var(--sp-6);
+    gap: var(--sp-4);
     list-style: none;
   }
 
   .position {
-    display: grid;
-    gap: var(--sp-5);
-    padding: var(--sp-6);
     /* Neo #id không bị header dính che */
     scroll-margin-top: 100px;
-    border-top: 3px solid var(--accent);
+    border-left: 4px solid var(--accent);
   }
 
   .position-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-5);
+    min-height: 44px;
+    padding: var(--sp-5) var(--sp-6);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .position-head::-webkit-details-marker {
+    display: none;
+  }
+
+  .position-head:hover h3 {
+    color: var(--c-primary-hover);
+    text-decoration: underline;
+  }
+
+  .position-head:focus-visible {
+    outline: 3px solid var(--c-hero);
+    outline-offset: -3px;
+  }
+
+  .position-heading {
     display: grid;
     justify-items: start;
     gap: var(--sp-2);
@@ -315,9 +340,15 @@ const positions = await Promise.all(
     color: var(--c-recruit-fg);
   }
 
+  .position h3 {
+    font-size: var(--fs-h2);
+    line-height: var(--lh-heading);
+    color: var(--c-primary);
+  }
+
   .position-project {
-    margin-top: var(--sp-2);
     font-size: var(--fs-small);
+    color: var(--c-text-2);
   }
 
   .position-project .label {
@@ -328,14 +359,44 @@ const positions = await Promise.all(
     color: var(--c-text-3);
   }
 
-  .position-project a {
-    color: var(--c-primary);
+  /* Dấu cộng, đổi thành dấu trừ khi mục đang mở */
+  .toggle {
+    position: relative;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    background: var(--c-primary-soft);
   }
 
-  .position h3 {
-    font-size: var(--fs-h2);
-    line-height: var(--lh-heading);
-    color: var(--c-primary);
+  .toggle::before,
+  .toggle::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 18px;
+    height: 2px;
+    background: var(--c-primary);
+    transform: translate(-50%, -50%);
+    transition: transform 0.2s var(--ease);
+  }
+
+  .toggle::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  .position[open] .toggle::after {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  .position[open] .position-head {
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .position-body {
+    display: grid;
+    gap: var(--sp-5);
+    padding: var(--sp-5) var(--sp-6) var(--sp-6);
   }
 
   .position-summary {
@@ -525,8 +586,13 @@ const positions = await Promise.all(
   }
 
   @media (max-width: 767px) {
-    .position {
-      padding: var(--sp-5);
+    .position-head {
+      gap: var(--sp-3);
+      padding: var(--sp-4);
+    }
+
+    .position-body {
+      padding: var(--sp-4) var(--sp-4) var(--sp-5);
     }
 
     .two-col,
@@ -539,3 +605,17 @@ const positions = await Promise.all(
     }
   }
 </style>
+
+<script>
+  // Mở sẵn vị trí được trỏ tới bằng #id (link từ trang dự án) và cuộn tới đó.
+  const openTarget = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const target = id ? document.getElementById(id) : null;
+    if (target instanceof HTMLDetailsElement) {
+      target.open = true;
+      target.scrollIntoView({ block: 'start' });
+    }
+  };
+  openTarget();
+  window.addEventListener('hashchange', openTarget);
+</script>
