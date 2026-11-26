@@ -77,10 +77,13 @@ Mỗi lần biên tập viên lưu, CMS tạo một nhánh và PR có bản xem 
 
 Phiên bản Sveltia được ghim trong `package.json` (`@sveltia/cms`) và copy vào `public/admin/` mỗi lần `dev`/`build`. Nâng cấp CMS = nâng phiên bản trong `package.json`, thử trên bản xem trước rồi mới merge.
 
-## Deploy (Cloudflare Pages)
+## Deploy (GitHub Pages)
 
-- Cloudflare → Workers & Pages → Create → Pages → Connect to Git → chọn repo `va-medri-lab`.
-- Framework preset: Astro · Build command: `npm run build` · Output: `dist`. Node lấy từ `.node-version` (24).
-- Địa chỉ mặc định trong `astro.config.mjs` là `https://va-medri-lab.pages.dev`. Nếu tên project Pages khác (hoặc có tên miền riêng), đặt biến môi trường `SITE_URL` và sửa `site_url`/`display_url` trong `public/admin/config.yml`.
-- Build lại mỗi đêm: tạo deploy hook trong Pages, lưu vào secret `PAGES_DEPLOY_HOOK` của repo (workflow `.github/workflows/nightly.yml`).
+Web chạy ở **https://bminhtran2003.github.io/va-medri-lab/**, build và đăng bằng workflow `.github/workflows/deploy.yml`:
+
+- Tự chạy mỗi khi nhánh `main` thay đổi, mỗi đêm (để mục quá hạn rời trang chủ), hoặc bấm tay ở tab Actions → Deploy GitHub Pages → Run workflow.
+- Vì web nằm trong thư mục con `/va-medri-lab/`, workflow build với `BASE_PATH=/va-medri-lab/`. Trong code, mọi đường dẫn nội bộ đi qua `route()` / `withBase()` trong `src/i18n/routes.ts`; không viết cứng `href="/..."`.
+- Repo phải để công khai (GitHub Pages miễn phí chỉ chạy với repo công khai).
 - CI (`.github/workflows/ci.yml`) chạy kiểm tra kiểu, kiểm tra nội dung và build cho mỗi PR.
+
+Chuyển sang tên miền riêng hoặc Cloudflare Pages sau này: build với `SITE_URL` là địa chỉ mới và bỏ `BASE_PATH`; sửa `site_url`/`display_url` trong `public/admin/config.yml`. (`public/_headers` và `nightly.yml` dành cho Cloudflare Pages; trên GitHub Pages chúng không có tác dụng.)

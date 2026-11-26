@@ -35,16 +35,22 @@ export const ROUTES: Record<RouteKey, { vi: string; en: string; ready: boolean }
   partners: { vi: '/doi-tac/', en: '/en/partners/', ready: false },
 };
 
-export const route = (key: RouteKey, lang: Lang): string => ROUTES[key][lang];
+/** Thư mục gốc của web (GitHub Pages: "/va-medri-lab"; tên miền riêng: ""). */
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+/** Thêm thư mục gốc vào đường dẫn tuyệt đối trong site ("/favicon.svg" → "/va-medri-lab/favicon.svg"). */
+export const withBase = (path: string): string => (path.startsWith('/') ? `${BASE}${path}` : path);
+
+export const route = (key: RouteKey, lang: Lang): string => withBase(ROUTES[key][lang]);
 
 export const projectUrl = (slug: string, lang: Lang): string =>
-  lang === 'vi' ? `/du-an/${slug}/` : `/en/projects/${slug}/`;
+  withBase(lang === 'vi' ? `/du-an/${slug}/` : `/en/projects/${slug}/`);
 
 export const noteUrl = (slug: string, lang: Lang): string =>
-  lang === 'vi' ? `/ghi-chep/${slug}/` : `/en/notes/${slug}/`;
+  withBase(lang === 'vi' ? `/ghi-chep/${slug}/` : `/en/notes/${slug}/`);
 
 export const personUrl = (slug: string, lang: Lang): string =>
-  lang === 'vi' ? `/thanh-vien/${slug}/` : `/en/people/${slug}/`;
+  withBase(lang === 'vi' ? `/thanh-vien/${slug}/` : `/en/people/${slug}/`);
 
 /** Các mục chưa mở, dùng để sinh trang "đang xây dựng". */
 export const stubRoutes = (lang: Lang) =>
@@ -53,7 +59,7 @@ export const stubRoutes = (lang: Lang) =>
     .map((key) => ({
       key,
       section: ROUTES[key][lang].replace(/^\/(en\/)?/, '').replace(/\/$/, ''),
-      alternate: ROUTES[key][otherLang(lang)],
+      alternate: withBase(ROUTES[key][otherLang(lang)]),
     }));
 
 /** Menu chính, theo thứ tự trên header. */

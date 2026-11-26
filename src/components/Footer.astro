@@ -3,7 +3,7 @@
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import PartnerLogos from './PartnerLogos.astro';
-import { route, type Lang } from '../i18n/routes';
+import { route, withBase, type Lang } from '../i18n/routes';
 import { t } from '../i18n/ui';
 import { getFounders, loc, type Settings } from '../lib/content';
 import { BUILD_TIME, formatDate, yearOf } from '../lib/dates';
@@ -105,7 +105,7 @@ const columns = [
       <span>© {yearOf(BUILD_TIME)} {labName.text}</span>
       <span>
         {t(lang, 'footer.updated', { date: formatDate(BUILD_TIME, lang) })} ·
-        <a href="/admin/">{t(lang, 'footer.admin')}</a>
+        <a href={withBase('/admin/')}>{t(lang, 'footer.admin')}</a>
       </span>
     </div>
   </div>
