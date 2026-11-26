@@ -3,6 +3,7 @@ title: AI ước tính nguy cơ bất thường nhiễm sắc thể từ NIPT
 summary: Xây dựng và hiệu chỉnh mô hình AI ước tính nguy cơ thai nhi mắc Trisomy 21, 18 và 13 từ chỉ số NIPT và thông tin lâm sàng, kèm ứng dụng web hỗ trợ bác sĩ.
 status: active
 area: ai-sang-loc-truoc-sinh
+art: chromosome
 featured: true
 updated: 2026-11-15
 ---

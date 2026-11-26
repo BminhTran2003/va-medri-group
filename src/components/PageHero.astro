@@ -44,9 +44,39 @@ const { lang, title, titleLang, lede, ledeLang, breadcrumb = [] } = Astro.props;
 
 <style>
   .page-hero {
-    background: var(--c-hero);
-    color: var(--c-on-hero);
+    position: relative;
+    overflow: hidden;
     padding-block: var(--sp-7) var(--sp-8);
+    background: linear-gradient(115deg, var(--c-hero) 0%, var(--c-hero-2) 100%);
+    color: var(--c-on-hero);
+  }
+
+  /* Mảng chéo navy và lưới chấm bên phải, giống hero trang chủ */
+  .page-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 40%;
+    background: linear-gradient(160deg, rgba(19, 41, 75, 0.1), rgba(19, 41, 75, 0.55));
+    clip-path: polygon(28% 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .page-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1.3px);
+    background-size: 20px 20px;
+    -webkit-mask-image: linear-gradient(to left, #000, transparent 55%);
+    mask-image: linear-gradient(to left, #000, transparent 55%);
+    pointer-events: none;
+  }
+
+  .page-hero > .wrap {
+    position: relative;
+    z-index: 1;
   }
 
   .crumbs {

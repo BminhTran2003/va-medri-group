@@ -1,0 +1,111 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  /** Nhãn nhỏ màu đỏ phía trên tiêu đề (kiểu CEI). */
+  kicker?: string;
+  title: string;
+  id?: string;
+  lede?: string;
+  moreHref?: string;
+  moreLabel?: string;
+  /** light = trên nền sáng; dark = trên nền navy */
+  tone?: 'light' | 'dark';
+}
+
+const { kicker, title, id, lede, moreHref, moreLabel, tone = 'light' } = Astro.props;
+---
+
+<div class:list={['head', `head--${tone}`]}>
+  <div class="text">
+    {kicker && <p class="kicker">{kicker}</p>}
+    <h2 id={id}>{title}</h2>
+    {lede && <p class="lede">{lede}</p>}
+  </div>
+  {
+    moreHref && moreLabel && (
+      <a class="more" href={moreHref}>
+        {moreLabel}
+        <Icon name="arrow-right" size={16} />
+      </a>
+    )
+  }
+</div>
+
+<style>
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--sp-3) var(--sp-6);
+    margin-bottom: var(--sp-6);
+  }
+
+  .kicker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: var(--sp-2);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .kicker::before {
+    content: '';
+    width: 24px;
+    height: 2px;
+    background: currentColor;
+  }
+
+  h2 {
+    font-size: var(--fs-h2);
+  }
+
+  .lede {
+    max-width: 60ch;
+    margin-top: var(--sp-3);
+  }
+
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    font-size: var(--fs-small);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .more:hover {
+    text-decoration: underline;
+  }
+
+  .head--light .kicker,
+  .head--light .more {
+    color: var(--accent);
+  }
+
+  .head--light h2 {
+    color: var(--c-primary);
+  }
+
+  .head--light .lede {
+    color: var(--c-text-2);
+  }
+
+  .head--dark .kicker {
+    color: var(--c-coral-soft);
+  }
+
+  .head--dark h2,
+  .head--dark .more {
+    color: #ffffff;
+  }
+
+  .head--dark .lede {
+    color: var(--c-on-ink-2);
+  }
+</style>

@@ -16,6 +16,11 @@
   --c-on-hero: #ffffff;
   --c-on-hero-2: #e3eaf7;
   --c-hero-line: rgba(255, 255, 255, 0.3);
+  --c-hero-2: #1e3f9e;
+
+  /* Điểm nhấn trang trí trên nền xanh/navy (minh hoạ, icon). Không dùng làm màu chữ trên nền trắng. */
+  --c-coral: #ff6b6b;
+  --c-coral-soft: #ff8a8a;
 
   /* Xanh navy: nút chính, tiêu đề thẻ, link, mục menu đang chọn */
   --c-primary: #2e5288;
@@ -72,8 +77,13 @@
   --sp-9: 96px;
   --section-pad: clamp(48px, 6vw, 88px);
 
-  --radius: 10px;
-  --radius-sm: 6px;
+  --radius: 12px;
+  --radius-sm: 8px;
+
+  /* Bóng đổ nhẹ, ám màu navy */
+  --shadow-sm: 0 1px 2px rgba(19, 41, 75, 0.06), 0 2px 6px rgba(19, 41, 75, 0.04);
+  --shadow-md: 0 6px 14px rgba(19, 41, 75, 0.07), 0 16px 32px rgba(19, 41, 75, 0.08);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --container: 1200px;
   --gutter: clamp(16px, 4vw, 32px);
 }

@@ -47,6 +47,8 @@ const projects = defineCollection({
       endDate: z.coerce.date().optional(),
       cover: image().optional(),
       coverAlt: z.string().optional(),
+      /** Hình minh hoạ tự sinh khi chưa có ảnh bìa. */
+      art: z.enum(['cells', 'ultrasound', 'chromosome', 'network']).optional(),
       featured: z.boolean().default(false),
       joinUrl: z.url().optional(),
       links: z
@@ -273,6 +275,9 @@ const partners = defineCollection({
   schema: ({ image }) =>
     z.object({
       name: z.string(),
+      name_en: z.string().optional(),
+      /** Tên viết tắt hiện trong ô vuông khi chưa có logo (SVAU, HMU…). */
+      shortName: z.string().optional(),
       logo: image().optional(),
       url: z.url().optional(),
       tier: z.enum(['strategic', 'academic', 'community', 'supporter']),
@@ -287,6 +292,9 @@ const settings = defineCollection({
   schema: z.object({
     labName: z.string(),
     labName_en: z.string().optional(),
+    /** Dòng nhỏ dưới tên lab trên header và footer. */
+    tagline: z.string().optional(),
+    tagline_en: z.string().optional(),
     affiliation: z.string(),
     affiliation_en: z.string().optional(),
     heroEyebrow: z.string(),

@@ -112,6 +112,16 @@ collections:
         i18n: duplicate
         hint: Ảnh ngang, rộng tối thiểu 1600px. Chỉ dùng ảnh nhóm có quyền sử dụng.
       - { name: coverAlt, label: Mô tả ảnh bìa cho người khiếm thị, widget: string, required: false, i18n: true }
+      - name: art
+        label: Hình minh hoạ (khi chưa có ảnh bìa)
+        widget: select
+        required: false
+        i18n: duplicate
+        options:
+          - { label: Tế bào (mô bệnh học), value: cells }
+          - { label: Siêu âm, value: ultrasound }
+          - { label: Nhiễm sắc thể, value: chromosome }
+          - { label: Mạng dữ liệu, value: network }
       - { name: featured, label: Nổi bật trên trang chủ, widget: boolean, default: false, i18n: duplicate }
       - name: joinUrl
         label: Link form ứng tuyển
@@ -265,6 +275,8 @@ collections:
         fields:
           - { name: labName, label: Tên lab, widget: string }
           - { name: labName_en, label: Tên lab (EN), widget: string, required: false }
+          - { name: tagline, label: Dòng nhỏ dưới tên lab, widget: string, required: false }
+          - { name: tagline_en, label: Dòng nhỏ dưới tên lab (EN), widget: string, required: false }
           - { name: affiliation, label: Dòng trực thuộc, widget: string }
           - { name: affiliation_en, label: Dòng trực thuộc (EN), widget: string, required: false }
           - { name: heroEyebrow, label: Dòng nhỏ trên tiêu đề trang chủ, widget: string }

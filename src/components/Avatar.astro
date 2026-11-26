@@ -11,7 +11,7 @@ interface Props {
 const { person, size = 40 } = Astro.props;
 // Chỉ hiện ảnh khi người đó đã đồng ý; nếu không, hiện chữ cái đầu tên.
 const photo = person.data.photoConsent ? person.data.photo : undefined;
-const style = `width:${size}px;height:${size}px;font-size:${Math.round(size * 0.36)}px`;
+const style = `width:${size}px;height:${size}px;font-size:${Math.max(11, Math.round(size * 0.36))}px`;
 ---
 
 {

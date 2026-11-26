@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { initials } from '../lib/content';
+import { hashString } from '../lib/seed';
 
 interface Props {
   person: CollectionEntry<'people'>;
@@ -10,12 +11,19 @@ interface Props {
 }
 
 const { person, shape = 'portrait' } = Astro.props;
-// Chỉ hiện ảnh khi người đó đã đồng ý; nếu không, hiện chữ cái đầu tên trên nền lưới.
+// Chỉ hiện ảnh khi người đó đã đồng ý; nếu không, hiện chữ cái đầu tên trên nền chuyển màu.
 const photo = person.data.photoConsent ? person.data.photo : undefined;
 const sizes = shape === 'portrait' ? '(min-width: 1024px) 280px, 50vw' : '(min-width: 768px) 280px, 100vw';
+const gradients = [
+  'linear-gradient(140deg, #13294b, #2a57d6)',
+  'linear-gradient(140deg, #1c3763, #3a6fd8)',
+  'linear-gradient(140deg, #2e5288, #13294b)',
+  'linear-gradient(140deg, #1e3f9e, #2e5288)',
+];
+const background = gradients[hashString(person.id) % gradients.length];
 ---
 
-<div class:list={['photo', `photo--${shape}`]}>
+<div class:list={['photo', `photo--${shape}`]} style={photo ? undefined : `background-image: ${background}`}>
   {
     photo ? (
       <Image src={photo} alt="" widths={[320, 640]} sizes={sizes} />
@@ -29,15 +37,21 @@ const sizes = shape === 'portrait' ? '(min-width: 1024px) 280px, 50vw' : '(min-w
 
 <style>
   .photo {
+    position: relative;
     display: grid;
     place-items: center;
     overflow: hidden;
     background-color: var(--c-ink);
-    background-image:
-      linear-gradient(var(--c-ink-line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--c-ink-line) 1px, transparent 1px);
-    background-size: 24px 24px;
-    background-position: -1px -1px;
+  }
+
+  /* Lưới chấm mờ phủ lên nền chuyển màu */
+  .photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1.3px);
+    background-size: 16px 16px;
+    pointer-events: none;
   }
 
   .photo--portrait {
@@ -55,10 +69,12 @@ const sizes = shape === 'portrait' ? '(min-width: 1024px) 280px, 50vw' : '(min-w
   }
 
   .initials {
-    font-family: var(--font-mono);
-    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
-    font-weight: 600;
-    color: var(--c-on-ink-2);
-    letter-spacing: 0.04em;
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.02em;
   }
 </style>

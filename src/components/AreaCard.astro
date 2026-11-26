@@ -15,43 +15,42 @@ interface Props {
 
 const { area, projectCount, href, lang } = Astro.props;
 const name = loc(area.data, 'name', lang);
+const summary = loc(area.data, 'summary', lang);
+const differs = (l: Lang) => (l !== lang ? l : undefined);
 ---
 
-<a class="area" href={href}>
-  <span class="icon-wrap"><Icon name={area.data.icon} size={22} /></span>
-  <span class="name" lang={name.lang !== lang ? name.lang : undefined}>{name.text}</span>
-  <span class="count mono">{t(lang, 'area.projectCount', { n: projectCount })}</span>
-  {area.data.recruiting && <StatusBadge status="recruiting" lang={lang} label={t(lang, 'area.recruiting')} />}
+<a class="area surface lift" href={href}>
+  <span class="icon-wrap"><Icon name={area.data.icon} size={24} /></span>
+  <span class="name" lang={differs(name.lang)}>{name.text}</span>
+  {
+    summary.text && (
+      <span class="summary clamp-3" lang={differs(summary.lang)}>
+        {summary.text}
+      </span>
+    )
+  }
+  <span class="foot">
+    <span class="count mono">{t(lang, 'area.projectCount', { n: projectCount })}</span>
+    {area.data.recruiting && <StatusBadge status="recruiting" lang={lang} label={t(lang, 'area.recruiting')} />}
+    <span class="go" aria-hidden="true"><Icon name="arrow-right" size={18} /></span>
+  </span>
 </a>
 
 <style>
   .area {
-    display: grid;
-    justify-items: start;
-    align-content: start;
-    gap: var(--sp-2);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
     height: 100%;
-    padding: var(--sp-4) var(--sp-4) var(--sp-5);
-    background: var(--c-paper);
-    border: 1px solid var(--c-line);
-    border-radius: var(--radius);
+    padding: var(--sp-5);
     text-decoration: none;
-  }
-
-  .area:hover {
-    border-color: var(--c-line-strong);
-  }
-
-  .area:hover .name {
-    text-decoration: underline;
   }
 
   .icon-wrap {
     display: grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
-    margin-bottom: var(--sp-1);
+    width: 48px;
+    height: 48px;
     border-radius: var(--radius-sm);
     background: var(--c-primary-soft);
     color: var(--c-primary);
@@ -59,13 +58,43 @@ const name = loc(area.data, 'name', lang);
 
   .name {
     font-family: var(--font-heading);
-    font-weight: 600;
-    font-size: 1.0625rem;
+    font-weight: 700;
+    font-size: 1.1875rem;
     line-height: var(--lh-heading);
     color: var(--c-primary);
   }
 
+  .summary {
+    font-size: var(--fs-small);
+    line-height: 1.6;
+    color: var(--c-text-2);
+  }
+
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-2) var(--sp-3);
+    margin-top: auto;
+    padding-top: var(--sp-3);
+    border-top: 1px solid var(--c-line);
+  }
+
   .count {
     color: var(--c-text-3);
+  }
+
+  .go {
+    margin-left: auto;
+    color: var(--c-primary);
+    transition: transform 0.2s var(--ease);
+  }
+
+  .area:hover .go {
+    transform: translateX(3px);
+  }
+
+  .area:hover .name {
+    text-decoration: underline;
   }
 </style>

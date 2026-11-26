@@ -5,11 +5,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Avatar from '../components/Avatar.astro';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
+import ProjectArt from '../components/ProjectArt.astro';
 import StatusBadge from '../components/StatusBadge.astro';
 import '../styles/prose.css';
 import { otherLang, projectUrl, route, type Lang } from '../i18n/routes';
 import { t, type UIKey } from '../i18n/ui';
-import { getPeopleById, getProjectText, getSettings, loc } from '../lib/content';
+import { getPeopleById, getProjectOutputs, getProjectText, getSettings, loc, outputHref } from '../lib/content';
 import { yearOf } from '../lib/dates';
 import type { IconName } from '../lib/icons';
 
@@ -25,6 +26,7 @@ const text = await getProjectText(project, lang);
 const { Content } = await render(text.body);
 const area = await getEntry(data.area);
 const people = await getPeopleById();
+const outputs = await getProjectOutputs(project.id);
 
 type Person = CollectionEntry<'people'>;
 const lead = data.lead ? people.get(data.lead.id) : undefined;
@@ -100,7 +102,7 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
   <div class="wrap layout">
     <div class="main">
       {
-        data.cover && (
+        data.cover ? (
           <Image
             class="cover"
             src={data.cover}
@@ -108,6 +110,10 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
             widths={[640, 1280]}
             sizes="(min-width: 1024px) 760px, 100vw"
           />
+        ) : (
+          <div class="cover cover--art">
+            <ProjectArt seed={project.id} variant={data.art} />
+          </div>
         )
       }
       <article class="prose" lang={differs(text.bodyLang)}>
@@ -118,7 +124,7 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
     <aside class="side">
       {
         team.length > 0 && (
-          <section aria-labelledby="team-title">
+          <section class="side-card surface" aria-labelledby="team-title">
             <h2 id="team-title" class="side-title">
               {t(lang, 'project.team')}
             </h2>
@@ -142,7 +148,7 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
 
       {
         links.length > 0 && (
-          <section aria-labelledby="links-title">
+          <section class="side-card surface" aria-labelledby="links-title">
             <h2 id="links-title" class="side-title">
               {t(lang, 'project.links')}
             </h2>
@@ -155,6 +161,39 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
                   </a>
                 </li>
               ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        outputs.length > 0 && (
+          <section class="side-card surface" aria-labelledby="outputs-title">
+            <h2 id="outputs-title" class="side-title">
+              {t(lang, 'project.outputs')}
+            </h2>
+            <ul class="outputs" role="list">
+              {outputs.map((output) => {
+                const href = outputHref(output);
+                return (
+                  <li>
+                    <span class="output-icon">
+                      <Icon name={output.data.type === 'award' ? 'award' : 'file-description'} size={18} />
+                    </span>
+                    <span class="output-text">
+                      <span class="output-type">{t(lang, `output.${output.data.type}` as UIKey)}</span>
+                      {href ? (
+                        <a class="output-title" href={href}>
+                          {output.data.title}
+                        </a>
+                      ) : (
+                        <span class="output-title">{output.data.title}</span>
+                      )}
+                      {output.data.venue && <span class="output-venue">{output.data.venue}</span>}
+                    </span>
+                  </li>
+                );
+              })}
             </ul>
           </section>
         )
@@ -192,16 +231,73 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
 
   .layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-columns: minmax(0, 1fr) 320px;
     gap: var(--sp-8);
     padding-block: var(--sp-7) var(--section-pad);
   }
 
   .main :global(.cover) {
+    display: block;
     width: 100%;
     height: auto;
     margin-bottom: var(--sp-6);
+    overflow: hidden;
     border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+  }
+
+  .cover--art {
+    aspect-ratio: 16 / 9;
+  }
+
+  .side-card {
+    padding: var(--sp-5);
+  }
+
+  .outputs {
+    display: grid;
+    gap: var(--sp-4);
+    list-style: none;
+  }
+
+  .outputs li {
+    display: flex;
+    gap: var(--sp-3);
+  }
+
+  .output-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--c-primary-soft);
+    color: var(--c-primary);
+  }
+
+  .output-text {
+    display: grid;
+    gap: 2px;
+  }
+
+  .output-type {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .output-title {
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--c-text);
+  }
+
+  .output-venue {
+    font-size: var(--fs-small);
+    color: var(--c-text-3);
   }
 
   .side {
@@ -211,12 +307,13 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
   }
 
   .side-title {
-    margin-bottom: var(--sp-3);
-    font-family: var(--font-mono);
-    font-size: var(--fs-mono);
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    color: var(--c-text-3);
+    margin-bottom: var(--sp-4);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c-primary);
   }
 
   .people,

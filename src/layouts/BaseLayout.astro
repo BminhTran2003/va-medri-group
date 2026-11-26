@@ -24,6 +24,7 @@ interface Props {
 const { lang, title, description, alternate, noindex = false } = Astro.props;
 const settings = await getSettings();
 const labName = loc(settings, 'labName', lang).text;
+const tagline = settings.tagline ? loc(settings, 'tagline', lang).text : undefined;
 const pageTitle = title ? `${title} · ${labName}` : `${labName} — ${loc(settings, 'heroTitle', lang).text}`;
 const desc = description ?? t(lang, 'meta.description');
 
@@ -58,7 +59,7 @@ const enUrl = lang === 'en' ? canonical : alternateUrl;
   <body>
     <a class="skip-link" href="#main">{t(lang, 'skip')}</a>
     {settings.sampleContent && <p class="sample-banner">{t(lang, 'sample.banner')}</p>}
-    <Header lang={lang} labName={labName} alternate={alternate} />
+    <Header lang={lang} labName={labName} tagline={tagline} alternate={alternate} />
     <main id="main" tabindex="-1">
       <slot />
     </main>
@@ -69,8 +70,8 @@ const enUrl = lang === 'en' ? canonical : alternateUrl;
 <style>
   .sample-banner {
     padding: 6px var(--gutter);
-    background: var(--accent);
-    color: #ffffff;
+    background: var(--c-primary-soft);
+    color: var(--c-primary);
     font-size: var(--fs-small);
     font-weight: 600;
     text-align: center;

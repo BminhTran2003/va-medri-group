@@ -121,24 +121,24 @@ export function initials(name: string): string {
 /* ---------- Số liệu trang chủ (tự đếm, không gõ tay) ---------- */
 
 export async function getStats(settings: Settings): Promise<{ key: UIKey; value: number }[]> {
-  const [projects, people, editions] = await Promise.all([
+  const [projects, people, outputs] = await Promise.all([
     getCollection('projects'),
     getCollection('people'),
-    getCollection('editions'),
+    getCollection('outputs'),
   ]);
   const current = people.filter((person) => isCurrent(person, settings.currentTerm));
   const universities = new Set(current.map((person) => person.data.affiliation?.trim()).filter(Boolean));
-  const auroraProjects = editions
-    .filter((edition) => edition.data.program.id === 'aurora')
-    .reduce((sum, edition) => sum + edition.data.results.length, 0);
+  const count = (type: string) => outputs.filter((output) => output.data.type === type).length;
 
   const stats: { key: UIKey; value: number }[] = [
     { key: 'stats.projects', value: projects.length },
     { key: 'stats.people', value: current.length },
+    { key: 'stats.papers', value: count('paper') },
+    { key: 'stats.awards', value: count('award') },
     { key: 'stats.universities', value: universities.size },
-    { key: 'stats.aurora', value: auroraProjects },
   ];
-  return stats.filter((stat) => stat.value > 0);
+  // Tối đa 4 ô, bỏ ô bằng 0.
+  return stats.filter((stat) => stat.value > 0).slice(0, 4);
 }
 
 /* ---------- Kết quả, ghi chép, chương trình ---------- */
@@ -152,6 +152,31 @@ export async function getLatestOutputs(limit = 3) {
         Number(b.data.featured) - Number(a.data.featured) || b.data.date.getTime() - a.data.date.getTime(),
     )
     .slice(0, limit);
+}
+
+const byPriority = (a: CollectionEntry<'outputs'>, b: CollectionEntry<'outputs'>) =>
+  Number(b.data.featured) - Number(a.data.featured) || b.data.date.getTime() - a.data.date.getTime();
+
+/** Bài báo và giải thưởng, mục nổi bật lên trước. */
+export async function getHighlights() {
+  const outputs = await getCollection('outputs');
+  return {
+    papers: outputs.filter((output) => output.data.type === 'paper').sort(byPriority),
+    awards: outputs.filter((output) => output.data.type === 'award').sort(byPriority),
+  };
+}
+
+export async function getProjectOutputs(projectId: string) {
+  const outputs = await getCollection('outputs');
+  return outputs.filter((output) => output.data.project?.id === projectId).sort(byPriority);
+}
+
+/** Đơn vị đồng sáng lập = đối tác hạng "strategic". */
+export async function getFounders() {
+  const partners = await getCollection('partners');
+  return partners
+    .filter((partner) => partner.data.tier === 'strategic')
+    .sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name, 'vi'));
 }
 
 export function outputHref(output: CollectionEntry<'outputs'>): string | undefined {

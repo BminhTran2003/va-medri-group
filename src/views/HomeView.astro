@@ -1,20 +1,24 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AreaCard from '../components/AreaCard.astro';
+import HeroArt from '../components/HeroArt.astro';
 import Icon from '../components/Icon.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { noteUrl, otherLang, route, type Lang } from '../i18n/routes';
-import { t, type UIKey } from '../i18n/ui';
+import SectionHead from '../components/SectionHead.astro';
+import { noteUrl, otherLang, projectUrl, route, type Lang } from '../i18n/routes';
+import { t } from '../i18n/ui';
 import {
   getAreas,
+  getFounders,
+  getHighlights,
   getLatestNotes,
-  getLatestOutputs,
   getOpenEditions,
   getPeopleById,
   getProgramTitle,
   getProjects,
   getSettings,
   getStats,
+  initials,
   loc,
   outputHref,
 } from '../lib/content';
@@ -26,20 +30,25 @@ interface Props {
 
 const { lang } = Astro.props;
 const settings = await getSettings();
-const [areas, projects, people, stats, outputs, notes, openEditions] = await Promise.all([
+const [areas, projects, people, stats, highlights, notes, openEditions, founders] = await Promise.all([
   getAreas(),
   getProjects(),
   getPeopleById(),
   getStats(settings),
-  getLatestOutputs(3),
+  getHighlights(),
   getLatestNotes(lang, 3),
   getOpenEditions(),
+  getFounders(),
 ]);
 
 const areaById = new Map(areas.map((area) => [area.id, area]));
 const featured = projects.filter((project) => project.data.featured);
 const shownProjects = (featured.length > 0 ? featured : projects).slice(0, 3);
 const projectCount = (areaId: string) => projects.filter((project) => project.data.area.id === areaId).length;
+
+const [leadPaper, ...otherPapers] = highlights.papers;
+const awards = highlights.awards.slice(0, 4);
+const hasResults = highlights.papers.length + highlights.awards.length > 0;
 
 const edition = openEditions[0];
 const programTitle = edition ? await getProgramTitle(edition.data.program.id, lang) : undefined;
@@ -48,51 +57,103 @@ const eyebrow = loc(settings, 'heroEyebrow', lang);
 const heroTitle = loc(settings, 'heroTitle', lang);
 const heroLede = loc(settings, 'heroLede', lang);
 const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
+
+/** Ngày tách thành "15" và "11.2026" (VI) hoặc "15" và "Nov 2026" (EN) cho khối ngày trong tin. */
+const dateParts = (date: Date): [string, string] => {
+  const text = formatDate(date, lang);
+  if (lang === 'vi') return [text.slice(0, 2), text.slice(3)];
+  const [day, ...rest] = text.split(' ');
+  return [day, rest.join(' ')];
+};
 ---
 
 <BaseLayout lang={lang} alternate={route('home', otherLang(lang))}>
+  {/* Hero */}
   <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap">
-      <p class="eyebrow" lang={differs(eyebrow.lang)}>{eyebrow.text}</p>
-      <h1 id="hero-title" lang={differs(heroTitle.lang)}>{heroTitle.text}</h1>
-      <p class="lede" lang={differs(heroLede.lang)}>{heroLede.text}</p>
-      <div class="ctas">
-        <a class="btn btn--light" href={route('projects', lang)}>
-          {t(lang, 'home.ctaProjects')}
-          <Icon name="arrow-right" size={16} />
-        </a>
-        <a class="btn btn--ghost-dark" href={route('join', lang)}>{t(lang, 'home.ctaJoin')}</a>
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="hero-kicker">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span lang={differs(eyebrow.lang)}>{eyebrow.text}</span>
+        </p>
+        <h1 id="hero-title" lang={differs(heroTitle.lang)}>{heroTitle.text}</h1>
+        <p class="hero-lede" lang={differs(heroLede.lang)}>{heroLede.text}</p>
+        <div class="ctas">
+          <a class="btn btn--light btn--lg" href={route('projects', lang)}>
+            {t(lang, 'home.ctaProjects')}
+            <Icon name="arrow-right" size={18} />
+          </a>
+          <a class="btn btn--ghost-dark btn--lg" href={route('join', lang)}>{t(lang, 'home.ctaJoin')}</a>
+        </div>
       </div>
-      {
-        stats.length > 0 && (
-          <>
-            <h2 class="sr-only">{t(lang, 'home.stats')}</h2>
-            <dl class="stats">
-              {stats.map((stat) => (
-                <div class="stat">
-                  <dt>{t(lang, stat.key)}</dt>
-                  <dd>{stat.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </>
-        )
-      }
+      <div class="hero-visual">
+        <HeroArt />
+      </div>
     </div>
+    {
+      stats.length > 0 && (
+        <div class="wrap">
+          <h2 class="sr-only">{t(lang, 'home.stats')}</h2>
+          <dl class="stats" style={`--n: ${stats.length}`}>
+            {stats.map((stat) => (
+              <div class="stat">
+                <dt>{t(lang, stat.key)}</dt>
+                <dd>{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )
+    }
   </section>
 
+  {/* Đơn vị đồng sáng lập */}
+  {
+    founders.length > 0 && (
+      <section class="founders" aria-labelledby="founders-title">
+        <div class="wrap founders-row">
+          <h2 id="founders-title" class="founders-label">
+            {t(lang, 'home.founders')}
+          </h2>
+          <ul class="founders-list" role="list">
+            {founders.map((founder) => {
+              const name = loc(founder.data, 'name', lang);
+              return (
+                <li>
+                  <span class="founder-badge" aria-hidden="true">
+                    {founder.data.shortName ?? initials(founder.data.name)}
+                  </span>
+                  {founder.data.url ? (
+                    <a class="founder-name" href={founder.data.url} lang={differs(name.lang)}>
+                      {name.text}
+                    </a>
+                  ) : (
+                    <span class="founder-name" lang={differs(name.lang)}>
+                      {name.text}
+                    </span>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  {/* Hướng nghiên cứu */}
   {
     areas.length > 0 && (
       <section class="section" aria-labelledby="areas-title">
         <div class="wrap">
-          <div class="section-head">
-            <h2 id="areas-title">{t(lang, 'home.areas')}</h2>
-            <a class="more-link" href={route('research', lang)}>
-              {t(lang, 'home.allAreas')}
-              <Icon name="arrow-right" size={16} />
-            </a>
-          </div>
-          <ul class="grid grid--4" role="list">
+          <SectionHead
+            kicker={t(lang, 'home.areasKicker')}
+            title={t(lang, 'home.areas')}
+            id="areas-title"
+            moreHref={route('research', lang)}
+            moreLabel={t(lang, 'home.allAreas')}
+          />
+          <ul class="grid grid--areas" role="list">
             {areas.map((area) => (
               <li>
                 <AreaCard area={area} projectCount={projectCount(area.id)} href={route('research', lang)} lang={lang} />
@@ -104,26 +165,22 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
     )
   }
 
+  {/* Dự án nổi bật */}
   {
     shownProjects.length > 0 && (
       <section class="section section--alt" aria-labelledby="projects-title">
         <div class="wrap">
-          <div class="section-head">
-            <h2 id="projects-title">{t(lang, 'home.featured')}</h2>
-            <a class="more-link" href={route('projects', lang)}>
-              {t(lang, 'home.allProjects')}
-              <Icon name="arrow-right" size={16} />
-            </a>
-          </div>
-          <ul class="grid grid--3" role="list">
+          <SectionHead
+            kicker={t(lang, 'home.projectsKicker')}
+            title={t(lang, 'home.featured')}
+            id="projects-title"
+            moreHref={route('projects', lang)}
+            moreLabel={t(lang, 'home.allProjects')}
+          />
+          <ul class="grid grid--projects" role="list">
             {shownProjects.map((project) => (
               <li>
-                <ProjectCard
-                  project={project}
-                  area={areaById.get(project.data.area.id)}
-                  lead={project.data.lead ? people.get(project.data.lead.id) : undefined}
-                  lang={lang}
-                />
+                <ProjectCard project={project} area={areaById.get(project.data.area.id)} people={people} lang={lang} />
               </li>
             ))}
           </ul>
@@ -132,74 +189,124 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
     )
   }
 
+  {/* Công bố và giải thưởng */}
   {
-    (outputs.length > 0 || notes.length > 0) && (
-      <section class="section">
-        <div class="wrap split">
-          {outputs.length > 0 && (
-            <div>
-              <div class="section-head section-head--sm">
-                <h2>{t(lang, 'home.outputs')}</h2>
-                <a class="more-link" href={route('outputs', lang)}>
-                  {t(lang, 'home.allOutputs')}
-                  <Icon name="arrow-right" size={16} />
-                </a>
-              </div>
-              <ul class="feed" role="list">
-                {outputs.map((output) => {
-                  const href = outputHref(output);
-                  return (
+    hasResults && (
+      <section class="results" aria-labelledby="results-title">
+        <div class="wrap">
+          <SectionHead
+            tone="dark"
+            kicker={t(lang, 'home.resultsKicker')}
+            title={t(lang, 'home.resultsTitle')}
+            id="results-title"
+            moreHref={route('outputs', lang)}
+            moreLabel={t(lang, 'home.allOutputs')}
+          />
+          <div class="results-grid">
+            {leadPaper && (
+              <article class="panel paper">
+                <p class="panel-meta">
+                  <Icon name="file-description" size={16} />
+                  {t(lang, 'output.paper')} · {yearOf(leadPaper.data.date)}
+                </p>
+                <h3 class="paper-title">
+                  {outputHref(leadPaper) ? <a href={outputHref(leadPaper)}>{leadPaper.data.title}</a> : leadPaper.data.title}
+                </h3>
+                {leadPaper.data.venue && <p class="paper-venue">{leadPaper.data.venue}</p>}
+                {leadPaper.data.project && (
+                  <a class="panel-link" href={projectUrl(leadPaper.data.project.id, lang)}>
+                    {t(lang, 'home.viewProject')}
+                    <Icon name="arrow-right" size={16} />
+                  </a>
+                )}
+                {otherPapers.length > 0 && (
+                  <ul class="paper-list" role="list">
+                    {otherPapers.map((paper) => (
+                      <li>
+                        <span class="paper-list-meta">
+                          {t(lang, 'output.paper')} · {yearOf(paper.data.date)}
+                        </span>
+                        <span class="paper-list-title">{paper.data.title}</span>
+                        {paper.data.venue && <span class="paper-list-venue">{paper.data.venue}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </article>
+            )}
+            {awards.length > 0 && (
+              <div class="panel">
+                <h3 class="panel-heading">{t(lang, 'home.awards')}</h3>
+                <ul class="awards" role="list">
+                  {awards.map((award) => (
                     <li>
-                      <span class="mono feed-meta">
-                        {t(lang, `output.${output.data.type}` as UIKey)} · {yearOf(output.data.date)}
+                      <span class="award-icon">
+                        <Icon name="award" size={20} />
                       </span>
-                      {href ? (
-                        <a class="feed-title" href={href}>
-                          {output.data.title}
-                        </a>
-                      ) : (
-                        <span class="feed-title">{output.data.title}</span>
-                      )}
-                      {output.data.venue && <span class="feed-sub">{output.data.venue}</span>}
+                      <span class="award-text">
+                        <span class="award-name">{award.data.title}</span>
+                        {award.data.venue && <span class="award-venue">{award.data.venue}</span>}
+                      </span>
                     </li>
-                  );
-                })}
-              </ul>
-            </div>
-          )}
-          {notes.length > 0 && (
-            <div>
-              <div class="section-head section-head--sm">
-                <h2>{t(lang, 'home.notes')}</h2>
-                <a class="more-link" href={route('notes', lang)}>
-                  {t(lang, 'home.allNotes')}
-                  <Icon name="arrow-right" size={16} />
-                </a>
+                  ))}
+                </ul>
               </div>
-              <ul class="feed" role="list">
-                {notes.map(({ note, text }) => (
-                  <li>
-                    <time class="mono feed-meta" datetime={isoDate(note.data.date)}>
-                      {formatDate(note.data.date, lang)}
-                    </time>
-                    <a class="feed-title" href={noteUrl(note.id, lang)} lang={differs(text.title.lang)}>
-                      {text.title.text}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </section>
     )
   }
 
+  {/* Ghi chép và tin tức */}
+  {
+    notes.length > 0 && (
+      <section class="section" aria-labelledby="notes-title">
+        <div class="wrap">
+          <SectionHead
+            kicker={t(lang, 'home.notesKicker')}
+            title={t(lang, 'home.notesTitle')}
+            id="notes-title"
+            moreHref={route('notes', lang)}
+            moreLabel={t(lang, 'home.allNotes')}
+          />
+          <ul class="news" role="list">
+            {notes.map(({ note, text }) => {
+              const [day, rest] = dateParts(note.data.date);
+              return (
+                <li class="news-item surface lift">
+                  <time class="news-date" datetime={isoDate(note.data.date)}>
+                    <span class="day">{day}</span>
+                    <span class="rest">{rest}</span>
+                  </time>
+                  <div class="news-body">
+                    <h3 lang={differs(text.title.lang)}>
+                      <a href={noteUrl(note.id, lang)}>{text.title.text}</a>
+                    </h3>
+                    {text.summary && (
+                      <p class="clamp-2" lang={differs(text.summary.lang)}>
+                        {text.summary.text}
+                      </p>
+                    )}
+                  </div>
+                  <span class="news-go" aria-hidden="true">
+                    <Icon name="arrow-right" size={20} />
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  {/* Chương trình đang mở (chỉ hiện khi có kỳ còn hạn) */}
   {
     edition && programTitle && (
       <section class="band-section" aria-labelledby="program-title">
         <div class="wrap">
-          <div class="band">
+          <div class="band surface">
             <span class="icon-wrap">
               <Icon name="calendar-event" size={22} />
             </span>
@@ -211,7 +318,7 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
                 <p class="band-sub mono">{t(lang, 'home.deadline', { date: formatDate(edition.data.deadline, lang) })}</p>
               )}
             </div>
-            <a class="btn btn--dark" href={route('programs', lang)}>
+            <a class="btn btn--primary" href={route('programs', lang)}>
               {t(lang, 'home.programCta')}
             </a>
           </div>
@@ -220,22 +327,24 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
     )
   }
 
+  {/* Tham gia */}
   {
     settings.joinTracks.length > 0 && (
       <section class="section section--alt" aria-labelledby="join-title">
         <div class="wrap">
-          <div class="section-head">
-            <h2 id="join-title">{t(lang, 'home.join')}</h2>
-          </div>
-          <ul class="grid grid--3" role="list">
-            {settings.joinTracks.map((track) => {
+          <SectionHead kicker={t(lang, 'home.joinKicker')} title={t(lang, 'home.joinTitle')} id="join-title" />
+          <ol class="grid grid--projects" role="list">
+            {settings.joinTracks.map((track, index) => {
               const title = loc(track, 'title', lang);
               const text = loc(track, 'text', lang);
               return (
                 <li>
-                  <a class="track" href={track.url ?? route('join', lang)}>
-                    <span class="icon-wrap">
-                      <Icon name={track.icon} size={22} />
+                  <a class="track surface lift" href={track.url ?? route('join', lang)}>
+                    <span class="track-top">
+                      <span class="icon-wrap">
+                        <Icon name={track.icon} size={22} />
+                      </span>
+                      <span class="track-num">{String(index + 1).padStart(2, '0')}</span>
                     </span>
                     <span class="track-title" lang={differs(title.lang)}>
                       {title.text}
@@ -243,11 +352,15 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
                     <span class="track-text" lang={differs(text.lang)}>
                       {text.text}
                     </span>
+                    <span class="track-link">
+                      {t(lang, 'home.learnMore')}
+                      <Icon name="arrow-right" size={16} />
+                    </span>
                   </a>
                 </li>
               );
             })}
-          </ul>
+          </ol>
         </div>
       </section>
     )
@@ -255,26 +368,83 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
 </BaseLayout>
 
 <style>
+  /* ---------- Hero ---------- */
   .hero {
-    background: var(--c-hero);
+    position: relative;
+    overflow: hidden;
+    padding-top: clamp(56px, 8vw, 96px);
+    background: linear-gradient(115deg, var(--c-hero) 0%, var(--c-hero-2) 100%);
     color: var(--c-on-hero);
-    padding-block: clamp(56px, 9vw, 112px) clamp(40px, 6vw, 72px);
+  }
+
+  /* Mảng chéo màu navy bên phải (kiểu CEI) */
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 52%;
+    background: linear-gradient(160deg, rgba(19, 41, 75, 0.12), rgba(19, 41, 75, 0.6));
+    clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  /* Lưới chấm mờ dần về bên trái */
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1.3px);
+    background-size: 20px 20px;
+    -webkit-mask-image: linear-gradient(to left, #000, transparent 65%);
+    mask-image: linear-gradient(to left, #000, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero > .wrap {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--sp-6);
+  }
+
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--c-on-hero-2);
+  }
+
+  .pulse-dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--c-coral);
+    box-shadow: 0 0 0 4px rgba(255, 107, 107, 0.25);
   }
 
   .hero h1 {
-    max-width: 16ch;
-    margin-top: var(--sp-4);
+    max-width: 15ch;
+    margin-top: var(--sp-5);
     font-size: var(--fs-display);
     line-height: 1.15;
     color: #ffffff;
   }
 
-  .hero .eyebrow {
-    color: var(--c-on-hero-2);
-  }
-
-  .lede {
-    max-width: 52ch;
+  .hero-lede {
+    max-width: 50ch;
     margin-top: var(--sp-5);
     font-size: var(--fs-lead);
     color: var(--c-on-hero-2);
@@ -287,12 +457,16 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
     margin-top: var(--sp-6);
   }
 
+  .hero-visual {
+    justify-self: end;
+    width: 100%;
+    max-width: 560px;
+  }
+
   .stats {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--sp-5);
-    margin: var(--sp-8) 0 0;
-    padding-top: var(--sp-5);
+    grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+    margin: var(--sp-7) 0 0;
     border-top: 1px solid var(--c-hero-line);
   }
 
@@ -300,12 +474,18 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
     display: flex;
     flex-direction: column-reverse;
     gap: 2px;
+    padding: var(--sp-5) 0 var(--sp-6);
+  }
+
+  .stat + .stat {
+    padding-left: var(--sp-6);
+    border-left: 1px solid var(--c-hero-line);
   }
 
   .stat dd {
     margin: 0;
     font-family: var(--font-heading);
-    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);
+    font-size: clamp(2rem, 1.5rem + 1.6vw, 2.75rem);
     font-weight: 700;
     line-height: 1.15;
     color: #ffffff;
@@ -316,62 +496,305 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
     color: var(--c-on-hero-2);
   }
 
+  /* ---------- Đơn vị đồng sáng lập ---------- */
+  .founders {
+    background: var(--c-paper);
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .founders-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-4) var(--sp-7);
+    padding-block: var(--sp-5);
+  }
+
+  .founders-label {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c-text-3);
+  }
+
+  .founders-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-4) var(--sp-7);
+    list-style: none;
+  }
+
+  .founders-list li {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+  }
+
+  .founder-badge {
+    display: grid;
+    place-items: center;
+    min-width: 64px;
+    height: 40px;
+    padding: 0 10px;
+    border-radius: var(--radius-sm);
+    background: var(--c-primary);
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .founder-name {
+    max-width: 30ch;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--c-primary);
+    text-decoration: none;
+  }
+
+  /* ---------- Lưới ---------- */
   .grid {
+    display: grid;
+    gap: var(--sp-5);
+    list-style: none;
+  }
+
+  .grid--areas {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+
+  .grid--projects {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* ---------- Công bố và giải thưởng (nền navy) ---------- */
+  .results {
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--section-pad);
+    background: var(--c-ink);
+    color: #ffffff;
+  }
+
+  .results::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1.3px);
+    background-size: 22px 22px;
+    -webkit-mask-image: linear-gradient(to bottom left, #000, transparent 60%);
+    mask-image: linear-gradient(to bottom left, #000, transparent 60%);
+    pointer-events: none;
+  }
+
+  .results > .wrap {
+    position: relative;
+  }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: var(--sp-5);
+  }
+
+  .panel {
+    padding: var(--sp-6);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .panel-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    color: var(--c-coral-soft);
+  }
+
+  .paper-title {
+    margin-top: var(--sp-4);
+    font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
+    line-height: 1.3;
+    color: #ffffff;
+  }
+
+  .paper-title a {
+    color: inherit;
+  }
+
+  .paper-venue {
+    margin-top: var(--sp-3);
+    color: var(--c-on-ink-2);
+  }
+
+  .panel-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    margin-top: var(--sp-3);
+    font-size: var(--fs-small);
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  .paper-list {
+    display: grid;
+    gap: var(--sp-4);
+    margin-top: var(--sp-4);
+    padding-top: var(--sp-5);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    list-style: none;
+  }
+
+  .paper-list li {
+    display: grid;
+    gap: 2px;
+  }
+
+  .paper-list-meta {
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    color: var(--c-coral-soft);
+  }
+
+  .paper-list-title {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .paper-list-venue,
+  .award-venue {
+    font-size: var(--fs-small);
+    color: var(--c-on-ink-2);
+  }
+
+  .panel-heading {
+    margin-bottom: var(--sp-5);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c-coral-soft);
+  }
+
+  .awards {
+    display: grid;
+    gap: var(--sp-5);
+    list-style: none;
+  }
+
+  .awards li {
+    display: flex;
+    gap: var(--sp-4);
+  }
+
+  .award-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 107, 107, 0.16);
+    color: var(--c-coral-soft);
+  }
+
+  .award-text {
+    display: grid;
+    gap: 2px;
+  }
+
+  .award-name {
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  /* ---------- Tin tức ---------- */
+  .news {
     display: grid;
     gap: var(--sp-4);
     list-style: none;
   }
 
-  .grid--4 {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .grid--3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .section-head--sm h2 {
-    font-size: 1.25rem;
-  }
-
-  .split {
+  .news-item {
+    position: relative;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--sp-7);
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--sp-5);
+    padding: var(--sp-5) var(--sp-6);
   }
 
-  .feed {
-    list-style: none;
-    border-top: 1px solid var(--c-line);
+  .news-item:focus-within {
+    outline: 2px solid var(--c-primary);
+    outline-offset: 3px;
   }
 
-  .feed li {
+  .news-date {
     display: grid;
-    gap: 2px;
-    padding-block: var(--sp-4);
-    border-bottom: 1px solid var(--c-line);
+    justify-items: center;
+    min-width: 76px;
+    padding: var(--sp-2) var(--sp-3);
+    border-radius: var(--radius-sm);
+    background: var(--c-primary-soft);
+    color: var(--c-primary);
   }
 
-  .feed-meta {
-    color: var(--c-text-3);
-  }
-
-  .feed-title {
+  .news-date .day {
     font-family: var(--font-heading);
-    font-weight: 600;
-    line-height: 1.4;
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .news-date .rest {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+
+  .news-body h3 {
+    font-size: 1.125rem;
+    line-height: 1.35;
+  }
+
+  .news-body h3 a {
+    color: var(--c-primary);
     text-decoration: none;
   }
 
-  a.feed-title:hover {
-    text-decoration: underline;
+  .news-body h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
   }
 
-  .feed-sub {
+  .news-body h3 a:focus-visible {
+    outline: none;
+  }
+
+  .news-body p {
+    margin-top: var(--sp-1);
     font-size: var(--fs-small);
-    color: var(--c-text-3);
+    color: var(--c-text-2);
   }
 
+  .news-go {
+    color: var(--c-primary);
+    transition: transform 0.2s var(--ease);
+  }
+
+  .news-item:hover .news-go {
+    transform: translateX(3px);
+  }
+
+  /* ---------- Chương trình đang mở ---------- */
   .band-section {
     padding-bottom: var(--section-pad);
   }
@@ -382,8 +805,6 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
     align-items: center;
     gap: var(--sp-4) var(--sp-5);
     padding: var(--sp-5);
-    border: 1px solid var(--c-line-strong);
-    border-radius: var(--radius);
   }
 
   .band-text {
@@ -400,55 +821,90 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
     color: var(--c-text-3);
   }
 
+  /* ---------- Tham gia ---------- */
   .icon-wrap {
     display: grid;
     place-items: center;
     flex: none;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     border-radius: var(--radius-sm);
     background: var(--c-primary-soft);
     color: var(--c-primary);
   }
 
   .track {
-    display: grid;
-    justify-items: start;
-    align-content: start;
-    gap: var(--sp-2);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
     height: 100%;
-    padding: var(--sp-5);
-    background: var(--c-paper);
-    border: 1px solid var(--c-line);
-    border-radius: var(--radius);
+    padding: var(--sp-6);
     text-decoration: none;
   }
 
-  .track:hover {
-    border-color: var(--c-line-strong);
+  .track-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--sp-2);
   }
 
-  .track:hover .track-title {
-    text-decoration: underline;
+  .track-num {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--c-line-strong);
   }
 
   .track-title {
-    margin-top: var(--sp-1);
-    color: var(--c-primary);
     font-family: var(--font-heading);
-    font-weight: 600;
-    font-size: 1.0625rem;
+    font-weight: 700;
+    font-size: 1.1875rem;
+    color: var(--c-primary);
   }
 
   .track-text {
     font-size: var(--fs-small);
+    line-height: 1.6;
     color: var(--c-text-2);
   }
 
+  .track-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: var(--sp-2);
+    font-size: var(--fs-small);
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .track:hover .track-link {
+    text-decoration: underline;
+  }
+
+  /* ---------- Màn hình hẹp ---------- */
   @media (max-width: 1023px) {
-    .grid--4,
-    .grid--3 {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero-visual {
+      display: none;
+    }
+
+    .hero::before {
+      width: 42%;
+      opacity: 0.6;
+    }
+
+    .grid--projects {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .results-grid {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
@@ -457,18 +913,32 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .split {
+    /* Cột trái của lưới 2×2: bỏ đường kẻ (cần đủ độ ưu tiên để thắng .stat + .stat) */
+    .stat + .stat:nth-child(odd) {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .stat {
+      padding-block: var(--sp-4);
+    }
+
+    .grid--projects {
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .grid--3 {
-      grid-template-columns: minmax(0, 1fr);
+    .news-item {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--sp-4);
+      padding: var(--sp-4);
     }
-  }
 
-  @media (max-width: 479px) {
-    .grid--4 {
-      grid-template-columns: minmax(0, 1fr);
+    .news-go {
+      display: none;
+    }
+
+    .panel {
+      padding: var(--sp-5);
     }
   }
 </style>

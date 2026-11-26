@@ -1,4 +1,5 @@
 ---
+import Logo from './Logo.astro';
 import { route, type Lang } from '../i18n/routes';
 import { t } from '../i18n/ui';
 import { loc, type Settings } from '../lib/content';
@@ -11,21 +12,59 @@ interface Props {
 
 const { lang, settings } = Astro.props;
 const labName = loc(settings, 'labName', lang);
+const tagline = settings.tagline ? loc(settings, 'tagline', lang).text : undefined;
 const affiliation = loc(settings, 'affiliation', lang);
+
+const research = [
+  { href: route('research', lang), label: t(lang, 'nav.research') },
+  { href: route('projects', lang), label: t(lang, 'nav.projects') },
+  { href: route('outputs', lang), label: t(lang, 'nav.outputs') },
+  { href: route('notes', lang), label: t(lang, 'nav.notes') },
+];
+const lab = [
+  { href: route('people', lang), label: t(lang, 'nav.people') },
+  { href: route('about', lang), label: t(lang, 'nav.about') },
+  { href: route('partners', lang), label: t(lang, 'nav.partners') },
+  { href: route('join', lang), label: t(lang, 'nav.join') },
+];
 ---
 
 <footer class="site-footer">
   <div class="wrap top">
-    <div class="about">
-      <p class="brand"><span class="brand-mark" aria-hidden="true"></span>{labName.text}</p>
-      <p class="affiliation" lang={affiliation.lang}>{affiliation.text}</p>
+    <div class="brand-col">
+      <Logo variant="inverse" name={labName.text} tagline={tagline} href={route('home', lang)} />
+      <p class="affiliation" lang={affiliation.lang !== lang ? affiliation.lang : undefined}>{affiliation.text}</p>
     </div>
 
-    <nav aria-label={t(lang, 'footer.nav')}>
+    <nav aria-labelledby="footer-research">
+      <h2 id="footer-research" class="col-title">{t(lang, 'footer.research')}</h2>
       <ul class="links">
-        <li><a href={route('about', lang)}>{t(lang, 'nav.about')}</a></li>
-        <li><a href={route('partners', lang)}>{t(lang, 'nav.partners')}</a></li>
-        <li><a href={route('join', lang)}>{t(lang, 'nav.join')}</a></li>
+        {
+          research.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <nav aria-labelledby="footer-lab">
+      <h2 id="footer-lab" class="col-title">{t(lang, 'footer.lab')}</h2>
+      <ul class="links">
+        {
+          lab.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="col-title">{t(lang, 'footer.connect')}</h2>
+      <ul class="links">
         {
           settings.contactEmail && (
             <li>
@@ -33,64 +72,66 @@ const affiliation = loc(settings, 'affiliation', lang);
             </li>
           )
         }
-        <li><a href="/admin/">{t(lang, 'footer.admin')}</a></li>
-      </ul>
-    </nav>
-
-    {
-      settings.socials.length > 0 && (
-        <ul class="links" aria-label={t(lang, 'footer.social')}>
-          {settings.socials.map((social) => (
+        {
+          settings.socials.map((social) => (
             <li>
               <a href={social.url} rel="noopener">
                 {social.name}
               </a>
             </li>
-          ))}
-        </ul>
-      )
-    }
+          ))
+        }
+        <li><a href="/admin/">{t(lang, 'footer.admin')}</a></li>
+      </ul>
+    </div>
   </div>
 
   <div class="wrap bottom">
+    <span>© {yearOf(BUILD_TIME)} {labName.text}</span>
     <span class="mono">{t(lang, 'footer.updated', { date: formatDate(BUILD_TIME, lang) })}</span>
-    <span class="mono">© {yearOf(BUILD_TIME)} {labName.text}</span>
   </div>
 </footer>
 
 <style>
   .site-footer {
+    position: relative;
     background: var(--c-ink);
     color: var(--c-on-ink-2);
     font-size: var(--fs-small);
   }
 
+  /* Vạch màu nhấn trên mép footer */
+  .site-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent) 0 18%, var(--c-hero) 18% 100%);
+  }
+
   .top {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
-    gap: var(--sp-6);
-    padding-block: var(--sp-7) var(--sp-6);
-  }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: var(--sp-2);
-    font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 1rem;
-    color: #ffffff;
-  }
-
-  .brand-mark {
-    width: 4px;
-    height: 20px;
-    background: var(--accent);
+    grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+    gap: var(--sp-7);
+    padding-block: var(--sp-8) var(--sp-7);
   }
 
   .affiliation {
-    max-width: 42ch;
+    max-width: 44ch;
+    margin-top: var(--sp-5);
+    line-height: 1.7;
+  }
+
+  .col-title {
+    margin-bottom: var(--sp-4);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #ffffff;
   }
 
   .links {
@@ -101,12 +142,13 @@ const affiliation = loc(settings, 'affiliation', lang);
 
   .links a {
     display: inline-block;
-    padding-block: 2px;
-    color: var(--c-on-ink);
+    padding-block: 3px;
+    color: var(--c-on-ink-2);
     text-decoration: none;
   }
 
   .links a:hover {
+    color: #ffffff;
     text-decoration: underline;
   }
 
@@ -115,13 +157,24 @@ const affiliation = loc(settings, 'affiliation', lang);
     flex-wrap: wrap;
     justify-content: space-between;
     gap: var(--sp-2) var(--sp-5);
-    padding-block: var(--sp-4) var(--sp-5);
+    padding-block: var(--sp-5);
     border-top: 1px solid var(--c-ink-line);
   }
 
-  @media (max-width: 767px) {
+  @media (max-width: 1023px) {
     .top {
-      grid-template-columns: minmax(0, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .brand-col {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .top {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--sp-6);
     }
   }
 </style>

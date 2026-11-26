@@ -1,16 +1,18 @@
 ---
 import Icon from './Icon.astro';
+import Logo from './Logo.astro';
 import { LANGS, NAV, route, type Lang } from '../i18n/routes';
 import { t, type UIKey } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
   labName: string;
+  tagline?: string;
   /** Đường dẫn cùng trang ở ngôn ngữ kia. */
   alternate?: string;
 }
 
-const { lang, labName, alternate } = Astro.props;
+const { lang, labName, tagline, alternate } = Astro.props;
 const path = Astro.url.pathname;
 const home = route('home', lang);
 const items = NAV.map((key) => ({
@@ -23,10 +25,7 @@ const langName = { vi: 'Tiếng Việt', en: 'English' } as const;
 
 <header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href={home}>
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span>{labName}</span>
-    </a>
+    <Logo name={labName} tagline={tagline} href={home} />
 
     <nav class="nav-desktop" aria-label={t(lang, 'nav.main')}>
       <ul>
@@ -118,26 +117,8 @@ const langName = { vi: 'Tiếng Việt', en: 'English' } as const;
   .bar {
     display: flex;
     align-items: center;
-    gap: var(--sp-6);
-    min-height: 68px;
-  }
-
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 1.0625rem;
-    color: var(--c-primary);
-    text-decoration: none;
-    white-space: nowrap;
-  }
-
-  .brand-mark {
-    width: 4px;
-    height: 22px;
-    background: var(--accent);
+    gap: var(--sp-7);
+    min-height: 76px;
   }
 
   .nav-desktop {
@@ -153,7 +134,7 @@ const langName = { vi: 'Tiếng Việt', en: 'English' } as const;
 
   .nav-desktop a {
     display: inline-block;
-    padding-block: 22px;
+    padding-block: 26px;
     color: var(--c-text-2);
     font-size: 0.9375rem;
     text-decoration: none;

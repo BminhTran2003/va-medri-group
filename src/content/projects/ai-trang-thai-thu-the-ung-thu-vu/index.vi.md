@@ -3,6 +3,7 @@ title: AI đa phương thức phân loại trạng thái thụ thể ung thư v�
 summary: Mô hình học sâu kết hợp dữ liệu lâm sàng, ảnh mô bệnh học và biểu hiện gene để phân loại trạng thái thụ thể ER, PR và HER2 trong ung thư vú.
 status: active
 area: ai-ung-thu-hoc
+art: cells
 members:
   - tran-binh-minh
   - nguyen-van-an
