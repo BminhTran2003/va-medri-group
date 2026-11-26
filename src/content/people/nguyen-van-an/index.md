@@ -3,8 +3,6 @@ name: Nguyễn Văn An
 photoConsent: false
 roles:
   - term: '2026-2028'
-    group: member
-    title: Sinh viên
-    title_en: Student
+    group: lead
     area: ai-ung-thu-hoc
 ---

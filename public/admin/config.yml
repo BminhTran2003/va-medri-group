@@ -444,8 +444,8 @@ collections:
             widget: select
             options:
               - { label: Ban điều hành, value: committee }
-              - { label: Trưởng nhóm nghiên cứu, value: lead }
-              - { label: Thành viên, value: member }
+              - { label: Nghiên cứu viên chính (Principal Investigator), value: lead }
+              - { label: Nghiên cứu viên (Investigator), value: member }
               - { label: Cố vấn, value: mentor }
           - { name: title, label: Chức danh, widget: string, required: false }
           - { name: title_en, label: Chức danh (EN), widget: string, required: false }

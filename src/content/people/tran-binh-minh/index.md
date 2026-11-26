@@ -89,8 +89,6 @@ links:
   linkedin: https://www.linkedin.com/in/binhminh2003
 roles:
   - term: '2026-2028'
-    group: member
-    title: Nghiên cứu viên AI y sinh
-    title_en: Biomedical AI researcher
+    group: lead
     area: ai-ung-thu-hoc
 ---

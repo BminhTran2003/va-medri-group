@@ -56,7 +56,5 @@ roles:
     area: ai-ung-thu-hoc
   - term: '2024-2026'
     group: member
-    title: Sinh viên
-    title_en: Student
     area: ai-ung-thu-hoc
 ---
