@@ -215,6 +215,7 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
           <ul class="people" role="list">
             {shownPeople.map(({ person, role, url }) => {
               const title = role.title ? loc(role, 'title', lang) : undefined;
+              const affiliation = person.data.affiliation ? loc(person.data, 'affiliation', lang) : undefined;
               return (
                 <li class="person">
                   <PersonPhoto person={person} />
@@ -232,6 +233,11 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
                     {title && (
                       <p class="person-title" lang={differs(title.lang)}>
                         {title.text}
+                      </p>
+                    )}
+                    {affiliation && (
+                      <p class="person-affiliation clamp-2" lang={differs(affiliation.lang)}>
+                        {affiliation.text}
                       </p>
                     )}
                     {url && (
@@ -832,6 +838,11 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
 
   .person-title {
     font-size: var(--fs-small);
+  }
+
+  .person-affiliation {
+    font-size: var(--fs-small);
+    color: var(--c-text-3);
   }
 
   /* ---------- Dự án ---------- */
