@@ -57,8 +57,9 @@ Trang `/gioi-thieu/` (và `/en/about/`) gồm 7 phần: banner → Về chúng t
 
 - **Nội dung**: một file `src/content/about-page/about.yml`, trường tiếng Anh đặt cạnh trường tiếng Việt với hậu tố `_en`. Sửa qua trang quản trị → Trang Giới thiệu. Mục nào để trống thì ẩn.
 - **Banner**: câu khẩu hiệu (`heroTitle`) và tên đầy đủ (`heroEyebrow`) lấy từ Cài đặt chung, dùng chung với trang chủ; các cụm ngắn bên dưới là `pillars`.
-- **Về chúng tôi** (`intro`): đoạn đầu in đậm hơn; hai đoạn đầu cũng hiện ở mục giới thiệu trên trang chủ. Ô "Một số con số" bên cạnh tự đếm từ nội dung.
-- **Giá trị cốt lõi, định hướng hoạt động**: trên trang tiếng Việt, tên tiếng Anh (`title_en`) hiện nhỏ dưới tên mục. `link` của định hướng hoạt động là trang liên quan trên web.
+- **Về chúng tôi** (`intro`): đoạn đầu in đậm hơn; hai đoạn đầu cũng hiện ở mục giới thiệu trên trang chủ. Các số liệu bên cạnh được tổng hợp từ nội dung của Lab.
+- **Giá trị cốt lõi, định hướng hoạt động**: tiêu đề và mô tả hiển thị theo ngôn ngữ của trang. Trường `link` của mỗi định hướng dẫn tới trang liên quan.
+- **Văn bản định hướng** có thể thêm trường `url` để liên kết tên văn bản với nguồn chính thức.
 - **Đơn vị đồng sáng lập, bảo trợ**: logo và tên lấy từ mục Đối tác (`tier: strategic`, `tier: patron`).
 
 ## Trang Cơ hội

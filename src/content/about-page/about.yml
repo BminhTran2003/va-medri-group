@@ -1,8 +1,8 @@
 # Nội dung trang Giới thiệu (/gioi-thieu/, /en/about/). Câu khẩu hiệu và tên đầy đủ trên banner
 # lấy từ Cài đặt chung (heroTitle, heroEyebrow), dùng chung với trang chủ.
-# Chữ tiếng Việt theo bản do lab cung cấp (27/11/2026); bản tiếng Anh do Claude dịch, chờ lab duyệt.
-# Số hiệu, cơ quan ban hành và ngày của ba văn bản cấp quốc gia đã đối chiếu với báo chí chính thống
-# (27/11/2026); tên hai văn bản của Trường Đại học Y Hà Nội ghi theo bản lab cung cấp.
+# Nội dung song ngữ biên tập từ bản giới thiệu do Lab cung cấp (27/11/2026).
+# Ba văn bản cấp quốc gia có liên kết tới nguồn của Chính phủ. Tên hai tài liệu của Trường
+# Đại học Y Hà Nội ghi theo bản Lab cung cấp.
 description: VA-MedRI Lab là sáng kiến nghiên cứu và đổi mới sáng tạo liên ngành trong y học, do SVAU và Hội Sinh viên Việt Nam Trường Đại học Y Hà Nội đồng sáng lập.
 description_en: An interdisciplinary medical research and innovation initiative co-founded by SVAU and the Vietnamese Students’ Association of Hanoi Medical University.
 
@@ -17,132 +17,135 @@ pillars_en:
 
 # Về chúng tôi. Hai đoạn đầu cũng hiện ở mục giới thiệu trên trang chủ.
 intro: |-
-  VA-MedRI Lab (Vietnam–Australia Medical Research and Innovation Lab) là sáng kiến hợp tác nghiên cứu khoa học và đổi mới sáng tạo liên ngành do Hội Sinh viên Việt Nam tại Australia (SVAU) và Hội Sinh viên Việt Nam Trường Đại học Y Hà Nội đồng sáng lập.
+  VA-MedRI Lab (Vietnam–Australia Medical Research and Innovation Lab) là sáng kiến hợp tác trong nghiên cứu y học và đổi mới sáng tạo do Hội Sinh viên Việt Nam tại Australia (SVAU) và Hội Sinh viên Việt Nam Trường Đại học Y Hà Nội đồng sáng lập.
 
-  Được hình thành trên nền tảng kết nối nguồn lực trí thức Việt Nam trong và ngoài nước, VA-MedRI Lab hướng tới xây dựng một hệ sinh thái nghiên cứu mở, nơi sinh viên, học viên, nghiên cứu sinh, bác sĩ, chuyên gia và các nhà khoa học cùng hợp tác, chia sẻ tri thức và phát triển các giải pháp khoa học, công nghệ trong lĩnh vực y học và khoa học sức khỏe.
+  Tại Lab, sinh viên, học viên và nghiên cứu sinh người Việt ở Việt Nam và Australia cùng làm việc với bác sĩ và nhà khoa học. Các nhóm kết hợp kinh nghiệm lâm sàng với khoa học dữ liệu để nghiên cứu ung thư vú, sàng lọc trước sinh và mối liên hệ giữa RNA không mã hóa dài và bệnh.
 
-  Thông qua sự giao thoa giữa y học, trí tuệ nhân tạo, khoa học dữ liệu, công nghệ y sinh và các lĩnh vực liên quan, VA-MedRI Lab thúc đẩy nghiên cứu liên ngành, phát triển năng lực nghiên cứu của thế hệ trí thức trẻ và chuyển hóa kết quả khoa học thành những giá trị thiết thực cho cộng đồng.
-
-  VA-MedRI Lab không chỉ là không gian hợp tác học thuật mà còn là cầu nối tri thức giữa Việt Nam và Australia, góp phần phát huy tiềm năng của đội ngũ trí thức trẻ Việt Nam, thúc đẩy hội nhập khoa học quốc tế và đóng góp vào sự phát triển của nền y học Việt Nam.
+  Qua từng đề tài, thành viên trẻ học cách chuyển một vấn đề trong thực hành y học thành câu hỏi có thể kiểm chứng, lựa chọn phương pháp phù hợp và trình bày kết quả cùng những giới hạn của nghiên cứu.
 intro_en: |-
-  VA-MedRI Lab (Vietnam–Australia Medical Research and Innovation Lab) is an interdisciplinary research and innovation initiative co-founded by the Vietnamese Students’ Association in Australia (SVAU) and the Vietnamese Students’ Association of Hanoi Medical University.
+  The Vietnamese Students’ Association in Australia (SVAU) and the Vietnamese Students’ Association of Hanoi Medical University jointly founded VA-MedRI Lab (Vietnam–Australia Medical Research and Innovation Lab) to foster collaboration in medical research and innovation.
 
-  Built on connections between Vietnamese scholars in Vietnam and abroad, VA-MedRI Lab aims to create an open research ecosystem in which students, trainees, doctoral candidates, doctors, experts and scientists collaborate, share knowledge and develop scientific and technological solutions in medicine and the health sciences.
+  Vietnamese students, postgraduate trainees and doctoral researchers in Vietnam and Australia work alongside clinicians and scientists. The teams draw on clinical expertise and data science to study breast cancer, prenatal screening and associations between long non-coding RNAs and disease.
 
-  Working at the intersection of medicine, artificial intelligence, data science, biomedical technology and related fields, VA-MedRI Lab promotes interdisciplinary research, builds the research capacity of young Vietnamese scholars and turns scientific findings into practical benefits for the community.
+  Through these projects, early-career researchers learn to turn questions from medical practice into testable hypotheses, choose appropriate methods and explain both their findings and the limits of the evidence.
 
-  VA-MedRI Lab is more than a space for academic collaboration. It is a bridge for knowledge between Vietnam and Australia that helps young Vietnamese scholars realise their potential, advances Vietnam’s engagement with international science and contributes to the development of medicine in Vietnam.
+vision: Xây dựng một mạng lưới nghiên cứu y học có uy tín, nơi các thế hệ trí thức trẻ Việt Nam ở trong nước và tại Australia có thể hợp tác lâu dài và đóng góp cho sức khỏe cộng đồng.
+vision_en: We aim to build a trusted medical research network where successive generations of young Vietnamese scholars in Vietnam and Australia can work together over the long term and contribute to community health.
+mission: Kết nối người học với bác sĩ, nhà khoa học và cố vấn để cùng thực hiện các đề tài liên ngành. Qua hợp tác nghiên cứu, Lab giúp thành viên trẻ phát triển năng lực nghiên cứu độc lập và tìm lời giải cho những vấn đề cụ thể trong y học.
+mission_en: We bring students, clinicians, scientists and mentors together on interdisciplinary projects. Through this collaboration, early-career members develop the skills to conduct independent research and investigate specific problems in medicine.
 
-vision: Trở thành mạng lưới nghiên cứu và đổi mới sáng tạo liên ngành có uy tín của thế hệ trí thức trẻ Việt Nam, kết nối nguồn lực khoa học trong nước và quốc tế, đóng góp vào sự phát triển của y học hiện đại và nâng cao sức khỏe con người.
-vision_en: To become a respected interdisciplinary research and innovation network of young Vietnamese scholars that connects scientific resources in Vietnam and around the world, contributes to the advancement of modern medicine and improves human health.
-mission: Kết nối, bồi dưỡng và phát huy năng lực nghiên cứu của thế hệ trí thức trẻ Việt Nam thông qua hợp tác liên ngành, đổi mới sáng tạo và hội nhập quốc tế; thúc đẩy phát triển các giải pháp khoa học và công nghệ có giá trị thực tiễn trong y học.
-mission_en: To connect, nurture and develop the research capacity of young Vietnamese scholars through interdisciplinary collaboration, innovation and international engagement, and to advance scientific and technological solutions of practical value to medicine.
-
-# Giá trị cốt lõi. Trên trang tiếng Việt, tên tiếng Anh (title_en) hiện nhỏ dưới tên mục.
+# Các nguyên tắc làm việc của nhóm nghiên cứu.
 values:
   - icon: shield-check
     title: Liêm chính khoa học
-    title_en: Research Integrity
-    text: Đề cao tính trung thực, khách quan, minh bạch và trách nhiệm trong mọi hoạt động nghiên cứu; tôn trọng các chuẩn mực đạo đức và thông lệ khoa học quốc tế.
-    text_en: Upholding honesty, objectivity, transparency and accountability in all research activities, and respecting ethical standards and international scientific practice.
+    title_en: Research integrity
+    text: Các nhóm tôn trọng người tham gia nghiên cứu, bảo mật dữ liệu và báo cáo trung thực kết quả cũng như giới hạn của từng công trình.
+    text_en: We respect research participants, protect their data and report both our findings and their limitations.
   - icon: bulb
     title: Đổi mới sáng tạo
     title_en: Innovation
-    text: Khuyến khích tư duy sáng tạo, tinh thần khám phá và phát triển những phương pháp tiếp cận mới nhằm giải quyết các thách thức trong y học và khoa học sức khỏe.
-    text_en: Encouraging creative thinking, a spirit of discovery and new approaches to the challenges of medicine and the health sciences.
+    text: Thành viên được khuyến khích đề xuất cách tiếp cận mới. Nhóm kiểm nghiệm từng ý tưởng và đối chiếu kết quả với các phương pháp hiện có.
+    text_en: We encourage members to propose new approaches. Teams test these ideas and compare their results with existing methods.
   - icon: puzzle
     title: Hợp tác liên ngành
-    title_en: Interdisciplinary Collaboration
-    text: Kết nối tri thức, chuyên môn và nguồn lực từ nhiều lĩnh vực, tạo môi trường cộng tác và đồng kiến tạo tri thức.
-    text_en: Bringing together knowledge, expertise and resources from many fields to create an environment for collaboration and the co-creation of knowledge.
+    title_en: Interdisciplinary collaboration
+    text: Bác sĩ và nhà nghiên cứu từ các lĩnh vực khác nhau cùng xác định câu hỏi, lựa chọn phương pháp và diễn giải kết quả.
+    text_en: Clinicians and researchers from different disciplines frame questions, choose methods and interpret findings together.
   - icon: world
     title: Hội nhập quốc tế
-    title_en: Global Engagement
-    text: Thúc đẩy hợp tác học thuật xuyên biên giới, tăng cường trao đổi tri thức và kết nối trí thức Việt Nam với cộng đồng khoa học quốc tế.
-    text_en: Promoting academic collaboration across borders, strengthening knowledge exchange and connecting Vietnamese scholars with the international scientific community.
+    title_en: International engagement
+    text: Chia sẻ kinh nghiệm giữa các nhóm ở Việt Nam và Australia, đồng thời trao đổi phương pháp và kết quả với cộng đồng khoa học quốc tế.
+    text_en: Teams in Vietnam and Australia share experience with one another and discuss their methods and findings with the wider research community.
   - icon: heart-handshake
     title: Phụng sự cộng đồng
-    title_en: Social Impact
-    text: Hướng hoạt động nghiên cứu và đổi mới sáng tạo tới những nhu cầu thực tiễn của xã hội, lấy sức khỏe và chất lượng cuộc sống của con người làm mục tiêu.
-    text_en: Directing research and innovation towards society’s practical needs, with human health and quality of life as our goal.
+    title_en: Service to the community
+    text: Khi lựa chọn đề tài, nhóm xem xét nhu cầu của người bệnh và ý nghĩa của câu hỏi nghiên cứu đối với thực hành y học và sức khỏe cộng đồng.
+    text_en: When choosing a project, we consider patients’ needs and what the research question means for clinical practice and community health.
 
-# Định hướng hoạt động. link (không bắt buộc): trang liên quan trên web, hiện thành link ở cuối thẻ.
+# Các hướng hoạt động và trang liên quan.
 focus:
   - icon: microscope
     title: Nghiên cứu khoa học
-    title_en: Scientific Research
-    text: Triển khai các dự án nghiên cứu liên ngành, phát triển công bố khoa học và các sản phẩm nghiên cứu có giá trị học thuật và thực tiễn.
-    text_en: Conducting interdisciplinary research projects and producing publications and research outputs of academic and practical value.
+    title_en: Scientific research
+    text: Mỗi đề tài bắt đầu từ một câu hỏi y học cụ thể. Các nhóm lựa chọn thiết kế phù hợp, phân tích dữ liệu và trình bày kết quả trong bài báo hoặc báo cáo tại hội nghị.
+    text_en: Each project starts with a specific medical question. The team designs a study, analyses the data and communicates its findings in a paper or scientific presentation.
     link: projects
   - icon: cpu
-    title: Đổi mới sáng tạo và công nghệ
-    title_en: Innovation & Technology
-    text: Nghiên cứu, phát triển và ứng dụng các công nghệ tiên tiến nhằm giải quyết những thách thức trong lĩnh vực y học.
-    text_en: Researching, developing and applying advanced technologies to address challenges in medicine.
+    title: Phát triển phương pháp và công nghệ
+    title_en: Methods and technology
+    text: Các nhóm xây dựng và đánh giá mô hình trí tuệ nhân tạo trên hình ảnh y khoa, dữ liệu lâm sàng và dữ liệu phân tử, tùy theo câu hỏi của từng đề tài.
+    text_en: Teams develop and evaluate AI models using medical images, clinical records or molecular data, depending on the research question.
     link: research
   - icon: seedling
-    title: Phát triển tài năng trẻ
-    title_en: Research Talent Development
-    text: Ươm mầm và bồi dưỡng thế hệ nhà nghiên cứu trẻ thông qua các chương trình cố vấn, đào tạo và thực hành nghiên cứu khoa học.
-    text_en: Nurturing a new generation of young researchers through mentoring, training and hands-on research.
+    title: Đào tạo nghiên cứu viên trẻ
+    title_en: Research training
+    text: Sinh viên và học viên rèn kỹ năng đọc y văn, xử lý dữ liệu và viết bài khoa học khi thực hiện nhiệm vụ trong nhóm, dưới sự hướng dẫn của nghiên cứu viên và cố vấn khoa học.
+    text_en: Students and trainees learn to appraise the literature, analyse data and write scientific papers through project work guided by investigators and scientific advisors.
     link: opportunities
   - icon: affiliate
     title: Hợp tác quốc tế
-    title_en: International Collaboration
-    text: Xây dựng mạng lưới hợp tác với các trường đại học, viện nghiên cứu, bệnh viện, chuyên gia và tổ chức khoa học trong và ngoài nước.
-    text_en: Building a network of partnerships with universities, research institutes, hospitals, experts and scientific organisations in Vietnam and abroad.
+    title_en: International collaboration
+    text: Lab kết nối sinh viên, bác sĩ và nhà khoa học tại các trường, viện nghiên cứu và bệnh viện ở hai nước để cùng triển khai đề tài.
+    text_en: The lab brings together students, clinicians and scientists based at universities, research institutes and hospitals in both countries to work on joint projects.
     link: people
   - icon: rocket
-    title: Ươm tạo nghiên cứu
-    title_en: Research Incubation
-    text: Hỗ trợ phát triển các ý tưởng nghiên cứu tiềm năng thông qua nguồn lực tài chính, chuyên môn và mạng lưới cố vấn học thuật.
-    text_en: Supporting promising research ideas with funding, expertise and a network of academic mentors.
+    title: Hỗ trợ phát triển đề tài
+    title_en: Support for new projects
+    text: Các nhóm đang xây dựng đề cương có thể tìm hiểu điều kiện nhận kinh phí khởi tạo và hỗ trợ chuyên môn từ Quỹ MEDSEED. Thông tin đăng ký được công bố cùng kế hoạch hằng năm của Quỹ.
+    text_en: Teams developing a proposal can consult the MEDSEED Fund’s eligibility criteria for seed funding and academic mentorship. The Fund publishes application details with its annual plan.
     link: medseed
   - icon: speakerphone
-    title: Lan tỏa tri thức
-    title_en: Knowledge Dissemination
-    text: Thúc đẩy chia sẻ tri thức khoa học thông qua hội nghị, hội thảo, tọa đàm, xuất bản học thuật và các hoạt động kết nối cộng đồng.
-    text_en: Sharing scientific knowledge through conferences, workshops, seminars, academic publishing and community engagement.
+    title: Chia sẻ tri thức
+    title_en: Sharing research
+    text: Thành viên trao đổi phương pháp và kết quả tại hội nghị, hội thảo và tọa đàm, đồng thời giới thiệu các công trình của nhóm qua ấn phẩm khoa học.
+    text_en: Members discuss methods and findings at conferences, workshops and seminars, and share their work through scientific publications.
     link: notes
 
-# Bối cảnh và định hướng chiến lược
+# Bối cảnh chính sách và các định hướng được Lab tham chiếu.
 alignment: |-
-  VA-MedRI Lab được định hướng phát triển phù hợp với chủ trương đột phá phát triển khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số quốc gia, đồng thời hưởng ứng các định hướng chiến lược về phát triển y học, nâng cao chất lượng nguồn nhân lực và tăng cường hợp tác quốc tế.
+  Hoạt động nghiên cứu của Lab gắn với định hướng phát triển khoa học, công nghệ và đổi mới sáng tạo trong Nghị quyết 57-NQ/TW. Trong y học, Lab ưu tiên những câu hỏi có ý nghĩa đối với công tác bảo vệ và chăm sóc sức khỏe, phù hợp với định hướng của Nghị quyết 72-NQ/TW.
 
-  Thông qua việc kết nối và phát huy nguồn lực trí thức trẻ Việt Nam trong và ngoài nước, VA-MedRI Lab hướng tới đóng góp thiết thực vào quá trình thực hiện các mục tiêu phát triển khoa học, công nghệ và đổi mới sáng tạo của đất nước, đồng thời góp phần hiện thực hóa khát vọng phát triển Trường Đại học Y Hà Nội trở thành cơ sở giáo dục đại học trọng điểm quốc gia thuộc nhóm hàng đầu châu Á.
+  Ở cấp trường, Lab hướng tới đóng góp cho mục tiêu phát triển nghiên cứu và hợp tác quốc tế của Trường Đại học Y Hà Nội thông qua các đề tài chung giữa sinh viên, bác sĩ và nhà khoa học tại Việt Nam và Australia.
 alignment_en: |-
-  VA-MedRI Lab is developing in line with Vietnam’s policy of achieving breakthroughs in science, technology, innovation and national digital transformation, and in support of strategic priorities for medical development, a higher-quality workforce and stronger international cooperation.
+  The lab’s research reflects the priorities for science, technology and innovation set out in Resolution 57-NQ/TW. In medicine, its teams focus on questions relevant to healthcare and public health, in line with the aims of Resolution 72-NQ/TW.
 
-  By connecting and mobilising young Vietnamese scholars in Vietnam and abroad, VA-MedRI Lab aims to contribute in practical ways to the country’s goals for science, technology and innovation, and to help Hanoi Medical University realise its aspiration of becoming a key national university among the leading universities in Asia.
+  Through joint projects involving students, clinicians and scientists in Vietnam and Australia, the lab aims to support Hanoi Medical University’s goals for research and international collaboration.
 documents:
   - name: Nghị quyết 57-NQ/TW
     name_en: Resolution 57-NQ/TW
     issuer: Bộ Chính trị · 22/12/2024
     issuer_en: Politburo · 22 December 2024
-    text: Phát triển khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số quốc gia
+    url: https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-ve-dot-pha-phat-trien-khoa-hoc-cong-nghe-doi-moi-sang-tao-va-chuyen-doi-so-quoc-gia-119241224180048642.htm
+    text: Đột phá phát triển khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số quốc gia
     text_en: Breakthroughs in science, technology, innovation and national digital transformation
   - name: Nghị quyết 72-NQ/TW
     name_en: Resolution 72-NQ/TW
     issuer: Bộ Chính trị · 09/9/2025
     issuer_en: Politburo · 9 September 2025
-    text: Bảo vệ, chăm sóc và nâng cao sức khỏe Nhân dân
-    text_en: Protecting, caring for and improving the health of the people
+    url: https://xaydungchinhsach.chinhphu.vn/nghi-quyet-72-nq-tw-cua-bo-chinh-tri-ve-mot-so-giai-phap-dot-pha-tang-cuong-bao-ve-cham-soc-va-nang-cao-suc-khoe-nhan-dan-119250912060746502.htm
+    text: Một số giải pháp đột phá, tăng cường bảo vệ, chăm sóc và nâng cao sức khỏe nhân dân
+    text_en: Measures to strengthen healthcare, protect public health and improve health outcomes
   - name: Quyết định 714/QĐ-TTg
     name_en: Decision 714/QĐ-TTg
     issuer: Thủ tướng Chính phủ · 03/4/2025
     issuer_en: Prime Minister · 3 April 2025
-    text: Phát triển Trường Đại học Y Hà Nội thành cơ sở giáo dục đại học trọng điểm quốc gia thuộc nhóm hàng đầu châu Á
-    text_en: Developing Hanoi Medical University into a key national university among the leading universities in Asia
+    url: https://vanban.chinhphu.vn/?classid=0&docid=213306&pageid=27160
+    text: Phê duyệt Đề án phát triển Trường Đại học Y Hà Nội thành cơ sở giáo dục đại học trọng điểm quốc gia thuộc nhóm hàng đầu châu Á
+    text_en: Approval of the plan to develop Hanoi Medical University into a key national university and one of Asia’s leading higher education institutions
   - name: Kế hoạch phát triển Trường Đại học Y Hà Nội 2026–2030
     name_en: Hanoi Medical University Development Plan 2026–2030
+    issuer: Theo tài liệu do Lab cung cấp
+    issuer_en: Source — material provided by the lab
     text: Nghiên cứu khoa học, chuyển giao công nghệ và hợp tác quốc tế
     text_en: Research, technology transfer and international cooperation
   - name: Chiến lược khoa học, công nghệ và đổi mới sáng tạo Trường Đại học Y Hà Nội 2035–2050
     name_en: Hanoi Medical University Science, Technology and Innovation Strategy 2035–2050
+    issuer: Theo tài liệu do Lab cung cấp
+    issuer_en: Source — material provided by the lab
     text: Phát triển nghiên cứu chuyên sâu, nghiên cứu liên ngành và ứng dụng công nghệ tiên tiến
     text_en: In-depth research, interdisciplinary research and the application of advanced technologies
-themesLabel: Hoạt động của VA-MedRI Lab đặc biệt gắn với các nội dung trong tài liệu chiến lược của Trường Đại học Y Hà Nội
-themesLabel_en: Our work aligns closely with the priorities in Hanoi Medical University’s strategy
+themesLabel: Các ưu tiên liên quan đến hoạt động của Lab
+themesLabel_en: Priorities relevant to the lab’s work
 themes:
   - Trí tuệ nhân tạo trong y học
   - Y học chính xác
@@ -157,5 +160,5 @@ themes_en:
   - International collaboration
 
 # Đơn vị đồng sáng lập: đoạn giới thiệu. Logo và tên lấy từ mục Đối tác (tier: strategic).
-founders: VA-MedRI Lab được đồng sáng lập trên cơ sở hợp tác giữa Hội Sinh viên Việt Nam tại Australia và Hội Sinh viên Việt Nam Trường Đại học Y Hà Nội, với mong muốn phát huy thế mạnh của mỗi tổ chức, kết nối nguồn lực trí thức trẻ và xây dựng nền tảng hợp tác nghiên cứu khoa học bền vững giữa Việt Nam và Australia.
-founders_en: VA-MedRI Lab was co-founded through a partnership between the Vietnamese Students’ Association in Australia and the Vietnamese Students’ Association of Hanoi Medical University. Together, the two organisations aim to draw on each other’s strengths, connect young scholars and build a lasting foundation for research collaboration between Vietnam and Australia.
+founders: Hai Hội Sinh viên cùng khởi xướng VA-MedRI Lab để sinh viên và trí thức trẻ người Việt tại hai nước có thể duy trì hợp tác nghiên cứu qua nhiều thế hệ thành viên.
+founders_en: The two students’ associations founded VA-MedRI Lab to sustain research collaboration across successive generations of Vietnamese students and early-career researchers in both countries.

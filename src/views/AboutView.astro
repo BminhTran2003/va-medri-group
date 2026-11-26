@@ -36,11 +36,9 @@ const themes = locList(about, 'themes', lang);
 const themesLabel = about.themesLabel ? loc(about, 'themesLabel', lang) : undefined;
 const foundersText = about.founders ? loc(about, 'founders', lang) : undefined;
 
-/** Trên trang tiếng Việt, tên tiếng Anh hiện nhỏ dưới tên mục, theo lối song ngữ của các nhóm nghiên cứu quốc tế. */
 const card = <T extends { title: string; title_en?: string; text: string; text_en?: string }>(item: T) => ({
   ...item,
   heading: loc(item, 'title', lang),
-  subtitle: lang === 'vi' ? item.title_en : undefined,
   body: loc(item, 'text', lang),
 });
 const values = about.values.map(card);
@@ -51,6 +49,7 @@ const statements = [
 ] as const;
 const documents = about.documents.map((doc) => ({
   name: loc(doc, 'name', lang),
+  url: doc.url,
   issuer: doc.issuer ? loc(doc, 'issuer', lang) : undefined,
   text: loc(doc, 'text', lang),
 }));
@@ -77,10 +76,10 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
   {/* 02. Về chúng tôi */}
   <section class="about" aria-labelledby="about-title">
     <div class="wrap about-grid">
-      <div class="about-text" lang={differs(intro.lang)}>
+      <div class="about-text">
         <SectionHead align="left" title={t(lang, 'about.title')} id="about-title" />
-        {introLead && <p class="about-lead">{introLead}</p>}
-        {introRest.map((para) => <p>{para}</p>)}
+        {introLead && <p class="about-lead" lang={differs(intro.lang)}>{introLead}</p>}
+        {introRest.map((para) => <p lang={differs(intro.lang)}>{para}</p>)}
       </div>
       {
         stats.length > 0 && (
@@ -117,11 +116,6 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
                 <h3 id={`vm-${item.key}`} class="vm-label">
                   {t(lang, `about.${item.key}` as UIKey)}
                 </h3>
-                {lang === 'vi' && (
-                  <p class="vm-sub" lang="en">
-                    {t('en', `about.${item.key}` as UIKey)}
-                  </p>
-                )}
                 <p class="vm-text" lang={differs(item.text.lang)}>
                   {item.text.text}
                 </p>
@@ -139,31 +133,19 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
       <section class="section" aria-labelledby="values-title">
         <div class="wrap">
           <SectionHead align="left" title={t(lang, 'about.values')} id="values-title" />
-          <ol class="values" role="list">
-            {values.map((value, index) => (
+          <ul class="values" role="list">
+            {values.map((value) => (
               <li class="value">
-                <div class="value-top">
-                  <span class="value-icon">
-                    <Icon name={value.icon} size={26} />
-                  </span>
-                  <span class="value-num" aria-hidden="true">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
+                <span class="value-icon">
+                  <Icon name={value.icon} size={24} />
+                </span>
+                <div>
+                  <h3 class="value-title" lang={differs(value.heading.lang)}>{value.heading.text}</h3>
+                  <p class="value-text" lang={differs(value.body.lang)}>{value.body.text}</p>
                 </div>
-                <h3 class="value-title" lang={differs(value.heading.lang)}>
-                  {value.heading.text}
-                </h3>
-                {value.subtitle && (
-                  <p class="item-sub" lang="en">
-                    {value.subtitle}
-                  </p>
-                )}
-                <p class="value-text" lang={differs(value.body.lang)}>
-                  {value.body.text}
-                </p>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </section>
     )
@@ -184,11 +166,6 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
                 <h3 class="focus-title" lang={differs(item.heading.lang)}>
                   {item.heading.text}
                 </h3>
-                {item.subtitle && (
-                  <p class="item-sub" lang="en">
-                    {item.subtitle}
-                  </p>
-                )}
                 <p class="focus-text" lang={differs(item.body.lang)}>
                   {item.body.text}
                 </p>
@@ -208,7 +185,7 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
 
   {/* 06. Bối cảnh và định hướng chiến lược */}
   {
-    (alignment || documents.length > 0) && (
+    (alignment || documents.length > 0 || themes.items.length > 0) && (
       <section class="section" aria-labelledby="alignment-title">
         <div class="wrap align-grid">
           <div class="align-text">
@@ -218,6 +195,23 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
                 {paragraphs(alignment.text).map((para) => (
                   <p>{para}</p>
                 ))}
+              </div>
+            )}
+            {themes.items.length > 0 && (
+              <div class="themes">
+                {themesLabel && (
+                  <p class="themes-label" lang={differs(themesLabel.lang)}>
+                    {themesLabel.text}
+                  </p>
+                )}
+                <ul class="themes-list" role="list" lang={differs(themes.lang)}>
+                  {themes.items.map((theme) => (
+                    <li>
+                      <Icon name="circle-check" size={18} />
+                      {theme}
+                    </li>
+                  ))}
+                </ul>
               </div>
             )}
           </div>
@@ -232,7 +226,7 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
                     </span>
                     <div>
                       <h4 class="doc-name" lang={differs(doc.name.lang)}>
-                        {doc.name.text}
+                        {doc.url ? <a href={doc.url}>{doc.name.text}</a> : doc.name.text}
                       </h4>
                       {doc.issuer && (
                         <p class="doc-issuer" lang={differs(doc.issuer.lang)}>
@@ -249,23 +243,6 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
             </div>
           )}
         </div>
-        {themes.items.length > 0 && (
-          <div class="wrap themes">
-            {themesLabel && (
-              <p class="themes-label" lang={differs(themesLabel.lang)}>
-                {themesLabel.text}
-              </p>
-            )}
-            <ul class="themes-list" role="list" lang={differs(themes.lang)}>
-              {themes.items.map((theme) => (
-                <li>
-                  <Icon name="circle-check" size={18} />
-                  {theme}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
       </section>
     )
   }
@@ -329,14 +306,6 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
 </BaseLayout>
 
 <style>
-  /* Chữ tiếng Anh nhỏ dưới tên mục trên trang tiếng Việt */
-  .item-sub {
-    margin-top: 2px;
-    font-size: var(--fs-small);
-    font-weight: 500;
-    color: var(--c-text-3);
-  }
-
   /* ---------- 02. Về chúng tôi ---------- */
   .about {
     padding-block: var(--sp-5) var(--section-pad);
@@ -460,22 +429,14 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
   }
 
   .vm-label {
-    font-size: var(--fs-title);
+    font-size: var(--fs-h2);
     font-weight: 700;
-    letter-spacing: 0.06em;
     line-height: 1.3;
-    text-transform: uppercase;
     color: var(--c-on-ink);
   }
 
-  .vm-sub {
-    margin-top: 2px;
-    font-size: var(--fs-small);
-    color: var(--c-on-ink-2);
-  }
-
   .vm-text {
-    margin-top: var(--sp-4);
+    margin-top: var(--sp-2);
     font-size: 1.125rem;
     font-weight: 500;
     line-height: 1.65;
@@ -484,34 +445,19 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
 
   /* ---------- 04. Giá trị cốt lõi ---------- */
   .values {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--sp-5);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+    gap: var(--sp-5) var(--sp-7);
     list-style: none;
   }
 
   .value {
-    flex: 1 1 0;
-    min-width: 0;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: var(--sp-4);
     padding-top: var(--sp-4);
-    border-top: 3px solid var(--c-line);
-  }
-
-  .value:first-child,
-  .value:hover {
-    border-top-color: var(--accent);
-  }
-
-  .value {
-    transition: border-color 0.2s var(--ease);
-  }
-
-  .value-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: var(--sp-4);
+    border-top: 1px solid var(--c-line);
   }
 
   .value-icon {
@@ -524,13 +470,6 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
     color: var(--c-primary);
   }
 
-  .value-num {
-    font-size: 1.75rem;
-    font-weight: 700;
-    line-height: 1;
-    color: var(--c-line-strong);
-  }
-
   .value-title {
     font-size: 1.0625rem;
     font-weight: 700;
@@ -539,8 +478,7 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
   }
 
   .value-text {
-    margin-top: var(--sp-3);
-    font-size: 0.9375rem;
+    margin-top: var(--sp-1);
     line-height: 1.65;
     color: var(--c-text-2);
   }
@@ -642,6 +580,11 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
     color: var(--c-primary);
   }
 
+  .doc-name a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+  }
+
   .doc-issuer {
     margin-top: 2px;
     font-size: 0.8125rem;
@@ -657,7 +600,7 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
   }
 
   .themes {
-    margin-top: var(--sp-7);
+    margin-top: var(--sp-5);
   }
 
   .themes-label {
@@ -739,16 +682,6 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
   }
 
   /* ---------- Màn hình nhỏ ---------- */
-  @media (max-width: 1139px) {
-    .values {
-      justify-content: flex-start;
-    }
-
-    .value {
-      flex: 0 1 calc((100% - 2 * var(--sp-5)) / 3);
-    }
-  }
-
   @media (max-width: 1023px) {
     .about-grid,
     .align-grid {
@@ -795,17 +728,7 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
     }
   }
 
-  @media (max-width: 767px) {
-    .value {
-      flex: 0 1 calc((100% - var(--sp-5)) / 2);
-    }
-  }
-
   @media (max-width: 539px) {
-    .value {
-      flex: 1 1 100%;
-    }
-
     .vm-item {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--sp-4);

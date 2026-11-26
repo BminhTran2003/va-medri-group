@@ -533,7 +533,7 @@ collections:
             fields:
               - { name: icon, label: Biểu tượng, widget: select, options: *icons }
               - { name: title, label: Tên, widget: string }
-              - { name: title_en, label: Tên (EN), widget: string, required: false, hint: Trên trang tiếng Việt, tên tiếng Anh hiện nhỏ bên dưới tên. }
+              - { name: title_en, label: Tên (EN), widget: string, required: false }
               - { name: text, label: Mô tả, widget: text }
               - { name: text_en, label: Mô tả (EN), widget: text, required: false }
           - name: focus
@@ -545,7 +545,7 @@ collections:
             fields:
               - { name: icon, label: Biểu tượng, widget: select, options: *icons }
               - { name: title, label: Tên, widget: string }
-              - { name: title_en, label: Tên (EN), widget: string, required: false, hint: Trên trang tiếng Việt, tên tiếng Anh hiện nhỏ bên dưới tên. }
+              - { name: title_en, label: Tên (EN), widget: string, required: false }
               - { name: text, label: Mô tả, widget: text }
               - { name: text_en, label: Mô tả (EN), widget: text, required: false }
               - name: link
@@ -572,6 +572,7 @@ collections:
             fields:
               - { name: name, label: Tên văn bản, widget: string }
               - { name: name_en, label: Tên văn bản (EN), widget: string, required: false }
+              - { name: url, label: Liên kết đến văn bản gốc, widget: string, required: false }
               - { name: issuer, label: Cơ quan ban hành và ngày, widget: string, required: false, hint: 'Ví dụ: Bộ Chính trị · 22/12/2024' }
               - { name: issuer_en, label: Cơ quan ban hành và ngày (EN), widget: string, required: false }
               - { name: text, label: Nội dung định hướng, widget: string }

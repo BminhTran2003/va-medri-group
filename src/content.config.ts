@@ -432,6 +432,7 @@ const aboutPage = defineCollection({
         z.object({
           name: z.string(),
           name_en: z.string().optional(),
+          url: z.url().optional(),
           /** Cơ quan ban hành và ngày, ví dụ "Bộ Chính trị · 22/12/2024". */
           issuer: z.string().optional(),
           issuer_en: z.string().optional(),
