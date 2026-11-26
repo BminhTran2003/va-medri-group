@@ -203,6 +203,12 @@ const dateParts = (date: Date): [string, string] => {
                         {title.text}
                       </p>
                     )}
+                    <p class="person-more" aria-hidden="true">
+                      <span class="arrow-link">
+                        {t(lang, 'person.view')}
+                        <Icon name="arrow-right" size={16} />
+                      </span>
+                    </p>
                   </div>
                 </li>
               );
@@ -680,6 +686,17 @@ const dateParts = (date: Date): [string, string] => {
   }
 
   .person-link:hover {
+    text-decoration: underline;
+  }
+
+  .person-more {
+    display: flex;
+    justify-content: center;
+    padding-top: var(--sp-1);
+    font-size: var(--fs-small);
+  }
+
+  .person:hover .arrow-link {
     text-decoration: underline;
   }
 
