@@ -1,11 +1,13 @@
 ---
 name: Nguyễn Thị Bích Vân
-photoConsent: false
+photo: ./photo.jpg
+photoConsent: true
 # Nguồn: giới thiệu VI/EN chính thức do lab cung cấp (26/11/2026); chức vụ, học vấn, giải thưởng theo
 # hồ sơ thành tích của TS.BS Nguyễn Thị Bích Vân (báo cáo ngày 24/4/2026, kèm xác nhận quá trình công tác
 # của Bệnh viện Phụ sản Trung ương và Trường Đại học Y Hà Nội, tháng 5–6/2026). Tên đơn vị tiếng Anh theo
 # bản giới thiệu chính thức. Không đưa ngày sinh, số căn cước, quê quán, địa chỉ, chức vụ Đảng, số quyết
-# định và nội dung đề nghị xét tặng danh hiệu. Chưa có ảnh.
+# định và nội dung đề nghị xét tặng danh hiệu.
+# Ảnh: chân dung do lab gửi (27/11/2026), cắt nửa người 4:5.
 # Công bố tiêu biểu: chọn từ khoảng 40 bài đã đối chiếu đơn vị công tác trên trang bài báo hoặc PubMed
 # (27/11/2026); loại các bài của người trùng tên ở Bệnh viện Nhi Trung ương.
 position: |
