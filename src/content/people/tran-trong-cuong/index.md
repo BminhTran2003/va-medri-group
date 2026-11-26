@@ -1,29 +1,36 @@
 ---
 name: Trần Trọng Cường
-# Nguồn: CV học thuật (cập nhật 11/2026) do lab cung cấp. Không đưa số điện thoại, email và thông tin người giới thiệu.
+# Nguồn: CV học thuật (cập nhật 11/2026) do lab cung cấp; giới thiệu VI/EN là bản chính thức (26/11/2026).
+# Không đưa số điện thoại, email và thông tin người giới thiệu.
 photoConsent: false
 affiliation: Đại học Sydney
 affiliation_en: The University of Sydney
 bio: |
-  Trần Trọng Cường là sinh viên ngành Điện toán nâng cao (Bachelor of Advanced Computing), chuyên ngành Khoa học dữ liệu tính toán tại Đại học Sydney, dự kiến tốt nghiệp tháng 12/2026 và đang thực hiện khóa luận hệ Danh dự tại Trường Khoa học Máy tính. Trước đó, Cường học chương trình chuyên Vật lý tại Trường THPT Chuyên Khoa học Tự nhiên, Trường Đại học Khoa học Tự nhiên, Đại học Quốc gia Hà Nội.
+  Trần Trọng Cường hiện đang theo học chương trình Cử nhân Điện toán nâng cao, chuyên ngành Khoa học dữ liệu tính toán (Computational Data Science) tại Đại học Sydney, dự kiến hoàn thành chương trình vào tháng 12/2026. Cường đang thực hiện nghiên cứu khóa luận danh dự (Honours Thesis) tại Khoa Khoa học Máy tính của Đại học Sydney. Trước đó, Cường từng theo học lớp chuyên Vật lý tại Trường Trung học phổ thông Chuyên Khoa học Tự nhiên, Trường Đại học Khoa học Tự nhiên, Đại học Quốc gia Hà Nội.
 
-  Cường nghiên cứu về mô hình thị giác – ngôn ngữ, phân đoạn ngữ nghĩa, thích ứng miền, học đa phương thức và đánh giá mô hình bằng thực nghiệm. Bài báo một tác giả của Cường về sự tương thích giữa độ phân giải đầu vào và checkpoint của các mô hình thị giác – ngôn ngữ đã được chấp nhận tại hội nghị DICTA 2026. Tại VA-MedRI Lab, Cường tham gia với vai trò thành viên nghiên cứu.
+  Các hướng nghiên cứu chính bao gồm thị giác máy tính, mô hình thị giác – ngôn ngữ, phân đoạn ngữ nghĩa, thích ứng miền, học đa phương thức và đánh giá thực nghiệm các mô hình học sâu. Công trình nghiên cứu với tư cách tác giả duy nhất về sự tương thích giữa điểm lưu mô hình và độ phân giải trong các mô hình thị giác – ngôn ngữ đã được chấp nhận trình bày tại Hội nghị quốc tế về Kỹ thuật và Ứng dụng Điện toán hình ảnh số (DICTA 2026).
+
+  Tại VA-MedRI Lab, Trần Trọng Cường đóng góp chuyên môn về thị giác máy tính và học sâu vào các nghiên cứu liên ngành kết hợp trí tuệ nhân tạo, y học và khoa học sức khỏe.
 bio_en: |
-  Trong Cuong Tran is a Bachelor of Advanced Computing student majoring in Computational Data Science at the University of Sydney, expected to complete the degree in December 2026, and is writing an honours thesis in the School of Computer Science. Cuong previously completed the Specialised Physics Programme at HUS High School for Gifted Students, VNU University of Science, Hanoi.
+  Trong Cuong Tran is pursuing a Bachelor of Advanced Computing, majoring in Computational Data Science, at the University of Sydney, with expected completion in December 2026. He is currently undertaking his honours research at the School of Computer Science. Prior to his university studies, he completed the specialised physics programme at HUS High School for Gifted Students, VNU University of Science, Hanoi.
 
-  Cuong’s research covers vision–language models, semantic segmentation, domain adaptation, multimodal learning and empirical model evaluation. A sole-author paper on checkpoint–resolution alignment in vision–language models has been accepted at DICTA 2026. At VA-MedRI Lab, Cuong is a research member.
+  His research interests include computer vision, vision–language models, semantic segmentation, domain adaptation, multimodal learning and empirical evaluation of deep learning models. His sole-authored research on checkpoint–resolution alignment in vision–language models has been accepted for presentation at the 2026 International Conference on Digital Image Computing: Techniques and Applications (DICTA).
+
+  At VA-MedRI Lab, Cuong contributes his expertise in computer vision and deep learning to interdisciplinary research at the intersection of artificial intelligence, medicine and health sciences.
 interests:
+  - Thị giác máy tính
   - Mô hình thị giác – ngôn ngữ
   - Phân đoạn ngữ nghĩa
   - Thích ứng miền
   - Học đa phương thức
-  - Đánh giá mô hình bằng thực nghiệm
+  - Đánh giá thực nghiệm các mô hình học sâu
 interests_en:
+  - Computer vision
   - Vision–language models
   - Semantic segmentation
   - Domain adaptation
   - Multimodal learning
-  - Empirical model evaluation
+  - Empirical evaluation of deep learning models
 publications:
   - "T. C. Tran, “Testing Checkpoint–Resolution Alignment in Frozen Dual-Embedding Vision–Language Checkpoints: Accuracy and Recorded-Protocol Costs”, International Conference on Digital Image Computing: Techniques and Applications (DICTA 2026), 2026 (accepted)."
 awards:

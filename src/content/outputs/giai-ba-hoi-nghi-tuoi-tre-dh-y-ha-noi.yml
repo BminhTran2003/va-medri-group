@@ -1,10 +1,11 @@
 # Theo trang cá nhân của Trần Bình Minh (6/2026, nghiên cứu trạng thái thụ thể ung thư vú).
-# Cần xác nhận: nhóm tác giả và ngày trao giải.
+# Nhóm: Trần Bình Minh và Nguyễn Quang Anh có trong nhóm (theo CV của từng người). Cần xác nhận: đủ nhóm tác giả, ngày trao giải.
 type: award
 title: Giải Ba, Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội
 title_en: Third Prize, Hanoi Medical University Young Scientists Conference
 people:
   - tran-binh-minh
+  - nguyen-quang-anh
 venue: Trường Đại học Y Hà Nội
 venue_en: Hanoi Medical University
 date: 2026-06-01
