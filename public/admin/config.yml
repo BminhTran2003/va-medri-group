@@ -573,6 +573,87 @@ collections:
         fields: *medseed_fields
 
   # ---------------------------------------------------------------- Cài đặt chung
+  - name: opportunities
+    label: Cơ hội – vị trí đang tuyển
+    label_singular: Vị trí
+    description: Mỗi vị trí là một mục. Vị trí "Đã đóng" hoặc quá hạn nộp tự ẩn khỏi trang Cơ hội.
+    folder: src/content/opportunities
+    extension: yml
+    format: yaml
+    create: true
+    identifier_field: title
+    sortable_fields: [order, title]
+    editor:
+      preview: false
+    fields:
+      - { name: title, label: Tên vị trí, widget: string }
+      - { name: title_en, label: Tên vị trí (EN), widget: string, required: false }
+      - name: project
+        label: Dự án
+        widget: relation
+        collection: projects
+        value_field: '{{slug}}'
+        search_fields: [title]
+        display_fields: [title]
+      - name: status
+        label: Trạng thái
+        widget: select
+        default: open
+        options:
+          - { label: Đang nhận hồ sơ, value: open }
+          - { label: Đã đóng, value: closed }
+      - { name: deadline, label: Hạn nộp hồ sơ, widget: datetime, time_format: false, format: YYYY-MM-DD, required: false, hint: Để trống thì trang ghi "Đến khi tuyển đủ". }
+      - { name: summary, label: Mô tả ngắn, widget: text }
+      - { name: summary_en, label: Mô tả ngắn (EN), widget: text, required: false }
+      - { name: audience, label: Đối tượng, widget: string, required: false }
+      - { name: audience_en, label: Đối tượng (EN), widget: string, required: false }
+      - { name: mode, label: Hình thức làm việc, widget: string, required: false, hint: Ví dụ "Trực tuyến". }
+      - { name: mode_en, label: Hình thức làm việc (EN), widget: string, required: false }
+      - { name: commitment, label: Thời gian tham gia, widget: string, required: false }
+      - { name: commitment_en, label: Thời gian tham gia (EN), widget: string, required: false }
+      - { name: tasks, label: Nhiệm vụ, widget: list, required: false, field: { name: item, label: Nhiệm vụ, widget: string } }
+      - { name: tasks_en, label: Nhiệm vụ (EN), widget: list, required: false, field: { name: item, label: Responsibility, widget: string } }
+      - { name: requirements, label: Yêu cầu, widget: list, required: false, field: { name: item, label: Yêu cầu, widget: string } }
+      - { name: requirements_en, label: Yêu cầu (EN), widget: list, required: false, field: { name: item, label: Requirement, widget: string } }
+      - { name: preferred, label: Ưu tiên, widget: list, required: false, field: { name: item, label: Ưu tiên, widget: string } }
+      - { name: preferred_en, label: Ưu tiên (EN), widget: list, required: false, field: { name: item, label: Preferred, widget: string } }
+      - { name: order, label: Thứ tự, widget: number, default: 0, value_type: int }
+
+  - name: opportunitiesPage
+    label: Trang Cơ hội – nội dung chung
+    description: Quyền lợi, yêu cầu chung, hồ sơ và quy trình ứng tuyển. Mỗi ngôn ngữ một file, cùng cấu trúc.
+    editor:
+      preview: false
+    files:
+      - name: vi
+        label: Tiếng Việt
+        file: src/content/opportunities-page/vi.yml
+        fields: &opportunities_page_fields
+          - { name: title, label: Tiêu đề trang, widget: string }
+          - { name: lede, label: Đoạn giới thiệu, widget: text }
+          - { name: description, label: Mô tả ngắn cho Google và khi chia sẻ link (tối đa 160 ký tự), widget: string, required: false }
+          - name: benefits
+            label: Quyền lợi khi tham gia
+            widget: list
+            required: false
+            fields:
+              - { name: title, label: Tiêu đề, widget: string }
+              - { name: text, label: Nội dung, widget: text }
+          - { name: eligibility, label: Yêu cầu chung, widget: list, required: false, field: { name: item, label: Yêu cầu, widget: string } }
+          - { name: documents, label: Hồ sơ ứng tuyển, widget: list, required: false, field: { name: item, label: Giấy tờ, widget: string } }
+          - name: steps
+            label: Quy trình ứng tuyển
+            widget: list
+            required: false
+            fields:
+              - { name: title, label: Bước, widget: string }
+              - { name: text, label: Nội dung, widget: text }
+          - { name: applyNote, label: Ghi chú khi chưa có kênh nộp hồ sơ, widget: text, required: false, hint: Tự ẩn khi Cài đặt chung có email hoặc link form đăng ký. }
+      - name: en
+        label: English
+        file: src/content/opportunities-page/en.yml
+        fields: *opportunities_page_fields
+
   - name: settings
     label: Cài đặt chung
     editor:

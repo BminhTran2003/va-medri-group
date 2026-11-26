@@ -115,7 +115,7 @@ const langName = { vi: 'Tiếng Việt', en: 'English' } as const;
   .bar {
     display: flex;
     align-items: center;
-    gap: var(--sp-6);
+    gap: var(--sp-5);
     min-height: 80px;
   }
 
@@ -126,7 +126,7 @@ const langName = { vi: 'Tiếng Việt', en: 'English' } as const;
   .nav-desktop ul {
     display: flex;
     justify-content: flex-end;
-    gap: 0 22px;
+    gap: 0 18px;
     list-style: none;
   }
 
@@ -256,14 +256,18 @@ const langName = { vi: 'Tiếng Việt', en: 'English' } as const;
     white-space: nowrap;
   }
 
-  /* Màn 1140–1279px: menu sát hơn một chút để nút "Tham gia" không xuống dòng */
+  /* Màn 1140–1279px: bảy mục menu cần chữ nhỏ và sát hơn để vừa một dòng, không tràn lề */
   @media (max-width: 1279px) {
     .bar {
-      gap: var(--sp-5);
+      gap: var(--sp-4);
     }
 
     .nav-desktop ul {
-      gap: 0 16px;
+      gap: 0 13px;
+    }
+
+    .nav-desktop a {
+      font-size: 0.9375rem;
     }
   }
 

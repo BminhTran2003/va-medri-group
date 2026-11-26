@@ -1,5 +1,6 @@
 ---
-// Trang Tham gia: ba cách tham gia (Cài đặt chung → joinTracks), khối đăng ký/liên hệ,
+// Trang Tham gia: ba cách tham gia (Cài đặt chung → joinTracks), thẻ dẫn sang trang Cơ hội khi có
+// vị trí đang mở, khối đăng ký/liên hệ,
 // dự án đang tìm thành viên (ẩn khi không có), thẻ dẫn sang Quỹ MEDSEED.
 // Khối liên hệ tự hiện nút khi Cài đặt chung có forms.join, contactEmail hoặc socials;
 // chưa có kênh nào thì hiện ghi chú "đang chuẩn bị".
@@ -15,6 +16,7 @@ import {
   getAreas,
   getContactChannels,
   getFounders,
+  getOpenOpportunities,
   getPeopleById,
   getProjects,
   getSettings,
@@ -26,12 +28,13 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const [settings, projects, areas, people, founders] = await Promise.all([
+const [settings, projects, areas, people, founders, openPositions] = await Promise.all([
   getSettings(),
   getProjects(),
   getAreas(),
   getPeopleById(),
   getFounders(),
+  getOpenOpportunities(),
 ]);
 const channels = getContactChannels(settings);
 const recruiting = projects.filter((project) => project.data.status === 'recruiting');
@@ -68,6 +71,25 @@ const title = t(lang, 'nav.join');
               );
             })}
           </ul>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    openPositions.length > 0 && (
+      <section class="section open-positions" aria-labelledby="open-title">
+        <div class="wrap">
+          <div class="medseed surface">
+            <div>
+              <h2 id="open-title">{t(lang, 'join.openTitle')}</h2>
+              <p>{t(lang, 'opp.count', { n: openPositions.length })}</p>
+            </div>
+            <a class="btn btn--primary" href={route('opportunities', lang)}>
+              {t(lang, 'join.openCta')}
+              <Icon name="arrow-right" size={16} />
+            </a>
+          </div>
         </div>
       </section>
     )
@@ -246,6 +268,11 @@ const title = t(lang, 'nav.join');
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--c-text-3);
+  }
+
+  /* Thẻ vị trí đang mở nằm ngay dưới ba hình thức tham gia, cùng nền trắng */
+  .open-positions {
+    padding-top: 0;
   }
 
   .medseed {

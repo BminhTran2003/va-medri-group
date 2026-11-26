@@ -51,6 +51,15 @@ scripts/                  copy CMS, kiểm tra nội dung và dist/, ảnh chia 
 - **Dự án**: `leads` là chủ nhiệm (hai người trở lên thì ghi "Đồng chủ nhiệm"); cố vấn của dự án phải thuộc nhóm cố vấn trong hồ sơ (`roles.group: mentor`).
 - **Bản dựng thử**: `sampleContent: true` trong cài đặt chung hiện dải "Bản dựng thử" trên mọi trang. Khi tắt, `npm run verify` coi `TODO` trong nội dung và chữ tạm trên trang là lỗi.
 
+## Trang Cơ hội
+
+Trang `/co-hoi/` (và `/en/opportunities/`) liệt kê các vị trí đang tuyển theo từng dự án, kèm yêu cầu và quy trình ứng tuyển.
+
+- **Vị trí**: mỗi vị trí là một file trong `src/content/opportunities/` (trường tiếng Anh có hậu tố `_en`), gắn với một dự án qua `project`. Vị trí `status: closed` hoặc quá `deadline` tự ẩn; không ghi `deadline` thì trang ghi "Đến khi tuyển đủ". Sửa qua trang quản trị → Cơ hội – vị trí đang tuyển.
+- **Nội dung chung** (quyền lợi, yêu cầu chung, hồ sơ, quy trình): `src/content/opportunities-page/vi.yml` và `en.yml`, cùng cấu trúc.
+- **Kênh nộp hồ sơ**: nút "Nộp hồ sơ" tự hiện khi Cài đặt chung có `forms.join` hoặc `contactEmail`; chưa có thì trang hiện `applyNote`.
+- Dự án có vị trí đang mở sẽ có nút dẫn tới vị trí đó trên trang dự án; trang Tham gia hiện thẻ dẫn sang trang Cơ hội.
+
 ## Mục Quỹ MEDSEED
 
 Trang `/medseed/` (và `/en/medseed/`) lấy nội dung từ `src/content/medseed/vi.yml` và `en.yml`, tóm tắt từ Quy chế tổ chức và hoạt động của Quỹ. Hai file có cùng cấu trúc; sửa qua trang quản trị → Quỹ MEDSEED. Nội dung đang theo Dự thảo lần 4 (11/2026):

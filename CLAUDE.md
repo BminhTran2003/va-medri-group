@@ -15,6 +15,7 @@ Web của VA-MedRI Lab (Vietnam–Australia Medical Research and Innovation Lab)
 - Mỗi loại trang có một view trong `src/views/`; `src/pages/` chỉ là vỏ mỏng truyền `lang`.
 - Nội dung: xem quy ước trong README.md. Bản EN của bài dài nằm ở collection `*En` riêng; đọc qua `getProjectText` / `getNoteText` trong `src/lib/content.ts` để có fallback về VI.
 - Thành viên: đọc qua `getPeople()` (bỏ hồ sơ mẫu `sample: true`), không gọi thẳng `getCollection('people')`. Chỉ người có `hasProfile()` mới có trang hồ sơ (`PersonView`); link tới hồ sơ luôn dùng `profileUrl()` (trả `undefined` cho người chưa có hồ sơ thì hiện tên không link). Hồ sơ mẫu `ho-so-mau` chỉ sinh trang khi `npm run dev`.
+- Trang Cơ hội (`OpportunitiesView`): vị trí đang tuyển ở `src/content/opportunities/*.yml` (đọc qua `getOpenOpportunities()`, link qua `opportunityUrl()`), nội dung chung ở `src/content/opportunities-page/{vi,en}.yml`. Danh sách song ngữ (`tasks` / `tasks_en`) đọc qua `locList()`.
 - Công bố và giải thưởng của lab nằm ở `src/content/outputs/`; hiển thị qua `formatCitation()` / `awardLine()` / `outputTitle()` trong `src/lib/citation.ts` (đã xử lý `_en`). Dự án có `leads` (danh sách), không phải `lead`.
 - Dữ liệu có cấu trúc (JSON-LD) dựng trong `src/lib/seo.ts`, truyền vào `BaseLayout` qua prop `jsonLd`. Trang nào không truyền `image` thì dùng ảnh chia sẻ `/og/default-<lang>.jpg`.
 - Trang quản trị: `public/admin/config.yml` phải khớp schema trong `src/content.config.ts` (tên trường, kiểu, `_en`).

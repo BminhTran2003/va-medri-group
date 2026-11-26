@@ -1,7 +1,7 @@
 ---
 title: Dự đoán mối liên hệ giữa lncRNA và bệnh bằng học sâu trên đồ thị
 summary: Nhóm sử dụng mạng nơ-ron đồ thị để xếp hạng các mối liên hệ tiềm năng giữa RNA không mã hóa dài (lncRNA) và bệnh, qua đó xác định các cặp cần ưu tiên kiểm chứng bằng thực nghiệm.
-status: active
+status: recruiting
 area: ai-lncrna-benh
 art: network
 leads:

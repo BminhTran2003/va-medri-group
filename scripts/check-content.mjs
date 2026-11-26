@@ -12,7 +12,7 @@ const contentDir = path.join(root, 'src/content');
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const LONG_FORM = ['projects', 'notes', 'programs', 'training', 'pages'];
 const FRONTMATTER_ONLY = ['people', 'partners'];
-const DATA_FILES = ['areas', 'outputs', 'editions', 'events', 'problems'];
+const DATA_FILES = ['areas', 'outputs', 'editions', 'events', 'problems', 'opportunities'];
 const BASE_BG = '#ffffff';
 const MIN_CONTRAST = 4.5;
 
@@ -103,6 +103,7 @@ refs('outputs', 'project', 'projects');
 refs('editions', 'program', 'programs');
 refs('events', 'program', 'programs');
 refs('problems', 'area', 'areas');
+refs('opportunities', 'project', 'projects');
 
 // Hồ sơ mẫu (sample: true) không có trang trên web thật nên không được gắn vào nội dung thật.
 const noSample = (collection, field) => {

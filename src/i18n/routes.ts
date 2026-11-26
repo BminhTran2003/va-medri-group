@@ -11,6 +11,7 @@ export type RouteKey =
   | 'people'
   | 'notes'
   | 'medseed'
+  | 'opportunities'
   | 'join'
   | 'about';
 
@@ -27,6 +28,7 @@ export const ROUTES: Record<RouteKey, { vi: string; en: string }> = {
   people: { vi: '/thanh-vien/', en: '/en/people/' },
   notes: { vi: '/ghi-chep/', en: '/en/notes/' },
   medseed: { vi: '/medseed/', en: '/en/medseed/' },
+  opportunities: { vi: '/co-hoi/', en: '/en/opportunities/' },
   join: { vi: '/tham-gia/', en: '/en/join/' },
   about: { vi: '/gioi-thieu/', en: '/en/about/' },
 };
@@ -45,6 +47,9 @@ export const areaUrl = (slug: string, lang: Lang): string => `${route('research'
 export const projectUrl = (slug: string, lang: Lang): string =>
   withBase(lang === 'vi' ? `/du-an/${slug}/` : `/en/projects/${slug}/`);
 
+/** Một vị trí đang tuyển: neo trên trang Cơ hội. */
+export const opportunityUrl = (slug: string, lang: Lang): string => `${route('opportunities', lang)}#${slug}`;
+
 export const noteUrl = (slug: string, lang: Lang): string =>
   withBase(lang === 'vi' ? `/ghi-chep/${slug}/` : `/en/notes/${slug}/`);
 
@@ -52,4 +57,4 @@ export const personUrl = (slug: string, lang: Lang): string =>
   withBase(lang === 'vi' ? `/thanh-vien/${slug}/` : `/en/people/${slug}/`);
 
 /** Menu chính, theo thứ tự trên header. */
-export const NAV: RouteKey[] = ['research', 'projects', 'outputs', 'people', 'notes', 'medseed'];
+export const NAV: RouteKey[] = ['research', 'projects', 'outputs', 'people', 'notes', 'opportunities', 'medseed'];

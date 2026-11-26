@@ -1,0 +1,541 @@
+---
+// Trang Cơ hội: các vị trí đang mở theo từng dự án (collection opportunities), quyền lợi, yêu cầu chung,
+// hồ sơ và quy trình ứng tuyển (collection opportunitiesPage, mỗi ngôn ngữ một file).
+// Nút nộp hồ sơ tự hiện khi Cài đặt chung có forms.join hoặc contactEmail; chưa có thì hiện applyNote.
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import { otherLang, projectUrl, route, type Lang } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import {
+  getContactChannels,
+  getOpenOpportunities,
+  getOpportunitiesPage,
+  getProjectText,
+  getSettings,
+  loc,
+  locList,
+} from '../lib/content';
+import { formatDate, isoDate } from '../lib/dates';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const [settings, page, open] = await Promise.all([getSettings(), getOpportunitiesPage(lang), getOpenOpportunities()]);
+if (!page) throw new Error('Thiếu src/content/opportunities-page/vi.yml');
+const { data } = page;
+const channels = getContactChannels(settings);
+const differs = (l: Lang) => (l !== lang ? l : undefined);
+/** Nội dung chung đang hiện bằng ngôn ngữ khác trang (chưa có en.yml) thì gắn lang cho cả khối. */
+const pageLang = differs(page.lang);
+
+const positions = await Promise.all(
+  open.map(async (item) => {
+    const project = await getEntry(item.data.project);
+    const projectTitle = project ? (await getProjectText(project, lang)).title : undefined;
+    const meta = [
+      { key: 'opp.audience' as const, value: item.data.audience ? loc(item.data, 'audience', lang) : undefined },
+      { key: 'opp.mode' as const, value: item.data.mode ? loc(item.data, 'mode', lang) : undefined },
+      { key: 'opp.commitment' as const, value: item.data.commitment ? loc(item.data, 'commitment', lang) : undefined },
+    ].flatMap((row) => (row.value ? [{ key: row.key, value: row.value }] : []));
+    const lists = [
+      { key: 'opp.tasks' as const, list: locList(item.data, 'tasks', lang) },
+      { key: 'opp.requirements' as const, list: locList(item.data, 'requirements', lang) },
+      { key: 'opp.preferred' as const, list: locList(item.data, 'preferred', lang) },
+    ].filter((group) => group.list.items.length > 0);
+    return {
+      id: item.id,
+      title: loc(item.data, 'title', lang),
+      summary: loc(item.data, 'summary', lang),
+      deadline: item.data.deadline,
+      project: project && projectTitle ? { href: projectUrl(project.id, lang), title: projectTitle } : undefined,
+      meta,
+      lists,
+    };
+  }),
+);
+---
+
+<BaseLayout
+  lang={lang}
+  title={data.title}
+  description={data.description ?? data.lede}
+  alternate={route('opportunities', otherLang(lang))}
+>
+  <PageHero
+    lang={lang}
+    title={data.title}
+    titleLang={page.lang}
+    lede={data.lede}
+    ledeLang={page.lang}
+    breadcrumb={[{ href: route('home', lang), label: t(lang, 'nav.home') }]}
+  />
+
+  {/* Vị trí đang mở */}
+  <section class="section" aria-labelledby="open-title">
+    <div class="wrap">
+      <SectionHead align="left" title={t(lang, 'opp.openTitle')} id="open-title" />
+      {
+        positions.length > 0 ? (
+          <ul class="positions" role="list">
+            {positions.map((position) => (
+              <li>
+                <article class="position surface" id={position.id} aria-labelledby={`${position.id}-title`}>
+                  <header class="position-head">
+                    <p class="badge">
+                      <Icon name="user-plus" size={14} />
+                      {t(lang, 'opp.status')}
+                    </p>
+                    {position.project && (
+                      <p class="position-project">
+                        <span class="label">{t(lang, 'opp.project')}</span>
+                        <a href={position.project.href} lang={differs(position.project.title.lang)}>
+                          {position.project.title.text}
+                        </a>
+                      </p>
+                    )}
+                    <h3 id={`${position.id}-title`} lang={differs(position.title.lang)}>
+                      {position.title.text}
+                    </h3>
+                    <p class="position-summary" lang={differs(position.summary.lang)}>
+                      {position.summary.text}
+                    </p>
+                  </header>
+
+                  <dl class="position-meta">
+                    {position.meta.map((row) => (
+                      <div>
+                        <dt>{t(lang, row.key)}</dt>
+                        <dd lang={differs(row.value.lang)}>{row.value.text}</dd>
+                      </div>
+                    ))}
+                    <div>
+                      <dt>{t(lang, 'opp.deadline')}</dt>
+                      <dd>
+                        {position.deadline ? (
+                          <time datetime={isoDate(position.deadline)}>{formatDate(position.deadline, lang)}</time>
+                        ) : (
+                          t(lang, 'opp.untilFilled')
+                        )}
+                      </dd>
+                    </div>
+                  </dl>
+
+                  <div class="position-lists">
+                    {position.lists.map((group) => (
+                      <div lang={differs(group.list.lang)}>
+                        <h4>{t(lang, group.key)}</h4>
+                        <ul class="bullets">
+                          {group.list.items.map((item) => (
+                            <li>{item}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+
+                  <footer class="position-foot">
+                    <a class="btn btn--primary btn--sm" href="#apply">
+                      {t(lang, 'opp.howLink')}
+                    </a>
+                    {position.project && (
+                      <a class="arrow-link" href={position.project.href}>
+                        {t(lang, 'opp.viewProject')}
+                        <Icon name="arrow-right" size={16} />
+                      </a>
+                    )}
+                  </footer>
+                </article>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="callout">
+            <Icon name="calendar-event" size={20} />
+            <span>{t(lang, 'opp.none')}</span>
+          </p>
+        )
+      }
+    </div>
+  </section>
+
+  {/* Quyền lợi */}
+  {
+    data.benefits.length > 0 && (
+      <section class="section section--alt" aria-labelledby="benefits-title" lang={pageLang}>
+        <div class="wrap">
+          <SectionHead align="left" title={t(lang, 'opp.benefitsTitle')} id="benefits-title" />
+          <ul class="benefits" role="list">
+            {data.benefits.map((benefit) => (
+              <li class="benefit surface">
+                <h3>{benefit.title}</h3>
+                <p>{benefit.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  {/* Yêu cầu chung và hồ sơ */}
+  {
+    (data.eligibility.length > 0 || data.documents.length > 0) && (
+      <section class="section" aria-label={t(lang, 'opp.eligibilityTitle')} lang={pageLang}>
+        <div class="wrap two-col">
+          {data.eligibility.length > 0 && (
+            <div>
+              <SectionHead align="left" title={t(lang, 'opp.eligibilityTitle')} id="eligibility-title" />
+              <ul class="bullets">
+                {data.eligibility.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {data.documents.length > 0 && (
+            <div>
+              <SectionHead align="left" title={t(lang, 'opp.documentsTitle')} id="documents-title" />
+              <ul class="bullets">
+                {data.documents.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  {/* Quy trình ứng tuyển */}
+  <section class="section section--alt" id="apply" aria-labelledby="steps-title">
+    <div class="wrap">
+      <SectionHead align="left" title={t(lang, 'opp.stepsTitle')} id="steps-title" />
+      {
+        data.steps.length > 0 && (
+          <ol class="steps" role="list" lang={pageLang}>
+            {data.steps.map((step, index) => (
+              <li class="step">
+                <span class="step-num" aria-hidden="true">
+                  {index + 1}
+                </span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        )
+      }
+      {
+        channels.form || channels.email ? (
+          <div class="apply">
+            <div class="actions">
+              {channels.form && (
+                <a class="btn btn--primary" href={channels.form} rel="noopener">
+                  {t(lang, 'opp.apply')}
+                  <Icon name="arrow-up-right" size={16} />
+                </a>
+              )}
+              {channels.email && (
+                <a class={channels.form ? 'btn btn--outline' : 'btn btn--primary'} href={`mailto:${channels.email}`}>
+                  <Icon name="mail" size={18} />
+                  {channels.form ? t(lang, 'join.email') : t(lang, 'opp.apply')}
+                </a>
+              )}
+            </div>
+            {channels.email && <p class="email">{channels.email}</p>}
+          </div>
+        ) : (
+          data.applyNote && (
+            <p class="callout" lang={pageLang}>
+              <Icon name="calendar-event" size={20} />
+              <span>{data.applyNote}</span>
+            </p>
+          )
+        )
+      }
+    </div>
+  </section>
+
+  {/* Hình thức tham gia khác */}
+  <section class="section" aria-labelledby="other-title">
+    <div class="wrap">
+      <div class="other surface">
+        <div>
+          <h2 id="other-title">{t(lang, 'opp.otherTitle')}</h2>
+          <p>{t(lang, 'opp.otherText')}</p>
+        </div>
+        <a class="btn btn--primary" href={route('join', lang)}>
+          {t(lang, 'opp.otherCta')}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* ---------- Vị trí ---------- */
+  .positions {
+    display: grid;
+    gap: var(--sp-6);
+    list-style: none;
+  }
+
+  .position {
+    display: grid;
+    gap: var(--sp-5);
+    padding: var(--sp-6);
+    /* Neo #id không bị header dính che */
+    scroll-margin-top: 100px;
+    border-top: 3px solid var(--accent);
+  }
+
+  .position-head {
+    display: grid;
+    justify-items: start;
+    gap: var(--sp-2);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px 4px 8px;
+    background: var(--c-recruit-bg);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--c-recruit-fg);
+  }
+
+  .position-project {
+    margin-top: var(--sp-2);
+    font-size: var(--fs-small);
+  }
+
+  .position-project .label {
+    margin-right: var(--sp-2);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--c-text-3);
+  }
+
+  .position-project a {
+    color: var(--c-primary);
+  }
+
+  .position h3 {
+    font-size: var(--fs-h2);
+    line-height: var(--lh-heading);
+    color: var(--c-primary);
+  }
+
+  .position-summary {
+    max-width: 75ch;
+  }
+
+  .position-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--sp-4) var(--sp-6);
+    margin: 0;
+    padding: var(--sp-4) var(--sp-5);
+    background: var(--c-paper-2);
+  }
+
+  .position-meta dt {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--c-text-3);
+  }
+
+  .position-meta dd {
+    margin: 2px 0 0;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--c-primary);
+  }
+
+  .position-lists {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-6);
+  }
+
+  .position-lists h4 {
+    margin-bottom: var(--sp-2);
+    font-size: var(--fs-title);
+    color: var(--c-text);
+  }
+
+  .position-lists .bullets {
+    font-size: 0.9375rem;
+  }
+
+  .position-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-4) var(--sp-5);
+    padding-top: var(--sp-4);
+    border-top: 1px solid var(--c-line);
+  }
+
+  /* ---------- Quyền lợi ---------- */
+  .benefits {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--sp-5);
+    list-style: none;
+  }
+
+  .benefit {
+    display: grid;
+    align-content: start;
+    gap: var(--sp-2);
+    padding: var(--sp-5);
+  }
+
+  .benefit h3 {
+    font-size: var(--fs-title);
+    color: var(--c-primary);
+  }
+
+  .benefit p {
+    font-size: 0.9375rem;
+  }
+
+  /* ---------- Yêu cầu chung, hồ sơ ---------- */
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-7);
+  }
+
+  /* ---------- Quy trình ---------- */
+  .steps {
+    display: grid;
+    gap: var(--sp-4);
+    max-width: 820px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: var(--sp-4);
+    align-items: start;
+  }
+
+  .step-num {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    background: var(--c-primary);
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--c-paper);
+  }
+
+  .step h3 {
+    font-size: var(--fs-title);
+    color: var(--c-primary);
+  }
+
+  .step p {
+    margin-top: 2px;
+  }
+
+  .apply,
+  .callout {
+    margin-top: var(--sp-6);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+  }
+
+  .email {
+    margin-top: var(--sp-3);
+    font-weight: 600;
+    color: var(--c-primary);
+  }
+
+  .callout {
+    display: flex;
+    gap: var(--sp-3);
+    max-width: 70ch;
+    padding: var(--sp-4) var(--sp-5);
+    border-left: 4px solid var(--c-primary);
+    background: var(--c-paper);
+    line-height: 1.6;
+  }
+
+  .callout :global(svg) {
+    flex: none;
+    margin-top: 2px;
+    color: var(--c-primary);
+  }
+
+  /* ---------- Hình thức khác ---------- */
+  .other {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-5);
+    padding: var(--sp-6);
+  }
+
+  .other h2 {
+    font-size: var(--fs-h2);
+    color: var(--c-primary);
+  }
+
+  .other p {
+    max-width: 62ch;
+    margin-top: var(--sp-2);
+  }
+
+  @media (max-width: 1023px) {
+    .position-lists {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--sp-5);
+    }
+
+    .benefits {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 767px) {
+    .position {
+      padding: var(--sp-5);
+    }
+
+    .two-col,
+    .benefits {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .two-col {
+      gap: var(--sp-6);
+    }
+  }
+</style>

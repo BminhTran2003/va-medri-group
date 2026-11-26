@@ -370,6 +370,54 @@ const medseed = defineCollection({
   }),
 });
 
+/** Vị trí đang tuyển của từng dự án (trang Cơ hội). Một file .yml cho mỗi vị trí. */
+const opportunities = defineCollection({
+  loader: dataFiles('opportunities'),
+  schema: z.object({
+    title: z.string(),
+    title_en: z.string().optional(),
+    project: reference('projects'),
+    /** closed = ẩn khỏi trang; vị trí quá hạn nộp cũng tự ẩn ở lần build kế tiếp. */
+    status: z.enum(['open', 'closed']).default('open'),
+    /** Hạn nộp hồ sơ; để trống thì ghi "đến khi tuyển đủ". */
+    deadline: z.coerce.date().optional(),
+    summary: z.string(),
+    summary_en: z.string().optional(),
+    audience: z.string().optional(),
+    audience_en: z.string().optional(),
+    /** Hình thức làm việc, ví dụ "Trực tuyến". */
+    mode: z.string().optional(),
+    mode_en: z.string().optional(),
+    /** Thời gian tham gia, ví dụ "Đến tháng 11/2027". */
+    commitment: z.string().optional(),
+    commitment_en: z.string().optional(),
+    tasks: z.array(z.string()).default([]),
+    tasks_en: z.array(z.string()).default([]),
+    requirements: z.array(z.string()).default([]),
+    requirements_en: z.array(z.string()).default([]),
+    preferred: z.array(z.string()).default([]),
+    preferred_en: z.array(z.string()).default([]),
+    order: z.number().default(0),
+  }),
+});
+
+/** Nội dung chung của trang Cơ hội: mỗi ngôn ngữ một file (vi.yml, en.yml) cùng cấu trúc. */
+const opportunitiesPage = defineCollection({
+  loader: glob({ pattern: '*.yml', base: './src/content/opportunities-page', generateId: byFileName }),
+  schema: z.object({
+    title: z.string(),
+    lede: z.string(),
+    /** Mô tả ngắn (≤ 160 ký tự) cho Google và khi chia sẻ link. */
+    description: z.string().max(170).optional(),
+    benefits: titled,
+    eligibility: z.array(z.string()).default([]),
+    documents: z.array(z.string()).default([]),
+    steps: titled,
+    /** Hiện ở bước nộp hồ sơ khi Cài đặt chung chưa có email hoặc link form. */
+    applyNote: z.string().optional(),
+  }),
+});
+
 const settings = defineCollection({
   loader: glob({ pattern: 'site.yml', base: './src/content/settings', generateId: byFileName }),
   schema: z.object({
@@ -433,5 +481,7 @@ export const collections = {
   problems,
   partners,
   medseed,
+  opportunities,
+  opportunitiesPage,
   settings,
 };

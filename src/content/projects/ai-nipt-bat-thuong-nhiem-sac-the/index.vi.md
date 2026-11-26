@@ -1,7 +1,7 @@
 ---
 title: Ước tính xác suất bất thường nhiễm sắc thể sau kết quả NIPT nguy cơ cao bằng trí tuệ nhân tạo
 summary: Nhóm phát triển và hiệu chuẩn mô hình ước tính xác suất xét nghiệm dịch ối xác nhận thể ba nhiễm 21, 18 hoặc 13 ở từng thai kỳ có kết quả NIPT nguy cơ cao. Sản phẩm dự kiến gồm một ứng dụng web phục vụ nghiên cứu.
-status: active
+status: recruiting
 area: ai-sang-loc-truoc-sinh
 art: chromosome
 leads:

@@ -114,6 +114,34 @@ export async function getPageText(pageId: string, lang: Lang) {
   };
 }
 
+/** Vị trí đang mở: status open và chưa quá hạn nộp; xếp theo order rồi hạn nộp. */
+export async function getOpenOpportunities(now: Date = BUILD_TIME) {
+  const items = await getCollection('opportunities');
+  return items
+    .filter((item) => item.data.status === 'open' && !(item.data.deadline && isPast(item.data.deadline, now)))
+    .sort(
+      (x, y) =>
+        x.data.order - y.data.order ||
+        (x.data.deadline?.getTime() ?? Number.POSITIVE_INFINITY) - (y.data.deadline?.getTime() ?? Number.POSITIVE_INFINITY) ||
+        x.data.title.localeCompare(y.data.title, 'vi'),
+    );
+}
+
+/** Danh sách song ngữ (tasks / tasks_en…): bản EN trống thì dùng bản VI và báo ngôn ngữ thật. */
+export function locList<T extends Record<string, unknown>>(data: T, field: string, lang: Lang): { items: string[]; lang: Lang } {
+  const en = data[`${field}_en`] as string[] | undefined;
+  if (lang === 'en' && en && en.length > 0) return { items: en, lang: 'en' };
+  return { items: (data[field] as string[] | undefined) ?? [], lang: 'vi' };
+}
+
+/** Nội dung chung của trang Cơ hội theo ngôn ngữ; thiếu bản EN thì dùng bản VI. */
+export async function getOpportunitiesPage(lang: Lang) {
+  const entries = await getCollection('opportunitiesPage');
+  const entry = entries.find((item) => item.id === lang) ?? entries.find((item) => item.id === 'vi');
+  if (!entry) return undefined;
+  return { data: entry.data, lang: entry.id as Lang };
+}
+
 /** Nội dung mục Quỹ MEDSEED theo ngôn ngữ; thiếu bản EN thì dùng bản VI. */
 export async function getMedseed(lang: Lang) {
   const entries = await getCollection('medseed');
