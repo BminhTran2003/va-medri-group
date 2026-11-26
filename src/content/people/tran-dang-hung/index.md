@@ -1,6 +1,8 @@
 ---
 name: Trần Đăng Hưng
-photoConsent: false
+# Ảnh: trang cán bộ Khoa CNTT, Trường ĐHSP Hà Nội (fit.hnue.edu.vn), 264×264 px; thầy đã đồng ý cho dùng (26/11/2026). Thay bằng ảnh gốc lớn hơn khi có.
+photo: ./photo.jpg
+photoConsent: true
 affiliation: Trường Công nghệ Thông tin và Truyền thông, Đại học Công nghiệp Hà Nội
 # Giới thiệu VI/EN: bản do lab cung cấp (26/11/2026).
 bio: |
