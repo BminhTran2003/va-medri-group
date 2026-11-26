@@ -1,6 +1,6 @@
-# KHCN Lab — ghi chú cho dev và Claude Code
+# VA-MedRI Lab — ghi chú cho dev và Claude Code
 
-Web Lab của Ban KHCN – Hội Sinh viên Việt Nam tại Australia. Độc lập với web SVAU (thư mục WEB-NEWVERSION bên cạnh): không dùng chung code, tài khoản hay CMS.
+Web của VA-MedRI Lab (Vietnam–Australia Medical Research and Innovation Lab), lab liên ngành giữa SVAU và Hội Sinh viên Việt Nam Trường Đại học Y Hà Nội. Thư mục vẫn tên `Ban KHCN`. Độc lập với web SVAU (thư mục WEB-NEWVERSION bên cạnh): không dùng chung code, tài khoản hay CMS.
 
 ## Lệnh
 
@@ -18,7 +18,7 @@ Web Lab của Ban KHCN – Hội Sinh viên Việt Nam tại Australia. Độc l
 
 ## Quy tắc giao diện
 
-- Header, hero, footer nền tối `--c-ink`; nội dung nền sáng. `--accent` chỉ dùng trên nền tối hoặc làm chi tiết trang trí, không dùng làm màu chữ trên nền sáng.
+- Bảng màu theo VinUni CEI: header trắng; hero và đầu trang con xanh dương `--c-hero`; nút, tiêu đề thẻ, link màu navy `--c-primary`; `--accent` đỏ cho nhãn mục, gạch chân, link "xem thêm" (phải đạt 4.5:1 trên nền trắng); footer navy `--c-ink`. Trên nền xanh/navy dùng `--c-on-hero*` / `--c-on-ink*`, không dùng `--accent` làm màu chữ.
 - Tiếng Việt: line-height tiêu đề ≥ 1.15 (dấu chồng), không viết hoa toàn bộ câu dài.
 - Trạng thái luôn có chữ kèm icon, không chỉ dựa vào màu. Nhãn và độ tương phản đạt WCAG AA; vùng bấm tối thiểu 44px.
 - Chữ đang hiện khác ngôn ngữ trang (bản VI thay cho EN) phải có thuộc tính `lang`.

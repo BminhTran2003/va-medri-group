@@ -4,6 +4,11 @@
  * và thêm vào danh sách lựa chọn trong public/admin/config.yml.
  */
 export const CONTENT_ICONS = [
+  'stethoscope',
+  'pill',
+  'dna',
+  'virus',
+  'brain',
   'droplet',
   'plant',
   'leaf',

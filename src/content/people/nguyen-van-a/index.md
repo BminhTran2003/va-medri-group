@@ -2,12 +2,12 @@
 name: Nguyễn Văn A
 photoConsent: false
 affiliation: UNSW Sydney
-bio: Nghiên cứu sinh ngành Kỹ thuật Môi trường. (Nội dung mẫu)
-bio_en: PhD candidate in Environmental Engineering. (Sample content)
+bio: Nghiên cứu sinh ngành Y tế công cộng. (Nội dung mẫu)
+bio_en: PhD candidate in Public Health. (Sample content)
 roles:
   - term: '2026-2028'
     group: lead
-    title: Trưởng nhóm Môi trường và nước
-    title_en: Lead, Environment and water
-    area: moi-truong-nuoc
+    title: Trưởng nhóm Y tế công cộng
+    title_en: Lead, Public health
+    area: y-te-cong-cong
 ---

@@ -1,7 +1,7 @@
 ---
 title: Cách viết abstract đầu tiên
 date: 2026-11-26
-summary: Bốn câu hỏi giúp bạn viết một abstract rõ ràng cho hội nghị sinh viên.
+summary: Bốn câu hỏi giúp bạn viết một abstract rõ ràng cho hội nghị y học sinh viên.
 authors:
   - pham-thi-d
 tags:

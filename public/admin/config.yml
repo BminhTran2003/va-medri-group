@@ -1,4 +1,4 @@
-# Cấu hình trang quản trị (Sveltia CMS). Tài liệu: https://sveltiacms.app/docs
+# Cấu hình trang quản trị VA-MedRI Lab (Sveltia CMS). Tài liệu: https://sveltiacms.app/docs
 #
 # TRƯỚC KHI DÙNG THẬT (xem README.md, mục "Trang quản trị"):
 #   1. Đổi `repo` thành repo GitHub của Ban (ví dụ ten-org/khcn-lab).
@@ -158,6 +158,11 @@ collections:
         widget: select
         default: flask
         options: &icons
+          - { label: Ống nghe (lâm sàng), value: stethoscope }
+          - { label: Thuốc, value: pill }
+          - { label: DNA, value: dna }
+          - { label: Vi sinh vật, value: virus }
+          - { label: Thần kinh, value: brain }
           - { label: Nước, value: droplet }
           - { label: Cây trồng, value: plant }
           - { label: Lá cây, value: leaf }
@@ -272,7 +277,7 @@ collections:
             label: Màu nhấn
             widget: color
             allowInput: true
-            hint: Phải đọc rõ trên nền đen. Build sẽ báo lỗi nếu độ tương phản dưới 4.5:1.
+            hint: Màu chữ cho nhãn mục và link trên nền trắng. Build sẽ báo lỗi nếu độ tương phản dưới 4.5:1.
           - name: currentTerm
             label: Nhiệm kỳ hiện tại
             widget: string

@@ -7,4 +7,4 @@ authors:
 
 > Nội dung mẫu.
 
-Tóm tắt buổi seminar về cách đọc một bài báo khoa học trong ba lượt.
+Tóm tắt buổi seminar về cách đọc nhanh một bài báo y khoa: abstract, bảng kết quả chính, rồi phần phương pháp.

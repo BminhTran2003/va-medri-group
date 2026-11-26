@@ -27,9 +27,19 @@ import database from '@tabler/icons/outline/database.svg?raw';
 import code from '@tabler/icons/outline/code.svg?raw';
 import presentation from '@tabler/icons/outline/presentation.svg?raw';
 import award from '@tabler/icons/outline/award.svg?raw';
+import stethoscope from '@tabler/icons/outline/stethoscope.svg?raw';
+import pill from '@tabler/icons/outline/pill.svg?raw';
+import dna from '@tabler/icons/outline/dna.svg?raw';
+import virus from '@tabler/icons/outline/virus.svg?raw';
+import brain from '@tabler/icons/outline/brain.svg?raw';
 import type { ContentIcon } from './icon-names';
 
 const contentIcons: Record<ContentIcon, string> = {
+  stethoscope,
+  pill,
+  dna,
+  virus,
+  brain,
   droplet,
   plant,
   leaf,

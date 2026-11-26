@@ -1,12 +1,12 @@
 ---
 name: Vũ Thị G
 photoConsent: false
-affiliation: The University of Queensland
-bio: Học viên thạc sĩ ngành Công nghệ Sinh học, phụ trách chương trình AURORA. (Nội dung mẫu)
-bio_en: Master of Biotechnology student, running the AURORA program. (Sample content)
+affiliation: Trường Đại học Y Hà Nội
+bio: Sinh viên năm thứ tư ngành Bác sĩ Đa khoa, đồng trưởng lab phía Trường Đại học Y Hà Nội. (Nội dung mẫu)
+bio_en: Fourth-year medical student, co-lead of the lab on the Hanoi Medical University side. (Sample content)
 roles:
   - term: '2026-2028'
     group: committee
-    title: Phó ban, phụ trách chương trình
-    title_en: Deputy Head, Programs
+    title: Đồng trưởng lab (Trường Đại học Y Hà Nội)
+    title_en: Co-lead (Hanoi Medical University)
 ---

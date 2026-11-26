@@ -13,7 +13,7 @@ const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const LONG_FORM = ['projects', 'notes', 'programs', 'training', 'pages'];
 const FRONTMATTER_ONLY = ['people', 'partners'];
 const DATA_FILES = ['areas', 'outputs', 'editions', 'events', 'problems'];
-const DARK_BG = '#141413';
+const BASE_BG = '#ffffff';
 const MIN_CONTRAST = 4.5;
 
 const errors = [];
@@ -130,10 +130,10 @@ if (!(await exists(settingsFile))) {
   if (!/^#[0-9a-fA-F]{6}$/.test(accent)) {
     fail(settingsFile, `accent "${accent}" phải ghi dạng #rrggbb`);
   } else {
-    const [hi, lo] = [luminance(accent), luminance(DARK_BG)].sort((a, b) => b - a);
+    const [hi, lo] = [luminance(accent), luminance(BASE_BG)].sort((a, b) => b - a);
     const ratio = (hi + 0.05) / (lo + 0.05);
     if (ratio < MIN_CONTRAST) {
-      fail(settingsFile, `màu nhấn ${accent} chỉ đạt ${ratio.toFixed(2)}:1 trên nền ${DARK_BG}, cần ≥ ${MIN_CONTRAST}:1`);
+      fail(settingsFile, `màu nhấn ${accent} chỉ đạt ${ratio.toFixed(2)}:1 trên nền trắng, cần ≥ ${MIN_CONTRAST}:1`);
     }
   }
 }

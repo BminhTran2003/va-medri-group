@@ -1,5 +1,5 @@
-/** Nền tối của header/hero/footer — màu nhấn phải đọc được trên nền này. */
-export const DARK_BG = '#141413';
+/** Nền trắng của header và nội dung — màu nhấn (nhãn mục, link "xem thêm") phải đọc được trên nền này. */
+export const BASE_BG = '#ffffff';
 export const MIN_CONTRAST = 4.5;
 
 const channel = (value: number): number => {

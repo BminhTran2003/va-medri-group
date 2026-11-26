@@ -1,33 +1,46 @@
 /* Design tokens — mọi màu, chữ, khoảng cách lấy từ đây.
-   Màu nhấn --accent được ghi đè từ settings (thẻ <html style="--accent: …">).
+   Bảng màu theo web VinUni CEI: header trắng, hero xanh dương, chữ xám đậm,
+   xanh navy cho nút/tiêu đề thẻ/link, đỏ cho nhãn mục và link "xem thêm", footer navy.
+   Màu nhấn --accent (đỏ) được ghi đè từ settings (thẻ <html style="--accent: …">).
    Các cặp màu chữ/nền dưới đây đều đạt WCAG AA (≥ 4.5:1). */
 :root {
-  /* Nền tối: header, hero, footer */
-  --c-ink: #141413;
-  --c-ink-2: #1f1f1d;
-  --c-ink-line: #3a3a37;
-  --c-on-ink: #f4f3ee;
-  --c-on-ink-2: #c9c7be;
+  /* Navy đậm: footer, ô thay ảnh */
+  --c-ink: #13294b;
+  --c-ink-2: #1c3763;
+  --c-ink-line: #2c4a78;
+  --c-on-ink: #ffffff;
+  --c-on-ink-2: #c5d0e3;
 
-  /* Nền sáng: phần nội dung */
+  /* Xanh dương: hero và đầu các trang con */
+  --c-hero: #2a57d6;
+  --c-on-hero: #ffffff;
+  --c-on-hero-2: #e3eaf7;
+  --c-hero-line: rgba(255, 255, 255, 0.3);
+
+  /* Xanh navy: nút chính, tiêu đề thẻ, link, mục menu đang chọn */
+  --c-primary: #2e5288;
+  --c-primary-hover: #13294b;
+  --c-primary-soft: #e6eefb;
+
+  /* Nền và chữ */
   --c-paper: #ffffff;
-  --c-paper-2: #f6f5f1;
-  --c-line: #e4e2da;
-  --c-line-strong: #cfccc2;
-  --c-text: #191917;
-  --c-text-2: #4b4a45;
-  --c-text-3: #6a6963;
+  --c-paper-2: #f2f6f9;
+  --c-line: #e1e7ee;
+  --c-line-strong: #c9d3df;
+  --c-text: #2b2b2b;
+  --c-text-2: #3e3e3e;
+  --c-text-3: #6b6b6b;
 
-  /* Màu nhấn: chỉ dùng trên nền tối hoặc làm chi tiết trang trí trên nền sáng */
-  --accent: #5dcaa5;
+  /* Màu nhấn đỏ: nhãn mục, gạch chân, link "xem thêm" (đạt 5.6:1 trên nền trắng) */
+  --accent: #c62127;
 
   /* Nhãn trạng thái dự án */
-  --c-recruit-bg: #e1f5ee;
-  --c-recruit-fg: #085041;
-  --c-active-bg: #eeedfe;
-  --c-active-fg: #3c3489;
-  --c-done-bg: #f1efe8;
-  --c-done-fg: #444441;
+  --c-recruit-bg: #e3f4ea;
+  --c-recruit-fg: #14532d;
+  --c-active-bg: #e6eefb;
+  --c-active-fg: #2e5288;
+  --c-done-bg: #eef0f3;
+  --c-done-fg: #45484d;
 
   /* Chữ */
   --font-heading: 'Be Vietnam Pro', 'Inter Variable', system-ui, sans-serif;

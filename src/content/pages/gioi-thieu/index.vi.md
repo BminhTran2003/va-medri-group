@@ -1,6 +1,6 @@
 ---
 title: Giới thiệu
-lede: KHCN Lab là nhóm nghiên cứu của sinh viên Việt Nam tại Australia, do Ban Khoa học Công nghệ của Hội Sinh viên Việt Nam tại Australia vận hành.
+lede: VA-MedRI Lab (Vietnam–Australia Medical Research and Innovation Lab) là lab nghiên cứu khoa học và đổi mới sáng tạo liên ngành giữa Hội Sinh viên Việt Nam tại Australia (SVAU) và Hội Sinh viên Việt Nam Trường Đại học Y Hà Nội.
 ---
 
 > Nội dung mẫu. Trang Giới thiệu đầy đủ sẽ mở ở bản MVP.

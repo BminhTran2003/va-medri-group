@@ -44,8 +44,8 @@ const { lang, title, titleLang, lede, ledeLang, breadcrumb = [] } = Astro.props;
 
 <style>
   .page-hero {
-    background: var(--c-ink);
-    color: var(--c-on-ink);
+    background: var(--c-hero);
+    color: var(--c-on-hero);
     padding-block: var(--sp-7) var(--sp-8);
   }
 
@@ -55,7 +55,7 @@ const { lang, title, titleLang, lede, ledeLang, breadcrumb = [] } = Astro.props;
     gap: 4px;
     margin-bottom: var(--sp-5);
     list-style: none;
-    color: var(--c-on-ink-2);
+    color: var(--c-on-hero-2);
   }
 
   .crumbs li + li::before {
@@ -64,7 +64,7 @@ const { lang, title, titleLang, lede, ledeLang, breadcrumb = [] } = Astro.props;
   }
 
   .crumbs a {
-    color: var(--c-on-ink-2);
+    color: var(--c-on-hero-2);
   }
 
   h1 {
@@ -78,6 +78,6 @@ const { lang, title, titleLang, lede, ledeLang, breadcrumb = [] } = Astro.props;
     max-width: 60ch;
     margin-top: var(--sp-4);
     font-size: var(--fs-lead);
-    color: var(--c-on-ink-2);
+    color: var(--c-on-hero-2);
   }
 </style>

@@ -1,6 +1,6 @@
 ---
 title: About
-lede: KHCN Lab is a research group of Vietnamese students in Australia, run by the Science & Technology Committee of the Vietnamese Students' Association in Australia.
+lede: VA-MedRI Lab (Vietnam–Australia Medical Research and Innovation Lab) is an interdisciplinary research and innovation lab of the Vietnamese Students' Association in Australia (SVAU) and the Vietnamese Students' Association of Hanoi Medical University.
 ---
 
 > Sample content. The full About page opens with the MVP release.

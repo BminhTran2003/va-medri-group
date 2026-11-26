@@ -1,9 +1,9 @@
 {
-  "name": "khcn-lab",
+  "name": "va-medri-lab",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Website Lab của Ban Khoa học Công nghệ – Hội Sinh viên Việt Nam tại Australia",
+  "description": "Website VA-MedRI Lab — Vietnam–Australia Medical Research and Innovation Lab (SVAU × Hội Sinh viên Việt Nam Trường Đại học Y Hà Nội)",
   "engines": {
     "node": ">=22.23.4"
   },

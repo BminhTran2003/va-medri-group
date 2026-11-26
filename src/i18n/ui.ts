@@ -2,7 +2,7 @@ import type { Lang } from './routes';
 
 const vi = {
   'meta.description':
-    'Nhóm nghiên cứu liên ngành của sinh viên Việt Nam tại Australia, thuộc Ban Khoa học Công nghệ – Hội Sinh viên Việt Nam tại Australia.',
+    'VA-MedRI Lab: lab nghiên cứu khoa học và đổi mới sáng tạo liên ngành về y học giữa Hội Sinh viên Việt Nam tại Australia và Hội Sinh viên Việt Nam Trường Đại học Y Hà Nội.',
   'skip': 'Bỏ qua, tới nội dung chính',
   'sample.banner': 'Bản dựng thử: nội dung trên trang là nội dung mẫu.',
 
@@ -112,7 +112,7 @@ export type UIKey = keyof typeof vi;
 
 const en: Record<UIKey, string> = {
   'meta.description':
-    'An interdisciplinary research group of Vietnamese students in Australia, run by the Science & Technology Committee of the Vietnamese Students’ Association in Australia.',
+    'VA-MedRI Lab: the Vietnam–Australia Medical Research and Innovation Lab, an interdisciplinary lab of the Vietnamese Students’ Association in Australia and the Vietnamese Students’ Association of Hanoi Medical University.',
   'skip': 'Skip to main content',
   'sample.banner': 'Preview build: the content on this site is sample content.',
 

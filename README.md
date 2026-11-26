@@ -1,8 +1,8 @@
-# KHCN Lab
+# VA-MedRI Lab
 
-Website của Ban Khoa học Công nghệ – Hội Sinh viên Việt Nam tại Australia, trình bày theo kiểu một research lab: hướng nghiên cứu, dự án, kết quả, con người, ghi chép. Site tĩnh dựng bằng Astro 7, nội dung sửa qua trang quản trị Sveltia CMS, chạy trên Cloudflare Pages.
+Website của VA-MedRI Lab (Vietnam–Australia Medical Research and Innovation Lab) — lab nghiên cứu khoa học và đổi mới sáng tạo liên ngành giữa Hội Sinh viên Việt Nam tại Australia (SVAU) và Hội Sinh viên Việt Nam Trường Đại học Y Hà Nội. Trình bày theo kiểu một research lab: hướng nghiên cứu, dự án, kết quả, con người, ghi chép. Site tĩnh dựng bằng Astro 7, nội dung sửa qua trang quản trị Sveltia CMS, chạy trên Cloudflare Pages.
 
-> Tên "KHCN Lab" là tên tạm, đổi trong `src/content/settings/site.yml` (hoặc trang quản trị → Cài đặt chung).
+> Tên lab, dòng trực thuộc và màu nhấn sửa trong `src/content/settings/site.yml` (hoặc trang quản trị → Cài đặt chung). Bảng màu theo web VinUni CEI: header trắng, hero xanh dương, navy cho nút và tiêu đề, đỏ cho nhãn mục, footer navy.
 
 ## Chạy trên máy
 

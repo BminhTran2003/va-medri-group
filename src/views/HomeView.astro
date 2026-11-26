@@ -256,8 +256,8 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
 
 <style>
   .hero {
-    background: var(--c-ink);
-    color: var(--c-on-ink);
+    background: var(--c-hero);
+    color: var(--c-on-hero);
     padding-block: clamp(56px, 9vw, 112px) clamp(40px, 6vw, 72px);
   }
 
@@ -269,11 +269,15 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
     color: #ffffff;
   }
 
+  .hero .eyebrow {
+    color: var(--c-on-hero-2);
+  }
+
   .lede {
     max-width: 52ch;
     margin-top: var(--sp-5);
     font-size: var(--fs-lead);
-    color: var(--c-on-ink-2);
+    color: var(--c-on-hero-2);
   }
 
   .ctas {
@@ -289,7 +293,7 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
     gap: var(--sp-5);
     margin: var(--sp-8) 0 0;
     padding-top: var(--sp-5);
-    border-top: 1px solid var(--c-ink-line);
+    border-top: 1px solid var(--c-hero-line);
   }
 
   .stat {
@@ -309,7 +313,7 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
 
   .stat dt {
     font-size: var(--fs-small);
-    color: var(--c-on-ink-2);
+    color: var(--c-on-hero-2);
   }
 
   .grid {
@@ -388,6 +392,7 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
 
   .band-title {
     font-size: 1.125rem;
+    color: var(--c-primary);
   }
 
   .band-sub {
@@ -402,8 +407,8 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
     width: 40px;
     height: 40px;
     border-radius: var(--radius-sm);
-    background: var(--c-ink);
-    color: var(--accent);
+    background: var(--c-primary-soft);
+    color: var(--c-primary);
   }
 
   .track {
@@ -429,6 +434,7 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
 
   .track-title {
     margin-top: var(--sp-1);
+    color: var(--c-primary);
     font-family: var(--font-heading);
     font-weight: 600;
     font-size: 1.0625rem;

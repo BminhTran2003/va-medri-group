@@ -1,7 +1,7 @@
 import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { contrastRatio, DARK_BG, MIN_CONTRAST } from './lib/contrast';
+import { BASE_BG, contrastRatio, MIN_CONTRAST } from './lib/contrast';
 import { CONTENT_ICONS } from './lib/icon-names';
 
 /*
@@ -296,8 +296,8 @@ const settings = defineCollection({
     heroLede: z.string(),
     heroLede_en: z.string().optional(),
     accent: hex.refine(
-      (value) => contrastRatio(value, DARK_BG) >= MIN_CONTRAST,
-      `Màu nhấn phải có độ tương phản ≥ ${MIN_CONTRAST}:1 trên nền tối ${DARK_BG}`,
+      (value) => contrastRatio(value, BASE_BG) >= MIN_CONTRAST,
+      `Màu nhấn phải có độ tương phản ≥ ${MIN_CONTRAST}:1 trên nền trắng`,
     ),
     currentTerm: term,
     /** Bật khi trang còn dùng nội dung mẫu: hiện dải thông báo trên đầu mọi trang. */
