@@ -6,8 +6,8 @@ project: ai-nipt-bat-thuong-nhiem-sac-the
 status: open
 summary: Cộng tác viên Học máy làm việc cùng nhóm nghiên cứu để chuẩn bị dữ liệu, viết mã phân tích và so sánh các mô hình dự báo. Nhóm tập trung vào các trường hợp sàng lọc trước sinh không xâm lấn (NIPT) báo nguy cơ cao đối với thể ba nhiễm 21, 18 hoặc 13. Cộng tác viên giúp đánh giá xem xác suất mô hình dự báo có phù hợp với tỷ lệ xác nhận bằng xét nghiệm nhiễm sắc thể từ dịch ối hay không.
 summary_en: As a Machine Learning Collaborator, you will work with the research team to prepare data, write analysis code and compare prediction models. For each pregnancy with a high-risk non-invasive prenatal testing (NIPT) result, the team estimates the probability that an amniotic-fluid karyotype will confirm the specific trisomy flagged by NIPT (21, 18 or 13). The main question is how closely predicted probabilities agree with observed confirmation rates.
-audience: Sinh viên và học viên ngành y, y sinh, thống kê hoặc khoa học dữ liệu
-audience_en: Students and trainees in medicine, biomedical science, statistics or data science
+audience: Sinh viên và học viên các ngành khoa học máy tính, trí tuệ nhân tạo, khoa học dữ liệu, thống kê, y hoặc y sinh.
+audience_en: Students and trainees in computer science, artificial intelligence, data science, statistics, medicine or biomedical science.
 mode: Chủ yếu trực tuyến
 mode_en: Primarily remote
 commitment: Trong suốt thời gian thực hiện đề tài, dự kiến đến tháng 11/2027
