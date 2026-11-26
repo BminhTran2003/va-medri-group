@@ -1,7 +1,11 @@
 ---
 name: Trần Đăng Hưng
-photoConsent: false
+# Ảnh: trang cán bộ Khoa CNTT, Trường ĐHSP Hà Nội (fit.hnue.edu.vn), 264×264 px; thầy đã đồng ý cho dùng (26/11/2026). Thay bằng ảnh gốc lớn hơn khi có.
+photo: ./photo.jpg
+photoConsent: true
 affiliation: Trường Công nghệ Thông tin và Truyền thông, Đại học Công nghiệp Hà Nội
+position: Trưởng khoa Công nghệ phần mềm
+position_en: Dean, Faculty of Software Engineering
 # Giới thiệu VI/EN: bản do lab cung cấp (26/11/2026).
 bio: |
   PGS.TS.NGƯT. Trần Đăng Hưng hiện là Trưởng khoa Công nghệ phần mềm, Trường Công nghệ Thông tin và Truyền thông, Đại học Công nghiệp Hà Nội. Ông từng đảm nhiệm vị trí Trưởng khoa Công nghệ thông tin, Trường Đại học Sư phạm Hà Nội trong giai đoạn 2015–2024.
