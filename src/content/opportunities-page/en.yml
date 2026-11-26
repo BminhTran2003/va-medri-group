@@ -1,34 +1,34 @@
 # General content of the Opportunities page (English). Keep the same structure as vi.yml.
 title: Research opportunities
-lede: Project teams at VA-MedRI Lab welcome students, trainees and early-career researchers in Vietnam and Australia. This page lists open positions, the requirements for each and the application process.
-description: Open research positions at VA-MedRI Lab, with requirements, application documents and the application process.
+lede: VA-MedRI Lab recruits team members for individual research projects. Applicants in Vietnam and Australia can compare the responsibilities, skills and working arrangements for each position.
+description: Explore research positions at VA-MedRI Lab, including project responsibilities, eligibility criteria and guidance on preparing an application.
 benefits:
-  - title: Scientific mentorship
-    text: Members work in a project team under the guidance of principal investigators and scientific advisors.
-  - title: Publication
-    text: Authorship is determined by actual contribution and by the authorship criteria of the journal or conference where the team publishes.
-  - title: Concrete medical problems
-    text: Projects address research questions in oncology, prenatal screening and computational biomedicine.
-  - title: Vietnam–Australia network
-    text: Members collaborate with students, clinicians and researchers studying and working in both countries.
+  - title: Research mentorship
+    text: Principal investigators and scientific advisors guide team members in their work on each project.
+  - title: Scientific publications
+    text: When preparing a publication, the team determines authorship based on each member’s contribution and the criteria of the journal or conference.
+  - title: Biomedical research
+    text: Depending on the project, team members investigate questions in oncology, prenatal screening or computational biomedicine.
+  - title: Vietnam–Australia collaboration
+    text: Members work alongside students, clinicians and researchers based in the two countries.
 eligibility:
-  - Applicants are students, trainees, clinicians or early-career researchers studying or working in Vietnam or Australia.
-  - Applicants can contribute regularly throughout the period they sign up for.
-  - Applicants can read scientific literature in English.
-  - Applicants comply with research integrity, biomedical research ethics and the project’s data protection rules.
+  - Be a student, trainee, clinician or early-career researcher studying or working in Vietnam or Australia.
+  - Be available to contribute regularly throughout the agreed period.
+  - Be able to read scientific literature in English.
+  - Follow the principles of academic integrity and biomedical research ethics and comply with the project’s data protection requirements.
 documents:
-  - A curriculum vitae (CV) of no more than two pages.
-  - A statement of interest of no more than one page, covering the position applied for, your motivation, relevant experience and the hours you can contribute each week.
-  - Supporting evidence, if available, such as an academic transcript, source code, reports, papers or posters.
+  - A CV (up to two pages).
+  - A statement of interest (up to one page) indicating the position you are applying for, why it interests you, your relevant experience and how many hours you can contribute each week.
+  - Optional supporting materials, such as an academic transcript, source code, research report, paper or conference poster.
 steps:
   - title: Choose a position
-    text: Read the position description and the project page to understand the research question, methods and requirements.
-  - title: Prepare your documents
-    text: Prepare the documents listed above and state the position you are applying for.
+    text: Read the position description and the project page to see how the responsibilities, skills required and working arrangements fit your experience and schedule.
+  - title: Prepare your application
+    text: Prepare your CV and statement of interest for the position you have chosen. You can include examples that illustrate the experience described in your statement.
   - title: Submit your application
-    text: Send your application through the lab’s application channel before the position’s deadline.
-  - title: Meet the project team
-    text: The principal investigators and scientific advisors review applications and then hold an online conversation with suitable applicants.
-  - title: Get started
-    text: New members receive specific tasks and are introduced to the project’s workflow, data and tools.
-applyNote: The online application channel will be published here. In the meantime, applicants can prepare the documents listed above.
+    text: Use the submission details provided on this page. If the position has a closing date, submit your application before the deadline.
+  - title: Meet the research team
+    text: The principal investigators and scientific advisors review applications and invite suitable candidates to an online meeting.
+  - title: Begin work on the project
+    text: New members receive their assignments and become familiar with the project’s procedures, data and tools.
+applyNote: VA-MedRI Lab will publish submission details here. In the meantime, you can prepare your CV and statement of interest for the position you have chosen.

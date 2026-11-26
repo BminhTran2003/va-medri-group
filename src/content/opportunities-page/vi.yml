@@ -2,35 +2,35 @@
 # Bản soạn ngày 27/11/2026 theo cách trình bày của các lab nghiên cứu khác; lab cần rà lại quy trình
 # và quyền lợi cho đúng thực tế.
 title: Cơ hội tham gia nghiên cứu
-lede: Các nhóm dự án của VA-MedRI Lab tiếp nhận sinh viên, học viên và nhà nghiên cứu trẻ tại Việt Nam và Australia. Trang này trình bày các vị trí đang mở, yêu cầu của từng vị trí và quy trình ứng tuyển.
-description: Vị trí nghiên cứu đang mở tại VA-MedRI Lab, yêu cầu của từng vị trí, hồ sơ cần chuẩn bị và quy trình ứng tuyển.
+lede: Các nhóm nghiên cứu của VA-MedRI Lab tuyển thành viên theo từng đề tài. Ứng viên tại Việt Nam và Australia có thể xem nhiệm vụ, yêu cầu chuyên môn và hình thức làm việc để chọn vị trí phù hợp.
+description: Tìm hiểu các vị trí nghiên cứu tại VA-MedRI Lab, nhiệm vụ của từng vị trí, điều kiện tham gia và cách chuẩn bị hồ sơ ứng tuyển.
 benefits:
-  - title: Hướng dẫn khoa học
-    text: Thành viên làm việc trong nhóm dự án dưới sự hướng dẫn của nghiên cứu viên chính và cố vấn khoa học.
-  - title: Tham gia công bố
-    text: Quyền tác giả được xác định theo đóng góp thực tế và tiêu chuẩn tác giả của tạp chí hoặc hội nghị nơi nhóm công bố.
-  - title: Bài toán y học cụ thể
-    text: Các dự án giải quyết câu hỏi nghiên cứu trong ung thư học, sàng lọc trước sinh và y sinh học tính toán.
-  - title: Mạng lưới Việt Nam – Australia
-    text: Thành viên cộng tác với sinh viên, bác sĩ và nhà nghiên cứu đang học tập, làm việc tại hai nước.
+  - title: Hướng dẫn nghiên cứu
+    text: Nghiên cứu viên chính và cố vấn khoa học hướng dẫn thành viên thực hiện nhiệm vụ trong từng dự án.
+  - title: Công bố khoa học
+    text: Khi chuẩn bị công bố, nhóm xác định tư cách tác giả dựa trên đóng góp thực tế của từng thành viên và tiêu chí của tạp chí hoặc hội nghị.
+  - title: Nghiên cứu y sinh
+    text: Tùy theo đề tài, thành viên nghiên cứu các vấn đề trong ung thư học, sàng lọc trước sinh hoặc y sinh học tính toán.
+  - title: Hợp tác Việt Nam – Australia
+    text: Thành viên làm việc cùng sinh viên, bác sĩ và nhà nghiên cứu đang học tập hoặc công tác tại hai nước.
 eligibility:
-  - Là sinh viên, học viên, bác sĩ hoặc nhà nghiên cứu trẻ đang học tập, làm việc tại Việt Nam hoặc Australia.
-  - Sắp xếp được thời gian tham gia đều đặn trong suốt giai đoạn đã đăng ký.
-  - Đọc hiểu tài liệu khoa học bằng tiếng Anh.
-  - Tuân thủ liêm chính học thuật, đạo đức nghiên cứu y sinh học và quy định bảo mật dữ liệu của dự án.
+  - Là sinh viên, học viên, bác sĩ hoặc nhà nghiên cứu trẻ đang học tập hoặc làm việc ở Việt Nam hoặc Australia.
+  - Có thể tham gia đều đặn trong suốt thời gian đã đăng ký.
+  - Có khả năng đọc hiểu tài liệu khoa học bằng tiếng Anh.
+  - Tuân thủ các nguyên tắc liêm chính học thuật, đạo đức nghiên cứu y sinh học và quy định của dự án về bảo mật dữ liệu.
 documents:
-  - Sơ yếu lý lịch (CV), tối đa hai trang.
-  - Thư trình bày nguyện vọng, tối đa một trang, nêu vị trí ứng tuyển, lý do quan tâm, kinh nghiệm liên quan và số giờ có thể tham gia mỗi tuần.
-  - Minh chứng năng lực, nếu có, chẳng hạn bảng điểm, mã nguồn, báo cáo, bài báo hoặc poster.
+  - CV (tối đa 2 trang).
+  - Thư ứng tuyển (tối đa 1 trang), nêu rõ vị trí mong muốn, lý do ứng tuyển, kinh nghiệm liên quan và số giờ có thể dành cho dự án mỗi tuần.
+  - Tài liệu bổ sung (nếu có), chẳng hạn bảng điểm, mã nguồn, báo cáo nghiên cứu, bài báo hoặc poster khoa học.
 steps:
-  - title: Chọn vị trí
-    text: Ứng viên đọc mô tả vị trí và trang dự án tương ứng để nắm câu hỏi nghiên cứu, phương pháp và yêu cầu.
+  - title: Tìm vị trí phù hợp
+    text: Đọc mô tả vị trí và trang đề tài để chọn công việc phù hợp với chuyên môn và thời gian có thể tham gia.
   - title: Chuẩn bị hồ sơ
-    text: Ứng viên chuẩn bị hồ sơ theo danh mục trên và ghi rõ tên vị trí ứng tuyển.
-  - title: Nộp hồ sơ
-    text: Ứng viên gửi hồ sơ qua kênh đăng ký của lab trước hạn nộp của vị trí.
-  - title: Trao đổi với nhóm dự án
-    text: Nghiên cứu viên chính và cố vấn khoa học xem xét hồ sơ, sau đó trao đổi trực tuyến với ứng viên phù hợp.
-  - title: Bắt đầu tham gia
-    text: Thành viên mới nhận nhiệm vụ cụ thể và làm quen với quy trình, dữ liệu và công cụ của dự án.
-applyNote: Kênh nộp hồ sơ trực tuyến sẽ được cập nhật tại đây. Trong thời gian này, ứng viên có thể chuẩn bị hồ sơ theo danh mục trên.
+    text: Chuẩn bị CV và thư ứng tuyển cho vị trí đã chọn. Có thể đính kèm tài liệu minh họa cho kinh nghiệm nêu trong thư.
+  - title: Gửi hồ sơ
+    text: Gửi hồ sơ qua kênh tiếp nhận của VA-MedRI Lab. Với vị trí có hạn nộp, hồ sơ cần được gửi trước thời hạn ghi trong thông báo.
+  - title: Trao đổi với nhóm nghiên cứu
+    text: Nghiên cứu viên chính và cố vấn khoa học xem xét hồ sơ và mời ứng viên phù hợp trao đổi trực tuyến.
+  - title: Nhận nhiệm vụ nghiên cứu
+    text: Thành viên mới được giao nhiệm vụ và làm quen với quy trình làm việc, dữ liệu và công cụ của dự án.
+applyNote: VA-MedRI Lab sẽ công bố kênh nhận hồ sơ tại đây. Trong thời gian chờ, ứng viên có thể chuẩn bị CV và thư ứng tuyển cho vị trí mình quan tâm.

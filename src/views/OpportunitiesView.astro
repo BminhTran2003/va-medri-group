@@ -40,7 +40,6 @@ const positions = await Promise.all(
     const projectTitle = project ? (await getProjectText(project, lang)).title : undefined;
     const meta = [
       { key: 'opp.audience' as const, value: item.data.audience ? loc(item.data, 'audience', lang) : undefined },
-      { key: 'opp.mode' as const, value: item.data.mode ? loc(item.data, 'mode', lang) : undefined },
       { key: 'opp.commitment' as const, value: item.data.commitment ? loc(item.data, 'commitment', lang) : undefined },
     ].flatMap((row) => (row.value ? [{ key: row.key, value: row.value }] : []));
     const lists = [
@@ -52,6 +51,7 @@ const positions = await Promise.all(
       id: item.id,
       title: loc(item.data, 'title', lang),
       summary: loc(item.data, 'summary', lang),
+      mode: item.data.mode ? loc(item.data, 'mode', lang) : undefined,
       deadline: item.data.deadline,
       project: project && projectTitle ? { href: projectUrl(project.id, lang), title: projectTitle } : undefined,
       meta,
@@ -80,6 +80,12 @@ const positions = await Promise.all(
   <section class="section" aria-labelledby="open-title">
     <div class="wrap">
       <SectionHead align="left" title={t(lang, 'opp.openTitle')} id="open-title" />
+      {positions.length > 0 && !channels.form && !channels.email && data.applyNote && (
+        <p class="callout intake-note" lang={pageLang}>
+          <Icon name="calendar-event" size={20} />
+          <span>{data.applyNote}</span>
+        </p>
+      )}
       {
         positions.length > 0 ? (
           <ul class="positions" role="list">
@@ -88,11 +94,10 @@ const positions = await Promise.all(
                 <details class="position surface" id={position.id}>
                   <summary class="position-head">
                     <span class="position-heading">
-                      <span class="badge">
-                        <Icon name="user-plus" size={14} />
-                        {t(lang, 'opp.status')}
-                      </span>
-                      <h3 lang={differs(position.title.lang)}>{position.title.text}</h3>
+                      {position.mode && (
+                        <span class="mode" lang={differs(position.mode.lang)}>{position.mode.text}</span>
+                      )}
+                      <strong class="position-title" lang={differs(position.title.lang)}>{position.title.text}</strong>
                       {position.project && (
                         <span class="position-project">
                           <span class="label">{t(lang, 'opp.project')}</span>
@@ -129,9 +134,9 @@ const positions = await Promise.all(
 
                     <div class="position-lists">
                       {position.lists.map((group) => (
-                        <div lang={differs(group.list.lang)}>
-                          <h4>{t(lang, group.key)}</h4>
-                          <ul class="bullets">
+                        <div>
+                          <h3>{t(lang, group.key)}</h3>
+                          <ul class="bullets" lang={differs(group.list.lang)}>
                             {group.list.items.map((item) => (
                               <li>{item}</li>
                             ))}
@@ -166,13 +171,76 @@ const positions = await Promise.all(
     </div>
   </section>
 
+  <section class="section section--alt" id="apply" aria-labelledby="application-title">
+    <div class="wrap">
+      <SectionHead align="left" title={t(lang, 'opp.howLink')} id="application-title" />
+      <div class="application-grid">
+        {(data.eligibility.length > 0 || data.documents.length > 0) && (
+          <div class="application-materials">
+            {data.eligibility.length > 0 && (
+              <div>
+                <h3>{t(lang, 'opp.eligibilityTitle')}</h3>
+                <ul class="bullets" lang={pageLang}>
+                  {data.eligibility.map((item) => <li>{item}</li>)}
+                </ul>
+              </div>
+            )}
+            {data.documents.length > 0 && (
+              <div>
+                <h3>{t(lang, 'opp.documentsTitle')}</h3>
+                <ul class="bullets" lang={pageLang}>
+                  {data.documents.map((item) => <li>{item}</li>)}
+                </ul>
+              </div>
+            )}
+          </div>
+        )}
+        {data.steps.length > 0 && (
+          <div>
+            <h3>{t(lang, 'opp.stepsTitle')}</h3>
+            <ol class="steps" role="list" lang={pageLang}>
+              {data.steps.map((step, index) => (
+                <li class="step">
+                  <span class="step-num" aria-hidden="true">{index + 1}</span>
+                  <div>
+                    <h4>{step.title}</h4>
+                    <p>{step.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
+      </div>
+      {(channels.form || channels.email) && (
+        <div class="apply">
+          <div class="actions">
+            {channels.form && (
+              <a class="btn btn--primary" href={channels.form} rel="noopener">
+                {t(lang, 'opp.apply')}
+                <Icon name="arrow-up-right" size={16} />
+              </a>
+            )}
+            {channels.email && (
+              <a class={channels.form ? 'btn btn--outline' : 'btn btn--primary'} href={`mailto:${channels.email}`}>
+                <Icon name="mail" size={18} />
+                {channels.form ? t(lang, 'join.email') : t(lang, 'opp.apply')}
+              </a>
+            )}
+          </div>
+          {channels.email && <p class="email">{channels.email}</p>}
+        </div>
+      )}
+    </div>
+  </section>
+
   {/* Quyền lợi */}
   {
     data.benefits.length > 0 && (
-      <section class="section section--alt" aria-labelledby="benefits-title" lang={pageLang}>
+      <section class="section" aria-labelledby="benefits-title">
         <div class="wrap">
           <SectionHead align="left" title={t(lang, 'opp.benefitsTitle')} id="benefits-title" />
-          <ul class="benefits" role="list">
+          <ul class="benefits" role="list" lang={pageLang}>
             {data.benefits.map((benefit) => (
               <li class="benefit surface">
                 <h3>{benefit.title}</h3>
@@ -185,99 +253,18 @@ const positions = await Promise.all(
     )
   }
 
-  {/* Yêu cầu chung và hồ sơ */}
-  {
-    (data.eligibility.length > 0 || data.documents.length > 0) && (
-      <section class="section" aria-label={t(lang, 'opp.eligibilityTitle')} lang={pageLang}>
-        <div class="wrap two-col">
-          {data.eligibility.length > 0 && (
-            <div>
-              <SectionHead align="left" title={t(lang, 'opp.eligibilityTitle')} id="eligibility-title" />
-              <ul class="bullets">
-                {data.eligibility.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {data.documents.length > 0 && (
-            <div>
-              <SectionHead align="left" title={t(lang, 'opp.documentsTitle')} id="documents-title" />
-              <ul class="bullets">
-                {data.documents.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
-      </section>
-    )
-  }
-
-  {/* Quy trình ứng tuyển */}
-  <section class="section section--alt" id="apply" aria-labelledby="steps-title">
-    <div class="wrap">
-      <SectionHead align="left" title={t(lang, 'opp.stepsTitle')} id="steps-title" />
-      {
-        data.steps.length > 0 && (
-          <ol class="steps" role="list" lang={pageLang}>
-            {data.steps.map((step, index) => (
-              <li class="step">
-                <span class="step-num" aria-hidden="true">
-                  {index + 1}
-                </span>
-                <div>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        )
-      }
-      {
-        channels.form || channels.email ? (
-          <div class="apply">
-            <div class="actions">
-              {channels.form && (
-                <a class="btn btn--primary" href={channels.form} rel="noopener">
-                  {t(lang, 'opp.apply')}
-                  <Icon name="arrow-up-right" size={16} />
-                </a>
-              )}
-              {channels.email && (
-                <a class={channels.form ? 'btn btn--outline' : 'btn btn--primary'} href={`mailto:${channels.email}`}>
-                  <Icon name="mail" size={18} />
-                  {channels.form ? t(lang, 'join.email') : t(lang, 'opp.apply')}
-                </a>
-              )}
-            </div>
-            {channels.email && <p class="email">{channels.email}</p>}
-          </div>
-        ) : (
-          data.applyNote && (
-            <p class="callout" lang={pageLang}>
-              <Icon name="calendar-event" size={20} />
-              <span>{data.applyNote}</span>
-            </p>
-          )
-        )
-      }
-    </div>
-  </section>
-
   {/* Hình thức tham gia khác */}
-  <section class="section" aria-labelledby="other-title">
+  <section class="section section--alt" aria-labelledby="other-title">
     <div class="wrap">
-      <div class="other surface">
+      <div class="other">
         <div>
           <h2 id="other-title">{t(lang, 'opp.otherTitle')}</h2>
           <p>{t(lang, 'opp.otherText')}</p>
         </div>
-        <a class="btn btn--primary" href={route('join', lang)}>
-          {t(lang, 'opp.otherCta')}
-        </a>
+        <div class="actions">
+          <a class="btn btn--primary" href={route('join', lang)}>{t(lang, 'opp.otherCta')}</a>
+          <a class="btn btn--outline" href={route('medseed', lang)}>{t(lang, 'medseed.more')}</a>
+        </div>
       </div>
     </div>
   </section>
@@ -312,7 +299,7 @@ const positions = await Promise.all(
     display: none;
   }
 
-  .position-head:hover h3 {
+  .position-head:hover .position-title {
     color: var(--c-primary-hover);
     text-decoration: underline;
   }
@@ -328,19 +315,19 @@ const positions = await Promise.all(
     gap: var(--sp-2);
   }
 
-  .badge {
+  .mode {
     display: inline-flex;
     align-items: center;
     gap: 5px;
     padding: 4px 10px 4px 8px;
-    background: var(--c-recruit-bg);
+    background: var(--c-primary-soft);
     font-size: 0.75rem;
     font-weight: 600;
     line-height: 1.35;
-    color: var(--c-recruit-fg);
+    color: var(--c-primary);
   }
 
-  .position h3 {
+  .position-title {
     font-size: var(--fs-h2);
     line-height: var(--lh-heading);
     color: var(--c-primary);
@@ -433,7 +420,7 @@ const positions = await Promise.all(
     gap: var(--sp-6);
   }
 
-  .position-lists h4 {
+  .position-lists h3 {
     margin-bottom: var(--sp-2);
     font-size: var(--fs-title);
     color: var(--c-text);
@@ -477,10 +464,26 @@ const positions = await Promise.all(
   }
 
   /* ---------- Yêu cầu chung, hồ sơ ---------- */
-  .two-col {
+  .application-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: var(--sp-7);
+  }
+
+  #apply {
+    scroll-margin-top: 90px;
+  }
+
+  .application-grid h3 {
+    margin-bottom: var(--sp-3);
+    font-size: var(--fs-h2);
+    color: var(--c-primary);
+  }
+
+  .application-materials {
+    display: grid;
+    align-content: start;
+    gap: var(--sp-6);
   }
 
   /* ---------- Quy trình ---------- */
@@ -512,7 +515,7 @@ const positions = await Promise.all(
     color: var(--c-paper);
   }
 
-  .step h3 {
+  .step h4 {
     font-size: var(--fs-title);
     color: var(--c-primary);
   }
@@ -541,11 +544,16 @@ const positions = await Promise.all(
   .callout {
     display: flex;
     gap: var(--sp-3);
-    max-width: 70ch;
+    max-width: 82ch;
     padding: var(--sp-4) var(--sp-5);
     border-left: 4px solid var(--c-primary);
     background: var(--c-paper);
     line-height: 1.6;
+  }
+
+  .intake-note {
+    margin: 0 0 var(--sp-5);
+    background: var(--c-paper-2);
   }
 
   .callout :global(svg) {
@@ -561,7 +569,6 @@ const positions = await Promise.all(
     align-items: center;
     justify-content: space-between;
     gap: var(--sp-5);
-    padding: var(--sp-6);
   }
 
   .other h2 {
@@ -595,12 +602,12 @@ const positions = await Promise.all(
       padding: var(--sp-4) var(--sp-4) var(--sp-5);
     }
 
-    .two-col,
+    .application-grid,
     .benefits {
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .two-col {
+    .application-grid {
       gap: var(--sp-6);
     }
   }

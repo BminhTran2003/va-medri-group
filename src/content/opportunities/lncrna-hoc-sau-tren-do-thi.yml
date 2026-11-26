@@ -1,39 +1,39 @@
 # Bản soạn ngày 27/11/2026 theo nội dung trang dự án lncRNA–bệnh; nhóm dự án cần rà lại nhiệm vụ,
 # yêu cầu, hình thức và thời gian tham gia.
-title: Nghiên cứu viên học sâu trên đồ thị
-title_en: Investigator, graph deep learning
+title: Nghiên cứu viên – Học sâu trên đồ thị
+title_en: Researcher in graph deep learning
 project: du-doan-lien-he-lncrna-benh
 status: open
-summary: Tham gia phát triển và đánh giá các mô hình mạng nơ-ron đồ thị dự đoán mối liên hệ giữa RNA không mã hóa dài (lncRNA) và bệnh.
-summary_en: Join the team that develops and evaluates graph neural network models for predicting associations between long non-coding RNAs (lncRNAs) and diseases.
-audience: Sinh viên, học viên ngành khoa học máy tính, khoa học dữ liệu hoặc tin sinh học
+summary: Thành viên cùng nhóm phát triển và đánh giá các mạng nơ-ron đồ thị để dự đoán mối liên hệ giữa RNA không mã hóa dài (lncRNA) và bệnh. Kết quả dự đoán giúp nhóm lựa chọn các cặp lncRNA–bệnh để ưu tiên kiểm chứng bằng thực nghiệm.
+summary_en: Team members develop and evaluate graph neural networks to predict associations between long non-coding RNAs (lncRNAs) and diseases. The predictions help the team prioritise lncRNA–disease pairs for experimental validation.
+audience: Sinh viên và học viên ngành khoa học máy tính, khoa học dữ liệu hoặc tin sinh học
 audience_en: Students and trainees in computer science, data science or bioinformatics
 mode: Trực tuyến
-mode_en: Online
+mode_en: Remote
 tasks:
-  - Tổng quan các phương pháp dự đoán mối liên hệ lncRNA–bệnh và các bộ dữ liệu chuẩn.
-  - Cài đặt, huấn luyện và so sánh các mô hình mạng nơ-ron đồ thị bằng PyTorch.
-  - Thiết kế thực nghiệm đánh giá, gồm kiểm định chéo và nghiên cứu loại bỏ thành phần, rồi phân tích kết quả.
-  - Tham gia viết bản thảo và chuẩn bị mã nguồn có thể tái lập.
+  - Rà soát các phương pháp dự đoán mối liên hệ giữa lncRNA và bệnh, cùng các bộ dữ liệu dùng làm chuẩn để đánh giá mô hình.
+  - Triển khai, huấn luyện và so sánh các mạng nơ-ron đồ thị bằng PyTorch.
+  - Thiết kế thí nghiệm kiểm định chéo và thí nghiệm loại bỏ từng thành phần của mô hình (ablation study), sau đó phân tích kết quả.
+  - Tham gia viết bản thảo và chuẩn bị mã nguồn để có thể tái lập kết quả thực nghiệm.
 tasks_en:
-  - Survey methods for lncRNA–disease association prediction and the benchmark datasets.
-  - Implement, train and compare graph neural network models in PyTorch.
-  - Design evaluation experiments, including cross-validation and ablation studies, and analyse the results.
-  - Contribute to manuscripts and prepare reproducible source code.
+  - Review methods for predicting lncRNA–disease associations and the datasets used to benchmark them.
+  - Implement, train and compare graph neural networks in PyTorch.
+  - Design and analyse experiments using cross-validation and ablation studies to assess model performance and the contribution of individual components.
+  - Contribute to manuscript preparation and provide code for reproducing the experiments.
 requirements:
-  - Lập trình Python thành thạo và đã làm việc với PyTorch hoặc một thư viện học sâu tương đương.
-  - Nền tảng về học máy, đại số tuyến tính và xác suất thống kê.
-  - Đọc hiểu bài báo khoa học tiếng Anh về học máy.
+  - Lập trình thành thạo bằng Python và từng sử dụng PyTorch hoặc một thư viện học sâu tương đương.
+  - Có kiến thức nền tảng về học máy, đại số tuyến tính, xác suất và thống kê.
+  - Đọc hiểu bài báo khoa học về học máy bằng tiếng Anh.
 requirements_en:
   - Proficiency in Python and experience with PyTorch or an equivalent deep learning library.
-  - A foundation in machine learning, linear algebra, and probability and statistics.
-  - Ability to read machine learning papers in English.
+  - A foundation in machine learning, linear algebra, probability and statistics.
+  - Ability to read research papers on machine learning in English.
 preferred:
-  - Kinh nghiệm với mạng nơ-ron đồ thị (PyTorch Geometric hoặc DGL) hoặc học tương phản.
-  - Kiến thức về tin sinh học hoặc sinh học phân tử.
-  - Có mã nguồn hoặc dự án học máy công khai.
+  - Có kinh nghiệm về học tương phản hoặc mạng nơ-ron đồ thị, chẳng hạn đã làm việc với PyTorch Geometric hoặc DGL.
+  - Có kiến thức về tin sinh học hoặc sinh học phân tử.
+  - Có mã nguồn hoặc dự án học máy đã chia sẻ công khai.
 preferred_en:
-  - Experience with graph neural networks (PyTorch Geometric or DGL) or contrastive learning.
+  - Experience with graph neural networks using tools such as PyTorch Geometric or DGL, or experience with contrastive learning.
   - Knowledge of bioinformatics or molecular biology.
-  - Public source code or machine learning projects.
+  - Source code or machine learning projects you have shared publicly.
 order: 2

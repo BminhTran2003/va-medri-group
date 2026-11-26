@@ -1,41 +1,41 @@
 # Bản soạn ngày 27/11/2026 theo nội dung trang dự án NIPT; nhóm dự án cần rà lại nhiệm vụ, yêu cầu,
 # hình thức và thời gian tham gia.
-title: Nghiên cứu viên phân tích dữ liệu và mô hình dự báo
-title_en: Investigator, data analysis and prediction modelling
+title: Nghiên cứu viên – Phân tích dữ liệu và xây dựng mô hình dự báo
+title_en: Researcher in data analysis and prediction modelling
 project: ai-nipt-bat-thuong-nhiem-sac-the
 status: open
-summary: Tham gia đề tài xây dựng và hiệu chuẩn mô hình ước tính xác suất xét nghiệm dịch ối xác nhận thể ba nhiễm 21, 18 hoặc 13 ở những thai kỳ có kết quả NIPT nguy cơ cao.
-summary_en: Join the project that develops and calibrates a model estimating the probability that amniocentesis confirms trisomy 21, 18 or 13 in pregnancies with a high-risk NIPT result.
-audience: Sinh viên, học viên ngành y, y sinh, thống kê hoặc khoa học dữ liệu
+summary: Thành viên cùng nhóm xây dựng và hiệu chuẩn mô hình cho các thai kỳ có kết quả sàng lọc trước sinh không xâm lấn (NIPT) nguy cơ cao đối với thể ba nhiễm 21, 18 hoặc 13. Mô hình ước tính xác suất xét nghiệm nhiễm sắc thể từ dịch ối xác nhận bất thường tương ứng ở từng thai kỳ.
+summary_en: Team members develop and calibrate a prediction model for pregnancies with a high-risk non-invasive prenatal testing (NIPT) result for trisomy 21, 18 or 13. The model estimates the probability that an amniotic-fluid karyotype will confirm the specific trisomy in each pregnancy.
+audience: Sinh viên và học viên ngành y, y sinh, thống kê hoặc khoa học dữ liệu
 audience_en: Students and trainees in medicine, biomedical science, statistics or data science
-mode: Trực tuyến là chính
-mode_en: Mainly online
-commitment: Trong thời gian thực hiện đề tài, dự kiến đến tháng 11/2027
-commitment_en: For the duration of the project, expected to run until November 2027
+mode: Chủ yếu trực tuyến
+mode_en: Primarily remote
+commitment: Trong suốt thời gian thực hiện đề tài, dự kiến đến tháng 11/2027
+commitment_en: For the duration of the project, which is expected to run until November 2027
 tasks:
   - Rà soát y văn về giá trị dự báo dương của NIPT và các mô hình dự báo liên quan.
-  - Chuẩn hóa và kiểm tra chất lượng dữ liệu đã mã hóa theo từ điển dữ liệu của đề tài.
-  - Xây dựng, thẩm định nội bộ và đánh giá độ hiệu chuẩn của mô hình bằng R.
-  - Tham gia phát triển nguyên mẫu ứng dụng R Shiny và chuẩn bị báo cáo, bản thảo theo hướng dẫn TRIPOD+AI.
+  - Đối chiếu dữ liệu đã loại bỏ thông tin định danh với từ điển dữ liệu của đề tài để chuẩn hóa và kiểm tra chất lượng dữ liệu.
+  - Sử dụng R để xây dựng mô hình dự báo, thẩm định nội bộ và đánh giá độ hiệu chuẩn của mô hình.
+  - Tham gia phát triển ứng dụng thử nghiệm bằng R Shiny và soạn báo cáo, bản thảo khoa học theo hướng dẫn TRIPOD+AI.
 tasks_en:
   - Review the literature on the positive predictive value of NIPT and related prediction models.
-  - Standardise and quality-check de-identified data against the project’s data dictionary.
-  - Develop, internally validate and assess the calibration of models in R.
-  - Contribute to the R Shiny prototype and to reports and manuscripts prepared under the TRIPOD+AI guideline.
+  - Use the project’s data dictionary to standardise de-identified data and check their quality.
+  - Use R to develop prediction models, perform internal validation and assess calibration.
+  - Help develop the R Shiny prototype and prepare reports and manuscripts following the TRIPOD+AI reporting guideline.
 requirements:
-  - Kiến thức cơ bản về thống kê y sinh hoặc học máy, gồm hồi quy logistic và đánh giá mô hình.
+  - Có kiến thức cơ bản về thống kê y sinh hoặc học máy, bao gồm hồi quy logistic và các phương pháp đánh giá mô hình.
   - Sử dụng được R hoặc Python để xử lý và phân tích dữ liệu.
-  - Cẩn trọng khi làm việc với dữ liệu và tuân thủ quy định bảo mật, đạo đức nghiên cứu của đề tài.
+  - Làm việc cẩn trọng với dữ liệu và tuân thủ quy định của đề tài về bảo mật dữ liệu và đạo đức nghiên cứu.
 requirements_en:
-  - Basic knowledge of biostatistics or machine learning, including logistic regression and model evaluation.
-  - Working ability in R or Python for data processing and analysis.
-  - Care in handling data and compliance with the project’s data protection and research ethics rules.
+  - A foundation in biostatistics or machine learning, including logistic regression and model evaluation.
+  - Ability to process and analyse data using R or Python.
+  - Careful data handling and adherence to the project’s data protection and research ethics requirements.
 preferred:
-  - Kiến thức về sản khoa, di truyền hoặc sàng lọc trước sinh.
-  - Kinh nghiệm với mô hình dự báo lâm sàng (hiệu chuẩn, bootstrap) hoặc R Shiny.
-  - Đã tham gia viết báo cáo hoặc bài báo khoa học.
+  - Có kiến thức về sản khoa, di truyền học hoặc sàng lọc trước sinh.
+  - Có kinh nghiệm sử dụng R Shiny hoặc đánh giá mô hình dự báo lâm sàng (độ hiệu chuẩn, thẩm định bằng bootstrap).
+  - Từng tham gia viết báo cáo hoặc bài báo khoa học.
 preferred_en:
   - Knowledge of obstetrics, genetics or prenatal screening.
-  - Experience with clinical prediction models (calibration, bootstrapping) or R Shiny.
-  - Prior involvement in writing a scientific report or paper.
+  - Experience with R Shiny or with clinical prediction models, for example assessing calibration or using bootstrap methods for validation.
+  - Experience contributing to a scientific report or paper.
 order: 1
