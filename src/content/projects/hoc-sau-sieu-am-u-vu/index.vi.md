@@ -1,7 +1,8 @@
 ---
 title: Học sâu hỗ trợ phân loại u vú và xác định vùng tổn thương trên ảnh siêu âm
 summary: Mô hình học sâu hỗ trợ phân loại tổn thương vú lành tính hoặc ác tính trên ảnh siêu âm và làm nổi bật vùng ảnh làm cơ sở cho từng dự đoán.
-status: active
+# Hoàn thành (lab báo ngày 27/11/2026).
+status: completed
 area: ai-ung-thu-hoc
 art: ultrasound
 # Nhóm thực hiện theo danh sách tác giả bài báo trên Tạp chí Nghiên cứu Y học.
@@ -13,7 +14,7 @@ mentors:
   - nguyen-thi-bich-van
   - nguyen-ngoc-minh-hai
 featured: true
-updated: 2026-11-26
+updated: 2026-11-27
 ---
 
 ## Mục tiêu
