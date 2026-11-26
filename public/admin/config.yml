@@ -93,7 +93,7 @@ collections:
         required: false
         i18n: duplicate
       - name: mentors
-        label: Cố vấn khoa học
+        label: Người hướng dẫn
         widget: relation
         collection: people
         value_field: '{{slug}}'

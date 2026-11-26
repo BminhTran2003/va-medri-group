@@ -48,7 +48,7 @@ scripts/                  copy CMS, kiểm tra nội dung và dist/, ảnh chia 
 - **Slug**: chữ thường không dấu, nối bằng gạch ngang (`dien-mat-troi`), dùng chung cho hai ngôn ngữ.
 - **Số liệu trang chủ** tự đếm từ nội dung; không gõ tay.
 - **Kết quả** (`src/content/outputs/`) là danh sách chính thức các công bố và giải thưởng của lab: trang Kết quả, khối "Công bố và giải thưởng" trên trang chủ, số liệu, trang dự án và hồ sơ đều đọc từ đây. Tác giả ghi đúng thứ tự trên bài (`B. M. Tran, D. H. Tran`); tiêu đề giữ ngôn ngữ gốc, thêm `title_en` khi tiêu đề là tiếng Việt; bài preprint dùng `type: preprint` (không tính vào số công bố). Danh sách `publications`/`awards` trong hồ sơ là phần tự chọn của từng người, có thể gồm cả công bố ngoài lab. Trên trang Kết quả, tác giả nào có trong `people` thì tên tự gắn link hồ sơ (so theo dạng viết tắt suy từ họ tên hoặc `citationNames`), `note` hiện thành nhãn trạng thái, `doi` thành link ở tiêu đề; tên giải thưởng ghi dạng `Hạng giải, Tên hội nghị` để thẻ giải tách hạng giải làm nhãn.
-- **Dự án**: `leads` là chủ nhiệm (hai người trở lên thì ghi "Đồng chủ nhiệm"); cố vấn của dự án phải thuộc nhóm cố vấn trong hồ sơ (`roles.group: mentor`).
+- **Dự án**: `leads` là chủ nhiệm (hai người trở lên thì ghi "Đồng chủ nhiệm"); `mentors` là người hướng dẫn của dự án (trang dự án ghi "Người hướng dẫn"), phải thuộc nhóm cố vấn khoa học trong hồ sơ (`roles.group: mentor`).
 - **Bản dựng thử**: `sampleContent: true` trong cài đặt chung hiện dải "Bản dựng thử" trên mọi trang. Khi tắt, `npm run verify` coi `TODO` trong nội dung và chữ tạm trên trang là lỗi.
 
 ## Trang Giới thiệu
