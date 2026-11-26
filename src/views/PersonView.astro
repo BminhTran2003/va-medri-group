@@ -1,0 +1,712 @@
+---
+import { getEntry, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import PersonPhoto from '../components/PersonPhoto.astro';
+import SectionHead from '../components/SectionHead.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import { noteUrl, otherLang, personUrl, projectUrl, route, type Lang } from '../i18n/routes';
+import { t, type UIKey } from '../i18n/ui';
+import {
+  getAreas,
+  getNoteText,
+  getPersonWork,
+  getProjectText,
+  getSettings,
+  loc,
+  outputHref,
+  paragraphs,
+  type Localized,
+} from '../lib/content';
+import { formatDate, isoDate, yearOf } from '../lib/dates';
+import type { IconName } from '../lib/icons';
+
+interface Props {
+  person: CollectionEntry<'people'>;
+  lang: Lang;
+}
+
+// Trang hồ sơ thành viên, theo trang cá nhân trong mục People của VinUni CEI:
+// cột trái là ảnh + thông tin nhanh + liên kết, cột phải là các mục nội dung.
+// Mục nào không có dữ liệu thì ẩn; dự án, kết quả, ghi chép tự gom từ các collection khác.
+const { person, lang } = Astro.props;
+const { data } = person;
+const settings = await getSettings();
+const term = settings.currentTerm;
+const [areas, work] = await Promise.all([getAreas(), getPersonWork(person.id)]);
+const areaById = new Map(areas.map((area) => [area.id, area]));
+const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
+
+/* ---------- Vai trò ---------- */
+type Role = (typeof data.roles)[number];
+const GROUPS: Role['group'][] = ['committee', 'lead', 'mentor', 'member'];
+// Nhiệm kỳ mới nhất lên trước; trong một nhiệm kỳ, nhóm cao nhất lên trước.
+const roles = [...data.roles].sort(
+  (a, b) => b.term.localeCompare(a.term) || GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group),
+);
+const currentRoles = roles.filter((role) => role.term === term);
+const mainRole: Role | undefined = currentRoles[0] ?? roles[0];
+const isAlumni = roles.length > 0 && currentRoles.length === 0;
+const groupLabel = (role: Role) => t(lang, `person.group.${role.group}` as UIKey);
+const areaOf = (role: Role) => (role.area ? areaById.get(role.area.id) : undefined);
+const roleTitle = (role: Role): Localized | undefined => {
+  if (role.title) return loc(role, 'title', lang);
+  const area = areaOf(role);
+  return area ? loc(area.data, 'name', lang) : undefined;
+};
+const mainTitle = mainRole ? roleTitle(mainRole) : undefined;
+const statusLabel = isAlumni ? t(lang, 'person.alumni') : mainRole ? groupLabel(mainRole) : undefined;
+
+/** Hướng nghiên cứu đang tham gia (cựu thành viên: theo nhiệm kỳ gần nhất), không trùng. */
+const roleAreas = [
+  ...new Map(
+    (isAlumni ? roles.filter((role) => role.term === mainRole?.term) : currentRoles).flatMap((role) => {
+      const area = areaOf(role);
+      return area ? [[area.id, area] as const] : [];
+    }),
+  ).values(),
+];
+
+/* ---------- Nội dung tự điền ---------- */
+const bio = loc(data, 'bio', lang);
+const bioParagraphs = paragraphs(bio.text);
+const interests: { items: string[]; lang: Lang } =
+  lang === 'en' && data.interests_en.length > 0
+    ? { items: data.interests_en, lang: 'en' }
+    : { items: data.interests, lang: 'vi' };
+
+const LINKS: { key: keyof typeof data.links; icon: IconName }[] = [
+  { key: 'website', icon: 'world' },
+  { key: 'linkedin', icon: 'brand-linkedin' },
+  { key: 'github', icon: 'brand-github' },
+  { key: 'scholar', icon: 'school' },
+  { key: 'orcid', icon: 'id' },
+];
+const links = LINKS.flatMap(({ key, icon }) => {
+  const value = data.links[key];
+  if (!value) return [];
+  const href = key === 'orcid' && !value.startsWith('http') ? `https://orcid.org/${value}` : value;
+  return [{ href, icon, label: t(lang, `link.${key}` as UIKey) }];
+});
+
+/* ---------- Nội dung tự gom ---------- */
+const projects = await Promise.all(
+  work.projects.map(async ({ project, role }) => ({ project, role, text: await getProjectText(project, lang) })),
+);
+const projectTitle = new Map(projects.map(({ project, text }) => [project.id, text.title]));
+const outputs = await Promise.all(
+  work.outputs.map(async (output) => {
+    const projectId = output.data.project?.id;
+    // Kết quả có thể thuộc dự án mà người này không đứng tên trong nhóm: vẫn dẫn về trang dự án.
+    let title = projectId ? projectTitle.get(projectId) : undefined;
+    if (projectId && !title) {
+      const project = await getEntry('projects', projectId);
+      title = project ? (await getProjectText(project, lang)).title : undefined;
+    }
+    return { output, href: outputHref(output), projectId, projectTitle: title };
+  }),
+);
+const notes = await Promise.all(work.notes.map(async (note) => ({ note, text: await getNoteText(note, lang) })));
+
+const description = bioParagraphs[0] ?? [data.name, mainTitle?.text, data.affiliation].filter(Boolean).join(' – ');
+---
+
+<BaseLayout
+  lang={lang}
+  title={data.name}
+  description={description.length > 180 ? `${description.slice(0, 177)}…` : description}
+  alternate={personUrl(person.id, otherLang(lang))}
+  noindex={data.sample}
+>
+  <PageHero
+    lang={lang}
+    title={data.name}
+    titleLang="vi"
+    lede={mainTitle?.text}
+    ledeLang={mainTitle?.lang}
+    breadcrumb={[
+      { href: route('home', lang), label: t(lang, 'nav.home') },
+      { href: route('people', lang), label: t(lang, 'nav.people') },
+    ]}
+  >
+    {statusLabel && <p slot="meta" class="hero-meta">{statusLabel}</p>}
+  </PageHero>
+
+  {
+    data.sample && (
+      <div class="wrap">
+        <p class="notice">{t(lang, 'person.sample')}</p>
+      </div>
+    )
+  }
+
+  <div class="wrap layout">
+    <aside class="side">
+      <div class="portrait surface">
+        <PersonPhoto person={person} />
+      </div>
+
+      {
+        (mainRole || data.affiliation) && (
+          <dl class="facts surface">
+            {mainRole && (
+              <div>
+                <dt>{t(lang, 'person.role')}</dt>
+                <dd>{statusLabel}</dd>
+              </div>
+            )}
+            {mainRole && (
+              <div>
+                <dt>{t(lang, 'person.term')}</dt>
+                <dd>{mainRole.term.replace('-', '–')}</dd>
+              </div>
+            )}
+            {data.affiliation && (
+              <div>
+                <dt>{t(lang, 'person.affiliation')}</dt>
+                <dd>{data.affiliation}</dd>
+              </div>
+            )}
+          </dl>
+        )
+      }
+
+      {
+        links.length > 0 && (
+          <section class="links surface" aria-labelledby="links-title">
+            <h2 id="links-title" class="side-title">
+              {t(lang, 'project.links')}
+            </h2>
+            <ul role="list" aria-label={t(lang, 'people.links', { name: data.name })}>
+              {links.map((link) => (
+                <li>
+                  <a href={link.href} rel="noopener">
+                    <Icon name={link.icon} size={20} />
+                    <span>{link.label}</span>
+                    <Icon name="arrow-up-right" size={16} class="out" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+    </aside>
+
+    <div class="main">
+      {
+        bioParagraphs.length > 0 && (
+          <section aria-labelledby="about-title">
+            <SectionHead title={t(lang, 'person.about')} id="about-title" align="left" />
+            <div class="bio" lang={differs(bio.lang)}>
+              {bioParagraphs.map((para) => (
+                <p>{para}</p>
+              ))}
+            </div>
+          </section>
+        )
+      }
+
+      {
+        interests.items.length > 0 && (
+          <section aria-labelledby="interests-title">
+            <SectionHead title={t(lang, 'person.interests')} id="interests-title" align="left" />
+            <ul class="chips" role="list" lang={differs(interests.lang)}>
+              {interests.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        roleAreas.length > 0 && (
+          <section aria-labelledby="areas-title">
+            <SectionHead title={t(lang, 'person.areas')} id="areas-title" align="left" />
+            <ul class="rows" role="list">
+              {roleAreas.map((area) => {
+                const name = loc(area.data, 'name', lang);
+                const summary = loc(area.data, 'summary', lang);
+                return (
+                  <li class="row surface">
+                    <span class="row-icon">
+                      <Icon name={area.data.icon} size={22} />
+                    </span>
+                    <div class="row-body">
+                      <h3 lang={differs(name.lang)}>{name.text}</h3>
+                      <p lang={differs(summary.lang)}>{summary.text}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        data.education.length > 0 && (
+          <section aria-labelledby="education-title">
+            <SectionHead title={t(lang, 'person.education')} id="education-title" align="left" />
+            <ul class="timeline" role="list">
+              {data.education.map((item) => {
+                const degree = loc(item, 'degree', lang);
+                const place = loc(item, 'place', lang);
+                return (
+                  <li>
+                    {item.period && <span class="when">{item.period}</span>}
+                    <div class="what">
+                      <h3 lang={differs(degree.lang)}>{degree.text}</h3>
+                      <p lang={differs(place.lang)}>{place.text}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        projects.length > 0 && (
+          <section aria-labelledby="projects-title">
+            <SectionHead title={t(lang, 'person.projects')} id="projects-title" align="left" />
+            <ul class="rows" role="list">
+              {projects.map(({ project, role, text }) => (
+                <li class="row row--link surface lift">
+                  <div class="row-body">
+                    <p class="row-meta">
+                      <StatusBadge status={project.data.status} lang={lang} />
+                      <span class="kicker">{t(lang, `project.${role}` as UIKey)}</span>
+                    </p>
+                    <h3 lang={differs(text.title.lang)}>
+                      <a class="cover-link" href={projectUrl(project.id, lang)}>
+                        {text.title.text}
+                      </a>
+                    </h3>
+                    {text.summary && (
+                      <p class="clamp-2" lang={differs(text.summary.lang)}>
+                        {text.summary.text}
+                      </p>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        outputs.length > 0 && (
+          <section aria-labelledby="outputs-title">
+            <SectionHead title={t(lang, 'home.resultsTitle')} id="outputs-title" align="left" />
+            <ul class="rows" role="list">
+              {outputs.map(({ output, href, projectId, projectTitle: title }) => (
+                <li class="row surface">
+                  <span class="row-icon">
+                    <Icon name={output.data.type === 'award' ? 'award' : 'file-description'} size={22} />
+                  </span>
+                  <div class="row-body">
+                    <p class="row-meta">
+                      <span class="kicker">{t(lang, `output.${output.data.type}` as UIKey)}</span>
+                      <span class="year">{yearOf(output.data.date)}</span>
+                    </p>
+                    <h3>{href ? <a href={href}>{output.data.title}</a> : output.data.title}</h3>
+                    <p>{output.data.authors}</p>
+                    {output.data.venue && <p class="muted">{output.data.venue}</p>}
+                    {projectId && title && (
+                      <p class="muted">
+                        {t(lang, 'person.project')}:{' '}
+                        <a href={projectUrl(projectId, lang)} lang={differs(title.lang)}>
+                          {title.text}
+                        </a>
+                      </p>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        notes.length > 0 && (
+          <section aria-labelledby="notes-title">
+            <SectionHead title={t(lang, 'person.notes')} id="notes-title" align="left" />
+            <ul class="rows" role="list">
+              {notes.map(({ note, text }) => (
+                <li class="row row--link surface lift">
+                  <span class="row-icon">
+                    <Icon name="notebook" size={22} />
+                  </span>
+                  <div class="row-body">
+                    <p class="row-meta">
+                      <time class="year" datetime={isoDate(note.data.date)}>
+                        {formatDate(note.data.date, lang)}
+                      </time>
+                    </p>
+                    <h3 lang={differs(text.title.lang)}>
+                      <a class="cover-link" href={noteUrl(note.id, lang)}>
+                        {text.title.text}
+                      </a>
+                    </h3>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        roles.length > 1 && (
+          <section aria-labelledby="history-title">
+            <SectionHead title={t(lang, 'person.history')} id="history-title" align="left" />
+            <ul class="timeline" role="list">
+              {roles.map((role) => {
+                const title = roleTitle(role);
+                const area = areaOf(role);
+                const areaName = area && role.title ? loc(area.data, 'name', lang) : undefined;
+                return (
+                  <li>
+                    <span class="when">{role.term.replace('-', '–')}</span>
+                    <div class="what">
+                      <h3>{groupLabel(role)}</h3>
+                      {title && <p lang={differs(title.lang)}>{title.text}</p>}
+                      {areaName && (
+                        <p class="muted" lang={differs(areaName.lang)}>
+                          {areaName.text}
+                        </p>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )
+      }
+
+      <p class="back">
+        <a class="btn btn--outline" href={route('people', lang)}>
+          <Icon name="arrow-left" size={16} />
+          {t(lang, 'home.allPeople')}
+        </a>
+      </p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .hero-meta {
+    font-size: var(--fs-small);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--c-on-hero-2);
+  }
+
+  .notice {
+    margin-top: var(--sp-2);
+    padding: var(--sp-3) var(--sp-4);
+    background: var(--c-primary-soft);
+    font-size: var(--fs-small);
+    font-weight: 600;
+    color: var(--c-primary);
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    align-items: start;
+    gap: var(--sp-8);
+    padding-block: var(--sp-5) var(--section-pad);
+  }
+
+  /* ---------- Cột trái: ảnh, thông tin nhanh, liên kết ---------- */
+  .side {
+    position: sticky;
+    top: calc(80px + var(--sp-5));
+    display: grid;
+    gap: var(--sp-5);
+  }
+
+  .portrait {
+    overflow: hidden;
+  }
+
+  .facts {
+    display: grid;
+    margin: 0;
+    padding: var(--sp-2) var(--sp-5);
+  }
+
+  .facts > div {
+    display: grid;
+    gap: 2px;
+    padding-block: var(--sp-3);
+  }
+
+  .facts > div + div {
+    border-top: 1px solid var(--c-line);
+  }
+
+  .facts dt,
+  .side-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--c-text-3);
+  }
+
+  .facts dd {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--c-primary);
+  }
+
+  .links {
+    padding: var(--sp-5) var(--sp-5) var(--sp-3);
+  }
+
+  .links ul {
+    margin-top: var(--sp-2);
+    list-style: none;
+  }
+
+  .links li + li {
+    border-top: 1px solid var(--c-line);
+  }
+
+  .links a {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    min-height: 44px;
+    font-weight: 600;
+    color: var(--c-primary);
+    text-decoration: none;
+  }
+
+  .links a span {
+    flex: 1;
+  }
+
+  .links a:hover span {
+    text-decoration: underline;
+  }
+
+  .links :global(.out) {
+    color: var(--c-text-3);
+  }
+
+  /* ---------- Cột phải: các mục nội dung ---------- */
+  .main {
+    display: grid;
+    gap: var(--sp-7);
+    min-width: 0;
+  }
+
+  .main :global(.head) {
+    margin-bottom: var(--sp-5);
+  }
+
+  .bio {
+    display: grid;
+    gap: 1em;
+    max-width: 70ch;
+    font-size: 1.0625rem;
+    color: var(--c-text);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    list-style: none;
+  }
+
+  .chips li {
+    padding: 6px 14px;
+    background: var(--c-primary-soft);
+    font-size: var(--fs-small);
+    font-weight: 600;
+    color: var(--c-primary);
+  }
+
+  /* Hàng thẻ: hướng nghiên cứu, dự án, kết quả, ghi chép */
+  .rows {
+    display: grid;
+    gap: var(--sp-4);
+    list-style: none;
+  }
+
+  .row {
+    position: relative;
+    display: flex;
+    gap: var(--sp-4);
+    padding: var(--sp-5);
+  }
+
+  .row-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--c-primary-soft);
+    color: var(--c-primary);
+  }
+
+  .row-body {
+    display: grid;
+    gap: var(--sp-1);
+    min-width: 0;
+  }
+
+  .row-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-2) var(--sp-3);
+  }
+
+  .kicker {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .year {
+    font-size: var(--fs-small);
+    color: var(--c-text-3);
+  }
+
+  .row h3 {
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    color: var(--c-primary);
+  }
+
+  .row h3 a {
+    text-decoration: none;
+  }
+
+  .row h3 a:hover {
+    text-decoration: underline;
+  }
+
+  .row p {
+    font-size: var(--fs-small);
+  }
+
+  .muted {
+    color: var(--c-text-3);
+  }
+
+  .muted a {
+    color: var(--c-primary);
+    font-weight: 600;
+  }
+
+  /* Cả thẻ bấm được: link tiêu đề phủ kín thẻ */
+  .cover-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Mốc thời gian: học vấn, quá trình tham gia */
+  .timeline {
+    display: grid;
+    list-style: none;
+    border-left: 3px solid var(--c-primary-soft);
+  }
+
+  .timeline li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: var(--sp-4);
+    padding: var(--sp-3) 0 var(--sp-3) var(--sp-5);
+  }
+
+  .timeline li::before {
+    content: '';
+    position: absolute;
+    left: -8px;
+    top: calc(var(--sp-3) + 6px);
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--c-paper);
+    border: 3px solid var(--c-primary);
+  }
+
+  .when {
+    font-size: var(--fs-small);
+    font-weight: 700;
+    line-height: 1.6;
+    color: var(--c-text-3);
+  }
+
+  .what {
+    display: grid;
+    gap: 2px;
+  }
+
+  .what h3 {
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    color: var(--c-primary);
+  }
+
+  .what p {
+    font-size: var(--fs-small);
+  }
+
+  .back {
+    margin-top: var(--sp-2);
+  }
+
+  @media (max-width: 1023px) {
+    .layout {
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: var(--sp-6);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--sp-7);
+    }
+
+    .side {
+      position: static;
+    }
+
+    .portrait {
+      width: min(240px, 70%);
+      margin-inline: auto;
+    }
+
+    .row {
+      padding: var(--sp-4);
+    }
+
+    .timeline li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px;
+    }
+  }
+</style>

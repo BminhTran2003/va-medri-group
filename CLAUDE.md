@@ -13,6 +13,7 @@ Web của VA-MedRI Lab (Vietnam–Australia Medical Research and Innovation Lab)
 - Song ngữ: VI ở gốc, EN ở `/en/` với từ tiếng Anh trong đường dẫn. Mọi đường dẫn lấy từ `src/i18n/routes.ts`; chữ giao diện từ `src/i18n/ui.ts` (thêm khoá vào cả `vi` và `en`).
 - Mỗi loại trang có một view trong `src/views/`; `src/pages/` chỉ là vỏ mỏng truyền `lang`.
 - Nội dung: xem quy ước trong README.md. Bản EN của bài dài nằm ở collection `*En` riêng; đọc qua `getProjectText` / `getNoteText` trong `src/lib/content.ts` để có fallback về VI.
+- Thành viên: đọc qua `getPeople()` (bỏ hồ sơ mẫu `sample: true`), không gọi thẳng `getCollection('people')`. Trang hồ sơ là `PersonView`, đường dẫn từ `personUrl()`; hồ sơ mẫu `ho-so-mau` chỉ sinh trang khi `npm run dev`.
 - Trang chưa làm là stub (`ready: false` trong routes.ts + `STUB_PATHS` trong astro.config.mjs).
 - Trang quản trị: `public/admin/config.yml` phải khớp schema trong `src/content.config.ts` (tên trường, kiểu, `_en`).
 

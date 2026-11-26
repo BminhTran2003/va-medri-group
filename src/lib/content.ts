@@ -133,9 +133,46 @@ export async function getProgramTitle(programId: string, lang: Lang): Promise<Lo
 
 /* ---------- Thành viên ---------- */
 
-export async function getPeopleById() {
+/** Thành viên thật, không gồm hồ sơ mẫu. Mọi danh sách và số liệu đọc qua hàm này. */
+export async function getPeople() {
   const people = await getCollection('people');
+  return people.filter((person) => !person.data.sample);
+}
+
+/** Những người có trang hồ sơ riêng: mọi thành viên thật; hồ sơ mẫu chỉ khi chạy trên máy. */
+export async function getProfilePeople() {
+  const people = await getCollection('people');
+  return people.filter((person) => !person.data.sample || import.meta.env.DEV);
+}
+
+export async function getPeopleById() {
+  const people = await getPeople();
   return new Map(people.map((person) => [person.id, person]));
+}
+
+/** Dự án, kết quả và ghi chép gắn với một người (tự gom từ các collection khác, không gõ tay trong hồ sơ). */
+export async function getPersonWork(personId: string) {
+  const [projects, outputs, notes] = await Promise.all([
+    getProjects(),
+    getCollection('outputs'),
+    getCollection('notes'),
+  ]);
+  const has = (refs: { id: string }[]) => refs.some((ref) => ref.id === personId);
+  return {
+    projects: projects.flatMap((project) => {
+      const role =
+        project.data.lead?.id === personId
+          ? ('lead' as const)
+          : has(project.data.mentors)
+            ? ('mentor' as const)
+            : has(project.data.members)
+              ? ('member' as const)
+              : undefined;
+      return role ? [{ project, role }] : [];
+    }),
+    outputs: outputs.filter((output) => has(output.data.people)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime()),
+    notes: notes.filter((note) => has(note.data.authors)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime()),
+  };
 }
 
 export function isCurrent(person: CollectionEntry<'people'>, term: string): boolean {
@@ -155,7 +192,7 @@ export function initials(name: string): string {
 export async function getStats(settings: Settings): Promise<{ key: UIKey; value: number }[]> {
   const [projects, people, outputs] = await Promise.all([
     getCollection('projects'),
-    getCollection('people'),
+    getPeople(),
     getCollection('outputs'),
   ]);
   const current = people.filter((person) => isCurrent(person, settings.currentTerm));

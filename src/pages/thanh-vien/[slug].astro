@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import PersonView from '../../views/PersonView.astro';
+import { getProfilePeople } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const people = await getProfilePeople();
+  return people.map((person) => ({ params: { slug: person.id }, props: { person } }));
+}
+
+const { person } = Astro.props as { person: CollectionEntry<'people'> };
+---
+
+<PersonView person={person} lang="vi" />

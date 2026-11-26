@@ -104,6 +104,19 @@ refs('editions', 'program', 'programs');
 refs('events', 'program', 'programs');
 refs('problems', 'area', 'areas');
 
+// Hồ sơ mẫu (sample: true) không có trang trên web thật nên không được gắn vào nội dung thật.
+const noSample = (collection, field) => {
+  for (const { file, value } of data[collection].values()) {
+    for (const id of asList(value[field])) {
+      if (data.people.get(id)?.value.sample) fail(file, `${field}: "${id}" là hồ sơ mẫu, không dùng trong nội dung thật`);
+    }
+  }
+};
+for (const field of ['lead', 'members', 'mentors']) noSample('projects', field);
+noSample('notes', 'authors');
+noSample('areas', 'lead');
+noSample('outputs', 'people');
+
 for (const { file, value } of data.people.values()) {
   for (const role of asList(value.roles)) {
     if (role?.area && !data.areas.has(role.area)) fail(file, `roles.area: không tìm thấy "${role.area}" trong areas`);

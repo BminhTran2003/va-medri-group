@@ -43,6 +43,9 @@ export const projectUrl = (slug: string, lang: Lang): string =>
 export const noteUrl = (slug: string, lang: Lang): string =>
   lang === 'vi' ? `/ghi-chep/${slug}/` : `/en/notes/${slug}/`;
 
+export const personUrl = (slug: string, lang: Lang): string =>
+  lang === 'vi' ? `/thanh-vien/${slug}/` : `/en/people/${slug}/`;
+
 /** Các mục chưa mở, dùng để sinh trang "đang xây dựng". */
 export const stubRoutes = (lang: Lang) =>
   (Object.keys(ROUTES) as RouteKey[])

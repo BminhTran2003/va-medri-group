@@ -156,8 +156,27 @@ const people = defineCollection({
       /** Chỉ hiện ảnh khi đã có đồng ý của người đó. */
       photoConsent: z.boolean().default(false),
       affiliation: z.string().optional(),
+      /** Giới thiệu: dòng trống ngăn các đoạn. Hiện ở trang hồ sơ và thẻ ban điều hành. */
       bio: z.string().optional(),
       bio_en: z.string().optional(),
+      /** Lĩnh vực quan tâm, mỗi mục vài từ. Thiếu bản EN thì trang tiếng Anh hiện bản VI. */
+      interests: z.array(z.string()).default([]),
+      interests_en: z.array(z.string()).default([]),
+      /** Học vấn và đào tạo, mục mới nhất ở trên. */
+      education: z
+        .array(
+          z.object({
+            degree: z.string(),
+            degree_en: z.string().optional(),
+            place: z.string(),
+            place_en: z.string().optional(),
+            /** Ví dụ "2020–2026" hoặc "2024–nay". */
+            period: z.string().optional(),
+          }),
+        )
+        .default([]),
+      /** Hồ sơ mẫu để tham khảo cách điền: không vào danh sách hay số liệu, trang chỉ sinh khi chạy trên máy. */
+      sample: z.boolean().default(false),
       links: z
         .object({
           website: z.url().optional(),

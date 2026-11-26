@@ -33,6 +33,11 @@ import dna from '@tabler/icons/outline/dna.svg?raw';
 import virus from '@tabler/icons/outline/virus.svg?raw';
 import brain from '@tabler/icons/outline/brain.svg?raw';
 import chevronRight from '@tabler/icons/outline/chevron-right.svg?raw';
+import arrowLeft from '@tabler/icons/outline/arrow-left.svg?raw';
+import brandLinkedin from '@tabler/icons/outline/brand-linkedin.svg?raw';
+import brandGithub from '@tabler/icons/outline/brand-github.svg?raw';
+import id from '@tabler/icons/outline/id.svg?raw';
+import notebook from '@tabler/icons/outline/notebook.svg?raw';
 import type { ContentIcon } from './icon-names';
 
 const contentIcons: Record<ContentIcon, string> = {
@@ -63,6 +68,11 @@ export const ICONS = {
   'circle-check': circleCheck,
   'calendar-event': calendarEvent,
   'arrow-right': arrowRight,
+  'arrow-left': arrowLeft,
+  'brand-linkedin': brandLinkedin,
+  'brand-github': brandGithub,
+  id,
+  notebook,
   'arrow-up-right': arrowUpRight,
   'chevron-right': chevronRight,
   menu,

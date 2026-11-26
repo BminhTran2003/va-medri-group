@@ -8,7 +8,7 @@ import PageHero from '../components/PageHero.astro';
 import ProjectArt from '../components/ProjectArt.astro';
 import StatusBadge from '../components/StatusBadge.astro';
 import '../styles/prose.css';
-import { otherLang, projectUrl, route, type Lang } from '../i18n/routes';
+import { otherLang, personUrl, projectUrl, route, type Lang } from '../i18n/routes';
 import { t, type UIKey } from '../i18n/ui';
 import { getPeopleById, getProjectOutputs, getProjectText, getSettings, loc, outputHref } from '../lib/content';
 import { yearOf } from '../lib/dates';
@@ -133,7 +133,9 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
                 <li>
                   <Avatar person={person} size={40} />
                   <span class="person">
-                    <span class="person-name">{person.data.name}</span>
+                    <a class="person-name" href={personUrl(person.id, lang)}>
+                      {person.data.name}
+                    </a>
                     <span class="person-role">
                       {role}
                       {person.data.affiliation && ` · ${person.data.affiliation}`}
@@ -335,6 +337,12 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
 
   .person-name {
     font-weight: 600;
+    text-decoration: none;
+  }
+
+  .person-name:hover {
+    color: var(--c-primary);
+    text-decoration: underline;
   }
 
   .person-role {
