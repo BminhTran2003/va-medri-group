@@ -184,7 +184,7 @@ const dateParts = (date: Date): [string, string] => {
     shownPeople.length > 0 && (
       <section class="section section--alt" aria-labelledby="people-title">
         <div class="wrap">
-          <SectionHead title={t(lang, 'people.title')} id="people-title" lede={t(lang, 'people.intro')} />
+          <SectionHead title={t(lang, 'people.title')} id="people-title" lede={t(lang, 'people.tagline')} />
           <ul class="people" role="list">
             {shownPeople.map(({ person, role }) => {
               const title = role.title ? loc(role, 'title', lang) : undefined;

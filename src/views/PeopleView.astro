@@ -78,12 +78,13 @@ const personLinks = (person: Person) =>
   <PageHero
     lang={lang}
     title={t(lang, 'people.title')}
-    lede={t(lang, 'people.lede', { term })}
+    lede={t(lang, 'people.tagline')}
     breadcrumb={[{ href: route('home', lang), label: t(lang, 'nav.home') }]}
   />
 
   <section class="people-intro">
     <div class="wrap">
+      <p class="term">{t(lang, 'people.term', { term: term.replace('-', '–') })}</p>
       <p>{t(lang, 'people.intro')}</p>
     </div>
   </section>
@@ -218,6 +219,15 @@ const personLinks = (person: Person) =>
 <style>
   .people-intro {
     padding-top: var(--sp-6);
+  }
+
+  .people-intro .term {
+    margin-bottom: var(--sp-2);
+    font-size: var(--fs-small);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
   }
 
   .people-intro p {
