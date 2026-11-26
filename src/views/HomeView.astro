@@ -33,6 +33,7 @@ import {
 } from '../lib/content';
 import { dateParts as datePartsOf, formatDate, isoDate, yearOf } from '../lib/dates';
 import { outputNote, outputTitle, outputVenue } from '../lib/citation';
+import { homeJsonLd } from '../lib/seo';
 
 interface Props {
   lang: Lang;
@@ -99,7 +100,7 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
 const dateParts = (date: Date) => datePartsOf(date, lang);
 ---
 
-<BaseLayout lang={lang} alternate={route('home', otherLang(lang))}>
+<BaseLayout lang={lang} alternate={route('home', otherLang(lang))} jsonLd={homeJsonLd(settings, lang, Astro.site!)}>
   {/* Hero */}
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-visual"><HeroArt /></div>

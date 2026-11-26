@@ -1,4 +1,5 @@
 ---
+import { getImage } from 'astro:assets';
 import { getEntry, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
@@ -22,6 +23,7 @@ import {
 import { formatDate, isoDate } from '../lib/dates';
 import { awardLine, formatCitation } from '../lib/citation';
 import type { IconName } from '../lib/icons';
+import { personJsonLd } from '../lib/seo';
 
 interface Props {
   person: CollectionEntry<'people'>;
@@ -146,6 +148,15 @@ const withNameBold = (text: string) =>
 
 const description =
   bioParagraphs[0] ?? [data.name, mainTitle?.text, position?.text, affiliation?.text].filter(Boolean).join(' – ');
+
+/* Dữ liệu có cấu trúc: ảnh chỉ khi người đó đã đồng ý. */
+const ogPhoto = data.photo && data.photoConsent ? await getImage({ src: data.photo, width: 600 }) : undefined;
+const jsonLd = personJsonLd(person, lang, Astro.site!, {
+  image: ogPhoto?.src,
+  jobTitle: position?.text ?? mainTitle?.text,
+  affiliation: affiliation?.text,
+  labName: loc(settings, 'labName', lang).text,
+});
 ---
 
 <BaseLayout
@@ -154,6 +165,7 @@ const description =
   description={description.length > 180 ? `${description.slice(0, 177)}…` : description}
   alternate={personUrl(person.id, otherLang(lang))}
   noindex={data.sample}
+  jsonLd={jsonLd}
 >
   <PageHero
     lang={lang}

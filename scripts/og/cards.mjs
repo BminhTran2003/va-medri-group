@@ -1,0 +1,46 @@
+// Nội dung các ảnh chia sẻ mạng xã hội (1200×630) trong public/og/.
+// Sửa chữ ở đây rồi chạy `npm run og` để làm lại ảnh.
+export const cards = [
+  {
+    file: 'default-vi.jpg',
+    lang: 'vi',
+    kicker: 'Vietnam–Australia Medical Research and Innovation Lab',
+    title: 'VA-MedRI Lab',
+    mark: true,
+    subtitle: 'Kết nối trí tuệ Việt, kiến tạo tương lai y học',
+    line: 'Nghiên cứu khoa học và đổi mới sáng tạo liên ngành, kết nối người trẻ Việt Nam tại Việt Nam và Australia',
+    footLabel: 'Đồng khởi xướng',
+    logos: ['svau', 'hsv-dai-hoc-y-ha-noi'],
+  },
+  {
+    file: 'default-en.jpg',
+    lang: 'en',
+    kicker: 'Vietnam–Australia Medical Research and Innovation Lab',
+    title: 'VA-MedRI Lab',
+    mark: true,
+    subtitle: 'Connecting Vietnamese minds, shaping the future of medicine',
+    line: 'Interdisciplinary research and innovation connecting young Vietnamese talent across Vietnam and Australia',
+    footLabel: 'Jointly established by',
+    logos: ['svau', 'hsv-dai-hoc-y-ha-noi'],
+  },
+  {
+    file: 'medseed-vi.jpg',
+    lang: 'vi',
+    kicker: 'VA-MedRI Lab',
+    title: 'Quỹ MEDSEED',
+    subtitle: 'Quỹ Ươm mầm tri thức trẻ Y Hà Nội – Australia',
+    line: 'Kinh phí khởi tạo và cố vấn học thuật cho nghiên cứu y học của người trẻ',
+    footLabel: 'Đồng sáng lập',
+    logos: ['dai-hoc-y-ha-noi', 'svau'],
+  },
+  {
+    file: 'medseed-en.jpg',
+    lang: 'en',
+    kicker: 'VA-MedRI Lab',
+    title: 'MEDSEED Fund',
+    subtitle: 'Hanoi Medical University – Australia Young Researchers Seed Fund',
+    line: 'Seed funding and academic mentorship for young researchers in medicine',
+    footLabel: 'Jointly founded by',
+    logos: ['dai-hoc-y-ha-noi', 'svau'],
+  },
+];

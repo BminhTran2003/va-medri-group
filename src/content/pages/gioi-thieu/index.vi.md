@@ -7,8 +7,9 @@ lede: |-
 updated: 2026-11-26
 ---
 
-VA-MedRI Lab được lập ra để sinh viên và trí thức trẻ Việt Nam ở hai nước cùng làm nghiên cứu y học một cách bài bản.
+Lab hoạt động theo bốn hướng:
 
-Lab kết nối sinh viên Việt Nam đang học tập tại Australia với sinh viên, bác sĩ và các cơ sở y tế trong nước, đưa trí tuệ nhân tạo và công nghệ mới vào những bài toán y học cụ thể.
-
-Qua đó, lab tạo môi trường để người trẻ phát huy năng lực sáng tạo, đồng thời thắt chặt mạng lưới tri thức và chuyên môn y học giữa Việt Nam và Australia.
+- **Kết nối:** đưa sinh viên, bác sĩ và nhà nghiên cứu trẻ Việt Nam ở trong nước và tại Australia vào cùng các nhóm nghiên cứu liên ngành.
+- **Nghiên cứu:** thực hiện các dự án ứng dụng trí tuệ nhân tạo vào những bài toán y học cụ thể, với cố vấn chuyên môn đồng hành từ đầu đến khi công bố.
+- **Đào tạo:** rèn luyện cho người trẻ kỹ năng nghiên cứu, từ đặt câu hỏi, thiết kế nghiên cứu, xử lý dữ liệu đến viết và công bố bài báo.
+- **Chuyển hóa:** đưa kết quả nghiên cứu thành giải pháp có giá trị thực tiễn cho chẩn đoán, điều trị và chăm sóc sức khỏe cộng đồng.

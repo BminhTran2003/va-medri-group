@@ -1,6 +1,6 @@
 # VA-MedRI Lab
 
-Website của VA-MedRI Lab (Vietnam–Australia Medical Research and Innovation Lab) — lab nghiên cứu khoa học và đổi mới sáng tạo liên ngành giữa Hội Sinh viên Việt Nam tại Australia (SVAU) và Hội Sinh viên Việt Nam Trường Đại học Y Hà Nội. Trình bày theo kiểu một research lab: hướng nghiên cứu, dự án, kết quả, con người, ghi chép. Site tĩnh dựng bằng Astro 7, nội dung sửa qua trang quản trị Sveltia CMS, chạy trên Cloudflare Pages.
+Website của VA-MedRI Lab (Vietnam–Australia Medical Research and Innovation Lab) — lab nghiên cứu khoa học và đổi mới sáng tạo liên ngành giữa Hội Sinh viên Việt Nam tại Australia (SVAU) và Hội Sinh viên Việt Nam Trường Đại học Y Hà Nội. Trình bày theo kiểu một research lab: hướng nghiên cứu, dự án, kết quả, con người, tin tức, Quỹ MEDSEED. Site tĩnh dựng bằng Astro 7, nội dung sửa qua trang quản trị Sveltia CMS, chạy trên GitHub Pages tại https://bminhtran2003.github.io/va-medri-lab/.
 
 > Tên lab, dòng trực thuộc và màu nhấn sửa trong `src/content/settings/site.yml` (hoặc trang quản trị → Cài đặt chung). Giao diện bám theo hai web VinUni CEI và VinUni-Illinois Smart Health Center: font Montserrat, header trắng, hero xanh lượn sóng, tiêu đề mục đỏ in hoa có gạch chân, thẻ trắng góc vuông đổ bóng, nút navy, footer navy có dải đỏ ở đáy.
 
@@ -11,37 +11,45 @@ Cần Node 24 (xem `.node-version`).
 ```bash
 npm install
 npm run dev        # http://localhost:4322
-npm run verify     # kiểm tra kiểu + nội dung + build, giống CI
+npm run verify     # kiểm tra kiểu + nội dung + build theo /va-medri-lab/ + kiểm tra dist/, giống CI
 ```
 
-Các lệnh khác: `npm run check` (kiểu và schema), `npm run check:content` (slug, bản dịch, tham chiếu, màu nhấn), `npm run build` (ra thư mục `dist/`), `npm run preview`.
+Các lệnh khác:
+
+- `npm run check`: kiểu và schema.
+- `npm run check:content`: slug, bản dịch, tham chiếu, vai trò trong dự án, màu nhấn, chữ tạm.
+- `npm run build`: build ra `dist/` (chạy ở gốc `/`); `npm run build:site`: build theo đường dẫn GitHub Pages `/va-medri-lab/`.
+- `npm run check:dist`: sau khi build, kiểm tra mọi link nội bộ trỏ tới file có thật, mỗi trang có h1/title/description, không còn chữ tạm.
+- `npm run og`: làm lại ảnh chia sẻ mạng xã hội trong `public/og/` (chữ ở `scripts/og/cards.mjs`, cần Google Chrome).
+- `npm run preview`: xem bản build.
 
 ## Cấu trúc
 
 ```
 src/content.config.ts     schema của mọi loại nội dung
 src/content/              toàn bộ nội dung (trang quản trị ghi vào đây)
-src/i18n/routes.ts        bản đồ đường dẫn VI ↔ EN, mục nào đã mở
+src/i18n/routes.ts        bản đồ đường dẫn VI ↔ EN, route()/withBase()/areaUrl()
 src/i18n/ui.ts            chữ giao diện hai ngôn ngữ
-src/lib/                  hàm đọc nội dung, ngày giờ, tương phản màu, icon
+src/lib/                  hàm đọc nội dung, trích dẫn (citation.ts), SEO (seo.ts), ngày giờ, icon
 src/styles/tokens.css     màu, chữ, khoảng cách (design tokens)
 src/components/           header, footer, thẻ dự án, nhãn trạng thái…
 src/views/                bố cục từng loại trang, dùng chung cho VI và EN (PersonView = trang hồ sơ thành viên)
 src/pages/                đường dẫn: tiếng Việt ở gốc, tiếng Anh trong en/
 public/admin/             trang quản trị (config.yml)
-scripts/                  copy CMS, kiểm tra nội dung
+scripts/                  copy CMS, kiểm tra nội dung và dist/, ảnh chia sẻ (og/), logo (logo/)
 ```
 
 ## Quy ước nội dung
 
-- **Bài dài** (dự án, ghi chép, chương trình, luyện công, trang tĩnh): mỗi mục là một thư mục `<slug>/` gồm `index.vi.md` (bắt buộc, chứa toàn bộ dữ liệu) và `index.en.md` (chỉ cần tiêu đề, tóm tắt, thân bài). Chưa có bản EN thì trang tiếng Anh hiện bản tiếng Việt kèm ghi chú.
-- **Dữ liệu ngắn** (hướng nghiên cứu, kết quả, các kỳ chương trình, sự kiện, đề bài): một file `<slug>.yml`; trường tiếng Anh đặt cạnh trường tiếng Việt với hậu tố `_en` (`name` / `name_en`).
+- **Bài dài** (dự án, tin tức, trang tĩnh): mỗi mục là một thư mục `<slug>/` gồm `index.vi.md` (bắt buộc, chứa toàn bộ dữ liệu) và `index.en.md` (chỉ cần tiêu đề, tóm tắt, thân bài). Chưa có bản EN thì trang tiếng Anh hiện bản tiếng Việt kèm ghi chú.
+- **Dữ liệu ngắn** (hướng nghiên cứu, kết quả): một file `<slug>.yml`; trường tiếng Anh đặt cạnh trường tiếng Việt với hậu tố `_en` (`name` / `name_en`).
 - **Thành viên, đối tác**: `<slug>/index.md` chỉ có frontmatter, ảnh đặt cùng thư mục. Ảnh chân dung chỉ hiện khi `photoConsent: true`.
-- **Trang hồ sơ thành viên**: mỗi thành viên có trang riêng ở `/thanh-vien/<slug>/` (và `/en/people/<slug>/`). Phần tự điền trong hồ sơ: chức vụ tại đơn vị (`position`), giới thiệu (`bio`), lĩnh vực quan tâm (`interests`), học vấn (`education`), liên kết (`links`), vai trò theo nhiệm kỳ (`roles`). Dự án, công bố, giải thưởng và ghi chép tự gom từ các mục khác khi người đó được gắn tên ở đó. Mục nào trống thì ẩn. Mẫu điền đầy đủ: `src/content/people/ho-so-mau/index.md` (`sample: true`), xem khi chạy trên máy ở `http://localhost:4322/thanh-vien/ho-so-mau/`; hồ sơ mẫu không vào danh sách, số liệu hay bản build thật.
+- **Trang hồ sơ thành viên** (`/thanh-vien/<slug>/`, `/en/people/<slug>/`) chỉ sinh cho người đã tự điền ít nhất một mục: chức vụ (`position`), giới thiệu (`bio`), ảnh đã đồng ý, lĩnh vực quan tâm (`interests`), học vấn (`education`), công bố tiêu biểu (`publications`), giải thưởng (`awards`), liên kết (`links`). Người chỉ có tên và vai trò vẫn hiện trong danh sách nhưng không có trang và nút "Xem hồ sơ" (`hasProfile()` trong `src/lib/content.ts`). Dự án và ghi chép tự gom từ các mục khác khi người đó được gắn tên ở đó. Mục nào trống thì ẩn. Mẫu điền đầy đủ: `src/content/people/ho-so-mau/index.md` (`sample: true`), xem khi chạy trên máy ở `http://localhost:4322/thanh-vien/ho-so-mau/`; hồ sơ mẫu không vào danh sách, số liệu hay bản build thật.
 - **Slug**: chữ thường không dấu, nối bằng gạch ngang (`dien-mat-troi`), dùng chung cho hai ngôn ngữ.
 - **Số liệu trang chủ** tự đếm từ nội dung; không gõ tay.
-- **Hạn nộp**: kỳ chương trình có `status: open` sẽ tự rời trang chủ sau ngày `deadline` (ở lần build kế tiếp; có build lại mỗi đêm).
-- **Nội dung mẫu**: toàn bộ nội dung hiện tại là mẫu, có ghi "(mẫu)" / "Nội dung mẫu". Khi thay bằng nội dung thật, tắt `sampleContent` trong cài đặt chung để bỏ dải thông báo.
+- **Kết quả** (`src/content/outputs/`) là danh sách chính thức các công bố và giải thưởng của lab: trang Kết quả, khối "Công bố và giải thưởng" trên trang chủ, số liệu, trang dự án và hồ sơ đều đọc từ đây. Tác giả ghi đúng thứ tự trên bài (`B. M. Tran, D. H. Tran`); tiêu đề giữ ngôn ngữ gốc, thêm `title_en` khi tiêu đề là tiếng Việt; bài preprint dùng `type: preprint` (không tính vào số công bố). Danh sách `publications`/`awards` trong hồ sơ là phần tự chọn của từng người, có thể gồm cả công bố ngoài lab.
+- **Dự án**: `leads` là chủ nhiệm (hai người trở lên thì ghi "Đồng chủ nhiệm"); cố vấn của dự án phải thuộc nhóm cố vấn trong hồ sơ (`roles.group: mentor`).
+- **Bản dựng thử**: `sampleContent: true` trong cài đặt chung hiện dải "Bản dựng thử" trên mọi trang. Khi tắt, `npm run verify` coi `TODO` trong nội dung và chữ tạm trên trang là lỗi.
 
 ## Mục Quỹ MEDSEED
 
@@ -50,22 +58,23 @@ Trang `/medseed/` (và `/en/medseed/`) lấy nội dung từ `src/content/medsee
 - `statusNote` báo Quy chế đang được hoàn thiện. Khi Quy chế ban hành: đối chiếu lại nội dung, rồi xoá dòng này.
 - `registerNote` hiện ở cuối trang khi chưa mở đăng ký. Khi có link, điền `registerUrl`: nút "Đăng ký đề tài" sẽ thay cho dòng ghi chú.
 - `description` là mô tả ngắn cho Google và khi chia sẻ link (≤ 160 ký tự).
-- Ảnh chia sẻ mạng xã hội (1200×630) nằm ở `public/og/medseed-vi.jpg` và `medseed-en.jpg`. Đổi tên Quỹ hay logo thì làm lại hai ảnh này.
+- Ảnh chia sẻ mạng xã hội (1200×630) nằm ở `public/og/medseed-vi.jpg` và `medseed-en.jpg`; chữ trên ảnh ở `scripts/og/cards.mjs`, làm lại bằng `npm run og`.
 - Trang MEDSEED không hiện dải "Bản dựng thử" (`sampleBanner={false}`), vì nội dung không phải nội dung mẫu.
 
-## Mở một mục mới
+## Thêm một mục mới
 
-Các mục chưa làm (Nghiên cứu, Kết quả, Thành viên…) đang là trang "đang xây dựng" (noindex). Khi làm xong một mục:
+1. Thêm khoá vào `RouteKey` và `ROUTES` trong `src/i18n/routes.ts` (đường dẫn VI và EN).
+2. Tạo view trong `src/views/` và hai file vỏ: `src/pages/<duong-dan>/index.astro`, `src/pages/en/<path>/index.astro`.
+3. Thêm `nav.<khoá>` vào cả `vi` và `en` trong `src/i18n/ui.ts`, rồi đưa vào `NAV` (menu) hoặc cột link ở `src/components/Footer.astro`.
+4. Chạy `npm run verify`: link hỏng hoặc trang thiếu h1/description sẽ bị báo.
 
-1. Tạo trang thật trong `src/pages/` (và `src/pages/en/`), dùng chung một view trong `src/views/`.
-2. Đổi `ready` của mục đó thành `true` trong `src/i18n/routes.ts`.
-3. Xoá đường dẫn của mục khỏi `STUB_PATHS` trong `astro.config.mjs`.
+Mục Chương trình và Đối tác đã được bỏ khỏi web cho tới khi có nội dung thật; schema của chúng (`programs`, `editions`, `events`, `training`, `problems`, `partners`) vẫn giữ trong `src/content.config.ts`.
 
 ## Trang quản trị
 
 Địa chỉ: `/admin/`. Khi chạy trên máy: `http://localhost:4322/admin/index.html`, chọn **Work with Local Repository** (Chrome hoặc Edge) rồi chọn thư mục dự án để sửa nội dung trực tiếp mà chưa cần đăng nhập.
 
-Trên web thật: repo là `BminhTran2003/va-medri-lab` (riêng tư). Người sửa nội dung:
+Trên web thật: repo là `BminhTran2003/va-medri-lab` (công khai). Người sửa nội dung:
 
 1. Được mời vào repo (Settings → Collaborators) với quyền Write.
 2. Tạo một fine-grained token trên GitHub (Settings → Developer settings → Personal access tokens): chỉ chọn repo `va-medri-lab`, quyền **Contents** và **Pull requests** là Read and write.
@@ -84,6 +93,8 @@ Web chạy ở **https://bminhtran2003.github.io/va-medri-lab/**, build và đă
 - Tự chạy mỗi khi nhánh `main` thay đổi, mỗi đêm (để mục quá hạn rời trang chủ), hoặc bấm tay ở tab Actions → Deploy GitHub Pages → Run workflow.
 - Vì web nằm trong thư mục con `/va-medri-lab/`, workflow build với `BASE_PATH=/va-medri-lab/`. Trong code, mọi đường dẫn nội bộ đi qua `route()` / `withBase()` trong `src/i18n/routes.ts`; không viết cứng `href="/..."`.
 - Repo phải để công khai (GitHub Pages miễn phí chỉ chạy với repo công khai).
-- CI (`.github/workflows/ci.yml`) chạy kiểm tra kiểu, kiểm tra nội dung và build cho mỗi PR.
+- Workflow chạy `npm run verify` trước khi đăng: kiểm tra lỗi thì web không đổi.
+- CI (`.github/workflows/ci.yml`) chạy cùng `npm run verify` cho mỗi PR, kể cả PR do trang quản trị tạo.
+- `robots.txt` chỉ có tác dụng khi web nằm ở gốc tên miền; trên GitHub Pages, hãy khai báo sitemap (`/va-medri-lab/sitemap-index.xml`) trong Google Search Console.
 
-Chuyển sang tên miền riêng hoặc Cloudflare Pages sau này: build với `SITE_URL` là địa chỉ mới và bỏ `BASE_PATH`; sửa `site_url`/`display_url` trong `public/admin/config.yml`. (`public/_headers` và `nightly.yml` dành cho Cloudflare Pages; trên GitHub Pages chúng không có tác dụng.)
+Chuyển sang tên miền riêng sau này: build với `SITE_URL` là địa chỉ mới và `BASE_PATH=/` (sửa `build:site` và `verify` trong `package.json`); sửa `site_url`/`display_url` trong `public/admin/config.yml`.

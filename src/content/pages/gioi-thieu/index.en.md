@@ -6,8 +6,9 @@ lede: |-
   Bridging medicine, science and technology, VA-MedRI Lab aims to foster an international academic environment for students and early-career researchers, promote interdisciplinary collaboration, develop research capabilities and translate scientific knowledge into practical solutions that advance human health and contribute to the development of medicine in Vietnam.
 ---
 
-VA-MedRI Lab was set up so that Vietnamese students and young researchers in both countries can do rigorous medical research together.
+The lab works in four ways:
 
-The lab connects Vietnamese students in Australia with students, doctors and health institutions in Vietnam, bringing artificial intelligence and new technology to concrete medical problems.
-
-In doing so, it gives young people room to be creative and strengthens the network of medical knowledge and expertise between Vietnam and Australia.
+- **Connect:** bring Vietnamese students, doctors and early-career researchers in Vietnam and Australia together in interdisciplinary research teams.
+- **Research:** carry out projects that apply artificial intelligence to concrete medical problems, with expert mentors involved from the first question to publication.
+- **Train:** build young researchers’ skills, from framing a question and designing a study to analysing data and publishing a paper.
+- **Translate:** turn research results into practical solutions for diagnosis, treatment and community health.

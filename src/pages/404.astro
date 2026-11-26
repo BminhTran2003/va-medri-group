@@ -1,23 +1,65 @@
 ---
+// Trang 404 song ngữ: GitHub Pages dùng chung một file cho mọi đường dẫn sai, kể cả trang EN.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import { t } from '../i18n/ui';
-import { route } from '../i18n/routes';
+import { NAV, route, type Lang, type RouteKey } from '../i18n/routes';
+import { t, type UIKey } from '../i18n/ui';
+
+const KEYS: RouteKey[] = ['home', ...NAV, 'join', 'about'];
+const links = (lang: Lang) => KEYS.map((key) => ({ href: route(key, lang), label: t(lang, `nav.${key}` as UIKey) }));
 ---
 
 <BaseLayout lang="vi" title={t('vi', '404.title')} noindex>
   <PageHero lang="vi" title={t('vi', '404.title')} lede={t('vi', '404.body')} />
-  <div class="wrap links">
-    <a class="btn btn--outline" href={route('home', 'vi')}>{t('vi', '404.back')}</a>
-    <a class="btn btn--outline" href={route('home', 'en')} lang="en">{t('en', '404.back')}</a>
+  <div class="wrap columns">
+    <section aria-labelledby="links-vi">
+      <h2 id="links-vi">{t('vi', '404.sections')}</h2>
+      <ul role="list">
+        {links('vi').map((link) => <li><a class="arrow-link" href={link.href}>{link.label}</a></li>)}
+      </ul>
+    </section>
+    <section lang="en" aria-labelledby="links-en">
+      <h2 id="links-en">{t('en', '404.title')}</h2>
+      <p>{t('en', '404.body')}</p>
+      <ul role="list">
+        {links('en').map((link) => <li><a class="arrow-link" href={link.href}>{link.label}</a></li>)}
+      </ul>
+    </section>
   </div>
 </BaseLayout>
 
 <style>
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--sp-3);
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-7);
     padding-block: var(--sp-7) var(--section-pad);
+  }
+
+  h2 {
+    margin-bottom: var(--sp-3);
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--c-primary);
+  }
+
+  p {
+    margin-bottom: var(--sp-3);
+  }
+
+  ul {
+    display: grid;
+    gap: var(--sp-1);
+    list-style: none;
+  }
+
+  ul a {
+    min-height: 44px;
+  }
+
+  @media (max-width: 767px) {
+    .columns {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>
