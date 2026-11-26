@@ -139,6 +139,7 @@ const vi = {
   'project.links': 'Liên kết',
   'project.apply': 'Ứng tuyển vào dự án',
   'project.now': 'nay',
+  'project.fullImage': 'Mở ảnh ở kích thước đầy đủ',
   'project.coverAlt': 'Ảnh minh họa dự án {title}',
 
   'output.paper': 'Bài báo',
@@ -347,6 +348,7 @@ const en: Record<UIKey, string> = {
   'project.links': 'Links',
   'project.apply': 'Apply to this project',
   'project.now': 'present',
+  'project.fullImage': 'Open full-size image',
   'project.coverAlt': 'Illustration for the project {title}',
 
   'output.paper': 'Paper',

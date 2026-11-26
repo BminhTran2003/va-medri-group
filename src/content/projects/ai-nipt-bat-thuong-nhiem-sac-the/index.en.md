@@ -1,7 +1,10 @@
 ---
 title: Estimating the probability of a confirmed trisomy after a high-risk NIPT result using AI
 summary: This study aims to develop and calibrate a model that estimates, for each pregnancy with a high-risk NIPT result, the probability that amniotic-fluid testing will confirm trisomy 21, 18 or 13. Planned outputs include a research web application.
+coverAlt: NIPT study overview showing trisomy confirmation, model development and internal validation, the prediction prototype and its intended use.
 ---
+
+**Figure 1.** Study design for estimating the probability of trisomy confirmation after a high-risk NIPT result. The curves and individual pregnancy estimates are illustrative.
 
 The study, *Development and calibration of an artificial intelligence model estimating the individualised probability of common abnormalities from high-risk NIPT results: a retrospective cohort study*, is a student research project funded by Hanoi Medical University. The project is scheduled to run for 12 months, from November 2026 to November 2027, at the Prenatal and Neonatal Screening and Diagnosis Centre, National Hospital of Obstetrics and Gynaecology.
 

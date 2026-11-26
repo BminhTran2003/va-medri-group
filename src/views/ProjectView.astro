@@ -119,13 +119,16 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
     <div class="main">
       {
         data.cover ? (
-          <Image
-            class="cover"
-            src={data.cover}
-            alt={coverAlt}
-            widths={[640, 1280]}
-            sizes="(min-width: 1024px) 760px, 100vw"
-          />
+          <a class="cover-link" href={data.cover.src} title={t(lang, 'project.fullImage')}>
+            <Image
+              class="cover"
+              src={data.cover}
+              alt={coverAlt}
+              widths={[640, 1280]}
+              sizes="(min-width: 1024px) 760px, 100vw"
+            />
+            <span class="sr-only">{t(lang, 'project.fullImage')}</span>
+          </a>
         ) : (
           <div class="cover cover--art">
             <ProjectArt seed={project.id} variant={data.art} />
@@ -274,6 +277,11 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
     overflow: hidden;
     border-radius: var(--radius);
     box-shadow: var(--shadow-md);
+  }
+
+  .cover-link {
+    display: block;
+    cursor: zoom-in;
   }
 
   .cover--art {

@@ -3,6 +3,8 @@ title: Ước tính xác suất bất thường nhiễm sắc thể sau kết qu
 summary: Nhóm phát triển và hiệu chuẩn mô hình ước tính xác suất xét nghiệm dịch ối xác nhận thể ba nhiễm 21, 18 hoặc 13 ở từng thai kỳ có kết quả NIPT nguy cơ cao. Sản phẩm dự kiến gồm một ứng dụng web phục vụ nghiên cứu.
 status: recruiting
 area: ai-sang-loc-truoc-sinh
+cover: ./fig1-overview.png
+coverAlt: Sơ đồ nghiên cứu NIPT gồm quy trình xác nhận thể ba nhiễm, phát triển và thẩm định mô hình, nguyên mẫu dự báo cho từng thai kỳ và phạm vi sử dụng.
 art: chromosome
 leads:
   - nguyen-van-an
@@ -19,6 +21,8 @@ endDate: 2027-11-01
 featured: true
 updated: 2026-11-26
 ---
+
+**Hình 1.** Thiết kế nghiên cứu ước tính xác suất xác nhận thể ba nhiễm sau kết quả NIPT nguy cơ cao. Các đường cong và ước tính cho từng thai kỳ trong hình chỉ mang tính minh họa.
 
 Đề tài *Phát triển và hiệu chuẩn mô hình trí tuệ nhân tạo (AI) ước tính xác suất cá thể hóa các bất thường thường gặp từ kết quả NIPT nguy cơ cao: Nghiên cứu đoàn hệ hồi cứu* là đề tài nghiên cứu khoa học sinh viên cấp cơ sở của Trường Đại học Y Hà Nội. Thời gian thực hiện dự kiến là 12 tháng, từ tháng 11/2026 đến tháng 11/2027, tại Trung tâm Sàng lọc, Chẩn đoán trước sinh và Sơ sinh, Bệnh viện Phụ sản Trung ương.
 
