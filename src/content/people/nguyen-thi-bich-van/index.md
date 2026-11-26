@@ -91,11 +91,13 @@ awards:
   - 2024 · Bằng khen của Bộ trưởng Bộ Y tế cho Phòng Thanh tra – Pháp chế, Trường Đại học Y Hà Nội (tập thể do bà phụ trách)
   - 2024 · Hướng dẫn nhóm sinh viên đạt Giải Ba, Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế
   - 2022 · Hướng dẫn nhóm sinh viên đạt Giải Nhất, Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế
+  - 2020 · Kỷ niệm chương “Vì sức khỏe nhân dân” của Bộ trưởng Bộ Y tế
 awards_en:
   - 2025 · Certificate of Merit from the Prime Minister of Vietnam
   - 2024 · Certificate of Merit from the Minister of Health to the Inspection and Legal Affairs Office, Hanoi Medical University (unit led by Dr Nguyen)
   - 2024 · Supervisor of the student team awarded Third Prize, National Young Scientists Conference in Health Sciences
   - 2022 · Supervisor of the student team awarded First Prize, National Young Scientists Conference in Health Sciences
+  - 2020 · Medal “For the People’s Health”, Minister of Health of Vietnam
 roles:
   - term: '2026-2028'
     group: mentor
