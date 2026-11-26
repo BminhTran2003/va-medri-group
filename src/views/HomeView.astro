@@ -1,6 +1,6 @@
 ---
 // Trang chủ theo bố cục VinUni-Illinois Smart Health Center:
-// hero có mảng xanh lượn sóng → giới thiệu + ô lĩnh vực → con người → dự án →
+// hero xanh có địa cầu Việt Nam – Australia → giới thiệu + ô lĩnh vực → con người → dự án →
 // công bố và giải thưởng → dải kêu gọi tham gia → tin tức → đơn vị đồng sáng lập.
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -96,9 +96,12 @@ const programTitle = edition ? await getProgramTitle(edition.data.program.id, la
 const eyebrow = loc(settings, 'heroEyebrow', lang);
 const heroTitle = loc(settings, 'heroTitle', lang);
 const heroLede = loc(settings, 'heroLede', lang);
-/** Nhãn nổi trên hình minh hoạ hero: tên các lĩnh vực nghiên cứu (tối đa 3). */
-const heroTags = areas.slice(0, 3).map((area) => loc(area.data, 'name', lang));
 const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
+/** Thẻ nổi quanh địa cầu ở hero: các lĩnh vực nghiên cứu (tối đa 3), dẫn tới trang lĩnh vực. */
+const heroTags = areas.slice(0, 3).map((area) => {
+  const name = loc(area.data, 'name', lang);
+  return { text: name.text, lang: differs(name.lang), href: areaUrl(area.id, lang), icon: area.data.icon };
+});
 
 /** Ngày tách thành ["15", "11.2026"] (VI) hoặc ["15", "Nov 2026"] (EN) cho ô ngày của tin. */
 const dateParts = (date: Date) => datePartsOf(date, lang);
@@ -107,37 +110,6 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
 <BaseLayout lang={lang} alternate={route('home', otherLang(lang))} jsonLd={homeJsonLd(settings, lang, Astro.site!)}>
   {/* Hero */}
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-visual" aria-hidden="true">
-      <HeroArt />
-      {
-        heroTags.length > 0 && (
-          <ul class="hero-tags" role="list">
-            {heroTags.map((tag, i) => (
-              <li class={`hero-tag hero-tag--${i}`} lang={differs(tag.lang)}>
-                {tag.text}
-              </li>
-            ))}
-          </ul>
-        )
-      }
-    </div>
-    <svg class="hero-shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="hero-panel-fill" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" class="stop-hero"></stop>
-          <stop offset="0.5" class="stop-hero"></stop>
-          <stop offset="1" class="stop-hero-2"></stop>
-        </linearGradient>
-        <radialGradient id="hero-panel-sheen" cx="0.12" cy="0" r="0.95">
-          <stop offset="0" class="stop-light" style="stop-opacity: 0.16"></stop>
-          <stop offset="1" class="stop-light" style="stop-opacity: 0"></stop>
-        </radialGradient>
-      </defs>
-      <path class="panel-back" d="M0,0 H59 C74,22 49,50 62,72 C68,82 67,92 61,100 H0 Z"></path>
-      <path class="panel" d="M0,0 H55 C70,22 45,50 58,72 C64,82 63,92 57,100 H0 Z"></path>
-      <path class="panel-sheen" d="M0,0 H55 C70,22 45,50 58,72 C64,82 63,92 57,100 H0 Z"></path>
-      <path class="line" d="M59,0 C74,22 49,50 62,72 C68,82 67,92 61,100"></path>
-    </svg>
     <div class="wrap hero-inner">
       <div class="hero-text">
         <p class="hero-kicker" lang={differs(eyebrow.lang)}>{eyebrow.text}</p>
@@ -153,6 +125,9 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
           <a class="btn btn--ghost-dark" href={route('join', lang)}>{t(lang, 'home.ctaJoin')}</a>
         </div>
       </div>
+    </div>
+    <div class="hero-visual">
+      <HeroArt lang={lang} tags={heroTags} />
     </div>
   </section>
 
@@ -542,158 +517,50 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
 
 <style>
   /* ---------- Hero ---------- */
+  /* Nền xanh của hero; quanh địa cầu là một vùng navy tròn để quả cầu và các chấm sáng nổi lên.
+     --edge: bề rộng dành cho cột chữ; --g: đường kính địa cầu; --gx/--gy: tâm địa cầu. */
   .hero {
+    --edge: clamp(520px, 49vw, 680px);
+    --g: clamp(440px, 40vw, 600px);
+    --gx: calc(max(var(--gutter), (100% - var(--container)) / 2) + var(--edge) + var(--g) / 2);
+    --gy: 51%;
     position: relative;
     display: flex;
     align-items: center;
-    min-height: 560px;
+    min-height: clamp(560px, 45vw, 660px);
     overflow: hidden;
     background:
-      radial-gradient(circle at 78% 50%, color-mix(in srgb, var(--c-hero) 42%, transparent) 0, transparent 36%),
-      linear-gradient(120deg, var(--c-ink) 0%, var(--c-ink-2) 100%);
+      radial-gradient(70% 90% at 0% 0%, color-mix(in srgb, var(--c-on-hero) 14%, transparent) 0, transparent 70%),
+      radial-gradient(
+        circle at var(--gx) var(--gy),
+        var(--c-ink) 0,
+        var(--c-ink) calc(var(--g) * 0.6),
+        var(--c-ink-2) calc(var(--g) * 0.74),
+        var(--c-hero-2) calc(var(--g) * 1),
+        var(--c-hero) calc(var(--g) * 1.5)
+      );
     color: var(--c-on-hero);
   }
 
-  /* Lưới chấm mờ phía nền navy */
-  .hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(color-mix(in srgb, var(--c-on-ink) 16%, transparent) 1px, transparent 1.5px);
-    background-size: 22px 22px;
-    -webkit-mask-image: linear-gradient(90deg, transparent 50%, #000 85%);
-    mask-image: linear-gradient(90deg, transparent 50%, #000 85%);
-    pointer-events: none;
-  }
-
+  /* Khung vẽ vuông, địa cầu chiếm 75% bề rộng khung */
   .hero-visual {
     position: absolute;
-    top: 50%;
-    right: max(2%, calc((100% - var(--container)) / 2 - 40px));
-    width: min(40%, 500px);
-    transform: translateY(-50%);
-  }
-
-  /* Nhãn lĩnh vực nổi trên hình minh hoạ */
-  .hero-tags {
-    position: absolute;
-    inset: 0;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    pointer-events: none;
-  }
-
-  .hero-tag {
-    position: absolute;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 14px;
-    border: 1px solid color-mix(in srgb, var(--c-on-ink) 22%, transparent);
-    background: color-mix(in srgb, var(--c-ink) 62%, transparent);
-    box-shadow: var(--shadow-md);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    line-height: 1.3;
-    white-space: nowrap;
-    color: var(--c-on-ink);
-  }
-
-  .hero-tag::before {
-    content: '';
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--c-coral);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--c-coral) 25%, transparent);
-  }
-
-  .hero-tag--0 {
-    top: 9%;
-    right: 2%;
-  }
-
-  .hero-tag--1 {
-    bottom: 9%;
-    right: 26%;
-  }
-
-  .hero-tag--2 {
-    top: 50%;
-    right: -4%;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-tag {
-      animation: hero-float 7s ease-in-out infinite;
-    }
-
-    .hero-tag--1 {
-      animation-delay: -3.5s;
-    }
-
-    .hero-tag--2 {
-      animation-delay: -1.8s;
-    }
-  }
-
-  @keyframes hero-float {
-    50% {
-      transform: translateY(-6px);
-    }
-  }
-
-  /* Mảng xanh lượn sóng hai lớp bên trái và đường viền mảnh chạy theo mép ngoài */
-  .hero-shape {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-
-  .hero-shape .stop-hero {
-    stop-color: var(--c-hero);
-  }
-
-  .hero-shape .stop-hero-2 {
-    stop-color: var(--c-hero-2);
-  }
-
-  .hero-shape .stop-light {
-    stop-color: var(--c-on-hero);
-  }
-
-  .hero-shape .panel-back {
-    fill: var(--c-hero-2);
-    fill-opacity: 0.6;
-  }
-
-  .hero-shape .panel {
-    fill: url(#hero-panel-fill);
-  }
-
-  .hero-shape .panel-sheen {
-    fill: url(#hero-panel-sheen);
-  }
-
-  .hero-shape .line {
-    fill: none;
-    stroke: var(--c-on-hero);
-    stroke-opacity: 0.35;
-    stroke-width: 1.5;
-    vector-effect: non-scaling-stroke;
+    left: var(--gx);
+    top: var(--gy);
+    width: calc(var(--g) / 0.75);
+    transform: translate(-50%, -50%);
   }
 
   .hero-inner {
     position: relative;
+    z-index: 1;
     padding-block: var(--sp-8);
+    pointer-events: none;
   }
 
   .hero-text {
-    max-width: 660px;
+    max-width: calc(var(--edge) - var(--sp-5));
+    pointer-events: auto;
   }
 
   .hero-kicker {
@@ -711,12 +578,12 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     flex: none;
     width: 32px;
     height: 2px;
-    background: currentColor;
+    background: var(--c-coral);
   }
 
   .hero h1 {
     margin-top: var(--sp-4);
-    font-size: clamp(2.125rem, 1.4rem + 2.9vw, 3.125rem);
+    font-size: clamp(2rem, 0.75rem + 2.6vw, 3.25rem);
     font-weight: 700;
     line-height: 1.16;
     letter-spacing: -0.015em;
@@ -1268,37 +1135,42 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
 
 
   /* ---------- Màn hình hẹp ---------- */
-  @media (max-width: 1139px) {
+  @media (max-width: 1023px) {
+    /* Một cột: địa cầu nhô lên từ mép dưới như đường chân trời, nằm hẳn dưới các nút;
+       bỏ nhãn và thẻ nổi. Phần nhìn thấy cao 0,55 đường kính. */
     .hero {
+      --g: min(110vw, 620px);
+      --gx: 50%;
+      --gy: calc(100% - var(--g) * 0.05);
       min-height: 0;
-      background: linear-gradient(120deg, var(--c-hero) 0%, var(--c-hero-2) 100%);
+      background:
+        radial-gradient(70% 50% at 0% 0%, color-mix(in srgb, var(--c-on-hero) 14%, transparent) 0, transparent 70%),
+        radial-gradient(
+          circle at var(--gx) var(--gy),
+          var(--c-ink) 0,
+          var(--c-ink) calc(var(--g) * 0.54),
+          var(--c-hero-2) calc(var(--g) * 0.78),
+          var(--c-hero) calc(var(--g) * 1.15)
+        );
     }
 
-    .hero::before {
-      -webkit-mask-image: linear-gradient(200deg, #000 0%, transparent 55%);
-      mask-image: linear-gradient(200deg, #000 0%, transparent 55%);
-    }
-
-    .hero-shape,
-    .hero-tags {
-      display: none;
-    }
-
-    /* Hình minh hoạ mờ phía sau chữ */
-    .hero-visual {
-      right: -24%;
-      width: min(80%, 560px);
-      opacity: 0.2;
+    .hero-inner {
+      padding-block: var(--sp-7) calc(var(--g) * 0.55 + var(--sp-6));
     }
 
     .hero-text {
       max-width: 640px;
     }
 
+    .hero-visual :global(.place),
+    .hero-visual :global(.tags),
+    .hero-visual :global(.rings) {
+      display: none;
+    }
+
     .people {
       --per-row: 3;
     }
-
   }
 
   @media (max-width: 767px) {

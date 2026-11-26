@@ -2,7 +2,7 @@
 
 Website của VA-MedRI Lab (Vietnam–Australia Medical Research and Innovation Lab) — lab nghiên cứu khoa học và đổi mới sáng tạo liên ngành giữa Hội Sinh viên Việt Nam tại Australia (SVAU) và Hội Sinh viên Việt Nam Trường Đại học Y Hà Nội. Trình bày theo kiểu một research lab: hướng nghiên cứu, dự án, kết quả, con người, tin tức, Quỹ MEDSEED. Site tĩnh dựng bằng Astro 7, nội dung sửa qua trang quản trị Sveltia CMS, chạy trên GitHub Pages tại https://bminhtran2003.github.io/va-medri-lab/.
 
-> Tên lab, dòng trực thuộc và màu nhấn sửa trong `src/content/settings/site.yml` (hoặc trang quản trị → Cài đặt chung). Giao diện bám theo hai web VinUni CEI và VinUni-Illinois Smart Health Center: font Montserrat, header trắng, hero xanh lượn sóng, tiêu đề mục đỏ in hoa có gạch chân, thẻ trắng góc vuông đổ bóng, nút navy, footer navy có dải đỏ ở đáy.
+> Tên lab, dòng trực thuộc và màu nhấn sửa trong `src/content/settings/site.yml` (hoặc trang quản trị → Cài đặt chung). Giao diện bám theo hai web VinUni CEI và VinUni-Illinois Smart Health Center: font Montserrat, header trắng, hero xanh có địa cầu Việt Nam – Australia, tiêu đề mục đỏ in hoa có gạch chân, thẻ trắng góc vuông đổ bóng, nút navy, footer navy có dải đỏ ở đáy.
 
 ## Chạy trên máy
 
