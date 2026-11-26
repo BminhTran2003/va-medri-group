@@ -1,0 +1,61 @@
+---
+// Ký hiệu VA-MedRI Lab "ngôi sao hội tụ": cánh dọc đỏ (Việt Nam) bắt chéo cánh ngang xanh
+// (Australia), phần giao navy là phòng lab. Vừa là dấu cộng y tế, vừa là ngôi sao.
+// FILE TỰ SINH bởi scripts/logo/build_logo.py — sửa hình trong script rồi chạy lại, đừng sửa tay.
+interface Props {
+  /** color = nền sáng; reverse = nền navy/tối. */
+  variant?: 'color' | 'reverse';
+  /** Cạnh, px. */
+  size?: number;
+}
+
+const { variant = 'color', size = 40 } = Astro.props;
+const id = `vm-${variant}`;
+---
+
+<svg
+  class:list={['vm', `vm--${variant}`]}
+  viewBox="-20 -20 40 40"
+  width={size}
+  height={size}
+  aria-hidden="true"
+  focusable="false"
+>
+  <clipPath id={`${id}-c`}>
+  <path d="M0 -20A32.071 32.071 0 0 1 0 20A32.071 32.071 0 0 1 0 -20Z"/>
+  </clipPath>
+  <path d="M0 -20A32.071 32.071 0 0 1 0 20A32.071 32.071 0 0 1 0 -20Z" class="vn"/>
+  <path d="M-20 0A32.071 32.071 0 0 1 20 0A32.071 32.071 0 0 1 -20 0Z" class="au"/>
+  <path d="M-20 0A32.071 32.071 0 0 1 20 0A32.071 32.071 0 0 1 -20 0Z" clip-path={`url(#${id}-c)`} class="core"/>
+</svg>
+
+<style>
+  .vm {
+    flex: none;
+    display: block;
+  }
+
+  .vn {
+    fill: var(--c-brand-vn);
+  }
+
+  .au {
+    fill: var(--c-brand-au);
+  }
+
+  .core {
+    fill: var(--c-brand-core);
+  }
+
+  .vm--reverse .vn {
+    fill: var(--c-brand-vn-on-ink);
+  }
+
+  .vm--reverse .au {
+    fill: var(--c-brand-au-on-ink);
+  }
+
+  .vm--reverse .core {
+    fill: var(--c-paper);
+  }
+</style>

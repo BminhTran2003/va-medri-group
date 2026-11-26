@@ -40,6 +40,15 @@
   /* Màu nhấn đỏ: tiêu đề mục, gạch chân, link "xem thêm" (đạt 5.6:1 trên nền trắng) */
   --accent: #c62127;
 
+  /* Logo (cố định, không đổi theo --accent). Nguồn: scripts/logo/build_logo.py.
+     Cánh dọc đỏ = Việt Nam, cánh ngang xanh = Australia, phần giao navy = phòng lab. */
+  --c-brand-core: #13294b;
+  --c-brand-vn: #c62127;
+  --c-brand-au: #2a57d6;
+  --c-brand-tag: #5a6b85;
+  --c-brand-vn-on-ink: #ff4f5a;
+  --c-brand-au-on-ink: #6f95ff;
+
   /* Nhãn trạng thái dự án */
   --c-recruit-bg: #e3f4ea;
   --c-recruit-fg: #14532d;

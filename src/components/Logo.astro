@@ -1,4 +1,8 @@
 ---
+// Logo ghép ngang: ký hiệu + tên + dòng phụ, theo bộ nhận diện ở public/brand/ (scripts/logo/build_logo.py).
+// Tên viết bằng chữ thật (lấy từ cài đặt) thay vì ảnh, để đọc được và đổi được ngôn ngữ.
+import LogoMark from './LogoMark.astro';
+
 interface Props {
   name: string;
   /** Dòng nhỏ dưới tên (ẩn trên màn hình hẹp). */
@@ -9,20 +13,14 @@ interface Props {
 }
 
 const { name, tagline, href, variant = 'default' } = Astro.props;
-// "VA-MedRI Lab" → "VA-MedRI" đậm màu chính, "Lab" màu nhấn.
+// "VA-MedRI Lab" → "VA-MedRI" đậm, "Lab" nét mảnh.
 const match = name.match(/^(.*?)(\s+Lab)$/i);
 const main = match ? match[1] : name;
 const suffix = match ? match[2].trim() : '';
 ---
 
 <a class:list={['logo', `logo--${variant}`]} href={href}>
-  {/* Hai vòng tròn giao nhau (Việt Nam – Australia) và dấu cộng y tế ở giữa */}
-  <svg class="mark" viewBox="0 0 36 36" width="40" height="40" aria-hidden="true" focusable="false">
-    <rect width="36" height="36" class="mark-bg"></rect>
-    <circle cx="14" cy="18" r="7.5" fill="none" class="mark-ring" stroke-width="2"></circle>
-    <circle cx="22" cy="18" r="7.5" fill="none" class="mark-ring" stroke-width="2"></circle>
-    <path d="M18 15v6M15 18h6" class="mark-plus" stroke-width="2.2" stroke-linecap="round"></path>
-  </svg>
+  <LogoMark variant={variant === 'inverse' ? 'reverse' : 'color'} size={46} />
   <span class="text">
     <span class="name">{main}{suffix && <span class="suffix"> {suffix}</span>}</span>
     {tagline && <span class="tagline">{tagline}</span>}
@@ -30,10 +28,11 @@ const suffix = match ? match[2].trim() : '';
 </a>
 
 <style>
+  /* Tỷ lệ theo bản ghép ngang: tên 26px, dòng phụ 12px dài gần bằng tên */
   .logo {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 14px;
     text-decoration: none;
   }
 
@@ -44,70 +43,54 @@ const suffix = match ? match[2].trim() : '';
 
   .name {
     font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 1.1875rem;
+    font-size: 1.625rem;
     font-weight: 800;
+    letter-spacing: -0.01em;
     white-space: nowrap;
+  }
+
+  .suffix {
+    font-weight: 400;
   }
 
   .tagline {
-    margin-top: 2px;
-    font-size: 0.625rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    margin-top: 3px;
+    font-size: 0.75rem;
+    font-weight: 500;
     white-space: nowrap;
   }
 
-  .logo--default .mark-bg {
-    fill: var(--c-primary);
-  }
-
-  .logo--default .mark-ring {
-    stroke: #ffffff;
-  }
-
-  .logo--default .mark-plus {
-    stroke: var(--c-coral-soft);
-  }
-
   .logo--default .name {
-    color: var(--c-primary);
-  }
-
-  .logo--default .suffix {
-    color: var(--accent);
+    color: var(--c-brand-core);
   }
 
   .logo--default .tagline {
-    color: var(--c-text-3);
-  }
-
-  .logo--inverse .mark-bg {
-    fill: #ffffff;
-  }
-
-  .logo--inverse .mark-ring {
-    stroke: var(--c-primary);
-  }
-
-  .logo--inverse .mark-plus {
-    stroke: var(--accent);
+    color: var(--c-brand-tag);
   }
 
   .logo--inverse .name {
-    color: #ffffff;
-  }
-
-  .logo--inverse .suffix {
-    color: var(--c-coral-soft);
+    color: var(--c-on-ink);
   }
 
   .logo--inverse .tagline {
     color: var(--c-on-ink-2);
   }
 
+  /* Màn hẹp: còn khoảng 185px cạnh nút ngôn ngữ và menu */
   @media (max-width: 479px) {
+    .logo {
+      gap: 8px;
+    }
+
+    .logo :global(.vm) {
+      width: 34px;
+      height: 34px;
+    }
+
+    .name {
+      font-size: 1.1875rem;
+    }
+
     .tagline {
       display: none;
     }
