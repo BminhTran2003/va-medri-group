@@ -168,6 +168,12 @@ const people = defineCollection({
       /** Lĩnh vực quan tâm, mỗi mục vài từ. Thiếu bản EN thì trang tiếng Anh hiện bản VI. */
       interests: z.array(z.string()).default([]),
       interests_en: z.array(z.string()).default([]),
+      /** Công bố tiêu biểu tự điền: mỗi mục một trích dẫn đầy đủ, giữ nguyên ngôn ngữ gốc, mới nhất ở trên.
+       *  Có danh sách này thì trang hồ sơ dùng nó thay cho các công bố tự gom từ mục Kết quả. */
+      publications: z.array(z.string()).default([]),
+      /** Giải thưởng tự điền, mỗi mục một dòng (ví dụ "2026 · Giải Ba, …"), mới nhất ở trên. */
+      awards: z.array(z.string()).default([]),
+      awards_en: z.array(z.string()).default([]),
       /** Học vấn và đào tạo, mục mới nhất ở trên. */
       education: z
         .array(

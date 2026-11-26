@@ -246,6 +246,19 @@ collections:
         widget: list
         required: false
         field: { name: item, label: Interest, widget: string }
+      - name: publications
+        label: Công bố tiêu biểu
+        label_singular: Công bố
+        widget: list
+        required: false
+        hint: Mỗi mục một trích dẫn đầy đủ, giữ nguyên tiếng gốc, mới nhất ở trên. Có danh sách này thì trang hồ sơ dùng nó thay cho công bố tự gom từ mục Kết quả.
+      - name: awards
+        label: Giải thưởng
+        label_singular: Giải thưởng
+        widget: list
+        required: false
+        hint: 'Mỗi mục một dòng, ví dụ "2026 · Giải Ba, Hội nghị …", mới nhất ở trên.'
+      - { name: awards_en, label: Giải thưởng (EN), label_singular: Giải thưởng, widget: list, required: false }
       - name: education
         label: Học vấn và đào tạo
         label_singular: Mục học vấn

@@ -30,6 +30,33 @@ interests_en:
   - Computational RNA biology and epitranscriptomics
   - Computational genomics and genetic variant interpretation
   - Cancer biomarker discovery and clinical outcome prediction
+# Công bố và giải thưởng: đủ danh sách trên trang cá nhân (26/11/2026), mới nhất ở trên.
+publications:
+  - "B. M. Tran†, V. A. Nguyen†, Q. A. Dang, N. M. H. Nguyen, Q. A. Nguyen, H. N. Tran, D. H. Tran, T. B. V. Nguyen, “Development and Cross-Cohort Evaluation of a Multimodal Deep-Learning Model for ER, PR and HER2 Status Classification in Breast Cancer”, bioRxiv preprint, 2026; submitted to Scientific Reports (under revision)."
+  - "B. M. Tran, V. A. Nguyen, Q. A. Dang, N. M. H. Nguyen, H. N. Tran, D. H. Tran, “Hierarchical Graph Learning with Multimodal Distillation for Breast Cancer Survival Prediction”, medRxiv preprint, 2026; submitted to the Asian Conference on Intelligent Information and Database Systems (ACIIDS), 2027 (under review)."
+  - "B. M. Tran, L. Zhang, X. Wang, “HiNT-Surv: Hierarchical Niche-Aware Multimodal Survival Prediction from Imaging Mass Cytometry, Clinicopathologic Variables, and Genomic Data”, IEEE Symposium on Computational Intelligence in Health and Medicine (CIHM), IEEE SSCI 2027 (accepted, full paper)."
+  - "B. M. Tran†, V. A. Nguyen†, L. H. Nguyen, Q. A. Dang, N. M. H. Nguyen, Q. A. Nguyen, H. N. Tran, T. B. V. Nguyen, D. H. Tran, “A Multimodal Deep Learning Framework for Breast Cancer Receptor Status Prediction”, IUKM 2026, LNAI 16918, Part I, Springer, pp. 102–114, 2027."
+  - "L. H. Nguyen, B. M. Tran, D. H. Tran, “A Variational Graph Neural Network with Multi-view Integration for Predicting LncRNA–Disease Associations”, Recent Challenges in Intelligent Information and Database Systems (ACIIDS 2026), CCIS 2964, Springer, pp. 355–369, 2026."
+  - "L. H. Nguyen, B. M. Tran, D. H. Tran, “Dual-Stream Contrastive Graph Representation Learning for lncRNA–Disease Association Prediction”, Proceedings of the FISU Joint Conference on Artificial Intelligence (FJCAI 2026), pp. 151–158, 2026."
+  - "T. B. V. Nguyen, N. M. H. Nguyen, B. M. Tran, Q. A. Dang, V. A. Nguyen, “A Deep Learning Model to Support Classification and Lesion-Region Guidance of Breast Tumors on Ultrasound”, Journal of Medical Research (Hanoi Medical University), 2026 (accepted)."
+awards:
+  - 2026 · Giải Khuyến khích, Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII
+  - 2026 · Giải Nhì, Diễn đàn Trí thức trẻ Việt Nam tại Australia
+  - 2026 · Giải Ba, Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội
+  - 2026 · Top 30, Cuộc thi Ý tưởng Y tế Việt Nam 2026
+  - 2026 · Bằng khen của Ban Chấp hành Trung ương Đoàn TNCS Hồ Chí Minh
+  - 2026 · Bằng khen của Trung ương Hội Sinh viên Việt Nam
+  - 2025 · Giải thưởng Sao Tháng Giêng, Trung ương Hội Sinh viên Việt Nam
+  - 2023 · Sydney International Student Award, Đại học Sydney
+awards_en:
+  - 2026 · Fourth Prize, 23rd Youth Science and Technology Conference of the Vietnamese Health Sector
+  - 2026 · Second Prize, Vietnamese Young Intellectuals Forum in Australia
+  - 2026 · Third Prize, Youth Science and Technology Conference, Hanoi Medical University
+  - 2026 · Top 30, Vietnamese Healthcare Ideas Contest 2026
+  - 2026 · Certificate of Merit, Central Committee of the Ho Chi Minh Communist Youth Union
+  - 2026 · Certificate of Merit, Vietnam National Union of Students
+  - 2025 · January Star Award, Vietnam National Union of Students
+  - 2023 · Sydney International Student Award, The University of Sydney
 education:
   - degree: Tiến sĩ Khoa học Y học (sắp nhập học), sinh học RNA tính toán
     degree_en: PhD in Medical Science (incoming), computational RNA biology
