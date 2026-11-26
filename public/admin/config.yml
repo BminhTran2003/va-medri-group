@@ -221,6 +221,12 @@ collections:
         hint: Chỉ tải ảnh khi người đó đã đồng ý cho đăng, và bật ô bên dưới.
       - { name: photoConsent, label: Đã đồng ý cho đăng ảnh, widget: boolean, default: false }
       - { name: affiliation, label: Trường hoặc đơn vị, widget: string, required: false }
+      - name: position
+        label: Chức vụ tại đơn vị
+        widget: string
+        required: false
+        hint: Ví dụ "Trưởng khoa Công nghệ phần mềm". Vai trò tại lab ghi ở mục Vai trò theo nhiệm kỳ.
+      - { name: position_en, label: Chức vụ tại đơn vị (EN), widget: string, required: false }
       - name: bio
         label: Giới thiệu
         widget: text

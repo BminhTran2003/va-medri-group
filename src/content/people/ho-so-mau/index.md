@@ -7,6 +7,9 @@ name: Nguyễn Văn Mẫu
 # Ảnh đặt cạnh file này (photo: ./anh.jpg) và chỉ hiện khi photoConsent: true.
 photoConsent: false
 affiliation: Trường Đại học Y Hà Nội (mẫu)
+# Chức vụ tại đơn vị công tác (không phải vai trò tại lab); không có thì bỏ.
+position: Giảng viên Bộ môn Giải phẫu bệnh (mẫu)
+position_en: Lecturer, Department of Pathology (sample)
 # Giới thiệu: 1–3 đoạn, dòng trống ngăn các đoạn. Không ghi email hay số điện thoại cá nhân.
 bio: |
   (Nội dung mẫu) Đoạn mở đầu nói ngắn gọn người này là ai, đang học hoặc làm việc ở đâu, và phụ trách phần việc nào trong lab.

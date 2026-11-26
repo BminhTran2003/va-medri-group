@@ -69,6 +69,7 @@ const roleAreas = [
 ];
 
 /* ---------- Nội dung tự điền ---------- */
+const position = data.position ? loc(data, 'position', lang) : undefined;
 const bio = loc(data, 'bio', lang);
 const bioParagraphs = paragraphs(bio.text);
 const interests: { items: string[]; lang: Lang } =
@@ -109,7 +110,8 @@ const outputs = await Promise.all(
 );
 const notes = await Promise.all(work.notes.map(async (note) => ({ note, text: await getNoteText(note, lang) })));
 
-const description = bioParagraphs[0] ?? [data.name, mainTitle?.text, data.affiliation].filter(Boolean).join(' – ');
+const description =
+  bioParagraphs[0] ?? [data.name, mainTitle?.text, position?.text, data.affiliation].filter(Boolean).join(' – ');
 ---
 
 <BaseLayout
@@ -148,7 +150,7 @@ const description = bioParagraphs[0] ?? [data.name, mainTitle?.text, data.affili
       </div>
 
       {
-        (mainRole || data.affiliation) && (
+        (mainRole || position || data.affiliation) && (
           <dl class="facts surface">
             {mainRole && (
               <div>
@@ -160,6 +162,12 @@ const description = bioParagraphs[0] ?? [data.name, mainTitle?.text, data.affili
               <div>
                 <dt>{t(lang, 'person.term')}</dt>
                 <dd>{mainRole.term.replace('-', '–')}</dd>
+              </div>
+            )}
+            {position && (
+              <div>
+                <dt>{t(lang, 'person.position')}</dt>
+                <dd lang={differs(position.lang)}>{position.text}</dd>
               </div>
             )}
             {data.affiliation && (

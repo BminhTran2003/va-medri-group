@@ -156,6 +156,9 @@ const people = defineCollection({
       /** Chỉ hiện ảnh khi đã có đồng ý của người đó. */
       photoConsent: z.boolean().default(false),
       affiliation: z.string().optional(),
+      /** Chức vụ tại đơn vị công tác (ví dụ "Trưởng khoa Công nghệ phần mềm"); khác với vai trò tại lab trong `roles`. */
+      position: z.string().optional(),
+      position_en: z.string().optional(),
       /** Giới thiệu: dòng trống ngăn các đoạn. Hiện ở trang hồ sơ và thẻ ban điều hành. */
       bio: z.string().optional(),
       bio_en: z.string().optional(),
