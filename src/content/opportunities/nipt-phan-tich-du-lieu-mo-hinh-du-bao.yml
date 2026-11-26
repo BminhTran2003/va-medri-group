@@ -4,8 +4,8 @@ title: Cộng tác viên xây dựng mô hình trí tuệ nhân tạo (AI)
 title_en: Research Collaborator in AI Model Development
 project: ai-nipt-bat-thuong-nhiem-sac-the
 status: open
-summary: Cộng tác viên cùng nhóm nghiên cứu chuẩn bị dữ liệu, viết mã phân tích, xây dựng và so sánh các mô hình dự báo. Nhóm tập trung vào các trường hợp sàng lọc trước sinh không xâm lấn (NIPT) báo nguy cơ cao đối với thể ba nhiễm 21, 18 hoặc 13. Cộng tác viên giúp đánh giá xem xác suất mô hình dự báo có phù hợp với tỷ lệ xác nhận bằng xét nghiệm nhiễm sắc thể từ dịch ối hay không.
-summary_en: You will work with the research team to prepare data, write analysis code, and develop and compare prediction models. For each pregnancy with a high-risk non-invasive prenatal testing (NIPT) result, the team estimates the probability that an amniotic-fluid karyotype will confirm the specific trisomy flagged by NIPT (21, 18 or 13). The main question is how closely predicted probabilities agree with observed confirmation rates.
+summary: Cộng tác viên cùng nhóm nghiên cứu xây dựng và kiểm thử mô hình AI trên dữ liệu sàng lọc trước sinh không xâm lấn (NIPT). Ở thai phụ mang đơn thai có kết quả NIPT nguy cơ cao đối với thể ba nhiễm 21, 18 hoặc 13, mô hình ước tính xác suất xét nghiệm dịch ối sẽ xác nhận bất thường tương ứng. Công việc chính là viết mã huấn luyện mô hình, đánh giá độ tin cậy của xác suất dự báo và hỗ trợ đưa mô hình được chọn vào ứng dụng thử nghiệm.
+summary_en: You will help build and test AI models using non-invasive prenatal testing (NIPT) data. For each singleton pregnancy flagged as high risk for trisomy 21, 18 or 13, the model estimates the probability that an amniotic-fluid karyotype will confirm that specific trisomy. You will write model training code, assess how well the predicted probabilities match observed outcomes and help integrate the selected model into a research prototype.
 audience: Sinh viên và học viên các ngành khoa học máy tính, trí tuệ nhân tạo, khoa học dữ liệu, thống kê, y hoặc y sinh.
 audience_en: Students and trainees in computer science, artificial intelligence, data science, statistics, medicine or biomedical science.
 mode: Chủ yếu trực tuyến
@@ -13,29 +13,29 @@ mode_en: Primarily remote
 commitment: Trong suốt thời gian thực hiện đề tài, dự kiến đến tháng 11/2027
 commitment_en: For the duration of the project, which is expected to run until November 2027
 tasks:
-  - Chuẩn bị bảng dữ liệu phân tích từ hồ sơ đã loại bỏ thông tin định danh. Đối chiếu các biến với từ điển dữ liệu, kiểm tra đơn vị đo và ghi lại các giá trị thiếu hoặc bất thường để nhóm rà soát.
-  - Viết mã R theo kế hoạch phân tích của nhóm để so sánh hồi quy logistic với các mô hình học máy, gồm rừng ngẫu nhiên và cây tăng cường (gradient boosting). Dùng cách phân nhóm theo điểm Z trong y văn làm mốc so sánh.
-  - Cùng nhóm thẩm định nội bộ bằng phương pháp lấy mẫu lại bootstrap. Lập biểu đồ hiệu chuẩn và tổng hợp điểm Brier, AUC để so sánh các mô hình.
-  - Lưu mã và ghi lại các bước phân tích để thành viên khác có thể tái lập kết quả. Chuẩn bị bảng, biểu đồ cho báo cáo và hỗ trợ kiểm thử nguyên mẫu R Shiny dùng trong nghiên cứu.
+  - Tạo bảng dữ liệu huấn luyện từ hồ sơ đã loại bỏ thông tin định danh. Kiểm tra điểm Z, tỷ lệ ADN tự do có nguồn gốc thai và các thông tin lâm sàng có trước khi chọc ối theo từ điển dữ liệu. Dùng kết quả nhiễm sắc thể đồ từ dịch ối làm nhãn đối chiếu.
+  - Viết mã R để huấn luyện và so sánh các mô hình hồi quy logistic, rừng ngẫu nhiên và cây tăng cường (gradient boosting). Dùng xác suất xác nhận theo từng khoảng điểm Z trong y văn làm mốc so sánh.
+  - Cùng nhóm thẩm định mô hình bằng phương pháp lấy mẫu lại bootstrap. Vẽ biểu đồ hiệu chuẩn để nhận diện các khoảng nguy cơ mà mô hình dự báo quá cao hoặc quá thấp. Tổng hợp kết quả cùng điểm Brier và AUC để nhóm lựa chọn mô hình.
+  - Ghi lại các bước xử lý dữ liệu, huấn luyện và đánh giá để nhóm có thể tái lập kết quả. Hỗ trợ kiểm thử mô hình được chọn trong nguyên mẫu R Shiny, gồm kiểm tra dữ liệu đầu vào và đối chiếu xác suất hiển thị với kết quả từ mã phân tích.
 tasks_en:
-  - Prepare the analysis dataset from de-identified records. Check variables against the data dictionary, verify units and document missing or unusual values for the team to review.
-  - Write R code following the team’s analysis plan to compare logistic regression with machine learning models, including random forests and gradient-boosted trees. Use published Z-score bands as a reference.
-  - Work with the team on internal validation using bootstrap resampling. Produce calibration plots and summarise Brier scores and AUC values to compare models.
-  - Save the code and document the analysis so other team members can reproduce the results. Prepare tables and figures for reports and help test the R Shiny research prototype.
+  - Build the training table from de-identified records. Check Z-scores, fetal fraction and clinical variables available before amniocentesis against the data dictionary. Use amniotic-fluid karyotype results as the reference labels.
+  - Write R code to fit and compare logistic regression, random forest and gradient-boosted tree models. Use published confirmation probabilities by Z-score band as a benchmark.
+  - Work with the team on internal validation using bootstrap resampling. Plot calibration curves to identify risk ranges where models overestimate or underestimate the observed confirmation rate. Summarise these findings alongside Brier scores and AUC values to inform model selection.
+  - Document data preparation, training and evaluation so the team can reproduce the results. Help test the selected model in the R Shiny research prototype by checking how it handles inputs and comparing its displayed probabilities with the analysis code’s output.
 requirements:
-  - Sử dụng được R hoặc Python để xử lý dữ liệu dạng bảng, viết mã phân tích và trực quan hóa kết quả.
-  - Có kiến thức nền tảng về học máy hoặc thống kê ứng dụng. Hiểu cách dùng hồi quy logistic để ước tính xác suất và vì sao cần đánh giá mô hình trên dữ liệu ngoài mẫu huấn luyện.
-  - Có thể trình bày cách xử lý dữ liệu và trao đổi với nhóm khi phát hiện sai lệch. Tuân thủ quy định của đề tài về bảo mật dữ liệu và đạo đức nghiên cứu.
+  - Sử dụng được R hoặc Python để xử lý dữ liệu dạng bảng, huấn luyện một mô hình phân loại cơ bản và trích xuất xác suất dự báo.
+  - Có kiến thức nền tảng về học có giám sát hoặc thống kê ứng dụng. Hiểu vai trò của biến đầu vào và nhãn kết quả, cách hồi quy logistic ước tính xác suất và vì sao cần kiểm tra mô hình trên dữ liệu ngoài mẫu huấn luyện.
+  - Có thể giải thích cách xử lý dữ liệu, trình bày kết quả kiểm thử và trao đổi với nhóm khi phát hiện sai lệch. Tuân thủ quy định của đề tài về bảo mật dữ liệu và đạo đức nghiên cứu.
 requirements_en:
-  - Ability to use R or Python to work with tabular data, write analysis code and visualise results.
-  - A foundation in machine learning or applied statistics. You should understand how logistic regression estimates probabilities and why models need to be evaluated beyond their training data.
-  - Ability to explain data processing decisions and discuss discrepancies with the team. You must follow the project’s data protection and research ethics requirements.
+  - Ability to use R or Python to process tabular data, train a basic classifier and obtain predicted probabilities.
+  - A foundation in supervised learning or applied statistics. You should understand the roles of predictors and outcome labels, how logistic regression estimates probabilities and why performance should be evaluated on data outside the training sample.
+  - Ability to explain data preparation choices, report test results and discuss discrepancies with the team. You must follow the project’s data protection and research ethics requirements.
 preferred:
-  - Từng thực hiện bài tập hoặc dự án xây dựng và đánh giá mô hình dự báo trên dữ liệu dạng bảng.
-  - Có kinh nghiệm đánh giá độ hiệu chuẩn, thẩm định mô hình bằng bootstrap hoặc xây dựng ứng dụng R Shiny.
+  - Từng so sánh các mô hình dự báo trên dữ liệu dạng bảng trong một môn học hoặc dự án, chẳng hạn hồi quy logistic với rừng ngẫu nhiên hoặc cây tăng cường.
+  - Có kinh nghiệm đánh giá độ hiệu chuẩn, thẩm định mô hình bằng bootstrap hoặc tích hợp mô hình vào ứng dụng R Shiny.
   - Có kiến thức về sàng lọc trước sinh, di truyền học hoặc sản khoa.
 preferred_en:
-  - Coursework or project experience developing and evaluating prediction models on tabular data.
-  - Experience assessing calibration, validating models with bootstrap resampling or building R Shiny applications.
+  - Coursework or project experience comparing prediction models on tabular data, such as logistic regression, random forests or gradient-boosted trees.
+  - Experience assessing calibration, validating models using bootstrap resampling or integrating a model into an R Shiny application.
   - Familiarity with prenatal screening, genetics or obstetrics.
 order: 1
