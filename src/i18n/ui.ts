@@ -14,11 +14,9 @@ const vi = {
   'nav.outputs': 'Kết quả',
   'nav.people': 'Thành viên',
   'nav.notes': 'Ghi chép',
-  'nav.programs': 'Chương trình',
   'nav.medseed': 'MEDSEED',
   'nav.join': 'Tham gia',
   'nav.about': 'Giới thiệu',
-  'nav.partners': 'Đối tác',
   'nav.language': 'Ngôn ngữ',
   'nav.switchTo': 'Xem bản tiếng Anh',
 
@@ -177,7 +175,6 @@ const vi = {
   'footer.nav': 'Liên kết cuối trang',
   'footer.contact': 'Liên hệ',
   'footer.founders': 'Đồng sáng lập',
-  'footer.admin': 'Quản trị nội dung',
   'footer.social': 'Mạng xã hội',
 
   '404.title': 'Không tìm thấy trang',
@@ -200,11 +197,9 @@ const en: Record<UIKey, string> = {
   'nav.outputs': 'Outputs',
   'nav.people': 'People',
   'nav.notes': 'Lab notes',
-  'nav.programs': 'Programs',
   'nav.medseed': 'MEDSEED',
   'nav.join': 'Join',
   'nav.about': 'About',
-  'nav.partners': 'Partners',
   'nav.language': 'Language',
   'nav.switchTo': 'Xem bản tiếng Việt',
 
@@ -363,7 +358,6 @@ const en: Record<UIKey, string> = {
   'footer.nav': 'Footer links',
   'footer.contact': 'Contact',
   'footer.founders': 'Founded by',
-  'footer.admin': 'Content admin',
   'footer.social': 'Social media',
 
   '404.title': 'Page not found',
@@ -377,4 +371,3 @@ export function t(lang: Lang, key: UIKey, vars: Record<string, string | number> 
   return dict[lang][key].replace(/\{(\w+)\}/g, (_, name: string) => String(vars[name] ?? `{${name}}`));
 }
 
-export const useT = (lang: Lang) => (key: UIKey, vars?: Record<string, string | number>) => t(lang, key, vars);

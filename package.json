@@ -15,7 +15,9 @@
     "preview": "astro preview",
     "check": "astro check",
     "check:content": "node scripts/check-content.mjs",
-    "verify": "npm run check && npm run check:content && npm run build"
+    "verify": "npm run check && npm run check:content && npm run build:site && BASE_PATH=/va-medri-lab/ npm run check:dist",
+    "check:dist": "node scripts/check-dist.mjs",
+    "build:site": "BASE_PATH=/va-medri-lab/ npm run build"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",

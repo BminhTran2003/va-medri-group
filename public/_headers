@@ -1,4 +1,0 @@
-# Cloudflare Pages: header cho từng đường dẫn
-/admin/*
-  X-Robots-Tag: noindex
-  Cache-Control: no-cache

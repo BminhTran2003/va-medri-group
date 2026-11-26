@@ -8,9 +8,9 @@ import PageHero from '../components/PageHero.astro';
 import ProjectArt from '../components/ProjectArt.astro';
 import StatusBadge from '../components/StatusBadge.astro';
 import '../styles/prose.css';
-import { otherLang, personUrl, projectUrl, route, type Lang } from '../i18n/routes';
+import { otherLang, projectUrl, route, type Lang } from '../i18n/routes';
 import { t, type UIKey } from '../i18n/ui';
-import { getPeopleById, getProjectOutputs, getProjectText, getSettings, loc, outputHref } from '../lib/content';
+import { getPeopleById, getProjectOutputs, getProjectText, getSettings, loc, outputHref, profileUrl } from '../lib/content';
 import { yearOf } from '../lib/dates';
 import type { IconName } from '../lib/icons';
 
@@ -133,9 +133,13 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
                 <li>
                   <Avatar person={person} size={40} />
                   <span class="person">
-                    <a class="person-name" href={personUrl(person.id, lang)}>
-                      {person.data.name}
-                    </a>
+                    {profileUrl(person, lang) ? (
+                      <a class="person-name" href={profileUrl(person, lang)}>
+                        {person.data.name}
+                      </a>
+                    ) : (
+                      <span class="person-name">{person.data.name}</span>
+                    )}
                     <span class="person-role">
                       {role}
                       {person.data.affiliation && ` · ${person.data.affiliation}`}
@@ -203,7 +207,7 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
 
       {
         applyHref && (
-          <a class="btn btn--dark apply" href={applyHref}>
+          <a class="btn btn--primary apply" href={applyHref}>
             {t(lang, 'project.apply')}
             <Icon name="arrow-right" size={16} />
           </a>

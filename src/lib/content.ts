@@ -1,5 +1,5 @@
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
-import type { Lang } from '../i18n/routes';
+import { personUrl, type Lang } from '../i18n/routes';
 import type { UIKey } from '../i18n/ui';
 import { BUILD_TIME, isPast } from './dates';
 
@@ -140,9 +140,34 @@ export async function getPeople() {
 }
 
 /** Những người có trang hồ sơ riêng: mọi thành viên thật; hồ sơ mẫu chỉ khi chạy trên máy. */
+/**
+ * Người có trang hồ sơ riêng: đã tự điền ít nhất một mục (giới thiệu, ảnh đã đồng ý, chức vụ,
+ * lĩnh vực, học vấn, công bố, giải thưởng, liên kết). Người chỉ có tên và vai trò vẫn hiện
+ * trong danh sách nhưng không có trang và không có link "Xem hồ sơ".
+ */
+export function hasProfile(person: CollectionEntry<'people'>): boolean {
+  const d = person.data;
+  return Boolean(
+    d.bio?.trim() ||
+      d.bio_en?.trim() ||
+      (d.photo && d.photoConsent) ||
+      d.position?.trim() ||
+      d.interests.length > 0 ||
+      d.education.length > 0 ||
+      d.publications.length > 0 ||
+      d.awards.length > 0 ||
+      Object.values(d.links).some(Boolean),
+  );
+}
+
+/** Link tới trang hồ sơ, hoặc undefined khi người đó chưa có hồ sơ. */
+export const profileUrl = (person: CollectionEntry<'people'>, lang: Lang): string | undefined =>
+  hasProfile(person) ? personUrl(person.id, lang) : undefined;
+
+/** Những người được sinh trang hồ sơ (hồ sơ mẫu chỉ sinh khi chạy trên máy). */
 export async function getProfilePeople() {
   const people = await getCollection('people');
-  return people.filter((person) => !person.data.sample || import.meta.env.DEV);
+  return people.filter((person) => (!person.data.sample || import.meta.env.DEV) && hasProfile(person));
 }
 
 export async function getPeopleById() {
@@ -211,17 +236,6 @@ export async function getStats(settings: Settings): Promise<{ key: UIKey; value:
 }
 
 /* ---------- Kết quả, ghi chép, chương trình ---------- */
-
-export async function getLatestOutputs(limit = 3) {
-  const outputs = await getCollection('outputs');
-  // Kết quả đánh dấu nổi bật lên trước, sau đó mới tới ngày.
-  return outputs
-    .sort(
-      (a, b) =>
-        Number(b.data.featured) - Number(a.data.featured) || b.data.date.getTime() - a.data.date.getTime(),
-    )
-    .slice(0, limit);
-}
 
 const byPriority = (a: CollectionEntry<'outputs'>, b: CollectionEntry<'outputs'>) =>
   Number(b.data.featured) - Number(a.data.featured) || b.data.date.getTime() - a.data.date.getTime();

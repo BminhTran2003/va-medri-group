@@ -4,9 +4,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
 import PersonPhoto from '../components/PersonPhoto.astro';
-import { otherLang, personUrl, route, type Lang } from '../i18n/routes';
+import { otherLang, route, type Lang } from '../i18n/routes';
 import { t, type UIKey } from '../i18n/ui';
-import { getAreas, getPeople, getSettings, loc, type Localized } from '../lib/content';
+import { getAreas, getPeople, getSettings, loc, profileUrl, type Localized } from '../lib/content';
 
 interface Props {
   lang: Lang;
@@ -103,14 +103,19 @@ const personLinks = (person: Person) =>
                 const title = roleTitle(role);
                 const bio = loc(person.data, 'bio', lang);
                 const links = personLinks(person);
+                const url = profileUrl(person, lang);
                 return (
-                  <li class="feature lift">
+                  <li class:list={['feature', url && 'lift']}>
                     <PersonPhoto person={person} shape="landscape" />
                     <div class="feature-body">
                       <h3 class="name">
-                        <a class="profile-link" href={personUrl(person.id, lang)}>
-                          {person.data.name}
-                        </a>
+                        {url ? (
+                          <a class="profile-link" href={url}>
+                            {person.data.name}
+                          </a>
+                        ) : (
+                          person.data.name
+                        )}
                       </h3>
                       {title && (
                         <p class="title" lang={differs(title.lang)}>
@@ -135,12 +140,14 @@ const personLinks = (person: Person) =>
                           ))}
                         </ul>
                       )}
-                      <p class="profile-more" aria-hidden="true">
-                        <span class="arrow-link">
-                          {t(lang, 'person.view')}
-                          <Icon name="arrow-right" size={16} />
-                        </span>
-                      </p>
+                      {url && (
+                        <p class="profile-more" aria-hidden="true">
+                          <span class="arrow-link">
+                            {t(lang, 'person.view')}
+                            <Icon name="arrow-right" size={16} />
+                          </span>
+                        </p>
+                      )}
                     </div>
                   </li>
                 );
@@ -150,14 +157,19 @@ const personLinks = (person: Person) =>
             <ul class="cards" role="list">
               {items.map(({ person, role }) => {
                 const title = roleTitle(role);
+                const url = profileUrl(person, lang);
                 return (
-                  <li class="card lift">
+                  <li class:list={['card', url && 'lift']}>
                     <PersonPhoto person={person} />
                     <div class="card-body">
                       <h3 class="name">
-                        <a class="profile-link" href={personUrl(person.id, lang)}>
-                          {person.data.name}
-                        </a>
+                        {url ? (
+                          <a class="profile-link" href={url}>
+                            {person.data.name}
+                          </a>
+                        ) : (
+                          person.data.name
+                        )}
                       </h3>
                       {title && (
                         <p class="title" lang={differs(title.lang)}>
@@ -165,12 +177,14 @@ const personLinks = (person: Person) =>
                         </p>
                       )}
                       {person.data.affiliation && <p class="affiliation">{person.data.affiliation}</p>}
-                      <p class="profile-more" aria-hidden="true">
-                        <span class="arrow-link">
-                          {t(lang, 'person.view')}
-                          <Icon name="arrow-right" size={16} />
-                        </span>
-                      </p>
+                      {url && (
+                        <p class="profile-more" aria-hidden="true">
+                          <span class="arrow-link">
+                            {t(lang, 'person.view')}
+                            <Icon name="arrow-right" size={16} />
+                          </span>
+                        </p>
+                      )}
                     </div>
                   </li>
                 );
@@ -196,11 +210,16 @@ const personLinks = (person: Person) =>
                 <ul role="list">
                   {items.map(({ person, role }) => {
                     const title = roleTitle(role);
+                    const url = profileUrl(person, lang);
                     return (
                       <li>
-                        <a class="alumni-name" href={personUrl(person.id, lang)}>
-                          {person.data.name}
-                        </a>
+                        {url ? (
+                          <a class="alumni-name" href={url}>
+                            {person.data.name}
+                          </a>
+                        ) : (
+                          <span class="alumni-name">{person.data.name}</span>
+                        )}
                         {title && <span lang={differs(title.lang)}> · {title.text}</span>}
                         {person.data.affiliation && <span class="affiliation"> · {person.data.affiliation}</span>}
                       </li>

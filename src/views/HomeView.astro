@@ -11,7 +11,7 @@ import PersonPhoto from '../components/PersonPhoto.astro';
 import ProjectArt from '../components/ProjectArt.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import SectionHead from '../components/SectionHead.astro';
-import { noteUrl, otherLang, personUrl, projectUrl, route, type Lang } from '../i18n/routes';
+import { noteUrl, otherLang, projectUrl, route, type Lang } from '../i18n/routes';
 import { t, type UIKey } from '../i18n/ui';
 import {
   getAreas,
@@ -29,6 +29,7 @@ import {
   paragraphs,
   loc,
   outputHref,
+  profileUrl,
 } from '../lib/content';
 import { formatDate, isoDate, yearOf } from '../lib/dates';
 
@@ -59,21 +60,27 @@ const shownProjects = (featured.length > 0 ? featured : projects).slice(0, 3);
 /** Hình minh hoạ của ô lĩnh vực lấy theo dự án đầu tiên thuộc lĩnh vực đó. */
 const areaArt = (areaId: string) => projects.find((project) => project.data.area.id === areaId)?.data.art;
 
-// Con người: cố vấn và trưởng nhóm trước, rồi tới thành viên; tối đa 4 người.
+// Con người: tối đa 4 người. Người có hồ sơ trước, rồi người có ảnh, rồi theo nhóm
+// (ban điều hành, trưởng nhóm, cố vấn, thành viên) và tên. Chỉ thêm người chưa có hồ sơ
+// khi có ít hơn 3 người có hồ sơ.
 const GROUP_ORDER = ['committee', 'lead', 'mentor', 'member'] as const;
-const shownPeople = [...people.values()]
+const currentPeople = [...people.values()]
   .flatMap((person) => {
     const roles = person.data.roles
       .filter((role) => role.term === settings.currentTerm)
       .sort((a, b) => GROUP_ORDER.indexOf(a.group) - GROUP_ORDER.indexOf(b.group));
-    return roles.length > 0 ? [{ person, role: roles[0] }] : [];
+    return roles.length > 0 ? [{ person, role: roles[0], url: profileUrl(person, lang) }] : [];
   })
   .sort(
     (a, b) =>
+      Number(Boolean(b.url)) - Number(Boolean(a.url)) ||
+      Number(Boolean(b.person.data.photo && b.person.data.photoConsent)) -
+        Number(Boolean(a.person.data.photo && a.person.data.photoConsent)) ||
       GROUP_ORDER.indexOf(a.role.group) - GROUP_ORDER.indexOf(b.role.group) ||
       a.person.data.name.localeCompare(b.person.data.name, 'vi'),
-  )
-  .slice(0, 4);
+  );
+const withProfile = currentPeople.filter((item) => item.url);
+const shownPeople = (withProfile.length >= 3 ? withProfile : currentPeople).slice(0, 4);
 
 const papers = highlights.papers.slice(0, 3);
 const awards = highlights.awards.slice(0, 4);
@@ -197,7 +204,7 @@ const dateParts = (date: Date): [string, string] => {
         <div class="wrap">
           <SectionHead title={t(lang, 'people.title')} id="people-title" lede={t(lang, 'people.tagline')} />
           <ul class="people" role="list">
-            {shownPeople.map(({ person, role }) => {
+            {shownPeople.map(({ person, role, url }) => {
               const title = role.title ? loc(role, 'title', lang) : undefined;
               return (
                 <li class="person">
@@ -205,21 +212,27 @@ const dateParts = (date: Date): [string, string] => {
                   <div class="person-body">
                     <p class="person-role">{t(lang, `people.group.${role.group}` as UIKey)}</p>
                     <h3>
-                      <a class="person-link" href={personUrl(person.id, lang)}>
-                        {person.data.name}
-                      </a>
+                      {url ? (
+                        <a class="person-link" href={url}>
+                          {person.data.name}
+                        </a>
+                      ) : (
+                        person.data.name
+                      )}
                     </h3>
                     {title && (
                       <p class="person-title" lang={differs(title.lang)}>
                         {title.text}
                       </p>
                     )}
-                    <p class="person-more" aria-hidden="true">
-                      <span class="arrow-link">
-                        {t(lang, 'person.view')}
-                        <Icon name="arrow-right" size={16} />
-                      </span>
-                    </p>
+                    {url && (
+                      <p class="person-more" aria-hidden="true">
+                        <span class="arrow-link">
+                          {t(lang, 'person.view')}
+                          <Icon name="arrow-right" size={16} />
+                        </span>
+                      </p>
+                    )}
                   </div>
                 </li>
               );

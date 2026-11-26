@@ -1,10 +1,9 @@
-# Kiểm tra mỗi PR (kể cả PR do trang quản trị tạo) và mỗi lần cập nhật nhánh main.
+# Kiểm tra mỗi PR (kể cả PR do trang quản trị tạo). Nhánh main được kiểm tra trong deploy.yml
+# trước khi đăng lên GitHub Pages.
 name: Kiểm tra
 
 on:
   pull_request:
-  push:
-    branches: [main]
 
 permissions:
   contents: read
@@ -19,9 +18,5 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - run: npm ci
-      - name: Kiểm tra kiểu và schema nội dung
-        run: npm run check
-      - name: Kiểm tra slug, bản dịch, tham chiếu, màu nhấn
-        run: npm run check:content
-      - name: Build
-        run: npm run build
+      # Kiểu, nội dung, build theo đường dẫn /va-medri-lab/ và kiểm tra link trong dist/
+      - run: npm run verify
