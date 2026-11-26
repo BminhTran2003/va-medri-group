@@ -20,7 +20,7 @@ interface Props {
 const { lang } = Astro.props;
 const settings = await getSettings();
 const [details, people] = await Promise.all([getAreaDetails(settings.currentTerm), getPeopleById()]);
-const title = t(lang, 'nav.research');
+const title = t(lang, 'research.title');
 const differs = (l: Lang) => (l !== lang ? l : undefined);
 ---
 
