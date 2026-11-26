@@ -2,8 +2,10 @@
 name: Đặng Quỳnh Anh
 # Nguồn: báo Sài Gòn Giải Phóng (20/7/2025) về Hoa khôi Sinh viên Việt Nam 2024; TTXVN/VietnamPlus
 # (27/11/2026) về nhóm nghiên cứu thụ thể ung thư vú; dữ liệu dự án và công bố của lab. Giới thiệu do
-# lab soạn từ các nguồn này, chờ Quỳnh Anh duyệt. Chưa có ảnh (không dùng ảnh báo chí).
-photoConsent: false
+# lab soạn từ các nguồn này, chờ Quỳnh Anh duyệt.
+# Ảnh: chân dung do lab gửi (27/11/2026), cắt 4:5.
+photo: ./photo.jpg
+photoConsent: true
 affiliation: Trường Đại học Y Hà Nội
 affiliation_en: Hanoi Medical University
 bio: |
