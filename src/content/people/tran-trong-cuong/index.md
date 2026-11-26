@@ -2,7 +2,9 @@
 name: Trần Trọng Cường
 # Nguồn: CV học thuật (cập nhật 11/2026) do lab cung cấp; giới thiệu VI/EN là bản chính thức (26/11/2026).
 # Không đưa số điện thoại, email và thông tin người giới thiệu.
-photoConsent: false
+# Ảnh: chân dung do lab gửi (27/11/2026), cắt 4:5.
+photo: ./photo.jpg
+photoConsent: true
 affiliation: Đại học Sydney
 affiliation_en: The University of Sydney
 bio: |
