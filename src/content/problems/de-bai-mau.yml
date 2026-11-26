@@ -1,7 +1,0 @@
-title: Dự báo số ca sốt xuất huyết theo tuần (mẫu)
-title_en: Weekly dengue case forecasting (sample)
-summary: Đơn vị đặt bài cần một mô hình dự báo số ca sốt xuất huyết từ dữ liệu thời tiết và số ca các tuần trước.
-summary_en: The proposer needs a model that forecasts dengue cases from weather data and recent case counts.
-proposer: Đơn vị đặt bài mẫu
-area: ai-du-lieu-y-te
-status: open

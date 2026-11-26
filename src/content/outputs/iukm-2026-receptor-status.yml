@@ -1,0 +1,8 @@
+# TODO: điền danh sách tác giả đúng thứ tự, DOI và ngày xuất bản chính xác.
+type: paper
+title: A Multimodal Deep Learning Framework for Breast Cancer Receptor Status Prediction
+authors: Nhóm nghiên cứu SVAU – Trường Đại học Y Hà Nội
+venue: IUKM 2026, Lecture Notes in Artificial Intelligence (Springer)
+date: 2026-11-15
+project: ai-trang-thai-thu-the-ung-thu-vu
+featured: true

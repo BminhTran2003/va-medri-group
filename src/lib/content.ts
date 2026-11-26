@@ -145,7 +145,13 @@ export async function getStats(settings: Settings): Promise<{ key: UIKey; value:
 
 export async function getLatestOutputs(limit = 3) {
   const outputs = await getCollection('outputs');
-  return outputs.sort((a, b) => b.data.date.getTime() - a.data.date.getTime()).slice(0, limit);
+  // Kết quả đánh dấu nổi bật lên trước, sau đó mới tới ngày.
+  return outputs
+    .sort(
+      (a, b) =>
+        Number(b.data.featured) - Number(a.data.featured) || b.data.date.getTime() - a.data.date.getTime(),
+    )
+    .slice(0, limit);
 }
 
 export function outputHref(output: CollectionEntry<'outputs'>): string | undefined {

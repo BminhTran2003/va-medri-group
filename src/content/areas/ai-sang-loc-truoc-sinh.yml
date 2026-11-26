@@ -1,0 +1,6 @@
+name: AI trong sàng lọc trước sinh
+name_en: AI in prenatal screening
+summary: Mô hình dự báo nguy cơ bất thường nhiễm sắc thể của thai nhi từ xét nghiệm sàng lọc không xâm lấn (NIPT) và thông tin lâm sàng.
+summary_en: Models that estimate the risk of fetal chromosomal abnormalities from non-invasive prenatal testing (NIPT) and clinical data.
+icon: dna
+order: 2

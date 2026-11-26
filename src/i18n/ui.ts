@@ -4,7 +4,7 @@ const vi = {
   'meta.description':
     'VA-MedRI Lab: lab nghiên cứu khoa học và đổi mới sáng tạo liên ngành về y học giữa Hội Sinh viên Việt Nam tại Australia và Hội Sinh viên Việt Nam Trường Đại học Y Hà Nội.',
   'skip': 'Bỏ qua, tới nội dung chính',
-  'sample.banner': 'Bản dựng thử: nội dung trên trang là nội dung mẫu.',
+  'sample.banner': 'Bản dựng thử: một số nội dung đang được hoàn thiện.',
 
   'nav.main': 'Điều hướng chính',
   'nav.menu': 'Menu',
@@ -77,7 +77,7 @@ const vi = {
   'note.by': 'Tác giả',
   'note.references': 'Tài liệu tham khảo',
 
-  'people.lede': 'Những người làm nên lab trong nhiệm kỳ {term}: ban điều hành, trưởng nhóm nghiên cứu, cố vấn và thành viên.',
+  'people.lede': 'Những người làm nên lab trong nhiệm kỳ {term}.',
   'people.group.committee': 'Ban điều hành',
   'people.group.lead': 'Trưởng nhóm nghiên cứu',
   'people.group.mentor': 'Cố vấn',
@@ -114,7 +114,7 @@ const en: Record<UIKey, string> = {
   'meta.description':
     'VA-MedRI Lab: the Vietnam–Australia Medical Research and Innovation Lab, an interdisciplinary lab of the Vietnamese Students’ Association in Australia and the Vietnamese Students’ Association of Hanoi Medical University.',
   'skip': 'Skip to main content',
-  'sample.banner': 'Preview build: the content on this site is sample content.',
+  'sample.banner': 'Preview build: some content is still being finalised.',
 
   'nav.main': 'Main navigation',
   'nav.menu': 'Menu',
@@ -187,7 +187,7 @@ const en: Record<UIKey, string> = {
   'note.by': 'By',
   'note.references': 'References',
 
-  'people.lede': 'The people behind the lab in the {term} term: leadership, research leads, mentors and members.',
+  'people.lede': 'The people behind the lab in the {term} term.',
   'people.group.committee': 'Leadership',
   'people.group.lead': 'Research leads',
   'people.group.mentor': 'Mentors',
