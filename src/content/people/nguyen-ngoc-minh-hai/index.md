@@ -8,8 +8,8 @@ photo: ./photo.jpg
 photoConsent: true
 affiliation: Trường Đại học Y Hà Nội; Bệnh viện Đại học Y Hà Nội
 affiliation_en: Hanoi Medical University; Hanoi Medical University Hospital
-position: Hỗ trợ chuyên môn tại Khoa Chăm sóc sức khỏe sinh sản và Phụ sản, Trung tâm Y tế khu vực Lục Yên (từ 10/2025)
-position_en: Clinical support, Department of Reproductive Health and Obstetrics & Gynaecology, Luc Yen Regional Medical Centre (since October 2025)
+position: Bác sĩ, Bệnh viện Đại học Y Hà Nội
+position_en: Physician, Hanoi Medical University Hospital
 bio: |
   ThS.BS. Nguyễn Ngọc Minh Hải là bác sĩ chuyên ngành Sản phụ khoa. Anh tốt nghiệp Bác sĩ Đa khoa tại Trường Đại học Y Hà Nội năm 2022 và hoàn thành chương trình Thạc sĩ định hướng nghiên cứu chuyên ngành Sản phụ khoa (2023–2025) tại Trường Đại học Y Hà Nội và Bệnh viện Phụ sản Trung ương. Từ tháng 10/2025, anh được điều động hỗ trợ chuyên môn tại Trung tâm Y tế khu vực Lục Yên.
 
