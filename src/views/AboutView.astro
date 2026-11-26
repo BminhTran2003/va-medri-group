@@ -1,0 +1,205 @@
+---
+// Trang Giới thiệu theo bố cục About Us của VinUni CEI:
+// banner có câu khẩu hiệu → đường dẫn → "Về chúng tôi" + các thẻ lĩnh vực →
+// "Sứ mệnh" (hình bên trái, chữ bên phải) → đơn vị đồng sáng lập.
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AreaCard from '../components/AreaCard.astro';
+import HeroArt from '../components/HeroArt.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import '../styles/prose.css';
+import { otherLang, route, type Lang } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import { getAreas, getFounders, getPageText, getSettings, initials, loc } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const [settings, page, areas, founders] = await Promise.all([
+  getSettings(),
+  getPageText('gioi-thieu', lang),
+  getAreas(),
+  getFounders(),
+]);
+const { Content } = await render(page.body);
+const tagline = loc(settings, 'heroTitle', lang);
+const differs = (l: Lang) => (l !== lang ? l : undefined);
+---
+
+<BaseLayout lang={lang} title={page.title.text} description={page.lede?.text} alternate={route('about', otherLang(lang))}>
+  <PageHero
+    lang={lang}
+    title={page.title.text}
+    titleLang={page.title.lang}
+    lede={tagline.text}
+    ledeLang={tagline.lang}
+    breadcrumb={[{ href: route('home', lang), label: t(lang, 'nav.home') }]}
+  />
+
+  <section class="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <SectionHead align="left" title={t(lang, 'about.title')} id="about-title" />
+      {
+        page.lede && (
+          <p class="intro" lang={differs(page.lede.lang)}>
+            {page.lede.text}
+          </p>
+        )
+      }
+      {
+        areas.length > 0 && (
+          <ul class="pillars" role="list" aria-label={t(lang, 'about.focus')}>
+            {areas.map((area) => (
+              <li>
+                <AreaCard area={area} lang={lang} href={route('research', lang)} />
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="mission" aria-labelledby="mission-title">
+    <div class="wrap mission-grid">
+      <div class="mission-art">
+        <HeroArt />
+      </div>
+      <div>
+        <SectionHead align="left" title={t(lang, 'about.mission')} id="mission-title" />
+        {!page.translated && <p class="notice">{t(lang, 'untranslated')}</p>}
+        <div class="prose" lang={differs(page.bodyLang)}>
+          <Content />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {
+    founders.length > 0 && (
+      <section class="section section--alt" aria-labelledby="founders-title">
+        <div class="wrap">
+          <SectionHead title={t(lang, 'home.founders')} id="founders-title" />
+          <ul class="founders" role="list">
+            {founders.map((founder) => {
+              const name = loc(founder.data, 'name', lang);
+              return (
+                <li class="founder surface">
+                  <span class="founder-badge" aria-hidden="true">
+                    {founder.data.shortName ?? initials(founder.data.name)}
+                  </span>
+                  {founder.data.url ? (
+                    <a class="founder-name" href={founder.data.url} lang={differs(name.lang)}>
+                      {name.text}
+                    </a>
+                  ) : (
+                    <span class="founder-name" lang={differs(name.lang)}>
+                      {name.text}
+                    </span>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .about {
+    padding-block: var(--sp-5) var(--sp-7);
+  }
+
+  .intro {
+    max-width: 90ch;
+  }
+
+  /* Các thẻ lĩnh vực nằm giữa, mỗi thẻ rộng cố định như trên CEI */
+  .pillars {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--sp-6);
+    margin-top: var(--sp-7);
+    list-style: none;
+  }
+
+  .pillars li {
+    flex: 0 1 300px;
+  }
+
+  .mission {
+    padding-block: var(--sp-6) var(--section-pad);
+  }
+
+  .mission-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--sp-7);
+  }
+
+  .mission-art {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    padding: var(--sp-5);
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--c-ink) 0%, var(--c-hero) 100%);
+  }
+
+  .notice {
+    margin-bottom: var(--sp-4);
+    padding: var(--sp-3) var(--sp-4);
+    background: var(--c-paper-2);
+    font-size: var(--fs-small);
+  }
+
+  .founders {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--sp-5);
+    list-style: none;
+  }
+
+  .founder {
+    display: flex;
+    flex: 0 1 440px;
+    align-items: center;
+    gap: var(--sp-4);
+    padding: var(--sp-5);
+  }
+
+  .founder-badge {
+    display: grid;
+    place-items: center;
+    flex: none;
+    min-width: 76px;
+    height: 52px;
+    padding: 0 12px;
+    background: var(--c-primary);
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-weight: 800;
+  }
+
+  .founder-name {
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--c-primary);
+    text-decoration: none;
+  }
+
+  @media (max-width: 899px) {
+    .mission-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--sp-6);
+    }
+  }
+</style>

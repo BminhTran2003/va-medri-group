@@ -42,33 +42,31 @@ const langName = { vi: 'Tiếng Việt', en: 'English' } as const;
     </nav>
 
     <div class="tools">
+      {/* Ngôn ngữ đang chọn nằm trong ô đỏ, như hai web tham khảo */}
       <div class="lang-switch" role="group" aria-label={t(lang, 'nav.language')}>
         {
-          LANGS.map((code, index) => (
-            <>
-              {index > 0 && <span aria-hidden="true">|</span>}
-              {code === lang ? (
-                <span class="current" aria-current="true">
-                  <span aria-hidden="true">{code.toUpperCase()}</span>
-                  <span class="sr-only">{langName[code]}</span>
-                </span>
-              ) : alternate ? (
-                <a href={alternate} hreflang={code} lang={code}>
-                  <span aria-hidden="true">{code.toUpperCase()}</span>
-                  <span class="sr-only">{langName[code]}</span>
-                </a>
-              ) : null}
-            </>
-          ))
+          LANGS.map((code) =>
+            code === lang ? (
+              <span class="current" aria-current="true">
+                <span aria-hidden="true">{code.toUpperCase()}</span>
+                <span class="sr-only">{langName[code]}</span>
+              </span>
+            ) : alternate ? (
+              <a href={alternate} hreflang={code} lang={code}>
+                <span aria-hidden="true">{code.toUpperCase()}</span>
+                <span class="sr-only">{langName[code]}</span>
+              </a>
+            ) : null,
+          )
         }
       </div>
 
-      <a class="btn btn--primary join" href={route('join', lang)}>{t(lang, 'nav.join')}</a>
+      <a class="btn btn--primary btn--sm join" href={route('join', lang)}>{t(lang, 'nav.join')}</a>
 
       <details class="nav-mobile">
         <summary>
-          <span class="i-open"><Icon name="menu" size={22} /></span>
-          <span class="i-close"><Icon name="close" size={22} /></span>
+          <span class="i-open"><Icon name="menu" size={24} /></span>
+          <span class="i-close"><Icon name="close" size={24} /></span>
           <span class="sr-only">{t(lang, 'nav.menu')}</span>
         </summary>
         <nav aria-label={t(lang, 'nav.main')}>
@@ -104,21 +102,21 @@ const langName = { vi: 'Tiếng Việt', en: 'English' } as const;
 </script>
 
 <style>
-  /* Header trắng, chữ xám đậm, mục đang chọn màu navy gạch chân đỏ (theo CEI) */
+  /* Header trắng, dính trên đầu trang, đổ bóng mềm */
   .site-header {
-    position: relative;
-    z-index: 20;
+    position: sticky;
+    top: 0;
+    z-index: 30;
     background: var(--c-paper);
     color: var(--c-text-2);
-    border-bottom: 1px solid var(--c-line);
-    box-shadow: 0 2px 12px rgba(19, 41, 75, 0.06);
+    box-shadow: var(--shadow-header);
   }
 
   .bar {
     display: flex;
     align-items: center;
-    gap: var(--sp-7);
-    min-height: 76px;
+    gap: var(--sp-6);
+    min-height: 80px;
   }
 
   .nav-desktop {
@@ -127,16 +125,17 @@ const langName = { vi: 'Tiếng Việt', en: 'English' } as const;
 
   .nav-desktop ul {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0 var(--sp-5);
+    justify-content: flex-end;
+    gap: 0 22px;
     list-style: none;
   }
 
   .nav-desktop a {
     display: inline-block;
-    padding-block: 26px;
-    color: var(--c-text-2);
-    font-size: 0.9375rem;
+    padding-block: 28px;
+    color: var(--c-text);
+    font-size: 1rem;
+    white-space: nowrap;
     text-decoration: none;
   }
 
@@ -146,6 +145,7 @@ const langName = { vi: 'Tiếng Việt', en: 'English' } as const;
   }
 
   .nav-desktop a[aria-current='page'] {
+    font-weight: 600;
     box-shadow: inset 0 -3px 0 var(--accent);
   }
 
@@ -159,34 +159,41 @@ const langName = { vi: 'Tiếng Việt', en: 'English' } as const;
   .lang-switch {
     display: flex;
     align-items: center;
-    gap: 6px;
-    font-family: var(--font-mono);
-    font-size: var(--fs-mono);
-    color: var(--c-text-3);
+    gap: 2px;
+    font-size: 0.75rem;
+    font-weight: 600;
   }
 
+  .lang-switch .current,
   .lang-switch a {
     display: inline-grid;
     place-items: center;
     min-width: 32px;
-    min-height: 44px;
+    height: 26px;
+    padding: 0 6px;
+  }
+
+  .lang-switch .current {
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  .lang-switch a {
+    /* vùng bấm đủ 44px dù ô hiển thị nhỏ */
+    position: relative;
     color: var(--c-text-3);
     text-decoration: none;
+  }
+
+  .lang-switch a::after {
+    content: '';
+    position: absolute;
+    inset: -9px -6px;
   }
 
   .lang-switch a:hover {
     color: var(--c-primary);
     text-decoration: underline;
-  }
-
-  .lang-switch .current {
-    color: var(--c-primary);
-    font-weight: 600;
-  }
-
-  .join {
-    min-height: 38px;
-    padding: 6px 14px;
   }
 
   .nav-mobile {
@@ -198,7 +205,6 @@ const langName = { vi: 'Tiếng Việt', en: 'English' } as const;
     place-items: center;
     width: 44px;
     height: 44px;
-    border-radius: var(--radius-sm);
     color: var(--c-text);
     list-style: none;
     cursor: pointer;
@@ -224,8 +230,8 @@ const langName = { vi: 'Tiếng Việt', en: 'English' } as const;
     right: 0;
     padding: var(--sp-2) var(--gutter) var(--sp-5);
     background: var(--c-paper);
-    border-bottom: 1px solid var(--c-line);
-    box-shadow: 0 12px 24px rgba(19, 41, 75, 0.08);
+    border-top: 1px solid var(--c-line);
+    box-shadow: 0 16px 24px rgba(19, 41, 75, 0.12);
   }
 
   .nav-mobile ul {
@@ -246,13 +252,17 @@ const langName = { vi: 'Tiếng Việt', en: 'English' } as const;
     font-weight: 600;
   }
 
-  @media (max-width: 1023px) {
+  @media (max-width: 1139px) {
     .nav-desktop {
       display: none;
     }
 
     .nav-mobile {
       display: block;
+    }
+
+    .bar {
+      min-height: 68px;
     }
   }
 

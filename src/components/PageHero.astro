@@ -1,4 +1,6 @@
 ---
+// Đầu trang con theo CEI / Smart Health: banner xanh có tiêu đề căn giữa,
+// bên dưới là hàng đường dẫn "Trang chủ / … / trang hiện tại".
 import type { Lang } from '../i18n/routes';
 import { t } from '../i18n/ui';
 
@@ -9,32 +11,21 @@ interface Props {
   titleLang?: Lang;
   lede?: string;
   ledeLang?: Lang;
+  /** Các trang cha; trang hiện tại được thêm tự động ở cuối. */
   breadcrumb?: { href: string; label: string }[];
 }
 
 const { lang, title, titleLang, lede, ledeLang, breadcrumb = [] } = Astro.props;
+const differs = (l?: Lang) => (l && l !== lang ? l : undefined);
 ---
 
-<section class="page-hero">
-  <div class="wrap">
-    {
-      breadcrumb.length > 0 && (
-        <nav aria-label={t(lang, 'breadcrumb')}>
-          <ol class="crumbs mono">
-            {breadcrumb.map((item) => (
-              <li>
-                <a href={item.href}>{item.label}</a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-      )
-    }
+<section class="banner">
+  <div class="wrap banner-inner">
     <slot name="meta" />
-    <h1 lang={titleLang && titleLang !== lang ? titleLang : undefined}>{title}</h1>
+    <h1 lang={differs(titleLang)}>{title}</h1>
     {
       lede && (
-        <p class="lede" lang={ledeLang && ledeLang !== lang ? ledeLang : undefined}>
+        <p class="lede" lang={differs(ledeLang)}>
           {lede}
         </p>
       )
@@ -42,72 +33,87 @@ const { lang, title, titleLang, lede, ledeLang, breadcrumb = [] } = Astro.props;
   </div>
 </section>
 
+{
+  breadcrumb.length > 0 && (
+    <nav class="wrap crumbs-bar" aria-label={t(lang, 'breadcrumb')}>
+      <ol class="crumbs">
+        {breadcrumb.map((item) => (
+          <li>
+            <a href={item.href}>{item.label}</a>
+          </li>
+        ))}
+        <li aria-current="page" lang={differs(titleLang)}>
+          {title}
+        </li>
+      </ol>
+    </nav>
+  )
+}
+
 <style>
-  .page-hero {
-    position: relative;
-    overflow: hidden;
-    padding-block: var(--sp-7) var(--sp-8);
-    background: linear-gradient(115deg, var(--c-hero) 0%, var(--c-hero-2) 100%);
+  /* Nền xanh loang mềm, gợi ảnh banner mờ của CEI */
+  .banner {
+    background:
+      radial-gradient(60% 130% at 12% 15%, #3a69de 0%, transparent 60%),
+      radial-gradient(45% 110% at 88% 85%, #3565dc 0%, transparent 60%),
+      linear-gradient(120deg, #1e3f9e 0%, #2a57d6 55%, #1c3a8f 100%);
     color: var(--c-on-hero);
   }
 
-  /* Mảng chéo navy và lưới chấm bên phải, giống hero trang chủ */
-  .page-hero::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: 40%;
-    background: linear-gradient(160deg, rgba(19, 41, 75, 0.1), rgba(19, 41, 75, 0.55));
-    clip-path: polygon(28% 0, 100% 0, 100% 100%, 0 100%);
+  .banner-inner {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: var(--sp-4);
+    min-height: 240px;
+    padding-block: var(--sp-7);
+    text-align: center;
   }
 
-  .page-hero::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1.3px);
-    background-size: 20px 20px;
-    -webkit-mask-image: linear-gradient(to left, #000, transparent 55%);
-    mask-image: linear-gradient(to left, #000, transparent 55%);
-    pointer-events: none;
+  h1 {
+    max-width: 26ch;
+    font-size: var(--fs-h1);
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: #ffffff;
   }
 
-  .page-hero > .wrap {
-    position: relative;
-    z-index: 1;
+  .lede {
+    max-width: 62ch;
+    font-size: var(--fs-lead);
+    color: var(--c-on-hero-2);
+  }
+
+  .crumbs-bar {
+    padding-block: var(--sp-4);
   }
 
   .crumbs {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px;
-    margin-bottom: var(--sp-5);
+    gap: 4px 0;
     list-style: none;
-    color: var(--c-on-hero-2);
+    font-size: var(--fs-small);
+    color: var(--c-text-2);
   }
 
   .crumbs li + li::before {
     content: '/';
-    margin-right: 4px;
+    margin-inline: 10px;
+    color: var(--c-text-3);
   }
 
   .crumbs a {
-    color: var(--c-on-hero-2);
+    text-decoration: none;
   }
 
-  h1 {
-    max-width: 22ch;
-    margin-top: var(--sp-4);
-    font-size: var(--fs-h1);
-    color: #ffffff;
+  .crumbs a:hover {
+    color: var(--c-primary);
+    text-decoration: underline;
   }
 
-  .lede {
-    max-width: 60ch;
-    margin-top: var(--sp-4);
-    font-size: var(--fs-lead);
-    color: var(--c-on-hero-2);
+  .crumbs [aria-current='page'] {
+    font-weight: 600;
+    color: var(--c-primary);
   }
 </style>

@@ -29,7 +29,7 @@ export const ROUTES: Record<RouteKey, { vi: string; en: string; ready: boolean }
   notes: { vi: '/ghi-chep/', en: '/en/notes/', ready: false },
   programs: { vi: '/chuong-trinh/', en: '/en/programs/', ready: false },
   join: { vi: '/tham-gia/', en: '/en/join/', ready: false },
-  about: { vi: '/gioi-thieu/', en: '/en/about/', ready: false },
+  about: { vi: '/gioi-thieu/', en: '/en/about/', ready: true },
   partners: { vi: '/doi-tac/', en: '/en/partners/', ready: false },
 };
 

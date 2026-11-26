@@ -5,7 +5,8 @@ affiliation: Lab nghiên cứu khoa học và đổi mới sáng tạo liên ng�
 affiliation_en: An interdisciplinary research and innovation lab of the Vietnamese Students' Association in Australia (SVAU) and the Vietnamese Students' Association of Hanoi Medical University.
 heroEyebrow: Vietnam–Australia Medical Research and Innovation Lab
 heroEyebrow_en: Vietnam–Australia Medical Research and Innovation Lab
-heroTitle: Nghiên cứu y học, kết nối Việt Nam và Australia.
+# \u00A0 là dấu cách không ngắt dòng, giữ các từ ghép ("y học", "kết nối", "Việt Nam") trên cùng một dòng.
+heroTitle: "Nghiên cứu y\u00A0học, kết\u00A0nối Việt\u00A0Nam và\u00A0Australia."
 heroTitle_en: Medical research connecting Vietnam and Australia.
 heroLede: Sinh viên y khoa và các ngành liên quan ở hai nước cùng làm nghiên cứu và đổi mới sáng tạo vì sức khoẻ cộng đồng.
 heroLede_en: Medical and health students in both countries doing research and innovation for community health, together.

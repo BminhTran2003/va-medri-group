@@ -184,7 +184,7 @@ const personLinks = (person: Person) =>
 
 <style>
   .group {
-    padding-block: var(--sp-8) var(--sp-4);
+    padding-block: var(--sp-6) var(--sp-5);
   }
 
   .group:last-of-type {
@@ -200,10 +200,8 @@ const personLinks = (person: Person) =>
   /* Nhãn nhóm ở giữa, gạch chân màu nhấn (kiểu CEI) */
   .group-title {
     margin-bottom: var(--sp-6);
-    font-family: var(--font-mono);
-    font-size: var(--fs-mono);
-    font-weight: 600;
-    letter-spacing: 0.08em;
+    font-size: var(--fs-title);
+    font-weight: 700;
     text-transform: uppercase;
     text-align: center;
     color: var(--accent);
@@ -212,9 +210,9 @@ const personLinks = (person: Person) =>
   .group-title::after {
     content: '';
     display: block;
-    width: 40px;
+    width: 50px;
     height: 3px;
-    margin: var(--sp-3) auto 0;
+    margin: 15px auto 0;
     background: var(--accent);
   }
 
@@ -232,8 +230,6 @@ const personLinks = (person: Person) =>
     grid-template-columns: 280px minmax(0, 1fr);
     overflow: hidden;
     background: var(--c-paper);
-    border: 1px solid var(--c-line);
-    border-radius: var(--radius);
     box-shadow: var(--shadow-sm);
   }
 
@@ -286,8 +282,6 @@ const personLinks = (person: Person) =>
     flex: 0 1 calc((100% - (var(--per-row) - 1) * var(--gap)) / var(--per-row));
     overflow: hidden;
     background: var(--c-paper);
-    border: 1px solid var(--c-line);
-    border-radius: var(--radius);
     box-shadow: var(--shadow-sm);
   }
 

@@ -1,4 +1,6 @@
 ---
+// Footer theo CEI / Smart Health: nền navy, cột link có mũi tên, cột Liên hệ, dải đỏ bản quyền ở đáy.
+import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import { route, type Lang } from '../i18n/routes';
 import { t } from '../i18n/ui';
@@ -15,17 +17,19 @@ const labName = loc(settings, 'labName', lang);
 const tagline = settings.tagline ? loc(settings, 'tagline', lang).text : undefined;
 const affiliation = loc(settings, 'affiliation', lang);
 
-const research = [
-  { href: route('research', lang), label: t(lang, 'nav.research') },
-  { href: route('projects', lang), label: t(lang, 'nav.projects') },
-  { href: route('outputs', lang), label: t(lang, 'nav.outputs') },
-  { href: route('notes', lang), label: t(lang, 'nav.notes') },
-];
-const lab = [
-  { href: route('people', lang), label: t(lang, 'nav.people') },
-  { href: route('about', lang), label: t(lang, 'nav.about') },
-  { href: route('partners', lang), label: t(lang, 'nav.partners') },
-  { href: route('join', lang), label: t(lang, 'nav.join') },
+const columns = [
+  [
+    { href: route('about', lang), label: t(lang, 'nav.about') },
+    { href: route('research', lang), label: t(lang, 'nav.research') },
+    { href: route('projects', lang), label: t(lang, 'nav.projects') },
+    { href: route('people', lang), label: t(lang, 'nav.people') },
+  ],
+  [
+    { href: route('outputs', lang), label: t(lang, 'nav.outputs') },
+    { href: route('notes', lang), label: t(lang, 'nav.notes') },
+    { href: route('programs', lang), label: t(lang, 'nav.programs') },
+    { href: route('join', lang), label: t(lang, 'nav.join') },
+  ],
 ];
 ---
 
@@ -33,147 +37,150 @@ const lab = [
   <div class="wrap top">
     <div class="brand-col">
       <Logo variant="inverse" name={labName.text} tagline={tagline} href={route('home', lang)} />
-      <p class="affiliation" lang={affiliation.lang !== lang ? affiliation.lang : undefined}>{affiliation.text}</p>
     </div>
 
-    <nav aria-labelledby="footer-research">
-      <h2 id="footer-research" class="col-title">{t(lang, 'footer.research')}</h2>
-      <ul class="links">
-        {
-          research.map((item) => (
-            <li>
-              <a href={item.href}>{item.label}</a>
-            </li>
-          ))
-        }
-      </ul>
+    <nav class="link-cols" aria-label={t(lang, 'footer.nav')}>
+      {
+        columns.map((column) => (
+          <ul class="links">
+            {column.map((item) => (
+              <li>
+                <a href={item.href}>
+                  <Icon name="chevron-right" size={16} />
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        ))
+      }
     </nav>
 
-    <nav aria-labelledby="footer-lab">
-      <h2 id="footer-lab" class="col-title">{t(lang, 'footer.lab')}</h2>
-      <ul class="links">
-        {
-          lab.map((item) => (
-            <li>
-              <a href={item.href}>{item.label}</a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
-
-    <div>
-      <h2 class="col-title">{t(lang, 'footer.connect')}</h2>
-      <ul class="links">
-        {
-          settings.contactEmail && (
-            <li>
-              <a href={`mailto:${settings.contactEmail}`}>{t(lang, 'footer.contact')}</a>
-            </li>
-          )
-        }
-        {
-          settings.socials.map((social) => (
-            <li>
-              <a href={social.url} rel="noopener">
-                {social.name}
-              </a>
-            </li>
-          ))
-        }
-        <li><a href="/admin/">{t(lang, 'footer.admin')}</a></li>
-      </ul>
+    <div class="contact">
+      <h2 class="col-title">{t(lang, 'footer.contact')}</h2>
+      <p lang={affiliation.lang !== lang ? affiliation.lang : undefined}>{affiliation.text}</p>
+      {
+        settings.contactEmail && (
+          <p>
+            Email: <a href={`mailto:${settings.contactEmail}`}>{settings.contactEmail}</a>
+          </p>
+        )
+      }
+      {
+        settings.socials.length > 0 && (
+          <ul class="socials" aria-label={t(lang, 'footer.social')}>
+            {settings.socials.map((social) => (
+              <li>
+                <a href={social.url} rel="noopener">
+                  {social.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
     </div>
   </div>
 
-  <div class="wrap bottom">
-    <span>© {yearOf(BUILD_TIME)} {labName.text}</span>
-    <span class="mono">{t(lang, 'footer.updated', { date: formatDate(BUILD_TIME, lang) })}</span>
+  <div class="copyright">
+    <div class="wrap copyright-row">
+      <span>© {yearOf(BUILD_TIME)} {labName.text}</span>
+      <span>
+        {t(lang, 'footer.updated', { date: formatDate(BUILD_TIME, lang) })} ·
+        <a href="/admin/">{t(lang, 'footer.admin')}</a>
+      </span>
+    </div>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    position: relative;
     background: var(--c-ink);
-    color: var(--c-on-ink-2);
+    color: #ffffff;
     font-size: var(--fs-small);
-  }
-
-  /* Vạch màu nhấn trên mép footer */
-  .site-footer::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: linear-gradient(90deg, var(--accent) 0 18%, var(--c-hero) 18% 100%);
   }
 
   .top {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, 1.5fr);
     gap: var(--sp-7);
-    padding-block: var(--sp-8) var(--sp-7);
+    padding-block: var(--sp-7);
   }
 
-  .affiliation {
-    max-width: 44ch;
-    margin-top: var(--sp-5);
-    line-height: 1.7;
-  }
-
-  .col-title {
-    margin-bottom: var(--sp-4);
-    font-family: var(--font-body);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #ffffff;
+  .link-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-5);
   }
 
   .links {
     display: grid;
-    gap: var(--sp-2);
+    align-content: start;
+    gap: var(--sp-3);
     list-style: none;
   }
 
   .links a {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     padding-block: 3px;
-    color: var(--c-on-ink-2);
+    color: #ffffff;
     text-decoration: none;
   }
 
   .links a:hover {
-    color: #ffffff;
     text-decoration: underline;
   }
 
-  .bottom {
+  .col-title {
+    margin-bottom: var(--sp-3);
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .contact {
+    display: grid;
+    align-content: start;
+    gap: var(--sp-3);
+    line-height: 1.6;
+  }
+
+  .contact a {
+    color: #ffffff;
+  }
+
+  .socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2) var(--sp-4);
+    list-style: none;
+  }
+
+  /* Dải đỏ bản quyền ở đáy */
+  .copyright {
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  .copyright-row {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: var(--sp-2) var(--sp-5);
-    padding-block: var(--sp-5);
-    border-top: 1px solid var(--c-ink-line);
+    gap: var(--sp-1) var(--sp-5);
+    padding-block: 10px;
   }
 
-  @media (max-width: 1023px) {
-    .top {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .brand-col {
-      grid-column: 1 / -1;
-    }
+  .copyright a {
+    display: inline-block;
+    padding-block: 2px;
+    color: #ffffff;
   }
 
-  @media (max-width: 599px) {
+  @media (max-width: 899px) {
     .top {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--sp-6);
     }
   }

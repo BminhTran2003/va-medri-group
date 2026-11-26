@@ -1,28 +1,29 @@
 /* Design tokens — mọi màu, chữ, khoảng cách lấy từ đây.
-   Bảng màu theo web VinUni CEI: header trắng, hero xanh dương, chữ xám đậm,
-   xanh navy cho nút/tiêu đề thẻ/link, đỏ cho nhãn mục và link "xem thêm", footer navy.
+   Hệ thiết kế theo hai web VinUni CEI và VinUni-Illinois Smart Health Center:
+   font Montserrat, header trắng đổ bóng, tiêu đề mục đỏ in hoa có gạch chân 50×3px,
+   thẻ trắng góc vuông đổ bóng mềm, nút chữ nhật màu navy, footer navy có dải đỏ ở đáy.
    Màu nhấn --accent (đỏ) được ghi đè từ settings (thẻ <html style="--accent: …">).
    Các cặp màu chữ/nền dưới đây đều đạt WCAG AA (≥ 4.5:1). */
 :root {
-  /* Navy đậm: footer, ô thay ảnh */
+  /* Navy đậm: footer, nền minh hoạ */
   --c-ink: #13294b;
   --c-ink-2: #1c3763;
   --c-ink-line: #2c4a78;
   --c-on-ink: #ffffff;
   --c-on-ink-2: #c5d0e3;
 
-  /* Xanh dương: hero và đầu các trang con */
+  /* Xanh dương: hero và banner đầu trang con */
   --c-hero: #2a57d6;
+  --c-hero-2: #1e3f9e;
   --c-on-hero: #ffffff;
   --c-on-hero-2: #e3eaf7;
   --c-hero-line: rgba(255, 255, 255, 0.3);
-  --c-hero-2: #1e3f9e;
 
   /* Điểm nhấn trang trí trên nền xanh/navy (minh hoạ, icon). Không dùng làm màu chữ trên nền trắng. */
   --c-coral: #ff6b6b;
   --c-coral-soft: #ff8a8a;
 
-  /* Xanh navy: nút chính, tiêu đề thẻ, link, mục menu đang chọn */
+  /* Xanh navy: nút, tiêu đề thẻ, chức danh, mục menu đang chọn */
   --c-primary: #2e5288;
   --c-primary-hover: #13294b;
   --c-primary-soft: #e6eefb;
@@ -32,11 +33,11 @@
   --c-paper-2: #f2f6f9;
   --c-line: #e1e7ee;
   --c-line-strong: #c9d3df;
-  --c-text: #2b2b2b;
+  --c-text: #2f2f2f;
   --c-text-2: #3e3e3e;
   --c-text-3: #6b6b6b;
 
-  /* Màu nhấn đỏ: nhãn mục, gạch chân, link "xem thêm" (đạt 5.6:1 trên nền trắng) */
+  /* Màu nhấn đỏ: tiêu đề mục, gạch chân, link "xem thêm" (đạt 5.6:1 trên nền trắng) */
   --accent: #c62127;
 
   /* Nhãn trạng thái dự án */
@@ -47,22 +48,23 @@
   --c-done-bg: #eef0f3;
   --c-done-fg: #45484d;
 
-  /* Chữ */
-  --font-heading: 'Be Vietnam Pro', 'Inter Variable', system-ui, sans-serif;
-  --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  /* Chữ: một họ Montserrat cho cả tiêu đề và thân bài */
+  --font-heading: 'Montserrat Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Montserrat Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: var(--font-body);
 
-  --fs-display: clamp(2.25rem, 1.35rem + 3.8vw, 4rem);
-  --fs-h1: clamp(1.875rem, 1.35rem + 2.2vw, 2.75rem);
-  --fs-h2: clamp(1.375rem, 1.15rem + 1vw, 1.875rem);
+  --fs-display: clamp(2rem, 1.35rem + 2.7vw, 2.8125rem);
+  --fs-h1: clamp(1.625rem, 1.3rem + 1.4vw, 2.125rem);
+  --fs-h2: clamp(1.25rem, 1.12rem + 0.6vw, 1.5rem);
+  --fs-title: 1.125rem;
   --fs-h3: 1.125rem;
-  --fs-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  --fs-lead: 1.0625rem;
   --fs-body: 1rem;
   --fs-small: 0.875rem;
   --fs-mono: 0.8125rem;
 
   /* Tiêu đề tiếng Việt có dấu chồng (Ẩ, Ỗ, Ữ): line-height không dưới 1.15 để không bị cắt dấu */
-  --lh-heading: 1.2;
+  --lh-heading: 1.3;
   --lh-body: 1.65;
 
   /* Khoảng cách (gốc 4px) */
@@ -75,15 +77,17 @@
   --sp-7: 48px;
   --sp-8: 64px;
   --sp-9: 96px;
-  --section-pad: clamp(48px, 6vw, 88px);
+  --section-pad: clamp(56px, 6vw, 80px);
 
-  --radius: 12px;
-  --radius-sm: 8px;
-
-  /* Bóng đổ nhẹ, ám màu navy */
-  --shadow-sm: 0 1px 2px rgba(19, 41, 75, 0.06), 0 2px 6px rgba(19, 41, 75, 0.04);
-  --shadow-md: 0 6px 14px rgba(19, 41, 75, 0.07), 0 16px 32px rgba(19, 41, 75, 0.08);
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --container: 1200px;
+  /* Góc vuông như hai web tham khảo */
+  --radius: 0px;
+  --radius-sm: 0px;
+  --container: 1140px;
   --gutter: clamp(16px, 4vw, 32px);
+
+  /* Bóng đổ mềm thay cho viền thẻ */
+  --shadow-sm: 0 5px 20px rgba(19, 41, 75, 0.1);
+  --shadow-md: 0 10px 30px rgba(19, 41, 75, 0.18);
+  --shadow-header: 0 1px 25px rgba(0, 0, 0, 0.16);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }

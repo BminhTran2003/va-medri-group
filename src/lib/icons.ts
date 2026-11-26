@@ -32,6 +32,7 @@ import pill from '@tabler/icons/outline/pill.svg?raw';
 import dna from '@tabler/icons/outline/dna.svg?raw';
 import virus from '@tabler/icons/outline/virus.svg?raw';
 import brain from '@tabler/icons/outline/brain.svg?raw';
+import chevronRight from '@tabler/icons/outline/chevron-right.svg?raw';
 import type { ContentIcon } from './icon-names';
 
 const contentIcons: Record<ContentIcon, string> = {
@@ -63,6 +64,7 @@ export const ICONS = {
   'calendar-event': calendarEvent,
   'arrow-right': arrowRight,
   'arrow-up-right': arrowUpRight,
+  'chevron-right': chevronRight,
   menu,
   close,
   mail,

@@ -12,11 +12,10 @@ html {
 body {
   margin: 0;
   background: var(--c-paper);
-  color: var(--c-text);
+  color: var(--c-text-2);
   font-family: var(--font-body);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
-  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -28,7 +27,6 @@ h4 {
   font-family: var(--font-heading);
   font-weight: 700;
   line-height: var(--lh-heading);
-  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
@@ -66,7 +64,6 @@ a:hover {
 :focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
-  border-radius: 2px;
 }
 
 .wrap {
@@ -96,7 +93,6 @@ a:hover {
   padding: var(--sp-2) var(--sp-4);
   background: var(--c-paper);
   color: var(--c-text);
-  border-radius: var(--radius-sm);
 }
 
 .skip-link:focus {
@@ -104,70 +100,130 @@ a:hover {
 }
 
 .mono {
-  font-family: var(--font-mono);
   font-size: var(--fs-mono);
-  letter-spacing: 0;
 }
 
 .icon {
   flex: none;
 }
 
-/* Nút */
+/* Nút: chữ nhật, không bo góc */
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--sp-2);
-  min-height: 44px;
-  padding: 10px 18px;
-  border-radius: var(--radius-sm);
+  min-height: 46px;
+  padding: 10px 30px;
   border: 1px solid transparent;
-  font-size: var(--fs-small);
+  font-family: var(--font-body);
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.2;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
   transition:
     background-color 0.15s var(--ease),
     border-color 0.15s var(--ease),
-    color 0.15s var(--ease),
-    transform 0.15s var(--ease);
+    color 0.15s var(--ease);
 }
 
-.btn:active {
-  transform: translateY(1px);
+.btn--primary {
+  background: var(--c-primary);
+  color: #ffffff;
 }
 
-.btn--lg {
-  min-height: 48px;
-  padding: 12px 22px;
-  font-size: 0.9375rem;
+.btn--primary:hover {
+  background: var(--c-primary-hover);
 }
 
-/* Bề mặt thẻ dùng chung */
+.btn--light {
+  background: #ffffff;
+  color: var(--c-primary);
+}
+
+.btn--light:hover {
+  background: var(--c-primary-soft);
+}
+
+.btn--ghost-dark {
+  border-color: rgba(255, 255, 255, 0.75);
+  color: #ffffff;
+}
+
+.btn--ghost-dark:hover {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.btn--outline {
+  border-color: var(--c-primary);
+  color: var(--c-primary);
+  background: var(--c-paper);
+}
+
+.btn--outline:hover {
+  background: var(--c-primary);
+  color: #ffffff;
+}
+
+.btn--sm {
+  min-height: 40px;
+  padding: 8px 20px;
+  font-size: var(--fs-small);
+}
+
+/* Link "Xem thêm →" màu đỏ, đậm */
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.arrow-link:hover {
+  text-decoration: underline;
+}
+
+/* Section */
+.section {
+  padding-block: var(--section-pad);
+}
+
+.section--alt {
+  background: var(--c-paper-2);
+}
+
+/* Nút "xem tất cả" đặt giữa, dưới nội dung mục */
+.section-more {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--sp-7);
+}
+
+/* Thẻ trắng đổ bóng, không viền */
 .surface {
   background: var(--c-paper);
-  border: 1px solid var(--c-line);
-  border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
 }
 
-/* Thẻ bấm được: nhấc nhẹ khi rê chuột */
 .lift {
   transition:
     transform 0.2s var(--ease),
-    box-shadow 0.2s var(--ease),
-    border-color 0.2s var(--ease);
+    box-shadow 0.2s var(--ease);
 }
 
 .lift:hover {
   transform: translateY(-3px);
-  border-color: var(--c-line-strong);
   box-shadow: var(--shadow-md);
 }
 
 .clamp-2,
-.clamp-3 {
+.clamp-3,
+.clamp-4 {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   overflow: hidden;
@@ -183,84 +239,9 @@ a:hover {
   line-clamp: 3;
 }
 
-.btn--light {
-  background: #ffffff;
-  color: var(--c-primary);
-}
-
-.btn--light:hover {
-  background: var(--c-primary-soft);
-}
-
-.btn--ghost-dark {
-  border-color: rgba(255, 255, 255, 0.7);
-  color: #ffffff;
-}
-
-.btn--ghost-dark:hover {
-  border-color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.btn--outline {
-  border-color: var(--c-line-strong);
-  color: var(--c-text);
-  background: var(--c-paper);
-}
-
-.btn--outline:hover {
-  border-color: var(--c-primary);
-  color: var(--c-primary);
-}
-
-/* Nút chính màu navy (CEI); --dark giữ lại làm tên cũ */
-.btn--primary,
-.btn--dark {
-  background: var(--c-primary);
-  color: #ffffff;
-}
-
-.btn--primary:hover,
-.btn--dark:hover {
-  background: var(--c-primary-hover);
-}
-
-/* Section */
-.section {
-  padding-block: var(--section-pad);
-}
-
-.section--alt {
-  background: var(--c-paper-2);
-}
-
-.section-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--sp-3) var(--sp-5);
-  margin-bottom: var(--sp-6);
-}
-
-.section-head h2 {
-  font-size: var(--fs-h2);
-  color: var(--c-primary);
-}
-
-.more-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-1);
-  font-size: var(--fs-small);
-  font-weight: 600;
-  color: var(--accent);
-}
-
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: var(--fs-mono);
-  color: var(--accent);
+.clamp-4 {
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
 }
 
 @media (prefers-reduced-motion: reduce) {

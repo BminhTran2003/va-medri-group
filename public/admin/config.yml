@@ -263,6 +263,26 @@ collections:
             display_fields: [name]
             required: false
 
+  # ---------------------------------------------------------------- Trang tĩnh
+  - name: pages
+    label: Trang tĩnh
+    label_singular: Trang
+    description: Trang Giới thiệu (thư mục gioi-thieu). Thân bài là phần "Sứ mệnh".
+    folder: src/content/pages
+    path: '{{slug}}/index'
+    extension: md
+    format: frontmatter
+    create: false
+    i18n: true
+    summary: '{{title}}'
+    editor:
+      preview: false
+    fields:
+      - { name: title, label: Tiêu đề, widget: string, i18n: true }
+      - { name: lede, label: Đoạn giới thiệu ngắn, widget: text, required: false, i18n: true }
+      - { name: updated, label: Ngày cập nhật, widget: datetime, type: date, format: YYYY-MM-DD, required: false, i18n: duplicate }
+      - { name: body, label: Nội dung, widget: markdown, i18n: true }
+
   # ---------------------------------------------------------------- Cài đặt chung
   - name: settings
     label: Cài đặt chung

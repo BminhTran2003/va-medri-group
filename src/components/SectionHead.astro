@@ -1,108 +1,71 @@
 ---
-import Icon from './Icon.astro';
-
+// Tiêu đề mục theo hai web tham khảo: chữ đỏ in hoa 18px đậm, gạch chân đỏ 50×3px.
+// Trang chủ căn giữa, trang con căn trái.
 interface Props {
-  /** Nhãn nhỏ màu đỏ phía trên tiêu đề (kiểu CEI). */
-  kicker?: string;
   title: string;
   id?: string;
   lede?: string;
-  moreHref?: string;
-  moreLabel?: string;
+  align?: 'center' | 'left';
   /** light = trên nền sáng; dark = trên nền navy */
   tone?: 'light' | 'dark';
 }
 
-const { kicker, title, id, lede, moreHref, moreLabel, tone = 'light' } = Astro.props;
+const { title, id, lede, align = 'center', tone = 'light' } = Astro.props;
 ---
 
-<div class:list={['head', `head--${tone}`]}>
-  <div class="text">
-    {kicker && <p class="kicker">{kicker}</p>}
-    <h2 id={id}>{title}</h2>
-    {lede && <p class="lede">{lede}</p>}
-  </div>
-  {
-    moreHref && moreLabel && (
-      <a class="more" href={moreHref}>
-        {moreLabel}
-        <Icon name="arrow-right" size={16} />
-      </a>
-    )
-  }
+<div class:list={['head', `head--${align}`, `head--${tone}`]}>
+  <h2 id={id}>{title}</h2>
+  {lede && <p class="lede">{lede}</p>}
 </div>
 
 <style>
   .head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: var(--sp-3) var(--sp-6);
     margin-bottom: var(--sp-6);
   }
 
-  .kicker {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: var(--sp-2);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  .kicker::before {
-    content: '';
-    width: 24px;
-    height: 2px;
-    background: currentColor;
-  }
-
   h2 {
-    font-size: var(--fs-h2);
+    padding-bottom: 15px;
+    font-size: var(--fs-title);
+    font-weight: 700;
+    line-height: 1.35;
+    text-transform: uppercase;
+    background-repeat: no-repeat;
+    background-size: 50px 3px;
   }
 
   .lede {
-    max-width: 60ch;
-    margin-top: var(--sp-3);
+    max-width: 70ch;
+    margin-top: var(--sp-5);
   }
 
-  .more {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 44px;
-    font-size: var(--fs-small);
-    font-weight: 600;
-    text-decoration: none;
+  .head--center {
+    text-align: center;
   }
 
-  .more:hover {
-    text-decoration: underline;
+  .head--center h2 {
+    background-position: center bottom;
   }
 
-  .head--light .kicker,
-  .head--light .more {
-    color: var(--accent);
+  .head--center .lede {
+    margin-inline: auto;
+  }
+
+  .head--left h2 {
+    background-position: left bottom;
   }
 
   .head--light h2 {
-    color: var(--c-primary);
+    color: var(--accent);
+    background-image: linear-gradient(var(--accent), var(--accent));
   }
 
   .head--light .lede {
     color: var(--c-text-2);
   }
 
-  .head--dark .kicker {
-    color: var(--c-coral-soft);
-  }
-
-  .head--dark h2,
-  .head--dark .more {
+  .head--dark h2 {
     color: #ffffff;
+    background-image: linear-gradient(var(--c-coral-soft), var(--c-coral-soft));
   }
 
   .head--dark .lede {

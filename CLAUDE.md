@@ -18,6 +18,8 @@ Web của VA-MedRI Lab (Vietnam–Australia Medical Research and Innovation Lab)
 
 ## Quy tắc giao diện
 
+- Hệ thiết kế bám theo hai web VinUni CEI và VinUni-Illinois Smart Health Center: font Montserrat cho cả tiêu đề và thân bài; góc vuông (`--radius: 0`); thẻ trắng không viền, đổ bóng mềm (`.surface`); tiêu đề mục dùng `SectionHead` (đỏ, in hoa, 18px, gạch chân 50×3px; trang chủ căn giữa, trang con căn trái); nút "xem tất cả" là nút navy đặt giữa dưới mục (`.section-more`); link "Xem thêm →" dùng `.arrow-link`; trang con mở bằng `PageHero` (banner xanh + hàng đường dẫn bên dưới).
+- Trang chủ theo bố cục Smart Health (hero lượn sóng → giới thiệu + ô lĩnh vực → con người → dự án → công bố/giải thưởng → dải tham gia → tin tức → đơn vị sáng lập); trang Giới thiệu theo About Us của CEI; trang Thành viên theo People của CEI.
 - Bảng màu theo VinUni CEI: header trắng; hero và đầu trang con xanh dương `--c-hero`; nút, tiêu đề thẻ, link màu navy `--c-primary`; `--accent` đỏ cho nhãn mục, gạch chân, link "xem thêm" (phải đạt 4.5:1 trên nền trắng); footer navy `--c-ink`. Trên nền xanh/navy dùng `--c-on-hero*` / `--c-on-ink*`, không dùng `--accent` làm màu chữ.
 - Tiếng Việt: line-height tiêu đề ≥ 1.15 (dấu chồng), không viết hoa toàn bộ câu dài.
 - Trạng thái luôn có chữ kèm icon, không chỉ dựa vào màu. Nhãn và độ tương phản đạt WCAG AA; vùng bấm tối thiểu 44px.

@@ -10,9 +10,9 @@ const site = process.env.SITE_URL ?? 'https://khcn-lab.pages.dev';
 // Giữ đồng bộ với `ready: false` trong src/i18n/routes.ts.
 const STUB_PATHS = [
   '/nghien-cuu/', '/du-an/', '/ket-qua/', '/ghi-chep/',
-  '/chuong-trinh/', '/tham-gia/', '/gioi-thieu/', '/doi-tac/',
+  '/chuong-trinh/', '/tham-gia/', '/doi-tac/',
   '/en/research/', '/en/projects/', '/en/outputs/', '/en/notes/',
-  '/en/programs/', '/en/join/', '/en/about/', '/en/partners/',
+  '/en/programs/', '/en/join/', '/en/partners/',
 ];
 
 export default defineConfig({

@@ -1,100 +1,68 @@
 ---
+// Thẻ lĩnh vực kiểu "trụ cột" trên trang About của CEI:
+// thẻ trắng đổ bóng, tên in hoa màu navy ở trên, biểu tượng nét mảnh lớn ở dưới.
 import type { CollectionEntry } from 'astro:content';
 import Icon from './Icon.astro';
-import StatusBadge from './StatusBadge.astro';
 import type { Lang } from '../i18n/routes';
-import { t } from '../i18n/ui';
 import { loc } from '../lib/content';
 
 interface Props {
   area: CollectionEntry<'areas'>;
-  projectCount: number;
-  href: string;
   lang: Lang;
+  href?: string;
 }
 
-const { area, projectCount, href, lang } = Astro.props;
+const { area, lang, href } = Astro.props;
 const name = loc(area.data, 'name', lang);
 const summary = loc(area.data, 'summary', lang);
 const differs = (l: Lang) => (l !== lang ? l : undefined);
+const Tag = href ? 'a' : 'div';
 ---
 
-<a class="area surface lift" href={href}>
-  <span class="icon-wrap"><Icon name={area.data.icon} size={24} /></span>
+<Tag class:list={['pillar', 'surface', href && 'lift']} href={href}>
   <span class="name" lang={differs(name.lang)}>{name.text}</span>
+  <span class="icon-wrap"><Icon name={area.data.icon} size={72} /></span>
   {
     summary.text && (
-      <span class="summary clamp-3" lang={differs(summary.lang)}>
+      <span class="summary" lang={differs(summary.lang)}>
         {summary.text}
       </span>
     )
   }
-  <span class="foot">
-    <span class="count mono">{t(lang, 'area.projectCount', { n: projectCount })}</span>
-    {area.data.recruiting && <StatusBadge status="recruiting" lang={lang} label={t(lang, 'area.recruiting')} />}
-    <span class="go" aria-hidden="true"><Icon name="arrow-right" size={18} /></span>
-  </span>
-</a>
+</Tag>
 
 <style>
-  .area {
+  .pillar {
     display: flex;
     flex-direction: column;
-    gap: var(--sp-3);
+    align-items: center;
+    gap: var(--sp-4);
     height: 100%;
-    padding: var(--sp-5);
+    padding: 28px;
+    text-align: center;
     text-decoration: none;
-  }
-
-  .icon-wrap {
-    display: grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    border-radius: var(--radius-sm);
-    background: var(--c-primary-soft);
-    color: var(--c-primary);
   }
 
   .name {
     font-family: var(--font-heading);
+    font-size: 1rem;
     font-weight: 700;
-    font-size: 1.1875rem;
-    line-height: var(--lh-heading);
+    line-height: 1.5;
+    text-transform: uppercase;
     color: var(--c-primary);
+  }
+
+  .icon-wrap {
+    color: var(--c-hero);
+  }
+
+  .icon-wrap :global(svg) {
+    stroke-width: 1.1;
   }
 
   .summary {
     font-size: var(--fs-small);
     line-height: 1.6;
     color: var(--c-text-2);
-  }
-
-  .foot {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--sp-2) var(--sp-3);
-    margin-top: auto;
-    padding-top: var(--sp-3);
-    border-top: 1px solid var(--c-line);
-  }
-
-  .count {
-    color: var(--c-text-3);
-  }
-
-  .go {
-    margin-left: auto;
-    color: var(--c-primary);
-    transition: transform 0.2s var(--ease);
-  }
-
-  .area:hover .go {
-    transform: translateX(3px);
-  }
-
-  .area:hover .name {
-    text-decoration: underline;
   }
 </style>

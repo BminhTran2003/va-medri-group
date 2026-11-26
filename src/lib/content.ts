@@ -90,6 +90,30 @@ export async function getNoteText(note: CollectionEntry<'notes'>, lang: Lang): P
   return { title: { text: note.data.title, lang: 'vi' }, summary: viSummary, body: note, bodyLang: 'vi', translated: lang === 'vi' };
 }
 
+/** Trang tĩnh (Giới thiệu…): tiêu đề, đoạn mở đầu và thân bài theo ngôn ngữ, thiếu bản EN thì dùng bản VI. */
+export async function getPageText(pageId: string, lang: Lang) {
+  const vi = await getEntry('pages', pageId);
+  if (!vi) throw new Error(`Thiếu trang src/content/pages/${pageId}/index.vi.md`);
+  const en = lang === 'en' ? (await getCollection('pagesEn')).find((entry) => entry.id === pageId) : undefined;
+  const viLede: Localized | undefined = vi.data.lede ? { text: vi.data.lede, lang: 'vi' } : undefined;
+  if (en) {
+    return {
+      title: { text: en.data.title, lang: 'en' } as Localized,
+      lede: en.data.lede ? ({ text: en.data.lede, lang: 'en' } as Localized) : viLede,
+      body: en,
+      bodyLang: 'en' as Lang,
+      translated: true,
+    };
+  }
+  return {
+    title: { text: vi.data.title, lang: 'vi' } as Localized,
+    lede: viLede,
+    body: vi,
+    bodyLang: 'vi' as Lang,
+    translated: lang === 'vi',
+  };
+}
+
 export async function getProgramTitle(programId: string, lang: Lang): Promise<Localized> {
   if (lang === 'en') {
     const en = (await getCollection('programsEn')).find((entry) => entry.id === programId);
