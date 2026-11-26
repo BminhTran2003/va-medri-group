@@ -2,7 +2,7 @@
 title: Học sâu trên đồ thị dự đoán mối liên hệ giữa lncRNA và bệnh
 summary: Phát triển các mô hình mạng nơ-ron đồ thị để dự đoán mối liên hệ giữa RNA không mã hóa dài (lncRNA) và bệnh, giúp ưu tiên những cặp lncRNA–bệnh đáng kiểm chứng bằng thực nghiệm.
 status: active
-area: ai-ung-thu-hoc
+area: ai-lncrna-benh
 art: network
 leads:
   - tran-binh-minh
