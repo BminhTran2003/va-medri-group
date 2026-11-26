@@ -103,7 +103,11 @@ const differs = (l?: Lang) => (l && l !== lang ? l : undefined);
     color: var(--c-text-3);
   }
 
+  /* Vùng bấm cao 44px mà không đổi bố cục */
   .crumbs a {
+    display: inline-block;
+    padding-block: 12px;
+    margin-block: -12px;
     text-decoration: none;
   }
 

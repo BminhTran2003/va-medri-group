@@ -296,11 +296,13 @@ collections:
         fields: &medseed_fields
           - { name: title, label: Tên ngắn, widget: string }
           - { name: fullName, label: Tên đầy đủ, widget: string }
-          - { name: lede, label: Đoạn giới thiệu, widget: text }
+          - { name: lede, label: Đoạn giới thiệu, widget: text, hint: 'Để một dòng trống giữa hai đoạn.' }
+          - { name: description, label: Mô tả ngắn cho Google và khi chia sẻ link (tối đa 160 ký tự), widget: string, required: false }
           - { name: founders, label: Đơn vị sáng lập Quỹ, widget: list, required: false, hint: 'Mã đơn vị trong src/content/partners, ví dụ dai-hoc-y-ha-noi, svau.' }
           - { name: statusNote, label: Ghi chú trạng thái (xoá khi Quy chế đã ban hành), widget: text, required: false }
           - { name: launchNote, label: Ghi chú dưới phần Quy trình, widget: text, required: false }
-          - { name: registerUrl, label: Link đăng ký đề tài, widget: string, required: false }
+          - { name: registerUrl, label: Link đăng ký đề tài, widget: string, required: false, hint: 'Khi có link, nút "Đăng ký đề tài" thay cho dòng ghi chú bên dưới.' }
+          - { name: registerNote, label: Ghi chú khi chưa mở đăng ký, widget: string, required: false }
           - name: facts
             label: Số liệu chính
             label_singular: Số liệu

@@ -44,7 +44,13 @@ scripts/                  copy CMS, kiểm tra nội dung
 
 ## Mục Quỹ MEDSEED
 
-Trang `/medseed/` (và `/en/medseed/`) lấy nội dung từ `src/content/medseed/vi.yml` và `en.yml`, tóm tắt từ Quy chế tổ chức và hoạt động của Quỹ. Hai file có cùng cấu trúc; sửa qua trang quản trị → Quỹ MEDSEED. Dòng `statusNote` đang ghi rõ nội dung theo bản dự thảo; xoá dòng này khi Quy chế đã ban hành và nội dung đã được rà lại. Điền `registerUrl` khi có link đăng ký đề tài để nút "Đăng ký đề tài" hiện ra.
+Trang `/medseed/` (và `/en/medseed/`) lấy nội dung từ `src/content/medseed/vi.yml` và `en.yml`, tóm tắt từ Quy chế tổ chức và hoạt động của Quỹ. Hai file có cùng cấu trúc; sửa qua trang quản trị → Quỹ MEDSEED. Nội dung đang theo Dự thảo lần 4 (11/2026):
+
+- `statusNote` báo Quy chế đang được hoàn thiện. Khi Quy chế ban hành: đối chiếu lại nội dung, rồi xoá dòng này.
+- `registerNote` hiện ở cuối trang khi chưa mở đăng ký. Khi có link, điền `registerUrl`: nút "Đăng ký đề tài" sẽ thay cho dòng ghi chú.
+- `description` là mô tả ngắn cho Google và khi chia sẻ link (≤ 160 ký tự).
+- Ảnh chia sẻ mạng xã hội (1200×630) nằm ở `public/og/medseed-vi.jpg` và `medseed-en.jpg`. Đổi tên Quỹ hay logo thì làm lại hai ảnh này.
+- Trang MEDSEED không hiện dải "Bản dựng thử" (`sampleBanner={false}`), vì nội dung không phải nội dung mẫu.
 
 ## Mở một mục mới
 

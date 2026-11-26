@@ -16,9 +16,14 @@ interface Props {
   /** Đường dẫn cùng trang ở ngôn ngữ kia (dùng cho nút đổi ngôn ngữ và hreflang). */
   alternate?: string;
   noindex?: boolean;
+  /** Ảnh chia sẻ mạng xã hội 1200×630, đường dẫn trong public/ (ví dụ /og/medseed-vi.jpg). */
+  image?: string;
+  imageAlt?: string;
+  /** Tắt dải "Bản dựng thử" cho trang đã có nội dung thật. */
+  sampleBanner?: boolean;
 }
 
-const { lang, title, description, alternate, noindex = false } = Astro.props;
+const { lang, title, description, alternate, noindex = false, image, imageAlt, sampleBanner = true } = Astro.props;
 const settings = await getSettings();
 const labName = loc(settings, 'labName', lang).text;
 const tagline = settings.tagline ? loc(settings, 'tagline', lang).text : undefined;
@@ -26,6 +31,7 @@ const pageTitle = title ? `${title} · ${labName}` : `${labName} — ${loc(setti
 const desc = description ?? t(lang, 'meta.description');
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const imageUrl = image ? new URL(image, Astro.site) : undefined;
 const alternateUrl = alternate ? new URL(alternate, Astro.site) : undefined;
 const viUrl = lang === 'vi' ? canonical : alternateUrl;
 const enUrl = lang === 'en' ? canonical : alternateUrl;
@@ -49,13 +55,18 @@ const enUrl = lang === 'en' ? canonical : alternateUrl;
     <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === 'vi' ? 'vi_VN' : 'en_AU'} />
+    {imageUrl && <meta property="og:image" content={imageUrl} />}
+    {imageUrl && <meta property="og:image:width" content="1200" />}
+    {imageUrl && <meta property="og:image:height" content="630" />}
+    {imageUrl && imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+    <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
   </head>
   <body>
     <a class="skip-link" href="#main">{t(lang, 'skip')}</a>
-    {settings.sampleContent && <p class="sample-banner">{t(lang, 'sample.banner')}</p>}
+    {settings.sampleContent && sampleBanner && <p class="sample-banner">{t(lang, 'sample.banner')}</p>}
     <Header lang={lang} labName={labName} tagline={tagline} alternate={alternate} />
     <main id="main" tabindex="-1">
       <slot />

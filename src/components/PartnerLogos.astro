@@ -1,0 +1,153 @@
+---
+// Hàng logo đơn vị sáng lập / đối tác, theo cách các trung tâm nghiên cứu hay làm:
+// logo là chính, cùng "độ nặng" thị giác, tên đơn vị để nhỏ bên dưới, ngăn bằng vạch mảnh.
+import type { CollectionEntry } from 'astro:content';
+import PartnerMark from './PartnerMark.astro';
+import type { Lang } from '../i18n/routes';
+import { loc } from '../lib/content';
+
+interface Props {
+  partners: CollectionEntry<'partners'>[];
+  lang: Lang;
+  /** Cỡ logo (cạnh ô vuông tương đương, px). */
+  size?: number;
+  align?: 'center' | 'start';
+  /** Ẩn tên dưới logo (tên vẫn có trong aria-label của link/khung). */
+  captions?: boolean;
+  tone?: 'light' | 'dark';
+  label?: string;
+}
+
+const { partners, lang, size = 80, align = 'center', captions = true, tone = 'light', label } = Astro.props;
+---
+
+<ul
+  class:list={['partner-logos', `partner-logos--${align}`, `partner-logos--${tone}`, { 'partner-logos--captions': captions }]}
+  role="list"
+  aria-label={label}
+  style={`--logo-box:${Math.round(size * 1.1)}px`}
+>
+  {
+    partners.map((partner) => {
+      const name = loc(partner.data, 'name', lang);
+      const nameLang = name.lang !== lang ? name.lang : undefined;
+      const body = (
+        <>
+          <span class="mark">
+            <PartnerMark partner={partner} size={size} tone={tone} />
+          </span>
+          {captions ? (
+            <span class="name" lang={nameLang}>
+              {name.text}
+            </span>
+          ) : (
+            <span class="sr-only" lang={nameLang}>
+              {name.text}
+            </span>
+          )}
+        </>
+      );
+      return (
+        <li>
+          {partner.data.url ? (
+            <a class="item" href={partner.data.url} rel="noopener">
+              {body}
+            </a>
+          ) : (
+            <div class="item">{body}</div>
+          )}
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  .partner-logos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    list-style: none;
+  }
+
+  .partner-logos--center {
+    justify-content: center;
+  }
+
+  .partner-logos li {
+    display: flex;
+  }
+
+  /* Vạch ngăn mảnh giữa các logo */
+  .partner-logos li + li {
+    border-left: 1px solid var(--c-line);
+  }
+
+  .partner-logos--dark li + li {
+    border-left-color: rgb(255 255 255 / 0.18);
+  }
+
+  .item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-3);
+    min-width: 44px;
+    padding: var(--sp-2) var(--sp-7);
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .partner-logos--start li:first-child .item {
+    padding-left: 0;
+  }
+
+  /* Ô logo cao bằng nhau để tên thẳng hàng */
+  .mark {
+    display: flex;
+    max-width: 100%;
+    align-items: center;
+    justify-content: center;
+    height: var(--logo-box);
+  }
+
+  .name {
+    max-width: 24ch;
+    font-size: var(--fs-small);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--c-text-2);
+  }
+
+  a.item:hover .name {
+    color: var(--c-primary);
+    text-decoration: underline;
+  }
+
+  .partner-logos--dark .name {
+    color: var(--c-on-ink-2);
+  }
+
+  /* Điện thoại: các logo có tên chia đều thành cột cạnh nhau */
+  @media (max-width: 599px) {
+    .partner-logos--captions {
+      display: grid;
+      grid-auto-columns: minmax(0, 1fr);
+      grid-auto-flow: column;
+    }
+
+    .partner-logos--captions .item,
+    .partner-logos--start.partner-logos--captions li:first-child .item {
+      width: 100%;
+      padding-inline: var(--sp-3);
+    }
+
+    .partner-logos--captions .mark {
+      height: calc(var(--logo-box) * 0.8);
+    }
+
+    .partner-logos--captions .mark :global(.partner-logo) {
+      width: min(var(--w), 100%);
+    }
+  }
+</style>

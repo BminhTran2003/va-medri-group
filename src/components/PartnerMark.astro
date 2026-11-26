@@ -1,20 +1,33 @@
 ---
 // Logo của đối tác; khi chưa có logo thì hiện ô navy với tên viết tắt.
-// Logo chỉ để trang trí (alt rỗng): tên đầy đủ luôn hiện bên cạnh.
+// Logo chỉ để trang trí (alt rỗng): tên đơn vị luôn có ở chữ bên cạnh hoặc bên dưới.
+//
+// Cỡ logo tính theo diện tích, không theo chiều cao: logo chữ ngang (SVAU) thấp hơn,
+// logo tròn hay khiên (Hội SV, ĐH Y) cao hơn, để nhìn "nặng" ngang nhau.
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { initials } from '../lib/content';
 
 interface Props {
   partner: CollectionEntry<'partners'>;
-  /** Chiều cao hiển thị (px). */
-  height?: number;
+  /** Cạnh của ô vuông tương đương (px). */
+  size?: number;
+  /** 'dark' dùng logo cho nền tối (logoDark) nếu có. */
+  tone?: 'light' | 'dark';
 }
 
-const { partner, height = 56 } = Astro.props;
-const { logo, shortName, name } = partner.data;
-// Logo rộng (như SVAU) giới hạn bề ngang để không lấn tên bên cạnh.
-const width = logo ? Math.min(Math.round((height * logo.width) / logo.height), height * 3) : 0;
+const { partner, size = 64, tone = 'light' } = Astro.props;
+const { shortName, name } = partner.data;
+const logo = tone === 'dark' ? (partner.data.logoDark ?? partner.data.logo) : partner.data.logo;
+
+let width = 0;
+let height = 0;
+if (logo) {
+  const ratio = logo.width / logo.height;
+  height = Math.round(Math.min(size, Math.max(size * 0.5, size / Math.sqrt(ratio))));
+  width = Math.round(Math.min(height * ratio, size * 3));
+  height = Math.round(width / ratio);
+}
 ---
 
 {
@@ -23,20 +36,28 @@ const width = logo ? Math.min(Math.round((height * logo.width) / logo.height), h
       src={logo}
       alt=""
       width={width * 2}
-      height={Math.round((width * 2 * logo.height) / logo.width)}
+      height={height * 2}
       class="partner-logo"
-      style={`width:${width}px;height:auto;max-height:${height}px`}
+      style={`--w:${width}px;aspect-ratio:${width}/${height}`}
     />
   ) : (
-    <span class="partner-badge" style={`height:${height}px;min-width:${Math.round(height * 1.45)}px`} aria-hidden="true">
+    <span
+      class="partner-badge"
+      style={`height:${Math.round(size * 0.7)}px;min-width:${size}px`}
+      aria-hidden="true"
+    >
       {shortName ?? initials(name)}
     </span>
   )
 }
 
 <style>
+  /* Rộng đúng cỡ đã tính; PartnerLogos cho co lại khi cột hẹp (điện thoại) */
   .partner-logo {
+    display: block;
     flex: none;
+    width: var(--w);
+    height: auto;
     object-fit: contain;
   }
 

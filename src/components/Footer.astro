@@ -2,9 +2,10 @@
 // Footer theo CEI / Smart Health: nền navy, cột link có mũi tên, cột Liên hệ, dải đỏ bản quyền ở đáy.
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
+import PartnerLogos from './PartnerLogos.astro';
 import { route, type Lang } from '../i18n/routes';
 import { t } from '../i18n/ui';
-import { loc, type Settings } from '../lib/content';
+import { getFounders, loc, type Settings } from '../lib/content';
 import { BUILD_TIME, formatDate, yearOf } from '../lib/dates';
 
 interface Props {
@@ -16,6 +17,7 @@ const { lang, settings } = Astro.props;
 const labName = loc(settings, 'labName', lang);
 const tagline = settings.tagline ? loc(settings, 'tagline', lang).text : undefined;
 const affiliation = loc(settings, 'affiliation', lang);
+const founders = await getFounders();
 
 const columns = [
   [
@@ -37,6 +39,22 @@ const columns = [
   <div class="wrap top">
     <div class="brand-col">
       <Logo variant="inverse" name={labName.text} tagline={tagline} href={route('home', lang)} />
+      {
+        founders.length > 0 && (
+          <div class="founded">
+            <p class="founded-label">{t(lang, 'footer.founders')}</p>
+            <PartnerLogos
+              partners={founders}
+              lang={lang}
+              size={60}
+              align="start"
+              tone="dark"
+              captions={false}
+              label={t(lang, 'footer.founders')}
+            />
+          </div>
+        )
+      }
     </div>
 
     <nav class="link-cols" aria-label={t(lang, 'footer.nav')}>
@@ -105,6 +123,24 @@ const columns = [
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, 1.5fr);
     gap: var(--sp-7);
     padding-block: var(--sp-7);
+  }
+
+  .founded {
+    margin-top: var(--sp-6);
+  }
+
+  .founded-label {
+    margin-bottom: var(--sp-2);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--c-on-ink-2);
+  }
+
+  /* Logo ở footer sát nhau hơn ở thân trang */
+  .founded :global(.item) {
+    padding-inline: var(--sp-4);
   }
 
   .link-cols {

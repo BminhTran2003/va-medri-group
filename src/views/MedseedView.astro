@@ -3,12 +3,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
-import PartnerMark from '../components/PartnerMark.astro';
+import PartnerLogos from '../components/PartnerLogos.astro';
 import SectionHead from '../components/SectionHead.astro';
 import { otherLang, route, type Lang } from '../i18n/routes';
 import { t } from '../i18n/ui';
 import { getEntries } from 'astro:content';
-import { getMedseed, loc, paragraphs } from '../lib/content';
+import { getMedseed, paragraphs } from '../lib/content';
 
 interface Props {
   lang: Lang;
@@ -23,7 +23,15 @@ const founders = await getEntries(data.founders);
 const contentLang = fund.lang !== lang ? fund.lang : undefined;
 ---
 
-<BaseLayout lang={lang} title={data.title} description={paragraphs(data.lede)[0]} alternate={route('medseed', otherLang(lang))}>
+<BaseLayout
+  lang={lang}
+  title={data.title}
+  description={data.description ?? paragraphs(data.lede)[0]}
+  alternate={route('medseed', otherLang(lang))}
+  image={`/og/medseed-${lang}.jpg`}
+  imageAlt={`${data.title}: ${data.fullName}`}
+  sampleBanner={false}
+>
   <PageHero
     lang={lang}
     title={data.title}
@@ -55,19 +63,7 @@ const contentLang = fund.lang !== lang ? fund.lang : undefined;
           founders.length > 0 && (
             <div class="founders">
               <h3 class="founders-label" lang={contentLang ? lang : undefined}>{t(lang, 'medseed.founders')}</h3>
-              <ul class="founders-list" role="list">
-                {founders.map((founder) => {
-                  const name = loc(founder.data, 'name', lang);
-                  return (
-                    <li>
-                      <PartnerMark partner={founder} height={64} />
-                      <span class="founder-name" lang={name.lang !== lang ? name.lang : undefined}>
-                        {name.text}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
+              <PartnerLogos partners={founders} lang={lang} size={88} align="start" />
             </div>
           )
         }
@@ -284,16 +280,20 @@ const contentLang = fund.lang !== lang ? fund.lang : undefined;
               </blockquote>
             )}
           </div>
-          <div class="ack-actions">
-            {data.registerUrl && (
+          {data.registerUrl ? (
+            <div class="ack-actions">
               <a class="btn btn--light" href={data.registerUrl}>
                 {t(lang, 'medseed.register')}
               </a>
-            )}
-            <a class="btn btn--ghost-dark" href={route('join', lang)}>
-              {t(lang, 'home.ctaJoin')}
-            </a>
-          </div>
+            </div>
+          ) : (
+            data.registerNote && (
+              <p class="register-note">
+                <Icon name="calendar-event" size={20} />
+                <span>{data.registerNote}</span>
+              </p>
+            )
+          )}
         </div>
       </section>
     )
@@ -334,11 +334,9 @@ const contentLang = fund.lang !== lang ? fund.lang : undefined;
   }
 
   .founders {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--sp-3) var(--sp-6);
-    margin-top: var(--sp-5);
+    display: grid;
+    gap: var(--sp-3);
+    margin-top: var(--sp-6);
   }
 
   .founders-label {
@@ -347,26 +345,6 @@ const contentLang = fund.lang !== lang ? fund.lang : undefined;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--c-text-3);
-  }
-
-  .founders-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--sp-4) var(--sp-7);
-    list-style: none;
-  }
-
-  .founders-list li {
-    display: flex;
-    align-items: center;
-    gap: var(--sp-3);
-  }
-
-  .founder-name {
-    max-width: 24ch;
-    font-weight: 600;
-    line-height: 1.4;
-    color: var(--c-primary);
   }
 
   .facts {
@@ -591,6 +569,22 @@ const contentLang = fund.lang !== lang ? fund.lang : undefined;
     justify-content: center;
     gap: var(--sp-3);
     margin-top: var(--sp-7);
+  }
+
+  .register-note {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: var(--sp-2);
+    max-width: 70ch;
+    margin: var(--sp-6) auto 0;
+    color: var(--c-on-ink);
+    text-align: left;
+  }
+
+  .register-note :global(svg) {
+    flex: none;
+    margin-top: 2px;
   }
 
   @media (max-width: 1023px) {

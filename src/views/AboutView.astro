@@ -7,7 +7,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import AreaCard from '../components/AreaCard.astro';
 import HeroArt from '../components/HeroArt.astro';
 import PageHero from '../components/PageHero.astro';
-import PartnerMark from '../components/PartnerMark.astro';
+import PartnerLogos from '../components/PartnerLogos.astro';
 import SectionHead from '../components/SectionHead.astro';
 import '../styles/prose.css';
 import { otherLang, route, type Lang } from '../i18n/routes';
@@ -86,25 +86,7 @@ const differs = (l: Lang) => (l !== lang ? l : undefined);
       <section class="section section--alt" aria-labelledby="founders-title">
         <div class="wrap">
           <SectionHead title={t(lang, 'home.founders')} id="founders-title" />
-          <ul class="founders" role="list">
-            {founders.map((founder) => {
-              const name = loc(founder.data, 'name', lang);
-              return (
-                <li class="founder surface">
-                  <PartnerMark partner={founder} height={72} />
-                  {founder.data.url ? (
-                    <a class="founder-name" href={founder.data.url} lang={differs(name.lang)}>
-                      {name.text}
-                    </a>
-                  ) : (
-                    <span class="founder-name" lang={differs(name.lang)}>
-                      {name.text}
-                    </span>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
+          <PartnerLogos partners={founders} lang={lang} size={120} />
         </div>
       </section>
     )
@@ -161,29 +143,6 @@ const differs = (l: Lang) => (l !== lang ? l : undefined);
     padding: var(--sp-3) var(--sp-4);
     background: var(--c-paper-2);
     font-size: var(--fs-small);
-  }
-
-  .founders {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--sp-5);
-    list-style: none;
-  }
-
-  .founder {
-    display: flex;
-    flex: 0 1 440px;
-    align-items: center;
-    gap: var(--sp-4);
-    padding: var(--sp-5);
-  }
-
-  .founder-name {
-    font-weight: 600;
-    line-height: 1.45;
-    color: var(--c-primary);
-    text-decoration: none;
   }
 
   @media (max-width: 899px) {

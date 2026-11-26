@@ -4,7 +4,7 @@
 // công bố và giải thưởng → dải kêu gọi tham gia → tin tức → đơn vị đồng sáng lập.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroArt from '../components/HeroArt.astro';
-import PartnerMark from '../components/PartnerMark.astro';
+import PartnerLogos from '../components/PartnerLogos.astro';
 import Icon from '../components/Icon.astro';
 import PersonPhoto from '../components/PersonPhoto.astro';
 import ProjectArt from '../components/ProjectArt.astro';
@@ -452,25 +452,7 @@ const dateParts = (date: Date): [string, string] => {
           <h2 id="founders-title" class="founders-label">
             {t(lang, 'home.founders')}
           </h2>
-          <ul class="founders-list" role="list">
-            {founders.map((founder) => {
-              const name = loc(founder.data, 'name', lang);
-              return (
-                <li>
-                  <PartnerMark partner={founder} height={64} />
-                  {founder.data.url ? (
-                    <a class="founder-name" href={founder.data.url} lang={differs(name.lang)}>
-                      {name.text}
-                    </a>
-                  ) : (
-                    <span class="founder-name" lang={differs(name.lang)}>
-                      {name.text}
-                    </span>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
+          <PartnerLogos partners={founders} lang={lang} size={112} />
         </div>
       </section>
     )
@@ -1052,28 +1034,6 @@ const dateParts = (date: Date): [string, string] => {
     text-align: center;
     text-transform: uppercase;
     color: var(--c-text-3);
-  }
-
-  .founders-list {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--sp-4) var(--sp-8);
-    list-style: none;
-  }
-
-  .founders-list li {
-    display: flex;
-    align-items: center;
-    gap: var(--sp-3);
-  }
-
-  .founder-name {
-    max-width: 30ch;
-    font-weight: 600;
-    line-height: 1.4;
-    color: var(--c-primary);
-    text-decoration: none;
   }
 
   /* ---------- Màn hình hẹp ---------- */

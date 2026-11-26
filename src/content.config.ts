@@ -279,6 +279,8 @@ const partners = defineCollection({
       /** Tên viết tắt hiện trong ô vuông khi chưa có logo (SVAU, HMU…). */
       shortName: z.string().optional(),
       logo: image().optional(),
+      /** Logo cho nền tối (footer). */
+      logoDark: image().optional(),
       url: z.url().optional(),
       tier: z.enum(['strategic', 'academic', 'community', 'supporter']),
       blurb: z.string().optional(),
@@ -295,11 +297,15 @@ const medseed = defineCollection({
     title: z.string(),
     fullName: z.string(),
     lede: z.string(),
+    /** Mô tả ngắn (≤ 160 ký tự) cho Google và khi chia sẻ link. */
+    description: z.string().max(170).optional(),
     /** Ghi chú trạng thái (ví dụ đang là dự thảo); xoá khi không còn cần. */
     statusNote: z.string().optional(),
     launchNote: z.string().optional(),
     /** Link đăng ký đề tài; để trống khi chưa mở. */
     registerUrl: z.string().optional(),
+    /** Hiện thay nút đăng ký khi chưa có registerUrl. */
+    registerNote: z.string().optional(),
     facts: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
     goals: z.array(z.string()).default([]),
     requirements: z.array(z.string()).default([]),

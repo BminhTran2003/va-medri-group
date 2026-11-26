@@ -62,8 +62,9 @@ const vi = {
   'project.outputs': 'Kết quả của dự án',
   'home.aboutTitle': 'Về {name}',
   'home.aboutMore': 'Tìm hiểu thêm về {name}',
-  'home.peopleTitle': 'Con người',
-  'home.peopleLede': 'Sinh viên, bác sĩ và nhà khoa học ở hai nước cùng làm việc trong các nhóm nghiên cứu của lab.',
+  'home.peopleTitle': 'Đội ngũ nghiên cứu',
+  'home.peopleLede':
+    'VA-MedRI Lab là nơi hội tụ sinh viên, bác sĩ, chuyên gia và các nhà nghiên cứu tại Việt Nam và Australia, cùng chia sẻ tri thức, phát huy thế mạnh liên ngành và thúc đẩy những nghiên cứu có giá trị khoa học và thực tiễn trong lĩnh vực y học và khoa học sức khỏe.',
   'home.allPeople': 'Tất cả thành viên',
   'home.projectsTitle': 'Dự án',
   'home.projectsLede': 'Ứng dụng trí tuệ nhân tạo vào những bài toán y học cụ thể, từ ung thư vú đến sàng lọc trước sinh.',
@@ -152,6 +153,7 @@ const vi = {
   'footer.updated': 'Cập nhật {date}',
   'footer.nav': 'Liên kết cuối trang',
   'footer.contact': 'Liên hệ',
+  'footer.founders': 'Đồng sáng lập',
   'footer.admin': 'Quản trị nội dung',
   'footer.social': 'Mạng xã hội',
 
@@ -224,7 +226,8 @@ const en: Record<UIKey, string> = {
   'home.aboutTitle': 'About {name}',
   'home.aboutMore': 'Learn more about {name}',
   'home.peopleTitle': 'Our people',
-  'home.peopleLede': 'Students, doctors and researchers in both countries work together in the lab’s research teams.',
+  'home.peopleLede':
+    'VA-MedRI Lab brings together students, physicians, experts and researchers across Vietnam and Australia to exchange knowledge, foster interdisciplinary collaboration and advance impactful research in medicine and health sciences.',
   'home.allPeople': 'All people',
   'home.projectsTitle': 'Our projects',
   'home.projectsLede': 'Applying artificial intelligence to concrete medical problems, from breast cancer to prenatal screening.',
@@ -313,6 +316,7 @@ const en: Record<UIKey, string> = {
   'footer.updated': 'Updated {date}',
   'footer.nav': 'Footer links',
   'footer.contact': 'Contact',
+  'footer.founders': 'Founded by',
   'footer.admin': 'Content admin',
   'footer.social': 'Social media',
 
