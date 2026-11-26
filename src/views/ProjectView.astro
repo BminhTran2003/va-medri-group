@@ -25,6 +25,11 @@ const { data } = project;
 const settings = await getSettings();
 const text = await getProjectText(project, lang);
 const { Content } = await render(text.body);
+/** Mô tả ảnh bìa theo ngôn ngữ trang: bản EN dùng coverAlt của bản dịch nếu có. */
+const coverAlt =
+  (text.translated ? (text.body.data as { coverAlt?: string }).coverAlt : undefined) ??
+  data.coverAlt ??
+  t(lang, 'project.coverAlt', { title: text.title.text });
 const area = await getEntry(data.area);
 const people = await getPeopleById();
 const outputs = await getProjectOutputs(project.id);
@@ -110,7 +115,7 @@ const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
           <Image
             class="cover"
             src={data.cover}
-            alt={data.coverAlt ?? t(lang, 'project.coverAlt', { title: text.title.text })}
+            alt={coverAlt}
             widths={[640, 1280]}
             sizes="(min-width: 1024px) 760px, 100vw"
           />
