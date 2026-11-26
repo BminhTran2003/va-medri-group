@@ -9,3 +9,6 @@ dist/
 # Sveltia CMS được copy từ node_modules mỗi lần dev/build (scripts/copy-cms.mjs)
 public/admin/sveltia-cms.js
 public/admin/chunks/
+
+# Worktree của các phiên Claude Code
+.claude/worktrees/

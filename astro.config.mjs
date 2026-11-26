@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 
 // Địa chỉ chính thức đặt bằng biến môi trường SITE_URL
 // (Cloudflare Pages → Settings → Environment variables). Giá trị dưới chỉ là tạm.
-const site = process.env.SITE_URL ?? 'https://khcn-lab.pages.dev';
+const site = process.env.SITE_URL ?? 'https://va-medri-lab.pages.dev';
 
 // Các mục đang là trang "đang xây dựng" (noindex) — xoá khỏi danh sách khi mục đó mở thật.
 // Giữ đồng bộ với `ready: false` trong src/i18n/routes.ts.

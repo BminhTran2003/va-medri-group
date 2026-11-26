@@ -65,11 +65,13 @@ Các mục chưa làm (Nghiên cứu, Kết quả, Thành viên…) đang là tr
 
 Địa chỉ: `/admin/`. Khi chạy trên máy: `http://localhost:4322/admin/index.html`, chọn **Work with Local Repository** (Chrome hoặc Edge) rồi chọn thư mục dự án để sửa nội dung trực tiếp mà chưa cần đăng nhập.
 
-Để biên tập viên dùng được trên web thật (Ban tự làm, cần tài khoản của tổ chức):
+Trên web thật: repo là `BminhTran2003/va-medri-lab` (riêng tư). Người sửa nội dung:
 
-1. Đưa repo lên GitHub organization của Ban; tạo team `khcn-editors` (quyền Write) cho biên tập viên.
-2. Dựng [Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth) trên Cloudflare Workers, kèm ứng dụng OAuth của GitHub do org sở hữu.
-3. Sửa `public/admin/config.yml`: `repo`, `base_url`, `site_url`, `display_url`.
+1. Được mời vào repo (Settings → Collaborators) với quyền Write.
+2. Tạo một fine-grained token trên GitHub (Settings → Developer settings → Personal access tokens): chỉ chọn repo `va-medri-lab`, quyền **Contents** và **Pull requests** là Read and write.
+3. Mở `/admin/`, chọn **Sign In Using Access Token** và dán token.
+
+Muốn có nút "Sign In with GitHub" (không cần token): dựng [Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth) trên Cloudflare Workers rồi thêm `base_url` vào `backend` trong `public/admin/config.yml`. Khi chuyển repo sang GitHub organization của Ban, sửa `repo` trong file đó.
 
 Mỗi lần biên tập viên lưu, CMS tạo một nhánh và PR có bản xem trước; trưởng nhóm duyệt PR rồi bấm Publish.
 
@@ -77,6 +79,8 @@ Phiên bản Sveltia được ghim trong `package.json` (`@sveltia/cms`) và cop
 
 ## Deploy (Cloudflare Pages)
 
-- Build command: `npm run build` · Output: `dist` · Biến môi trường: `SITE_URL` = địa chỉ chính thức (ví dụ `https://<tên-project>.pages.dev`), `NODE_VERSION` = `24`.
+- Cloudflare → Workers & Pages → Create → Pages → Connect to Git → chọn repo `va-medri-lab`.
+- Framework preset: Astro · Build command: `npm run build` · Output: `dist`. Node lấy từ `.node-version` (24).
+- Địa chỉ mặc định trong `astro.config.mjs` là `https://va-medri-lab.pages.dev`. Nếu tên project Pages khác (hoặc có tên miền riêng), đặt biến môi trường `SITE_URL` và sửa `site_url`/`display_url` trong `public/admin/config.yml`.
 - Build lại mỗi đêm: tạo deploy hook trong Pages, lưu vào secret `PAGES_DEPLOY_HOOK` của repo (workflow `.github/workflows/nightly.yml`).
 - CI (`.github/workflows/ci.yml`) chạy kiểm tra kiểu, kiểm tra nội dung và build cho mỗi PR.
