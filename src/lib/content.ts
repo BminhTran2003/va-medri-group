@@ -276,7 +276,50 @@ export function outputHref(output: CollectionEntry<'outputs'>): string | undefin
   return output.data.url ?? output.data.pdf;
 }
 
-export async function getLatestNotes(lang: Lang, limit = 3) {
+/** Mọi kết quả, mới nhất trước. */
+export async function getOutputs() {
+  const outputs = await getCollection('outputs');
+  return outputs.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+}
+
+/**
+ * Từng hướng nghiên cứu kèm dự án và người tham gia. Người tham gia = người có vai trò thuộc
+ * hướng này trong nhiệm kỳ hiện tại, cộng nhóm thực hiện các dự án của hướng; cố vấn trước.
+ */
+export async function getAreaDetails(term: string) {
+  const [areas, projects, people] = await Promise.all([getAreas(), getProjects(), getPeople()]);
+  const byId = new Map(people.map((person) => [person.id, person]));
+  const GROUPS = ['committee', 'lead', 'mentor', 'member'];
+  return areas.map((area) => {
+    const areaProjects = projects.filter((project) => project.data.area.id === area.id);
+    const ids = new Set<string>();
+    for (const person of people) {
+      if (person.data.roles.some((role) => role.term === term && role.area?.id === area.id)) ids.add(person.id);
+    }
+    for (const project of areaProjects) {
+      for (const ref of [...project.data.leads, ...project.data.members, ...project.data.mentors]) ids.add(ref.id);
+    }
+    const rank = (person: CollectionEntry<'people'>) => {
+      const groups = person.data.roles.filter((role) => role.term === term).map((role) => GROUPS.indexOf(role.group));
+      return groups.length > 0 ? Math.min(...groups) : GROUPS.length;
+    };
+    const areaPeople = [...ids]
+      .flatMap((id) => (byId.has(id) ? [byId.get(id)!] : []))
+      .sort((a, b) => rank(a) - rank(b) || a.data.name.localeCompare(b.data.name, 'vi'));
+    return { area, projects: areaProjects, people: areaPeople };
+  });
+}
+
+/** Kênh đăng ký/liên hệ đã điền trong Cài đặt chung. */
+export function getContactChannels(settings: Settings) {
+  const form = settings.forms.join?.trim() || undefined;
+  const email = settings.contactEmail?.trim() || undefined;
+  const socials = settings.socials;
+  return { form, email, socials, any: Boolean(form || email || socials.length > 0) };
+}
+
+/** Tin/ghi chép mới nhất trước; bỏ limit để lấy tất cả. */
+export async function getLatestNotes(lang: Lang, limit?: number) {
   const notes = (await getCollection('notes'))
     .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
     .slice(0, limit);

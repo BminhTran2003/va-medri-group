@@ -1,0 +1,57 @@
+---
+// Trang Dự án: lưới thẻ dự án. Khi có nhiều trạng thái (đang tuyển, đang chạy, đã xong) thì
+// chia nhóm theo trạng thái; chỉ một trạng thái thì hiện một lưới.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import SectionHead from '../components/SectionHead.astro';
+import { otherLang, route, type Lang } from '../i18n/routes';
+import { t, type UIKey } from '../i18n/ui';
+import { getAreas, getPeopleById, getProjects } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const [projects, areas, people] = await Promise.all([getProjects(), getAreas(), getPeopleById()]);
+const areaById = new Map(areas.map((area) => [area.id, area]));
+const STATUSES = ['recruiting', 'active', 'completed'] as const;
+const groups = STATUSES.map((status) => ({
+  status,
+  items: projects.filter((project) => project.data.status === status),
+})).filter((group) => group.items.length > 0);
+const title = t(lang, 'nav.projects');
+---
+
+<BaseLayout lang={lang} title={title} description={t(lang, 'projects.lede')} alternate={route('projects', otherLang(lang))}>
+  <PageHero
+    lang={lang}
+    title={title}
+    lede={t(lang, 'projects.lede')}
+    breadcrumb={[{ href: route('home', lang), label: t(lang, 'nav.home') }]}
+  />
+
+  {
+    groups.map(({ status, items }, index) => (
+      <section
+        class:list={['section', index % 2 === 1 && 'section--alt']}
+        aria-labelledby={groups.length > 1 ? `status-${status}` : undefined}
+        aria-label={groups.length > 1 ? undefined : title}
+      >
+        <div class="wrap">
+          {groups.length > 1 && (
+            <SectionHead align="left" title={t(lang, `status.${status}` as UIKey)} id={`status-${status}`} />
+          )}
+          <ul class="grid-3" role="list">
+            {items.map((project) => (
+              <li>
+                <ProjectCard project={project} area={areaById.get(project.data.area.id)} people={people} lang={lang} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))
+  }
+</BaseLayout>

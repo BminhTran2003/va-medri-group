@@ -10,13 +10,6 @@ const site = process.env.SITE_URL ?? 'https://bminhtran2003.github.io';
 const base = process.env.BASE_PATH ?? '/';
 const baseNoSlash = base.replace(/\/$/, '');
 
-// Các mục đang là trang "đang xây dựng" (noindex) — xoá khỏi danh sách khi mục đó mở thật.
-// Giữ đồng bộ với `ready: false` trong src/i18n/routes.ts.
-const STUB_PATHS = [
-  '/nghien-cuu/', '/du-an/', '/ket-qua/', '/ghi-chep/', '/tham-gia/',
-  '/en/research/', '/en/projects/', '/en/outputs/', '/en/notes/', '/en/join/',
-];
-
 export default defineConfig({
   site,
   base,
@@ -31,7 +24,7 @@ export default defineConfig({
     sitemap({
       filter: (page) => {
         const path = new URL(page).pathname.slice(baseNoSlash.length) || '/';
-        return !path.startsWith('/admin/') && !STUB_PATHS.includes(path);
+        return !path.startsWith('/admin/');
       },
     }),
   ],

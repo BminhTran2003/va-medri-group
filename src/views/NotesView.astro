@@ -1,0 +1,48 @@
+---
+// Trang Tin tức (đường dẫn /ghi-chep/, /en/notes/): danh sách thẻ tin, mới nhất trước.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NoteCard from '../components/NoteCard.astro';
+import PageHero from '../components/PageHero.astro';
+import { otherLang, route, type Lang } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import { getLatestNotes } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const notes = await getLatestNotes(lang);
+const title = t(lang, 'nav.notes');
+---
+
+<BaseLayout lang={lang} title={title} description={t(lang, 'notes.lede')} alternate={route('notes', otherLang(lang))}>
+  <PageHero
+    lang={lang}
+    title={title}
+    lede={t(lang, 'notes.lede')}
+    breadcrumb={[{ href: route('home', lang), label: t(lang, 'nav.home') }]}
+  />
+
+  <section class="section" aria-label={title}>
+    <div class="wrap">
+      <ul class="notes" role="list">
+        {
+          notes.map(({ note, text }) => (
+            <li>
+              <NoteCard note={note} text={text} lang={lang} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notes {
+    display: grid;
+    gap: var(--sp-5);
+    list-style: none;
+  }
+</style>

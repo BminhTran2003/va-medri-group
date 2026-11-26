@@ -1,0 +1,180 @@
+---
+// Trang Nghiên cứu: mỗi hướng một khối có neo #<slug> (ô lĩnh vực ở trang chủ và trang
+// Giới thiệu trỏ thẳng tới đây): ảnh, mô tả, các dự án, người tham gia.
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Avatar from '../components/Avatar.astro';
+import PageHero from '../components/PageHero.astro';
+import ProjectArt from '../components/ProjectArt.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import SectionHead from '../components/SectionHead.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import { otherLang, route, type Lang } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import { getAreaDetails, getPeopleById, getSettings, loc, profileUrl } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const settings = await getSettings();
+const [details, people] = await Promise.all([getAreaDetails(settings.currentTerm), getPeopleById()]);
+const title = t(lang, 'nav.research');
+const differs = (l: Lang) => (l !== lang ? l : undefined);
+---
+
+<BaseLayout lang={lang} title={title} description={t(lang, 'research.lede')} alternate={route('research', otherLang(lang))}>
+  <PageHero
+    lang={lang}
+    title={title}
+    lede={t(lang, 'research.lede')}
+    breadcrumb={[{ href: route('home', lang), label: t(lang, 'nav.home') }]}
+  />
+
+  {
+    details.map(({ area, projects, people: areaPeople }, index) => {
+      const name = loc(area.data, 'name', lang);
+      const summary = loc(area.data, 'summary', lang);
+      return (
+        <section
+          id={area.id}
+          class:list={['section', 'area', index % 2 === 1 && 'section--alt']}
+          aria-labelledby={`${area.id}-title`}
+        >
+          <div class="wrap">
+            <div class="area-intro">
+              <div class="area-cover">
+                {area.data.cover ? (
+                  <Image src={area.data.cover} alt="" widths={[480, 800, 1200]} sizes="(min-width: 900px) 560px, 100vw" />
+                ) : (
+                  <ProjectArt seed={area.id} variant={projects[0]?.data.art} />
+                )}
+              </div>
+              <div class="area-text" lang={differs(name.lang)}>
+                <SectionHead align="left" title={name.text} id={`${area.id}-title`} />
+                <p class="area-summary" lang={differs(summary.lang)}>
+                  {summary.text}
+                </p>
+                {area.data.recruiting && <StatusBadge status="recruiting" lang={lang} />}
+              </div>
+            </div>
+
+            {projects.length > 0 && (
+              <div class="block">
+                <h3 class="block-title">{t(lang, 'research.projects')}</h3>
+                <ul class="grid-3" role="list">
+                  {projects.map((project) => (
+                    <li>
+                      <ProjectCard project={project} area={area} people={people} lang={lang} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {areaPeople.length > 0 && (
+              <div class="block">
+                <h3 class="block-title">{t(lang, 'research.people')}</h3>
+                <ul class="people" role="list">
+                  {areaPeople.map((person) => {
+                    const url = profileUrl(person, lang);
+                    return (
+                      <li>
+                        <Avatar person={person} size={40} />
+                        {url ? <a href={url}>{person.data.name}</a> : <span>{person.data.name}</span>}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            )}
+          </div>
+        </section>
+      );
+    })
+  }
+</BaseLayout>
+
+<style>
+  /* Neo #<slug> không bị header dính che */
+  .area {
+    scroll-margin-top: 96px;
+  }
+
+  .area-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--sp-7);
+    align-items: center;
+  }
+
+  .area-cover {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--c-ink);
+  }
+
+  .area-cover :global(img),
+  .area-cover :global(svg) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .area-text :global(.head) {
+    margin-bottom: var(--sp-4);
+  }
+
+  .area-summary {
+    max-width: 60ch;
+    margin-bottom: var(--sp-4);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+
+  .block {
+    margin-top: var(--sp-7);
+  }
+
+  .block-title {
+    margin-bottom: var(--sp-4);
+    font-size: var(--fs-small);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--c-text-3);
+  }
+
+  .people {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3) var(--sp-6);
+    list-style: none;
+  }
+
+  .people li {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    min-height: 44px;
+    font-weight: 600;
+    color: var(--c-text-2);
+  }
+
+  .people a {
+    color: var(--c-primary);
+    text-decoration: none;
+  }
+
+  .people a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 899px) {
+    .area-intro {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--sp-5);
+    }
+  }
+</style>

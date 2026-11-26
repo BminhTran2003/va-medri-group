@@ -11,7 +11,7 @@ import PersonPhoto from '../components/PersonPhoto.astro';
 import ProjectArt from '../components/ProjectArt.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import SectionHead from '../components/SectionHead.astro';
-import { noteUrl, otherLang, projectUrl, route, type Lang } from '../i18n/routes';
+import { areaUrl, noteUrl, otherLang, projectUrl, route, type Lang } from '../i18n/routes';
 import { t, type UIKey } from '../i18n/ui';
 import {
   getAreas,
@@ -31,7 +31,7 @@ import {
   outputHref,
   profileUrl,
 } from '../lib/content';
-import { formatDate, isoDate, yearOf } from '../lib/dates';
+import { dateParts as datePartsOf, formatDate, isoDate, yearOf } from '../lib/dates';
 import { outputNote, outputTitle, outputVenue } from '../lib/citation';
 
 interface Props {
@@ -96,12 +96,7 @@ const heroLede = loc(settings, 'heroLede', lang);
 const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
 
 /** Ngày tách thành ["15", "11.2026"] (VI) hoặc ["15", "Nov 2026"] (EN) cho ô ngày của tin. */
-const dateParts = (date: Date): [string, string] => {
-  const text = formatDate(date, lang);
-  if (lang === 'vi') return [text.slice(0, 2), text.slice(3)];
-  const [day, ...rest] = text.split(' ');
-  return [day, rest.join(' ')];
-};
+const dateParts = (date: Date) => datePartsOf(date, lang);
 ---
 
 <BaseLayout lang={lang} alternate={route('home', otherLang(lang))}>
@@ -168,7 +163,7 @@ const dateParts = (date: Date): [string, string] => {
               const name = loc(area.data, 'name', lang);
               return (
                 <li>
-                  <a class="tile" href={route('research', lang)}>
+                  <a class="tile" href={areaUrl(area.id, lang)}>
                     {area.data.cover ? (
                       <Image
                         class="tile-img"
@@ -752,13 +747,6 @@ const dateParts = (date: Date): [string, string] => {
   }
 
   /* ---------- Dự án ---------- */
-  .grid-3 {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--sp-5);
-    list-style: none;
-  }
-
   /* ---------- Quỹ MEDSEED (dải navy) ---------- */
   .fund {
     position: relative;
@@ -1139,9 +1127,6 @@ const dateParts = (date: Date): [string, string] => {
       --per-row: 3;
     }
 
-    .grid-3 {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
   }
 
   @media (max-width: 767px) {
@@ -1166,7 +1151,6 @@ const dateParts = (date: Date): [string, string] => {
       --gap: var(--sp-4);
     }
 
-    .grid-3,
     .news,
     .fund-grid {
       grid-template-columns: minmax(0, 1fr);

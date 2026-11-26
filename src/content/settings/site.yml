@@ -15,18 +15,18 @@ currentTerm: '2026-2028'
 sampleContent: true
 joinTracks:
   - icon: seedling
-    title: Mới bắt đầu
-    title_en: Just starting
-    text: Học qua Luyện công, vào nhóm đọc paper y khoa hằng tuần.
-    text_en: Learn with our training guides and join the weekly medical paper club.
+    title: Sinh viên, học viên
+    title_en: Students and trainees
+    text: Tham gia nhóm thực hiện một dự án của lab, ở Việt Nam hoặc tại Australia, dưới sự hướng dẫn của cố vấn chuyên môn.
+    text_en: Join a project team in Vietnam or Australia and work alongside the lab’s expert mentors.
   - icon: flask
-    title: Làm dự án
-    title_en: Join a project
-    text: Ứng tuyển vào một dự án đang tuyển người, ở Úc hoặc ở Hà Nội.
-    text_en: Apply to a project that is recruiting, in Australia or in Hanoi.
+    title: Đề xuất đề tài
+    title_en: Propose a project
+    text: Nhóm có ý tưởng nghiên cứu có thể đăng ký hỗ trợ từ Quỹ MEDSEED và được kết nối cố vấn chuyên môn.
+    text_en: Teams with a research idea can apply for support from the MEDSEED Fund and be matched with expert mentors.
   - icon: stethoscope
-    title: Cố vấn
-    title_en: Mentor
-    text: Bác sĩ, nghiên cứu sinh và nhà khoa học hướng dẫn các nhóm.
-    text_en: Doctors, PhD candidates and researchers who guide project teams.
+    title: Cố vấn, chuyên gia
+    title_en: Mentors and experts
+    text: Bác sĩ, giảng viên và nhà khoa học đồng hành cùng các nhóm, định hướng chuyên môn và hướng dẫn công bố.
+    text_en: Doctors, lecturers and scientists who guide teams on scientific direction, study design and publication.
 socials: []

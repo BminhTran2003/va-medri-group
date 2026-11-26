@@ -15,20 +15,20 @@ export type RouteKey =
   | 'about';
 
 /**
- * Bản đồ đường dẫn hai ngôn ngữ. `ready: false` = trang "đang xây dựng" (noindex).
- * Khi mở một mục thật: tạo trang thật, đổi `ready` thành true,
- * và xoá đường dẫn khỏi STUB_PATHS trong astro.config.mjs.
+ * Bản đồ đường dẫn hai ngôn ngữ (VI ở gốc, EN dưới /en/ với từ tiếng Anh).
+ * Thêm một mục mới: thêm khoá ở đây và ở RouteKey, một view trong src/views/, hai file vỏ trong
+ * src/pages/ và src/pages/en/, khoá `nav.<key>` trong ui.ts, rồi đưa vào NAV hoặc chân trang.
  */
-export const ROUTES: Record<RouteKey, { vi: string; en: string; ready: boolean }> = {
-  home: { vi: '/', en: '/en/', ready: true },
-  research: { vi: '/nghien-cuu/', en: '/en/research/', ready: false },
-  projects: { vi: '/du-an/', en: '/en/projects/', ready: false },
-  outputs: { vi: '/ket-qua/', en: '/en/outputs/', ready: false },
-  people: { vi: '/thanh-vien/', en: '/en/people/', ready: true },
-  notes: { vi: '/ghi-chep/', en: '/en/notes/', ready: false },
-  medseed: { vi: '/medseed/', en: '/en/medseed/', ready: true },
-  join: { vi: '/tham-gia/', en: '/en/join/', ready: false },
-  about: { vi: '/gioi-thieu/', en: '/en/about/', ready: true },
+export const ROUTES: Record<RouteKey, { vi: string; en: string }> = {
+  home: { vi: '/', en: '/en/' },
+  research: { vi: '/nghien-cuu/', en: '/en/research/' },
+  projects: { vi: '/du-an/', en: '/en/projects/' },
+  outputs: { vi: '/ket-qua/', en: '/en/outputs/' },
+  people: { vi: '/thanh-vien/', en: '/en/people/' },
+  notes: { vi: '/ghi-chep/', en: '/en/notes/' },
+  medseed: { vi: '/medseed/', en: '/en/medseed/' },
+  join: { vi: '/tham-gia/', en: '/en/join/' },
+  about: { vi: '/gioi-thieu/', en: '/en/about/' },
 };
 
 /** Thư mục gốc của web (GitHub Pages: "/va-medri-lab"; tên miền riêng: ""). */
@@ -39,6 +39,9 @@ export const withBase = (path: string): string => (path.startsWith('/') ? `${BAS
 
 export const route = (key: RouteKey, lang: Lang): string => withBase(ROUTES[key][lang]);
 
+/** Một hướng nghiên cứu: neo trên trang Nghiên cứu. */
+export const areaUrl = (slug: string, lang: Lang): string => `${route('research', lang)}#${slug}`;
+
 export const projectUrl = (slug: string, lang: Lang): string =>
   withBase(lang === 'vi' ? `/du-an/${slug}/` : `/en/projects/${slug}/`);
 
@@ -47,16 +50,6 @@ export const noteUrl = (slug: string, lang: Lang): string =>
 
 export const personUrl = (slug: string, lang: Lang): string =>
   withBase(lang === 'vi' ? `/thanh-vien/${slug}/` : `/en/people/${slug}/`);
-
-/** Các mục chưa mở, dùng để sinh trang "đang xây dựng". */
-export const stubRoutes = (lang: Lang) =>
-  (Object.keys(ROUTES) as RouteKey[])
-    .filter((key) => !ROUTES[key].ready)
-    .map((key) => ({
-      key,
-      section: ROUTES[key][lang].replace(/^\/(en\/)?/, '').replace(/\/$/, ''),
-      alternate: withBase(ROUTES[key][otherLang(lang)]),
-    }));
 
 /** Menu chính, theo thứ tự trên header. */
 export const NAV: RouteKey[] = ['research', 'projects', 'outputs', 'people', 'notes', 'medseed'];

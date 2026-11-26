@@ -1,0 +1,64 @@
+---
+// Danh sách gạch đầu dòng cho công bố, preprint, giải thưởng: một dòng trích dẫn
+// (hoặc dòng giải thưởng), kèm link DOI/bài/PDF và link sang dự án khi có.
+import type { CollectionEntry } from 'astro:content';
+import { projectUrl, type Lang } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import { awardLine, formatCitation, outputTitle } from '../lib/citation';
+
+interface Props {
+  outputs: CollectionEntry<'outputs'>[];
+  lang: Lang;
+}
+
+const { outputs, lang } = Astro.props;
+const differs = (l: Lang) => (l !== lang ? l : undefined);
+
+const items = outputs.map((output) => {
+  const d = output.data;
+  const links = [
+    ...(d.doi ? [{ href: `https://doi.org/${d.doi}`, label: t(lang, 'outputs.doi') }] : []),
+    ...(d.url ? [{ href: d.url, label: t(lang, 'outputs.link') }] : []),
+    ...(d.pdf ? [{ href: d.pdf, label: t(lang, 'outputs.pdf') }] : []),
+    ...(d.project ? [{ href: projectUrl(d.project.id, lang), label: t(lang, 'home.viewProject') }] : []),
+  ];
+  return {
+    id: output.id,
+    text: d.type === 'award' ? awardLine(output, lang) : formatCitation(output, lang),
+    lang: outputTitle(output, lang).lang,
+    links,
+  };
+});
+---
+
+<ul class="bullets">
+  {
+    items.map((item) => (
+      <li lang={differs(item.lang)}>
+        {item.text}
+        {item.links.length > 0 && (
+          <span class="links" lang={lang}>
+            {item.links.map((link) => (
+              <a href={link.href}>{link.label}</a>
+            ))}
+          </span>
+        )}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .links {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0 var(--sp-3);
+    margin-left: var(--sp-2);
+    font-size: var(--fs-small);
+    font-weight: 600;
+  }
+
+  .links a {
+    color: var(--accent);
+  }
+</style>

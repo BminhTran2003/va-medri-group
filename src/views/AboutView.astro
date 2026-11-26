@@ -10,7 +10,7 @@ import PageHero from '../components/PageHero.astro';
 import PartnerLogos from '../components/PartnerLogos.astro';
 import SectionHead from '../components/SectionHead.astro';
 import '../styles/prose.css';
-import { otherLang, route, type Lang } from '../i18n/routes';
+import { areaUrl, otherLang, route, type Lang } from '../i18n/routes';
 import { t } from '../i18n/ui';
 import { getAreas, getFounders, getPageText, getSettings, loc, paragraphs } from '../lib/content';
 
@@ -57,7 +57,7 @@ const differs = (l: Lang) => (l !== lang ? l : undefined);
           <ul class="pillars" role="list" aria-label={t(lang, 'about.focus')}>
             {areas.map((area) => (
               <li>
-                <AreaCard area={area} lang={lang} href={route('research', lang)} />
+                <AreaCard area={area} lang={lang} href={areaUrl(area.id, lang)} />
               </li>
             ))}
           </ul>

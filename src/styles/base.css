@@ -204,6 +204,53 @@ a:hover {
   margin-top: var(--sp-7);
 }
 
+/* Lưới 3 cột (thẻ dự án…): 2 cột dưới 1140px, 1 cột trên điện thoại */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-5);
+  list-style: none;
+}
+
+@media (max-width: 1139px) {
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Danh sách gạch đầu dòng: công bố, giải thưởng, điều khoản */
+.bullets {
+  display: grid;
+  gap: var(--sp-3);
+  padding-left: 1.25rem;
+  line-height: 1.6;
+}
+
+.bullets li::marker {
+  color: var(--accent);
+}
+
+.bullets a {
+  color: var(--c-primary);
+}
+
+.bullets strong {
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.footnote {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-small);
+  color: var(--c-text-3);
+}
+
 /* Thẻ trắng đổ bóng, không viền */
 .surface {
   background: var(--c-paper);

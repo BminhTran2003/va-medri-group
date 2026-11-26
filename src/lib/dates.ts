@@ -26,6 +26,14 @@ export function formatDate(date: Date, lang: Lang): string {
   }).format(date);
 }
 
+/** Ô ngày: [ngày, phần còn lại] — VI: ['26', '11.2026'] · EN: ['26', 'Nov 2026']. */
+export function dateParts(date: Date, lang: Lang): [string, string] {
+  const text = formatDate(date, lang);
+  if (lang === 'vi') return [text.slice(0, 2), text.slice(3)];
+  const [day, ...rest] = text.split(' ');
+  return [day, rest.join(' ')];
+}
+
 export const yearOf = (date: Date): number =>
   Number(new Intl.DateTimeFormat('en-AU', { timeZone: TIME_ZONE, year: 'numeric' }).format(date));
 

@@ -75,7 +75,9 @@ const columns = [
     </nav>
 
     <div class="contact">
-      <h2 class="col-title">{t(lang, 'footer.contact')}</h2>
+      <h2 class="col-title">
+        {settings.contactEmail || settings.socials.length > 0 ? t(lang, 'footer.contact') : labName.text}
+      </h2>
       <p lang={affiliation.lang !== lang ? affiliation.lang : undefined}>{affiliation.text}</p>
       {
         settings.contactEmail && (

@@ -1,0 +1,162 @@
+---
+// Thẻ tin ngang: ảnh bên trái, ô ngày navy, tiêu đề, tóm tắt; cả thẻ là một link.
+// Trên điện thoại ảnh nằm trên.
+import type { CollectionEntry } from 'astro:content';
+import ProjectArt from './ProjectArt.astro';
+import { noteUrl, type Lang } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import type { Localized } from '../lib/content';
+import { dateParts, isoDate } from '../lib/dates';
+
+interface Props {
+  note: CollectionEntry<'notes'>;
+  text: { title: Localized; summary?: Localized };
+  lang: Lang;
+}
+
+const { note, text, lang } = Astro.props;
+const differs = (l: Lang) => (l !== lang ? l : undefined);
+const [day, rest] = dateParts(note.data.date, lang);
+---
+
+<article class="note surface lift">
+  <div class="note-art">
+    {note.data.cover ? <img src={note.data.cover.src} alt="" loading="lazy" /> : <ProjectArt seed={note.id} variant="network" />}
+  </div>
+  <div class="note-body">
+    <time class="date-box" datetime={isoDate(note.data.date)}>
+      <span class="date-rest">{rest}</span>
+      <span class="date-day">{day}</span>
+    </time>
+    <div class="note-info">
+      <h2 lang={differs(text.title.lang)}>
+        <a href={noteUrl(note.id, lang)}>{text.title.text}</a>
+      </h2>
+      {
+        text.summary?.text && (
+          <p class="note-summary" lang={differs(text.summary.lang)}>
+            {text.summary.text}
+          </p>
+        )
+      }
+      <p class="note-cat">{t(lang, 'home.news')}</p>
+    </div>
+  </div>
+</article>
+
+<style>
+  .note {
+    position: relative;
+    display: flex;
+  }
+
+  .note:focus-within {
+    outline: 2px solid var(--c-primary);
+    outline-offset: 3px;
+  }
+
+  .note-art {
+    flex: 0 0 34%;
+    min-height: 200px;
+    overflow: hidden;
+    background: var(--c-ink);
+  }
+
+  .note-art :global(img),
+  .note-art :global(svg) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .note-body {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--sp-4);
+    padding: var(--sp-5);
+  }
+
+  /* Ô ngày navy: tháng nhỏ ở trên, ngày lớn ở dưới */
+  .date-box {
+    display: grid;
+    flex: none;
+    align-content: center;
+    justify-items: center;
+    width: 80px;
+    height: 84px;
+    padding: 6px;
+    background: var(--c-primary);
+    color: var(--c-on-ink);
+  }
+
+  .date-rest {
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--c-on-ink-2);
+    font-size: 0.75rem;
+  }
+
+  .date-day {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .note-info {
+    display: grid;
+    gap: var(--sp-2);
+  }
+
+  h2 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--c-text-2);
+  }
+
+  h2 a {
+    text-decoration: none;
+  }
+
+  h2 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  h2 a:focus-visible {
+    outline: none;
+  }
+
+  .note:hover h2 {
+    color: var(--c-primary);
+  }
+
+  .note-summary {
+    font-size: var(--fs-small);
+    line-height: 1.6;
+  }
+
+  .note-cat {
+    font-size: var(--fs-small);
+    color: var(--c-text-3);
+  }
+
+  @media (max-width: 767px) {
+    .note {
+      flex-direction: column;
+    }
+
+    .note-art {
+      flex-basis: auto;
+      aspect-ratio: 16 / 8;
+      min-height: 0;
+    }
+
+    .note-body {
+      align-items: flex-start;
+      padding: var(--sp-4);
+    }
+  }
+</style>
