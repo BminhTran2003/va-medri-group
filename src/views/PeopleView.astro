@@ -6,7 +6,7 @@ import PageHero from '../components/PageHero.astro';
 import PersonPhoto from '../components/PersonPhoto.astro';
 import { otherLang, route, type Lang } from '../i18n/routes';
 import { t, type UIKey } from '../i18n/ui';
-import { getAreas, getPeople, getSettings, loc, profileUrl, type Localized } from '../lib/content';
+import { getPeople, getSettings, loc, profileUrl, type Localized } from '../lib/content';
 
 interface Props {
   lang: Lang;
@@ -17,8 +17,7 @@ interface Props {
 const { lang } = Astro.props;
 const settings = await getSettings();
 const term = settings.currentTerm;
-const [people, areas] = await Promise.all([getPeople(), getAreas()]);
-const areaName = new Map(areas.map((area) => [area.id, area.data]));
+const people = await getPeople();
 
 type Person = CollectionEntry<'people'>;
 type Role = Person['data']['roles'][number];
@@ -49,14 +48,8 @@ const alumniTerms = [...new Set(alumni.map((item) => item.role.term))]
   .sort((a, b) => b.localeCompare(a))
   .map((value) => ({ term: value, items: alumni.filter((item) => item.role.term === value).sort(byName) }));
 
-const roleTitle = (role: Role): Localized | undefined => {
-  if (role.title) return loc(role, 'title', lang);
-  if (role.area) {
-    const area = areaName.get(role.area.id);
-    if (area) return loc(area, 'name', lang);
-  }
-  return undefined;
-};
+/** Dòng dưới tên: chỉ chức danh tự ghi (role.title), không lấy tên lĩnh vực thay thế. */
+const roleTitle = (role: Role): Localized | undefined => (role.title ? loc(role, 'title', lang) : undefined);
 const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
 
 const LINKS = ['website', 'linkedin', 'github', 'scholar', 'orcid'] as const;

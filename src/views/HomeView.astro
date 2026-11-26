@@ -219,7 +219,9 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
                 <li class="person">
                   <PersonPhoto person={person} />
                   <div class="person-body">
-                    <p class="person-role">{t(lang, `person.group.${role.group}` as UIKey)}</p>
+                    {(role.group === 'mentor' || role.group === 'committee') && (
+                      <p class="person-role">{t(lang, `person.group.${role.group}` as UIKey)}</p>
+                    )}
                     <h3>
                       {url ? (
                         <a class="person-link" href={url}>

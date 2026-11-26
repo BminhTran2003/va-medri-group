@@ -53,13 +53,16 @@ const mainRole: Role | undefined = currentRoles[0] ?? roles[0];
 const isAlumni = roles.length > 0 && currentRoles.length === 0;
 const groupLabel = (role: Role) => t(lang, `person.group.${role.group}` as UIKey);
 const areaOf = (role: Role) => (role.area ? areaById.get(role.area.id) : undefined);
-const roleTitle = (role: Role): Localized | undefined => {
-  if (role.title) return loc(role, 'title', lang);
-  const area = areaOf(role);
-  return area ? loc(area.data, 'name', lang) : undefined;
-};
+/** Dòng dưới tên: chỉ chức danh tự ghi (role.title), không lấy tên lĩnh vực thay thế. */
+const roleTitle = (role: Role): Localized | undefined => (role.title ? loc(role, 'title', lang) : undefined);
+/** Nhãn vai trò chỉ hiện cho cố vấn khoa học và ban điều hành; nghiên cứu viên chính/nghiên cứu viên không ghi. */
+const LABELLED: Role['group'][] = ['committee', 'mentor'];
 const mainTitle = mainRole ? roleTitle(mainRole) : undefined;
-const statusLabel = isAlumni ? t(lang, 'person.alumni') : mainRole ? groupLabel(mainRole) : undefined;
+const statusLabel = isAlumni
+  ? t(lang, 'person.alumni')
+  : mainRole && LABELLED.includes(mainRole.group)
+    ? groupLabel(mainRole)
+    : undefined;
 
 /** Hướng nghiên cứu đang tham gia (cựu thành viên: theo nhiệm kỳ gần nhất), không trùng. */
 const roleAreas = [
@@ -198,9 +201,9 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
       </div>
 
       {
-        (mainRole || position || affiliation) && (
+        (statusLabel || position || affiliation) && (
           <dl class="facts surface">
-            {mainRole && (
+            {statusLabel && (
               <div>
                 <dt>{t(lang, 'person.role')}</dt>
                 <dd>{statusLabel}</dd>
