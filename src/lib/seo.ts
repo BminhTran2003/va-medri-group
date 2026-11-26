@@ -54,3 +54,44 @@ export function personJsonLd(
     ...(links.length > 0 ? { sameAs: links } : {}),
   };
 }
+
+/** Trang Kết quả: danh sách bài báo và preprint (ScholarlyArticle) để công cụ tìm kiếm đọc được. */
+export function outputsJsonLd(
+  outputs: CollectionEntry<'outputs'>[],
+  lang: Lang,
+  site: URL,
+  options: { name: string; description: string; labName: string },
+): JsonLd {
+  const articles = outputs.filter((output) => ['paper', 'preprint'].includes(output.data.type));
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: options.name,
+    description: options.description,
+    url: abs(route('outputs', lang), site),
+    inLanguage: lang,
+    isPartOf: { '@type': 'WebSite', name: options.labName, url: abs(route('home', lang), site) },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: articles.map((output, index) => {
+        const d = output.data;
+        const doiUrl = d.doi ? `https://doi.org/${d.doi}` : undefined;
+        return {
+          '@type': 'ListItem',
+          position: index + 1,
+          item: {
+            '@type': 'ScholarlyArticle',
+            headline: loc(d, 'title', lang).text,
+            ...(d.authors
+              ? { author: d.authors.split(', ').map((name) => ({ '@type': 'Person', name: name.replace(/[†*]/g, '') })) }
+              : {}),
+            ...(d.venue ? { isPartOf: { '@type': 'Periodical', name: loc(d, 'venue', lang).text } } : {}),
+            datePublished: String(d.date.getFullYear()),
+            ...(doiUrl ? { sameAs: doiUrl, identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: d.doi } } : {}),
+            ...((doiUrl ?? d.url) ? { url: doiUrl ?? d.url } : {}),
+          },
+        };
+      }),
+    },
+  };
+}

@@ -1,4 +1,5 @@
-# Theo trích dẫn chính thức (năm của tập LNAI là 2027). Bổ sung DOI khi có.
+# Theo trích dẫn chính thức (năm của tập LNAI là 2027). DOI theo CrossRef (27/11/2026).
+# H. N. Tran = Trần Hải Nam (tên đầy đủ theo bản ghi CrossRef của bản medRxiv cùng nhóm).
 type: paper
 title: A Multimodal Deep Learning Framework for Breast Cancer Receptor Status Prediction
 authors: B. M. Tran†, V. A. Nguyen†, L. H. Nguyen, Q. A. Dang, N. M. H. Nguyen, Q. A. Nguyen, H. N. Tran, T. B. V. Nguyen, D. H. Tran
@@ -8,10 +9,12 @@ people:
   - dang-quynh-anh
   - nguyen-ngoc-minh-hai
   - nguyen-quang-anh
+  - tran-hai-nam
   - nguyen-thi-bich-van
   - tran-dang-hung
 venue: IUKM 2026
 details: LNAI 16918, Part I, Springer, pp. 102–114
 date: 2027-01-01
+doi: 10.1007/978-981-92-5641-9_9
 project: ai-trang-thai-thu-the-ung-thu-vu
 featured: true

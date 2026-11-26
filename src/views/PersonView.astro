@@ -21,7 +21,7 @@ import {
   type Localized,
 } from '../lib/content';
 import { formatDate, isoDate } from '../lib/dates';
-import { awardLine, formatCitation } from '../lib/citation';
+import { authorNameForms, awardLine, formatCitation } from '../lib/citation';
 import type { IconName } from '../lib/icons';
 import { personJsonLd } from '../lib/seo';
 
@@ -135,12 +135,7 @@ const hasEqual = publicationItems.some((item) => item.text.includes('†'));
 
 /* In đậm tên chủ hồ sơ trong danh sách tác giả: tên đầy đủ, dạng viết tắt suy từ họ tên
    ("Trần Bình Minh" → "B. M. Tran") và các dạng khai trong citationNames. */
-const unaccent = (text: string) =>
-  text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
-const [family, ...given] = data.name.trim().split(/\s+/);
-const nameForms = [
-  ...new Set([data.name, ...(given.length > 0 ? [`${given.map((g) => `${unaccent(g)[0]}.`).join(' ')} ${unaccent(family)}`] : []), ...data.citationNames]),
-].sort((a, b) => b.length - a.length);
+const nameForms = authorNameForms(person);
 const namePattern = new RegExp(`(${nameForms.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'g');
 const withNameBold = (text: string) =>
   text.split(namePattern).map((part, i) => ({ text: part, bold: i % 2 === 1 }));

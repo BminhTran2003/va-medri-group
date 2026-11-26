@@ -7,10 +7,13 @@ people:
   - dang-quynh-anh
   - nguyen-ngoc-minh-hai
   - nguyen-quang-anh
+  - tran-hai-nam
   - tran-dang-hung
   - nguyen-thi-bich-van
 venue: bioRxiv
 note: bản thảo đang được chỉnh sửa theo phản biện tại Scientific Reports
 note_en: under revision at Scientific Reports
-date: 2026-11-01
+date: 2026-11-03
+# DOI theo CrossRef (27/11/2026). Bản trên Research Square: 10.21203/rs.3.rs-11358922/v1.
+doi: 10.64898/2026.11.01.761587
 project: ai-trang-thai-thu-the-ung-thu-vu

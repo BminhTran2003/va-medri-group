@@ -1,0 +1,12 @@
+# Theo danh sách công bố của Trần Bình Minh và PGS.TS. Trần Đăng Hưng. Chưa tìm thấy DOI.
+# Ngày chỉ dùng để lấy năm và sắp thứ tự. L. H. Nguyen chưa có hồ sơ trong lab.
+type: paper
+title: Dual-Stream Contrastive Graph Representation Learning for lncRNA–Disease Association Prediction
+authors: L. H. Nguyen, B. M. Tran, D. H. Tran
+people:
+  - tran-binh-minh
+  - tran-dang-hung
+venue: FJCAI 2026
+details: Proceedings of the FISU Joint Conference on Artificial Intelligence, pp. 151–158
+date: 2026-05-01
+project: du-doan-lien-he-lncrna-benh

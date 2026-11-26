@@ -1,0 +1,223 @@
+---
+// Giải thưởng trên trang Kết quả: mỗi giải một thẻ gồm năm, hạng giải, tên hội nghị/cuộc thi,
+// đơn vị trao, thành viên lab trong nhóm (có link hồ sơ) và dự án liên quan.
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import { projectUrl, type Lang } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import { outputTitle, outputVenue } from '../lib/citation';
+import { getPeopleById, getProjects, getProjectText, profileUrl } from '../lib/content';
+import { yearOf } from '../lib/dates';
+
+interface Props {
+  outputs: CollectionEntry<'outputs'>[];
+  lang: Lang;
+}
+
+const { outputs, lang } = Astro.props;
+const differs = (l: Lang) => (l !== lang ? l : undefined);
+const people = await getPeopleById();
+const projects = new Map((await getProjects()).map((project) => [project.id, project]));
+
+const items = await Promise.all(
+  outputs.map(async (output) => {
+    const d = output.data;
+    const title = outputTitle(output, lang);
+    // Tên giải ghi theo dạng "Hạng giải, Tên hội nghị": tách hạng giải làm nhãn phía trên.
+    const comma = title.text.indexOf(', ');
+    const project = d.project ? projects.get(d.project.id) : undefined;
+    return {
+      id: output.id,
+      year: yearOf(d.date),
+      titleLang: title.lang,
+      rank: comma > 0 ? title.text.slice(0, comma) : undefined,
+      event: comma > 0 ? title.text.slice(comma + 2) : title.text,
+      venue: outputVenue(output, lang),
+      members: d.people.flatMap((ref) => people.get(ref.id) ?? []),
+      project: project && { href: projectUrl(project.id, lang), title: (await getProjectText(project, lang)).title },
+    };
+  }),
+);
+---
+
+<ul class="awards" role="list">
+  {
+    items.map((item) => (
+      <li class="award surface">
+        <div class="award-top">
+          <span class="award-icon">
+            <Icon name="award" size={24} />
+          </span>
+          <span class="award-year">{item.year}</span>
+        </div>
+        <h3 class="award-title" lang={differs(item.titleLang)}>
+          {item.rank && <span class="award-rank">{item.rank}</span>}
+          <span class="award-event">{item.event}</span>
+        </h3>
+        {item.venue && (
+          <p class="award-venue" lang={differs(item.venue.lang)}>
+            {item.venue.text}
+          </p>
+        )}
+        {item.members.length > 0 && (
+          <div class="award-team">
+            <p class="award-label">{t(lang, 'outputs.members')}</p>
+            <p>
+              {item.members.map((person, index) => {
+                const href = profileUrl(person, lang);
+                return (
+                  <>
+                    {index > 0 && ', '}
+                    {href ? <a href={href}>{person.data.name}</a> : person.data.name}
+                  </>
+                );
+              })}
+            </p>
+          </div>
+        )}
+        {item.project && (
+          <a class="award-project" href={item.project.href}>
+            <Icon name="flask" size={16} />
+            <span>
+              {t(lang, 'outputs.project')}: <span lang={differs(item.project.title.lang)}>{item.project.title.text}</span>
+            </span>
+          </a>
+        )}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .awards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-5);
+    list-style: none;
+  }
+
+  .award {
+    display: flex;
+    flex-direction: column;
+    padding: var(--sp-5);
+    border-top: 3px solid var(--accent);
+  }
+
+  .award-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--sp-4);
+  }
+
+  .award-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--c-primary-soft);
+    color: var(--c-primary);
+  }
+
+  .award-year {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--c-text-3);
+  }
+
+  .award-title {
+    display: grid;
+    gap: var(--sp-1);
+    font-family: var(--font-heading);
+  }
+
+  .award-rank {
+    font-size: var(--fs-small);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .award-event {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--c-primary);
+    text-wrap: pretty;
+  }
+
+  .award-venue {
+    margin-top: var(--sp-2);
+    font-size: var(--fs-small);
+    line-height: 1.55;
+    color: var(--c-text-3);
+  }
+
+  .award-team {
+    margin-top: var(--sp-4);
+    font-size: var(--fs-small);
+    line-height: 1.6;
+    color: var(--c-text-2);
+  }
+
+  .award-label {
+    margin-bottom: 2px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--c-text-3);
+  }
+
+  .award-team a {
+    font-weight: 600;
+    color: var(--c-primary);
+    text-decoration-color: var(--c-line-strong);
+    text-underline-offset: 3px;
+  }
+
+  .award-team a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .award-project {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 6px;
+    min-height: 44px;
+    margin-top: auto;
+    padding-top: var(--sp-4);
+    font-size: var(--fs-small);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--c-primary);
+    text-decoration: none;
+  }
+
+  .award-project :global(.icon) {
+    margin-top: 2px;
+  }
+
+  .award-project:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 1023px) {
+    .awards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 639px) {
+    .awards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .award {
+      padding: var(--sp-4);
+    }
+  }
+</style>

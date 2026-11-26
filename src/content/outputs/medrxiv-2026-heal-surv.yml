@@ -6,8 +6,11 @@ people:
   - nguyen-van-an
   - dang-quynh-anh
   - nguyen-ngoc-minh-hai
+  - tran-hai-nam
   - tran-dang-hung
 venue: medRxiv
 note: đang phản biện tại ACIIDS 2027
 note_en: under review at ACIIDS 2027
-date: 2026-11-01
+date: 2026-11-17
+# DOI theo CrossRef (27/11/2026).
+doi: 10.64898/2026.11.14.26368121

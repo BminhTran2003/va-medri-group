@@ -1,47 +1,132 @@
 ---
-// Danh sách gạch đầu dòng cho công bố, preprint, giải thưởng: một dòng trích dẫn
-// (hoặc dòng giải thưởng), kèm link DOI/bài/PDF và link sang dự án khi có.
+// Danh sách công bố, preprint, sản phẩm khác trên trang Kết quả: mỗi mục một thẻ gồm nơi công bố,
+// trạng thái (ghi chú `note`), tiêu đề (dẫn tới DOI/bài khi có), tác giả (thành viên lab có link
+// hồ sơ), chi tiết tập/trang và hàng link DOI, PDF, dự án.
 import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
 import { projectUrl, type Lang } from '../i18n/routes';
 import { t } from '../i18n/ui';
-import { awardLine, formatCitation, outputTitle } from '../lib/citation';
+import { outputNote, outputTitle, outputVenue, splitAuthors } from '../lib/citation';
+import { getPeopleById, getProjects, getProjectText, outputHref, profileUrl } from '../lib/content';
+import { yearOf } from '../lib/dates';
 
 interface Props {
   outputs: CollectionEntry<'outputs'>[];
   lang: Lang;
+  /** Cấp tiêu đề của từng mục (h4 khi nằm dưới tiêu đề năm). */
+  heading?: 'h3' | 'h4';
+  /** Hiện năm cạnh nơi công bố (tắt khi danh sách đã chia theo năm). */
+  showYear?: boolean;
 }
 
-const { outputs, lang } = Astro.props;
+const { outputs, lang, heading: Heading = 'h3', showYear = true } = Astro.props;
 const differs = (l: Lang) => (l !== lang ? l : undefined);
+const people = await getPeopleById();
+const projects = new Map((await getProjects()).map((project) => [project.id, project]));
+const sentence = (text: string) => text.charAt(0).toLocaleUpperCase(lang) + text.slice(1);
 
-const items = outputs.map((output) => {
-  const d = output.data;
-  const links = [
-    ...(d.doi ? [{ href: `https://doi.org/${d.doi}`, label: t(lang, 'outputs.doi') }] : []),
-    ...(d.url ? [{ href: d.url, label: t(lang, 'outputs.link') }] : []),
-    ...(d.pdf ? [{ href: d.pdf, label: t(lang, 'outputs.pdf') }] : []),
-    ...(d.project ? [{ href: projectUrl(d.project.id, lang), label: t(lang, 'home.viewProject') }] : []),
-  ];
-  return {
-    id: output.id,
-    text: d.type === 'award' ? awardLine(output, lang) : formatCitation(output, lang),
-    lang: outputTitle(output, lang).lang,
-    links,
-  };
-});
+const items = await Promise.all(
+  outputs.map(async (output) => {
+    const d = output.data;
+    const project = d.project ? projects.get(d.project.id) : undefined;
+    const note = outputNote(output, lang);
+    const members = d.people.flatMap((ref) => people.get(ref.id) ?? []);
+    return {
+      id: output.id,
+      title: outputTitle(output, lang),
+      href: outputHref(output),
+      venue: outputVenue(output, lang),
+      year: yearOf(d.date),
+      note: note && { ...note, text: sentence(note.text) },
+      // Bài báo: ghi chú là tình trạng xuất bản; preprint: đang phản biện.
+      noteIcon: d.type === 'paper' ? ('circle-check' as const) : ('activity' as const),
+      authors: d.authors ? splitAuthors(d.authors, members) : [],
+      details: d.details,
+      doi: d.doi,
+      // Tiêu đề đã dẫn tới DOI thì không lặp lại link bài.
+      url: d.doi ? d.url : undefined,
+      pdf: d.pdf && d.pdf !== outputHref(output) ? d.pdf : undefined,
+      project: project && { href: projectUrl(project.id, lang), title: (await getProjectText(project, lang)).title },
+    };
+  }),
+);
 ---
 
-<ul class="bullets">
+<ul class="pubs" role="list">
   {
     items.map((item) => (
-      <li lang={differs(item.lang)}>
-        {item.text}
-        {item.links.length > 0 && (
-          <span class="links" lang={lang}>
-            {item.links.map((link) => (
-              <a href={link.href}>{link.label}</a>
-            ))}
-          </span>
+      <li class="pub surface">
+        <div class="pub-meta">
+          {item.venue && (
+            <span class="pub-venue" lang={differs(item.venue.lang)}>
+              {item.venue.text}
+            </span>
+          )}
+          {showYear && <span class="pub-year">{item.year}</span>}
+          {item.note && (
+            <span class:list={['pub-status', `pub-status--${item.noteIcon}`]} lang={differs(item.note.lang)}>
+              <Icon name={item.noteIcon} size={14} />
+              {item.note.text}
+            </span>
+          )}
+        </div>
+        <Heading class="pub-title" lang={differs(item.title.lang)}>
+          {item.href ? (
+            <a href={item.href} rel="noopener">
+              {item.title.text}
+            </a>
+          ) : (
+            item.title.text
+          )}
+        </Heading>
+        {item.authors.length > 0 && (
+          <p class="pub-authors">
+            {item.authors.map((part) => {
+              const href = part.person && profileUrl(part.person, lang);
+              return href ? <a href={href}>{part.text}</a> : part.text;
+            })}
+          </p>
+        )}
+        {item.details && <p class="pub-details">{item.details}</p>}
+        {(item.doi || item.url || item.pdf || item.project) && (
+          <ul class="pub-links" role="list">
+            {item.doi && (
+              <li>
+                <a class="pub-doi" href={`https://doi.org/${item.doi}`} rel="noopener">
+                  <Icon name="arrow-up-right" size={16} />
+                  <span>
+                    {t(lang, 'outputs.doi')}: {item.doi}
+                  </span>
+                </a>
+              </li>
+            )}
+            {item.url && (
+              <li>
+                <a href={item.url} rel="noopener">
+                  <Icon name="arrow-up-right" size={16} />
+                  {t(lang, 'outputs.link')}
+                </a>
+              </li>
+            )}
+            {item.pdf && (
+              <li>
+                <a href={item.pdf} rel="noopener">
+                  <Icon name="file-description" size={16} />
+                  {t(lang, 'outputs.pdf')}
+                </a>
+              </li>
+            )}
+            {item.project && (
+              <li>
+                <a href={item.project.href}>
+                  <Icon name="flask" size={16} />
+                  <span>
+                    {t(lang, 'outputs.project')}: <span lang={differs(item.project.title.lang)}>{item.project.title.text}</span>
+                  </span>
+                </a>
+              </li>
+            )}
+          </ul>
         )}
       </li>
     ))
@@ -49,16 +134,141 @@ const items = outputs.map((output) => {
 </ul>
 
 <style>
-  .links {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 0 var(--sp-3);
-    margin-left: var(--sp-2);
-    font-size: var(--fs-small);
-    font-weight: 600;
+  .pubs {
+    display: grid;
+    gap: var(--sp-4);
+    list-style: none;
   }
 
-  .links a {
+  .pub {
+    padding: var(--sp-5);
+    border-left: 3px solid var(--c-primary);
+  }
+
+  .pub-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-2) var(--sp-3);
+    margin-bottom: var(--sp-2);
+    font-size: var(--fs-small);
+  }
+
+  .pub-venue {
+    font-weight: 700;
     color: var(--accent);
+  }
+
+  .pub-year {
+    font-weight: 600;
+    color: var(--c-text-3);
+  }
+
+  .pub-year::before {
+    content: '·';
+    margin-right: var(--sp-3);
+  }
+
+  .pub-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px 4px 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .pub-status--circle-check {
+    background: var(--c-recruit-bg);
+    color: var(--c-recruit-fg);
+  }
+
+  .pub-status--activity {
+    background: var(--c-active-bg);
+    color: var(--c-active-fg);
+  }
+
+  .pub-title {
+    font-family: var(--font-heading);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--c-primary);
+    text-wrap: pretty;
+  }
+
+  .pub-title,
+  .pub-authors,
+  .pub-details {
+    max-width: 92ch;
+  }
+
+  .pub-title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .pub-title a:hover {
+    text-decoration: underline;
+  }
+
+  .pub-authors {
+    margin-top: var(--sp-2);
+    line-height: 1.6;
+    color: var(--c-text-2);
+  }
+
+  .pub-authors a {
+    font-weight: 600;
+    color: var(--c-primary);
+    text-decoration-color: var(--c-line-strong);
+    text-underline-offset: 3px;
+  }
+
+  .pub-authors a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .pub-details {
+    margin-top: var(--sp-1);
+    font-size: var(--fs-small);
+    line-height: 1.6;
+    color: var(--c-text-3);
+  }
+
+  .pub-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--sp-5);
+    margin-top: var(--sp-3);
+    padding-top: var(--sp-2);
+    border-top: 1px solid var(--c-line);
+    list-style: none;
+  }
+
+  .pub-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    font-size: var(--fs-small);
+    font-weight: 600;
+    color: var(--c-primary);
+    text-decoration: none;
+  }
+
+  .pub-links a:hover {
+    text-decoration: underline;
+  }
+
+  .pub-doi span {
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 639px) {
+    .pub {
+      padding: var(--sp-4);
+    }
   }
 </style>
