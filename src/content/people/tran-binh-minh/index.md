@@ -8,7 +8,7 @@ affiliation_en: John Curtin School of Medical Research, Australian National Univ
 position: Nghiên cứu viên khách mời, Trung tâm Khoa học Y sinh Tính toán
 position_en: Visiting Researcher, Centre for Computational Biomedical Sciences
 bio: |
-  Trần Bình Minh hiện là nghiên cứu viên khách mời (Visiting Researcher) tại Trung tâm Khoa học Y sinh Tính toán, Viện Nghiên cứu Y khoa John Curtin (JCSMR), Đại học Quốc gia Australia (ANU), đồng thời là nghiên cứu viên trí tuệ nhân tạo y sinh tại Viện Nghiên cứu Dữ liệu lớn VinUni. Minh tốt nghiệp chương trình Cử nhân Điện toán nâng cao (hệ Danh dự) tại Đại học Sydney và dự kiến bắt đầu chương trình Tiến sĩ tại Đại học Quốc gia Australia vào năm 2027.
+  Trần Bình Minh hiện là nghiên cứu viên khách mời (Visiting Researcher) tại Trung tâm Khoa học Y sinh Tính toán, Viện Nghiên cứu Y khoa John Curtin (JCSMR), Đại học Quốc gia Australia (ANU), đồng thời là nghiên cứu viên trí tuệ nhân tạo y sinh tại Viện Nghiên cứu Dữ liệu lớn VinUni. Minh tốt nghiệp chương trình Cử nhân Khoa học máy tính nâng cao (hệ Danh dự) tại Đại học Sydney và dự kiến bắt đầu chương trình Tiến sĩ tại Đại học Quốc gia Australia vào năm 2027.
 
   Định hướng nghiên cứu tập trung vào sự giao thoa giữa trí tuệ nhân tạo, sinh học tính toán và y học chính xác, với trọng tâm là học sâu đa phương thức, học biểu diễn đồ thị và phát triển các phương pháp tính toán trong nghiên cứu y sinh. Các nghiên cứu hiện tại hướng tới tích hợp thông tin về những biến đổi hóa học trên RNA (epitranscriptomics) vào diễn giải biến thể di truyền, đồng thời khai thác mối liên hệ giữa đặc điểm phân tử, cấu trúc vi mô của mô sinh học và kết cục lâm sàng. Mục tiêu dài hạn là phát triển các mô hình trí tuệ nhân tạo có độ tin cậy cao, khả năng diễn giải và tiềm năng chuyển giao vào thực tiễn y học chính xác.
 
@@ -72,7 +72,7 @@ education:
     place: Viện Nghiên cứu Y khoa John Curtin, Đại học Quốc gia Australia
     place_en: John Curtin School of Medical Research, Australian National University
     period: 2027–2031
-  - degree: Cử nhân Điện toán nâng cao (hệ Danh dự), Khoa học dữ liệu tính toán
+  - degree: Cử nhân Khoa học máy tính nâng cao (hệ Danh dự), Khoa học dữ liệu tính toán
     degree_en: Bachelor of Advanced Computing (Honours), Computational Data Science
     place: Đại học Sydney
     place_en: The University of Sydney
