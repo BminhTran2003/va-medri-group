@@ -1,6 +1,6 @@
 ---
 name: Trần Bình Minh
-# Giới thiệu VI/EN: bản chính thức do Minh cung cấp (26/11/2026). Ảnh, học vấn, công bố, giải thưởng: trang cá nhân https://binhminhtran203.github.io/.
+# Giới thiệu VI/EN: bản chính thức do Minh cung cấp (27/11/2026). Ảnh, học vấn, công bố, giải thưởng: trang cá nhân https://binhminhtran203.github.io/.
 photo: ./photo.jpg
 photoConsent: true
 affiliation: Viện Nghiên cứu Y khoa John Curtin, Đại học Quốc gia Australia
@@ -8,25 +8,25 @@ affiliation_en: John Curtin School of Medical Research, Australian National Univ
 position: Nghiên cứu viên khách mời, Trung tâm Khoa học Y sinh Tính toán
 position_en: Visiting Researcher, Centre for Computational Biomedical Sciences
 bio: |
-  Trần Bình Minh là nghiên cứu viên khách mời tại Trung tâm Khoa học Y sinh Tính toán, Viện Nghiên cứu Y khoa John Curtin (JCSMR), Đại học Quốc gia Australia (ANU), đồng thời là nghiên cứu viên trí tuệ nhân tạo y sinh tại Viện Nghiên cứu Dữ liệu lớn VinUni. Minh tốt nghiệp chương trình Cử nhân Khoa học Máy tính Nâng cao (hệ Danh dự) tại Đại học Sydney và dự kiến bắt đầu chương trình tiến sĩ tại ANU vào năm 2027.
+  Trần Bình Minh hiện là nghiên cứu viên khách mời (Visiting Researcher) tại Trung tâm Khoa học Y sinh Tính toán, Viện Nghiên cứu Y khoa John Curtin (JCSMR), Đại học Quốc gia Australia (ANU), đồng thời là nghiên cứu viên trí tuệ nhân tạo y sinh tại Viện Nghiên cứu Dữ liệu lớn VinUni. Minh tốt nghiệp chương trình Cử nhân Điện toán nâng cao (hệ Danh dự) tại Đại học Sydney và dự kiến bắt đầu chương trình Tiến sĩ tại Đại học Quốc gia Australia vào năm 2027.
 
-  Các hướng nghiên cứu của Minh gồm trí tuệ nhân tạo trong y sinh, sinh học tính toán, học sâu đa phương thức, học biểu diễn đồ thị và y học chính xác. Minh nghiên cứu cách sử dụng thông tin về các biến đổi hóa học của RNA (epitranscriptomics) để diễn giải biến thể di truyền. Minh cũng phát triển các phương pháp tính toán để khảo sát mối liên hệ giữa đặc điểm phân tử, cấu trúc mô và kết cục lâm sàng. Mục tiêu là xây dựng các mô hình đáng tin cậy, có thể diễn giải được cho y học chính xác.
+  Định hướng nghiên cứu tập trung vào sự giao thoa giữa trí tuệ nhân tạo, sinh học tính toán và y học chính xác, với trọng tâm là học sâu đa phương thức, học biểu diễn đồ thị và phát triển các phương pháp tính toán trong nghiên cứu y sinh. Các nghiên cứu hiện tại hướng tới tích hợp thông tin về những biến đổi hóa học trên RNA (epitranscriptomics) vào diễn giải biến thể di truyền, đồng thời khai thác mối liên hệ giữa đặc điểm phân tử, cấu trúc vi mô của mô sinh học và kết cục lâm sàng. Mục tiêu dài hạn là phát triển các mô hình trí tuệ nhân tạo có độ tin cậy cao, khả năng diễn giải và tiềm năng chuyển giao vào thực tiễn y học chính xác.
 
-  Các công trình của Minh đề cập đến dự đoán trạng thái thụ thể và tiên lượng sống còn ở bệnh nhân ung thư vú, cũng như dự đoán mối liên hệ giữa RNA không mã hóa dài (lncRNA) và bệnh. Kết quả đã được công bố hoặc chấp nhận công bố tại các hội nghị IUKM, IEEE SSCI, ACIIDS và FJCAI.
+  Các công trình khoa học tập trung vào dự đoán trạng thái thụ thể sinh học và tiên lượng sống còn ở bệnh nhân ung thư vú, cũng như dự đoán mối liên hệ giữa RNA không mã hóa dài (lncRNA) và bệnh lý. Kết quả nghiên cứu đã được công bố hoặc chấp nhận công bố tại các hội nghị khoa học như IUKM, IEEE SSCI, ACIIDS và FJCAI.
 
-  Tại VA-MedRI Lab, Minh tham gia hướng nghiên cứu trí tuệ nhân tạo trong ung thư học. Minh cũng đồng chủ nhiệm đề tài hợp tác với Trường Đại học Y Hà Nội về sàng lọc trước sinh. Nhóm nghiên cứu phát triển mô hình ước tính xác suất xét nghiệm chẩn đoán xác nhận bất thường nhiễm sắc thể ở thai nhi sau kết quả sàng lọc trước sinh không xâm lấn (NIPT) nguy cơ cao.
+  Tại VA-MedRI Lab, Trần Bình Minh tham gia hướng nghiên cứu ứng dụng trí tuệ nhân tạo trong ung thư học, đồng thời là đồng chủ nhiệm đề tài nghiên cứu hợp tác với Trường Đại học Y Hà Nội về phát triển mô hình trí tuệ nhân tạo ước tính xác suất cá thể hóa xác nhận bất thường nhiễm sắc thể thai nhi sau kết quả xét nghiệm sàng lọc trước sinh không xâm lấn (NIPT) nguy cơ cao.
 
-  Năm 2026, các công trình của nhóm về ứng dụng trí tuệ nhân tạo trong nghiên cứu ung thư vú đạt Giải Ba tại Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội và Giải Khuyến khích tại Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII.
+  Năm 2026, các công trình nghiên cứu của nhóm về ứng dụng trí tuệ nhân tạo trong ung thư vú đã được trao Giải Ba tại Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội và Giải Khuyến khích tại Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII.
 bio_en: |
-  Binh Minh Tran is a Visiting Researcher at the Centre for Computational Biomedical Sciences, John Curtin School of Medical Research (JCSMR), Australian National University (ANU), and a Biomedical AI Researcher at the VinUni Big Data Research Institute. He holds a Bachelor of Advanced Computing (Honours) from the University of Sydney and intends to begin his PhD at ANU in 2027.
+  Binh Minh Tran is a Visiting Researcher at the Centre for Computational Biomedical Sciences, John Curtin School of Medical Research (JCSMR), Australian National University (ANU), and a Biomedical AI Researcher at the VinUni Big Data Research Institute. He holds a Bachelor of Advanced Computing (Honours) from the University of Sydney and plans to commence his PhD at the Australian National University in 2027.
 
-  His research spans biomedical artificial intelligence, computational biology, multimodal deep learning, graph representation learning and precision medicine. He studies how evidence of chemical modifications to RNA can inform genetic variant interpretation. He also develops computational methods to examine relationships between molecular characteristics, tissue architecture and clinical outcomes. The aim is to build reliable, interpretable models for precision medicine.
+  His research lies at the intersection of artificial intelligence, computational biology and precision medicine, with a particular focus on multimodal deep learning, graph representation learning and computational methodologies for biomedical research. His current work explores the integration of epitranscriptomic evidence into genetic variant interpretation, alongside computational approaches to understanding the relationships between molecular characteristics, tissue microarchitecture and clinical outcomes. His long-term research objective is to develop reliable, interpretable and clinically translatable AI methodologies for precision medicine.
 
-  His work covers breast cancer receptor status prediction, survival modelling in breast cancer and prediction of associations between long non-coding RNAs (lncRNAs) and disease. His work has been published or accepted for publication at IUKM, IEEE SSCI, ACIIDS and FJCAI.
+  His research contributions encompass breast cancer receptor status prediction, survival prediction and long non-coding RNA (lncRNA)–disease association prediction. His work has been published or accepted for publication at scientific conferences including IUKM, IEEE SSCI, ACIIDS and FJCAI.
 
-  At VA-MedRI Lab, Minh contributes to research on artificial intelligence in oncology. He also co-leads a prenatal screening project with Hanoi Medical University. The team is developing a model to estimate the probability that diagnostic testing will confirm a fetal chromosomal abnormality following a high-risk non-invasive prenatal testing (NIPT) result.
+  At VA-MedRI Lab, he contributes to the Artificial Intelligence in Oncology research stream and co-leads a collaborative research project with Hanoi Medical University on developing AI-based models for individualised estimation of the probability of confirmed fetal chromosomal abnormalities following high-risk non-invasive prenatal testing (NIPT).
 
-  In 2026, his team’s work on artificial intelligence in breast cancer received Third Prize at the Hanoi Medical University Young Scientists Conference and an Encouragement Award at the 23rd National Young Scientists Conference in Health Sciences.
+  In 2026, his research team's work on artificial intelligence in breast cancer received Third Prize at the Hanoi Medical University Young Scientists Conference and an Encouragement Award at the 23rd National Young Scientists Conference in Health Sciences.
 interests:
   - AI y sinh, học đa phương thức và học biểu diễn đồ thị
   - Phân tích ảnh y khoa, bệnh học tính toán và omics không gian
@@ -72,7 +72,7 @@ education:
     place: Viện Nghiên cứu Y khoa John Curtin, Đại học Quốc gia Australia
     place_en: John Curtin School of Medical Research, Australian National University
     period: 2027–2031
-  - degree: Cử nhân Khoa học Máy tính Nâng cao (hệ Danh dự), Khoa học dữ liệu tính toán
+  - degree: Cử nhân Điện toán nâng cao (hệ Danh dự), Khoa học dữ liệu tính toán
     degree_en: Bachelor of Advanced Computing (Honours), Computational Data Science
     place: Đại học Sydney
     place_en: The University of Sydney
