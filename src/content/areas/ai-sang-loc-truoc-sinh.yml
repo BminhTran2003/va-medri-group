@@ -3,6 +3,7 @@ name_en: Artificial Intelligence in Fetal Medicine
 summary: Nghiên cứu ứng dụng trí tuệ nhân tạo, khoa học dữ liệu và di truyền y học trong sàng lọc, chẩn đoán trước sinh và cá thể hóa chăm sóc sức khỏe bà mẹ và thai nhi.
 summary_en: We investigate how artificial intelligence, data science and medical genetics can support prenatal screening and diagnosis and inform personalised care for mothers and fetuses.
 icon: dna
-# Ảnh minh họa: Městská nemocnice Ostrava — Porodnice Fifejdy patří mezi první v Česku, které využívají umělou inteligenci v prenatální diagnostice (do nhóm cung cấp).
+# Ảnh minh họa: Siêu âm thai 20 tuần, chi tiết từ OMGbaby.jpg.
+# https://commons.wikimedia.org/wiki/File:OMGbaby.jpg
 cover: ./ai-sang-loc-truoc-sinh.jpg
 order: 2

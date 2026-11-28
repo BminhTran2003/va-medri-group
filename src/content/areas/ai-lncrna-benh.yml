@@ -3,6 +3,7 @@ name_en: Computational Biology & Bioinformatics
 summary: Phát triển các phương pháp tính toán và trí tuệ nhân tạo nhằm khám phá các mối liên hệ sinh học ở cấp độ phân tử, làm sáng tỏ cơ chế bệnh lý và đóng góp vào sự phát triển của y học chính xác.
 summary_en: We develop computational and artificial intelligence methods to uncover molecular relationships, clarify mechanisms of disease and advance precision medicine.
 icon: atom
-# Ảnh minh họa: Tsinghua University, Department of Automation — ERNIE-RNA (do nhóm cung cấp).
+# Ảnh minh họa: Bill Branson / National Cancer Institute — chi tiết bản đồ nhiệt biểu hiện gen, DNA-microarray analysis.
+# https://commons.wikimedia.org/wiki/File:DNA-microarray_analysis.jpg
 cover: ./ai-lncrna-benh.jpg
 order: 3
