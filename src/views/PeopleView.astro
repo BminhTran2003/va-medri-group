@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
 import PersonPhoto from '../components/PersonPhoto.astro';
+import SectionHead from '../components/SectionHead.astro';
 import { otherLang, route, type Lang } from '../i18n/routes';
 import { t, type UIKey } from '../i18n/ui';
 import { getPeople, getSettings, loc, profileUrl, type Localized } from '../lib/content';
@@ -12,8 +13,11 @@ interface Props {
   lang: Lang;
 }
 
-// Bố cục theo trang People của VinUni CEI: nhóm lãnh đạo là thẻ ngang (ảnh trái, chữ phải),
-// các nhóm khác là lưới thẻ dọc; mỗi nhóm mở đầu bằng nhãn ở giữa có gạch chân.
+// Trang Thành viên: đoạn giới thiệu và hàng nút nhảy tới từng nhóm (kèm số người); mỗi nhóm một dải
+// nền xen kẽ, mở đầu bằng SectionHead căn trái, dòng mô tả và số người.
+// Ban điều hành và người hướng dẫn khoa học: thẻ lớn nằm ngang (ảnh trái; tên, học hàm học vị, đơn vị
+// và tối đa ba lĩnh vực quan tâm bên phải). Nghiên cứu viên chính và nghiên cứu viên: lưới thẻ dọc.
+// Dưới 640px mọi thẻ thành hàng ngang, mỗi người một hàng. Cựu thành viên: danh sách gọn theo nhiệm kỳ.
 const { lang } = Astro.props;
 const settings = await getSettings();
 const term = settings.currentTerm;
@@ -23,6 +27,16 @@ type Person = CollectionEntry<'people'>;
 type Role = Person['data']['roles'][number];
 type Group = Role['group'];
 const GROUPS: Group[] = ['committee', 'mentor', 'lead', 'member'];
+/** Nhóm dùng thẻ lớn nằm ngang. */
+const FEATURED: Group[] = ['committee', 'mentor'];
+/** Dòng mô tả dưới tên nhóm (nhóm chưa có mô tả thì bỏ trống). */
+const DESCRIPTIONS: Partial<Record<Group, UIKey>> = {
+  mentor: 'people.description.mentor',
+  lead: 'people.description.lead',
+  member: 'people.description.member',
+};
+/** Số lĩnh vực quan tâm hiện trên thẻ lớn. */
+const INTERESTS = 3;
 const byName = (a: { person: Person }, b: { person: Person }) =>
   a.person.data.name.localeCompare(b.person.data.name, 'vi');
 
@@ -34,7 +48,11 @@ const current = people.flatMap((person) => {
   if (!roles.length) return [];
   const cardLine = loc(person.data, 'cardAffiliation', lang);
   const affiliation = cardLine.text.trim() ? cardLine : loc(person.data, 'affiliation', lang);
-  return [{ person, role: roles[0], affiliation }];
+  const interests: { items: string[]; lang: Lang } =
+    lang === 'en' && person.data.interests_en.length > 0
+      ? { items: person.data.interests_en, lang: 'en' }
+      : { items: person.data.interests, lang: 'vi' };
+  return [{ person, role: roles[0], affiliation, interests }];
 });
 const groups = GROUPS.map((group) => ({
   group,
@@ -54,15 +72,8 @@ const alumniTerms = [...new Set(alumni.map((item) => item.role.term))]
 /** Dòng dưới tên: chỉ chức danh tự ghi (role.title), không lấy tên lĩnh vực thay thế. */
 const roleTitle = (role: Role): Localized | undefined => (role.title ? loc(role, 'title', lang) : undefined);
 const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
-
-const LINKS = ['website', 'linkedin', 'github', 'scholar', 'orcid'] as const;
-const personLinks = (person: Person) =>
-  LINKS.flatMap((key) => {
-    const value = person.data.links[key];
-    if (!value) return [];
-    const href = key === 'orcid' && !value.startsWith('http') ? `https://orcid.org/${value}` : value;
-    return [{ href, label: t(lang, `link.${key}` as UIKey) }];
-  });
+const groupLabel = (group: Group) => t(lang, `people.group.${group}` as UIKey);
+const countLabel = (count: number) => `${count} ${t(lang, 'stats.people')}`;
 ---
 
 <BaseLayout
@@ -80,137 +91,161 @@ const personLinks = (person: Person) =>
 
   <section class="people-intro">
     <div class="wrap">
-      <p>{t(lang, 'people.intro')}</p>
+      <p class="intro-text">{t(lang, 'people.intro')}</p>
+      {
+        groups.length > 1 && (
+          <nav class="jump" aria-label={t(lang, 'outputs.jump')}>
+            <ul role="list">
+              {groups.map(({ group, items }) => (
+                <li>
+                  <a class="jump-link" href={`#people-${group}`}>
+                    {groupLabel(group)}
+                    <span class="jump-count">{items.length}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )
+      }
     </div>
   </section>
 
   {
-    groups.map(({ group, items }) => (
-      <section class="group" aria-labelledby={`group-${group}`}>
-        <div class="wrap">
-          {group === 'lead' || group === 'member' ? (
-            <header class="research-role">
-              <Icon name={group === 'lead' ? 'users-group' : 'microscope'} size={28} />
-              <div>
-                <h2 id={`group-${group}`}>
-                  <span lang="en">{t('en', `people.group.${group}`)}</span>
-                  <span lang="vi">{t('vi', `people.group.${group}`)}</span>
-                </h2>
-                <p>{t(lang, `people.description.${group}`)}</p>
-              </div>
+    groups.map(({ group, items }, index) => {
+      const description = DESCRIPTIONS[group];
+      return (
+        <section
+          id={`people-${group}`}
+          class:list={['group', index % 2 === 1 && 'group--alt']}
+          aria-labelledby={`group-${group}`}
+        >
+          <div class="wrap">
+            <header class="group-head">
+              <SectionHead
+                align="left"
+                title={groupLabel(group)}
+                id={`group-${group}`}
+                lede={description && t(lang, description)}
+              />
+              <p class="group-count">{countLabel(items.length)}</p>
             </header>
-          ) : (
-            <h2 id={`group-${group}`} class="group-title">
-              {t(lang, `people.group.${group}` as UIKey)}
-            </h2>
-          )}
 
-          {group === 'committee' ? (
-            <ul class="features" role="list">
-              {items.map(({ person, role, affiliation }) => {
-                const title = roleTitle(role);
-                const bio = loc(person.data, 'bio', lang);
-                const links = personLinks(person);
-                const url = profileUrl(person, lang);
-                return (
-                  <li class:list={['feature', url && 'lift']}>
-                    <PersonPhoto person={person} shape="landscape" />
-                    <div class="feature-body">
-                      <h3 class="name">
-                        {url ? (
-                          <a class="profile-link" href={url}>
-                            {person.data.name}
-                          </a>
-                        ) : (
-                          person.data.name
-                        )}
-                      </h3>
-                      {title && (
-                        <p class="title" lang={differs(title.lang)}>
-                          {title.text}
-                        </p>
-                      )}
-                      {affiliation.text && <p class="affiliation" lang={differs(affiliation.lang)}>{affiliation.text}</p>}
-                      {bio.text && (
-                        <p class="bio" lang={differs(bio.lang)}>
-                          {bio.text}
-                        </p>
-                      )}
-                      {links.length > 0 && (
-                        <ul class="person-links" role="list" aria-label={t(lang, 'people.links', { name: person.data.name })}>
-                          {links.map((link) => (
-                            <li>
-                              <a href={link.href} rel="noopener">
-                                {link.label}
-                                <Icon name="arrow-up-right" size={14} />
+            {FEATURED.includes(group) ? (
+              <ul class="features" role="list">
+                {items.map(({ person, role, affiliation, interests }) => {
+                  const title = roleTitle(role);
+                  const url = profileUrl(person, lang);
+                  return (
+                    <li class:list={['feature', 'surface', url && 'lift']}>
+                      <div class="feature-photo">
+                        <PersonPhoto person={person} shape="fill" />
+                      </div>
+                      <div class="feature-body">
+                        <div class="feature-id">
+                          <h3 class="name">
+                            {url ? (
+                              <a class="profile-link" href={url}>
+                                {person.data.name}
                               </a>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                      {url && (
-                        <p class="profile-more" aria-hidden="true">
-                          <span class="arrow-link">
-                            {t(lang, 'person.view')}
-                            <Icon name="arrow-right" size={16} />
-                          </span>
-                        </p>
-                      )}
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          ) : (
-            <ul class="cards" role="list">
-              {items.map(({ person, role, affiliation }) => {
-                const title = roleTitle(role);
-                const url = profileUrl(person, lang);
-                return (
-                  <li class:list={['card', url && 'lift']}>
-                    <PersonPhoto person={person} />
-                    <div class="card-body">
-                      <h3 class="name">
-                        {url ? (
-                          <a class="profile-link" href={url}>
-                            {person.data.name}
-                          </a>
-                        ) : (
-                          person.data.name
+                            ) : (
+                              person.data.name
+                            )}
+                          </h3>
+                          {title && (
+                            <p class="title" lang={differs(title.lang)}>
+                              {title.text}
+                            </p>
+                          )}
+                          {affiliation.text && (
+                            <p class="affiliation" lang={differs(affiliation.lang)}>
+                              {affiliation.text}
+                            </p>
+                          )}
+                        </div>
+                        {interests.items.length > 0 && (
+                          <div class="feature-interests">
+                            <p class="feature-label">{t(lang, 'person.interests')}</p>
+                            <ul lang={differs(interests.lang)}>
+                              {interests.items.slice(0, INTERESTS).map((item) => (
+                                <li>{item}</li>
+                              ))}
+                            </ul>
+                          </div>
                         )}
-                      </h3>
-                      {title && (
-                        <p class="title" lang={differs(title.lang)}>
-                          {title.text}
-                        </p>
-                      )}
-                      {affiliation.text && <p class="affiliation" lang={differs(affiliation.lang)}>{affiliation.text}</p>}
-                      {url && (
-                        <p class="profile-more" aria-hidden="true">
-                          <span class="arrow-link">
-                            {t(lang, 'person.view')}
-                            <Icon name="arrow-right" size={16} />
-                          </span>
-                        </p>
-                      )}
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </div>
-      </section>
-    ))
+                        {url && (
+                          <p class="profile-more" aria-hidden="true">
+                            <span class="arrow-link">
+                              {t(lang, 'person.view')}
+                              <Icon name="arrow-right" size={16} />
+                            </span>
+                          </p>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <ul class="cards" role="list">
+                {items.map(({ person, role, affiliation }) => {
+                  const title = roleTitle(role);
+                  const url = profileUrl(person, lang);
+                  return (
+                    <li class:list={['card', 'surface', url && 'lift']}>
+                      <PersonPhoto person={person} />
+                      <div class="card-body">
+                        <h3 class="name">
+                          {url ? (
+                            <a class="profile-link" href={url}>
+                              {person.data.name}
+                            </a>
+                          ) : (
+                            person.data.name
+                          )}
+                        </h3>
+                        {title && (
+                          <p class="title" lang={differs(title.lang)}>
+                            {title.text}
+                          </p>
+                        )}
+                        {affiliation.text && (
+                          <p class="affiliation" lang={differs(affiliation.lang)}>
+                            {affiliation.text}
+                          </p>
+                        )}
+                        {url && (
+                          <p class="profile-more" aria-hidden="true">
+                            <span class="arrow-link">
+                              {t(lang, 'person.view')}
+                              <Icon name="arrow-right" size={16} />
+                            </span>
+                          </p>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </div>
+        </section>
+      );
+    })
   }
 
   {
     alumniTerms.length > 0 && (
-      <section class="group group--alumni" aria-labelledby="group-alumni">
+      <section
+        id="people-alumni"
+        class:list={['group', groups.length % 2 === 1 && 'group--alt']}
+        aria-labelledby="group-alumni"
+      >
         <div class="wrap">
-          <h2 id="group-alumni" class="group-title">
-            {t(lang, 'people.alumni')}
-          </h2>
+          <header class="group-head">
+            <SectionHead align="left" title={t(lang, 'people.alumni')} id="group-alumni" />
+            <p class="group-count">{countLabel(alumni.length)}</p>
+          </header>
           <div class="alumni">
             {alumniTerms.map(({ term: alumniTerm, items }) => (
               <div class="alumni-term">
@@ -219,6 +254,7 @@ const personLinks = (person: Person) =>
                   {items.map(({ person, role }) => {
                     const title = roleTitle(role);
                     const url = profileUrl(person, lang);
+                    const affiliation = person.data.affiliation ? loc(person.data, 'affiliation', lang) : undefined;
                     return (
                       <li>
                         {url ? (
@@ -229,7 +265,12 @@ const personLinks = (person: Person) =>
                           <span class="alumni-name">{person.data.name}</span>
                         )}
                         {title && <span lang={differs(title.lang)}> · {title.text}</span>}
-                        {person.data.affiliation && <span class="affiliation" lang={differs(loc(person.data, 'affiliation', lang).lang)}> · {loc(person.data, 'affiliation', lang).text}</span>}
+                        {affiliation && (
+                          <span class="affiliation" lang={differs(affiliation.lang)}>
+                            {' '}
+                            · {affiliation.text}
+                          </span>
+                        )}
                       </li>
                     );
                   })}
@@ -244,132 +285,185 @@ const personLinks = (person: Person) =>
 </BaseLayout>
 
 <style>
+  /* ---------- Mở đầu: giới thiệu và nút nhảy tới từng nhóm ---------- */
   .people-intro {
     padding-top: var(--sp-6);
   }
 
-  .people-intro p {
-    max-width: 90ch;
+  .intro-text {
+    max-width: 75ch;
     font-size: 1.0625rem;
     line-height: 1.7;
     color: var(--c-text);
   }
 
-  .group {
-    padding-block: var(--sp-6) var(--sp-5);
+  .jump ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    margin-top: var(--sp-5);
+    list-style: none;
   }
 
-  .group:last-of-type {
-    padding-bottom: var(--section-pad);
+  .jump-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    min-height: 46px;
+    padding: 0 var(--sp-4);
+    border: 1px solid var(--c-primary);
+    background: var(--c-paper);
+    color: var(--c-primary);
+    font-size: var(--fs-small);
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      background-color 0.15s var(--ease),
+      color 0.15s var(--ease);
   }
 
-  .group--alumni {
-    margin-top: var(--sp-7);
-    padding-top: var(--sp-8);
-    background: var(--c-paper-2);
+  .jump-link:hover {
+    background: var(--c-primary);
+    color: var(--c-paper);
   }
 
-  /* Nhãn nhóm ở giữa, gạch chân màu nhấn (kiểu CEI) */
-  .group-title {
-    margin-bottom: var(--sp-6);
-    font-size: var(--fs-title);
-    font-weight: 700;
-    text-transform: uppercase;
+  .jump-link:focus-visible {
+    outline: 2px solid var(--c-primary);
+    outline-offset: 2px;
+  }
+
+  .jump-count {
+    min-width: 24px;
+    padding: 1px 6px;
+    background: var(--c-primary-soft);
+    font-size: 0.75rem;
     text-align: center;
-    color: var(--accent);
-  }
-
-  .group-title::after {
-    content: '';
-    display: block;
-    width: 50px;
-    height: 3px;
-    margin: 15px auto 0;
-    background: var(--accent);
-  }
-
-  .research-role {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: var(--sp-3);
-    margin-bottom: var(--sp-6);
-    padding-top: var(--sp-5);
-    border-top: 1px solid var(--c-line);
     color: var(--c-primary);
   }
 
-  .research-role h2 {
-    display: grid;
-    gap: var(--sp-1);
-    font-size: var(--fs-title);
-    color: var(--c-text);
+  .jump-link:hover .jump-count {
+    background: color-mix(in srgb, var(--c-paper) 18%, transparent);
+    color: inherit;
   }
 
-  .research-role h2 span[lang="vi"] {
-    font-weight: 500;
+  /* ---------- Nhóm: dải nền xen kẽ, tiêu đề căn trái, số người bên phải ---------- */
+  .group {
+    padding-block: var(--section-pad);
+    /* Nhảy tới nhóm: tiêu đề nằm ngay dưới header dính */
+    scroll-margin-top: calc(96px - var(--section-pad));
   }
 
-  .research-role p {
-    margin-top: var(--sp-1);
-    color: var(--c-text-2);
+  .people-intro + .group {
+    padding-top: var(--sp-7);
+    scroll-margin-top: calc(96px - var(--sp-7));
   }
 
-  /* Thẻ ngang: ban điều hành */
+  .group--alt {
+    background: var(--c-paper-2);
+  }
+
+  .group-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--sp-5);
+    margin-bottom: var(--sp-6);
+  }
+
+  .group-head :global(.head) {
+    margin-bottom: 0;
+  }
+
+  .group-head :global(.lede) {
+    margin-top: var(--sp-3);
+  }
+
+  .group-count {
+    flex: none;
+    font-size: var(--fs-small);
+    font-weight: 600;
+    line-height: 1.75;
+    white-space: nowrap;
+    color: var(--c-text-3);
+  }
+
+  /* ---------- Thẻ lớn nằm ngang: ban điều hành, người hướng dẫn ---------- */
   .features {
     display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--sp-5);
-    max-width: 920px;
-    margin-inline: auto;
     list-style: none;
   }
 
   .feature {
     position: relative;
     display: grid;
-    grid-template-columns: 280px minmax(0, 1fr);
+    grid-template-columns: 200px minmax(0, 1fr);
     overflow: hidden;
-    background: var(--c-paper);
-    box-shadow: var(--shadow-sm);
+  }
+
+  /* Ảnh cao hết thẻ; khung tối thiểu theo tỉ lệ 4:5 */
+  .feature-photo {
+    position: relative;
+    min-height: 250px;
+    overflow: hidden;
+  }
+
+  .feature-photo :global(.photo) {
+    position: absolute;
+    inset: 0;
   }
 
   .feature-body {
+    display: flex;
+    flex-direction: column;
+    padding: var(--sp-5) var(--sp-5) var(--sp-4);
+  }
+
+  .feature-id {
     display: grid;
-    align-content: center;
     gap: var(--sp-1);
-    padding: var(--sp-5) var(--sp-6);
   }
 
   .feature .name {
     font-size: 1.25rem;
+    line-height: 1.3;
   }
 
-  .bio {
-    margin-top: var(--sp-2);
-    max-width: 60ch;
+  .feature-interests {
+    margin-top: var(--sp-4);
+    padding-top: var(--sp-3);
+    border-top: 1px solid var(--c-line);
+  }
+
+  .feature-label {
+    margin-bottom: var(--sp-2);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--c-text-3);
+  }
+
+  .feature-interests ul {
+    display: grid;
+    gap: 4px;
+    padding-left: 1.1rem;
+    font-size: var(--fs-small);
+    line-height: 1.5;
     color: var(--c-text-2);
   }
 
-  /* Nằm trên lớp link phủ thẻ để vẫn bấm được */
-  .person-links {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--sp-2) var(--sp-4);
-    margin-top: var(--sp-3);
-    list-style: none;
+  .feature-interests li::marker {
+    color: var(--accent);
   }
 
-  .person-links a {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: var(--fs-small);
-    font-weight: 600;
+  .feature .profile-more {
+    justify-content: flex-start;
   }
 
-  /* Lưới thẻ dọc: các nhóm còn lại */
-  /* Flex thay vì grid để nhóm ít người vẫn nằm giữa, thẳng hàng với nhãn nhóm */
+  /* ---------- Lưới thẻ dọc: nghiên cứu viên chính, nghiên cứu viên ---------- */
+  /* Flex thay vì grid để nhóm ít người vẫn nằm giữa */
   .cards {
     --per-row: 4;
     --gap: var(--sp-5);
@@ -386,8 +480,6 @@ const personLinks = (person: Person) =>
     flex-direction: column;
     flex: 0 1 calc((100% - (var(--per-row) - 1) * var(--gap)) / var(--per-row));
     overflow: hidden;
-    background: var(--c-paper);
-    box-shadow: var(--shadow-sm);
   }
 
   .card-body {
@@ -399,12 +491,23 @@ const personLinks = (person: Person) =>
     text-align: center;
   }
 
+  /* Ảnh phóng nhẹ khi rê chuột vào thẻ có hồ sơ */
+  .lift :global(.photo img) {
+    transition: transform 0.4s var(--ease);
+  }
+
+  .lift:hover :global(.photo img) {
+    transform: scale(1.04);
+  }
+
+  /* ---------- Chữ trên thẻ ---------- */
   .name {
     font-size: 1.0625rem;
+    line-height: 1.35;
     color: var(--c-primary);
   }
 
-  /* Cả thẻ dẫn tới trang hồ sơ: link ở tên phủ kín thẻ */
+  /* Cả thẻ dẫn tới trang hồ sơ: link ở tên phủ kín thẻ; vòng focus hiện trên thẻ */
   .profile-link {
     text-decoration: none;
   }
@@ -420,6 +523,28 @@ const personLinks = (person: Person) =>
     text-decoration: underline;
   }
 
+  .profile-link:focus-visible {
+    outline: none;
+  }
+
+  .card:has(.profile-link:focus-visible),
+  .feature:has(.profile-link:focus-visible) {
+    outline: 2px solid var(--c-primary);
+    outline-offset: 3px;
+  }
+
+  .title {
+    font-size: var(--fs-small);
+    line-height: 1.5;
+    color: var(--c-text-2);
+  }
+
+  .affiliation {
+    font-size: var(--fs-small);
+    line-height: 1.5;
+    color: var(--c-text-3);
+  }
+
   /* Dòng "Xem hồ sơ →" ở đáy thẻ, cho thấy thẻ bấm được */
   .profile-more {
     display: flex;
@@ -429,31 +554,16 @@ const personLinks = (person: Person) =>
     font-size: var(--fs-small);
   }
 
-  .feature .profile-more {
-    justify-content: flex-start;
-  }
-
   .card:hover .arrow-link,
   .feature:hover .arrow-link {
     text-decoration: underline;
   }
 
-  .title {
-    font-size: var(--fs-small);
-    color: var(--c-text-2);
-  }
-
-  .affiliation {
-    font-size: var(--fs-small);
-    color: var(--c-text-3);
-  }
-
-  /* Cựu thành viên: danh sách gọn theo nhiệm kỳ */
+  /* ---------- Cựu thành viên: danh sách gọn theo nhiệm kỳ ---------- */
   .alumni {
     display: grid;
     gap: var(--sp-6);
     max-width: 920px;
-    margin-inline: auto;
   }
 
   .alumni-term h3 {
@@ -477,24 +587,104 @@ const personLinks = (person: Person) =>
     text-decoration: none;
   }
 
+  /* ---------- Màn hình hẹp ---------- */
   @media (max-width: 1023px) {
+    .features {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
     .cards {
       --per-row: 3;
     }
   }
 
-  @media (max-width: 767px) {
+  /* Điện thoại: mỗi người một hàng, ảnh nhỏ bên trái, chữ căn trái */
+  @media (max-width: 639px) {
+    /* Số người xuống dưới dòng mô tả để tiêu đề dùng hết bề ngang */
+    .group-head {
+      flex-direction: column;
+      gap: var(--sp-2);
+      margin-bottom: var(--sp-5);
+    }
+
     .cards {
-      --per-row: 2;
+      --per-row: 1;
       --gap: var(--sp-3);
     }
 
+    .card {
+      flex-direction: row;
+    }
+
+    .card > :global(.photo) {
+      flex: none;
+      width: 96px;
+      min-height: 120px;
+      aspect-ratio: auto;
+    }
+
+    .card > :global(.photo img) {
+      position: absolute;
+      inset: 0;
+      object-position: center 20%;
+    }
+
+    .card > :global(.photo .initials) {
+      font-size: 1.5rem;
+    }
+
+    .card-body {
+      justify-content: center;
+      padding: var(--sp-3) var(--sp-4);
+      text-align: left;
+    }
+
+    .profile-more,
+    .feature .profile-more {
+      justify-content: flex-start;
+      margin-top: 0;
+      padding-top: var(--sp-2);
+    }
+
+    /* Thẻ lớn: ảnh và tên ở hàng trên, lĩnh vực quan tâm trải hết bề ngang bên dưới */
     .feature {
-      grid-template-columns: minmax(0, 1fr);
+      grid-template-columns: 112px minmax(0, 1fr);
+    }
+
+    .feature-photo {
+      min-height: 140px;
+    }
+
+    .feature-photo :global(.initials) {
+      font-size: 1.75rem;
     }
 
     .feature-body {
-      padding: var(--sp-4) var(--sp-4) var(--sp-5);
+      display: contents;
+    }
+
+    .feature-id {
+      align-content: center;
+      padding: var(--sp-3) var(--sp-4);
+    }
+
+    .feature .name {
+      font-size: 1.125rem;
+    }
+
+    .feature-interests,
+    .feature .profile-more {
+      grid-column: 1 / -1;
+    }
+
+    .feature-interests {
+      margin: 0 var(--sp-4);
+      padding-top: var(--sp-3);
+      border-top: 0;
+    }
+
+    .feature .profile-more {
+      padding: var(--sp-3) var(--sp-4) var(--sp-4);
     }
   }
 </style>

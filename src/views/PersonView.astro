@@ -31,7 +31,9 @@ interface Props {
 }
 
 // Trang hồ sơ thành viên, theo trang cá nhân trong mục People của VinUni CEI:
-// cột trái là ảnh + thông tin nhanh + liên kết, cột phải là các mục nội dung.
+// cột trái là ảnh + thông tin nhanh + liên kết, cột phải là các mục nội dung, mở đầu bằng hàng link
+// nhảy tới từng mục. Trình bày kiểu lý lịch khoa học: công bố là danh sách đánh số có link DOI;
+// học vấn, giải thưởng, quá trình tham gia là danh sách có cột năm (.cv).
 // Mục nào không có dữ liệu thì ẩn; dự án, kết quả, ghi chép tự gom từ các collection khác.
 const { person, lang } = Astro.props;
 const { data } = person;
@@ -106,7 +108,7 @@ const notes = await Promise.all(work.notes.map(async (note) => ({ note, text: aw
 /* ---------- Công bố tiêu biểu và giải thưởng: danh sách gạch đầu dòng ----------
    Ưu tiên danh sách tự điền trong hồ sơ (đủ cả công bố ngoài nhóm); không có thì
    lấy các mục Kết quả có gắn tên người này. */
-type ListItem = { text: string; href?: string; lang?: Lang };
+type ListItem = { text: string; href?: string; lang?: Lang; when?: string };
 const outputLine = ({ output, href }: (typeof outputs)[number]): ListItem => ({
   text: output.data.type === 'award' ? awardLine(output, lang) : formatCitation(output, lang),
   href,
@@ -123,12 +125,47 @@ const awardItems: ListItem[] =
     : outputs.filter(({ output }) => output.data.type === 'award').map(outputLine);
 const hasEqual = publicationItems.some((item) => item.text.includes('†'));
 
+/* Giải thưởng ghi dạng "2026 · Giải Ba, …": tách năm (hoặc giai đoạn) sang cột riêng. */
+const awardRows: ListItem[] = awardItems.map((item) => {
+  const match = item.text.match(/^(\d{4}(?:\s?[–-]\s?\d{4})?)\s*·\s*([\s\S]+)$/);
+  return match ? { ...item, when: match[1].replace(/\s?-\s?/, '–'), text: match[2] } : item;
+});
+const awardsDated = awardRows.some((item) => item.when);
+const educationDated = data.education.some((item) => item.period);
+
 /* In đậm tên chủ hồ sơ trong danh sách tác giả: tên đầy đủ, dạng viết tắt suy từ họ tên
    ("Trần Bình Minh" → "B. M. Tran") và các dạng khai trong citationNames. */
 const nameForms = authorNameForms(person);
 const namePattern = new RegExp(`(${nameForms.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'g');
-const withNameBold = (text: string) =>
+type Part = { text: string; bold?: boolean; href?: string };
+const withNameBold = (text: string): Part[] =>
   text.split(namePattern).map((part, i) => ({ text: part, bold: i % 2 === 1 }));
+/* "doi:10.…" và địa chỉ web trong trích dẫn tự điền thành link; dấu câu cuối không nằm trong link. */
+const LINKABLE = /(doi:\s*10\.\d{4,9}\/\S+|https?:\/\/\S+)/gi;
+const withLinks = (text: string): Part[] =>
+  text.split(LINKABLE).flatMap((chunk, i): Part[] => {
+    if (i % 2 === 0) return chunk ? [{ text: chunk }] : [];
+    const trail = chunk.match(/[.,;:)\]”"']+$/)?.[0] ?? '';
+    const shown = trail ? chunk.slice(0, -trail.length) : chunk;
+    const href = /^doi:/i.test(shown) ? `https://doi.org/${shown.replace(/^doi:\s*/i, '')}` : shown;
+    return [{ text: shown, href }, ...(trail ? [{ text: trail }] : [])];
+  });
+const citationParts = (text: string): Part[] =>
+  withNameBold(text).flatMap((part) => (part.bold ? [part] : withLinks(part.text)));
+
+/* Các mục có trong hồ sơ này, theo thứ tự trên trang: dùng cho hàng link nhảy tới từng mục. */
+const sections: { id: string; key: UIKey }[] = (
+  [
+    { id: 'about', key: 'person.about', show: bioParagraphs.length > 0 },
+    { id: 'interests', key: 'person.interests', show: interests.items.length > 0 },
+    { id: 'education', key: 'person.education', show: data.education.length > 0 },
+    { id: 'projects', key: 'person.projects', show: projects.length > 0 },
+    { id: 'publications', key: 'person.publications', show: publicationItems.length > 0 },
+    { id: 'awards', key: 'person.awards', show: awardItems.length > 0 },
+    { id: 'notes', key: 'person.notes', show: notes.length > 0 },
+    { id: 'history', key: 'person.history', show: roles.length > 1 },
+  ] as const
+).filter((section) => section.show);
 
 const description =
   bioParagraphs[0] ?? [data.name, mainTitle?.text, positionLines.join('; '), affiliation?.text].filter(Boolean).join(' – ');
@@ -174,7 +211,7 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
   }
 
   <div class="wrap layout">
-    <aside class="side">
+    <aside class="side" data-profile-side>
       <div class="portrait surface">
         <PersonPhoto person={person} />
       </div>
@@ -238,8 +275,22 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
 
     <div class="main">
       {
+        sections.length >= 3 && (
+          <nav class="toc" aria-label={t(lang, 'outputs.jump')}>
+            <ul role="list">
+              {sections.map((section) => (
+                <li>
+                  <a href={`#sec-${section.id}`}>{t(lang, section.key)}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )
+      }
+
+      {
         bioParagraphs.length > 0 && (
-          <section aria-labelledby="about-title">
+          <section id="sec-about" aria-labelledby="about-title">
             <SectionHead title={t(lang, 'person.about')} id="about-title" align="left" />
             <div class="bio" lang={differs(bio.lang)}>
               {bioParagraphs.map((para) => (
@@ -252,9 +303,9 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
 
       {
         interests.items.length > 0 && (
-          <section aria-labelledby="interests-title">
+          <section id="sec-interests" aria-labelledby="interests-title">
             <SectionHead title={t(lang, 'person.interests')} id="interests-title" align="left" />
-            <ul class="bullets" lang={differs(interests.lang)}>
+            <ul class:list={['bullets', interests.items.length >= 4 && 'bullets--cols']} lang={differs(interests.lang)}>
               {interests.items.map((item) => (
                 <li>{item}</li>
               ))}
@@ -265,9 +316,9 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
 
       {
         data.education.length > 0 && (
-          <section aria-labelledby="education-title">
+          <section id="sec-education" aria-labelledby="education-title">
             <SectionHead title={t(lang, 'person.education')} id="education-title" align="left" />
-            <ul class="timeline" role="list">
+            <ul class:list={['cv', !educationDated && 'cv--plain']} role="list">
               {data.education.map((item) => {
                 const degree = loc(item, 'degree', lang);
                 const place = loc(item, 'place', lang);
@@ -288,7 +339,7 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
 
       {
         projects.length > 0 && (
-          <section aria-labelledby="projects-title">
+          <section id="sec-projects" aria-labelledby="projects-title">
             <SectionHead title={t(lang, 'person.projects')} id="projects-title" align="left" />
             <ul class="rows" role="list">
               {projects.map(({ project, role, text }) => (
@@ -318,14 +369,29 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
 
       {
         publicationItems.length > 0 && (
-          <section aria-labelledby="publications-title">
+          <section id="sec-publications" aria-labelledby="publications-title">
             <SectionHead title={t(lang, 'person.publications')} id="publications-title" align="left" />
-            <ul class="bullets">
+            <ol class="refs">
               {publicationItems.map((item) => {
-                const parts = withNameBold(item.text).map((part) => (part.bold ? <strong>{part.text}</strong> : part.text));
-                return <li lang={item.lang && differs(item.lang)}>{item.href ? <a href={item.href}>{parts}</a> : parts}</li>;
+                // Mục tự gom đã là một link trọn dòng: không lồng thêm link DOI bên trong.
+                const parts = (item.href ? withNameBold(item.text) : citationParts(item.text)).map((part) =>
+                  part.bold ? (
+                    <strong>{part.text}</strong>
+                  ) : part.href ? (
+                    <a href={part.href} rel="noopener">
+                      {part.text}
+                    </a>
+                  ) : (
+                    part.text
+                  ),
+                );
+                return (
+                  <li lang={item.lang && differs(item.lang)}>
+                    <span class="ref-text">{item.href ? <a href={item.href}>{parts}</a> : parts}</span>
+                  </li>
+                );
               })}
-            </ul>
+            </ol>
             {hasEqual && <p class="footnote">{t(lang, 'person.equal')}</p>}
           </section>
         )
@@ -333,11 +399,14 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
 
       {
         awardItems.length > 0 && (
-          <section aria-labelledby="awards-title">
+          <section id="sec-awards" aria-labelledby="awards-title">
             <SectionHead title={t(lang, 'person.awards')} id="awards-title" align="left" />
-            <ul class="bullets">
-              {awardItems.map((item) => (
-                <li lang={item.lang && differs(item.lang)}>{item.href ? <a href={item.href}>{item.text}</a> : item.text}</li>
+            <ul class:list={['cv', !awardsDated && 'cv--plain']} role="list">
+              {awardRows.map((item) => (
+                <li lang={item.lang && differs(item.lang)}>
+                  {item.when && <span class="when">{item.when}</span>}
+                  <p class="what">{item.href ? <a href={item.href}>{item.text}</a> : item.text}</p>
+                </li>
               ))}
             </ul>
           </section>
@@ -346,7 +415,7 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
 
       {
         notes.length > 0 && (
-          <section aria-labelledby="notes-title">
+          <section id="sec-notes" aria-labelledby="notes-title">
             <SectionHead title={t(lang, 'person.notes')} id="notes-title" align="left" />
             <ul class="rows" role="list">
               {notes.map(({ note, text }) => (
@@ -375,9 +444,9 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
 
       {
         roles.length > 1 && (
-          <section aria-labelledby="history-title">
+          <section id="sec-history" aria-labelledby="history-title">
             <SectionHead title={t(lang, 'person.history')} id="history-title" align="left" />
-            <ul class="timeline" role="list">
+            <ul class="cv" role="list">
               {roles.map((role) => {
                 const title = roleTitle(role);
                 const area = areaOf(role);
@@ -440,10 +509,17 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
 
   /* ---------- Cột trái: ảnh, thông tin nhanh, liên kết ---------- */
   .side {
-    position: sticky;
-    top: calc(80px + var(--sp-5));
     display: grid;
     gap: var(--sp-5);
+  }
+
+  /* Đứng yên khi cuộn. Cột cao hơn màn hình thì script cuối file đặt --side-top âm để cột dính
+     theo mép dưới: phần Liên kết không bị khuất, phần trên của ảnh trôi lên. */
+  @media (min-width: 768px) {
+    .side {
+      position: sticky;
+      top: var(--side-top, calc(80px + var(--sp-5)));
+    }
   }
 
   .portrait {
@@ -536,6 +612,83 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
     margin-bottom: var(--sp-5);
   }
 
+  /* Nhảy tới mục: tiêu đề không bị header dính che */
+  .main > section {
+    scroll-margin-top: 104px;
+  }
+
+  /* Hàng link tới các mục của hồ sơ */
+  .toc {
+    margin-bottom: calc(-1 * var(--sp-3));
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .toc ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--sp-5);
+    list-style: none;
+  }
+
+  .toc a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: var(--fs-small);
+    font-weight: 600;
+    color: var(--c-primary);
+    text-decoration: none;
+  }
+
+  .toc a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  /* Lĩnh vực quan tâm: từ bốn mục thì chia hai cột */
+  .bullets--cols {
+    display: block;
+    columns: 2;
+    column-gap: var(--sp-7);
+  }
+
+  .bullets--cols li {
+    margin-bottom: var(--sp-3);
+    break-inside: avoid;
+  }
+
+  /* Công bố: danh sách đánh số kiểu danh mục tài liệu, số thẳng cột, chữ thụt treo */
+  .refs {
+    display: grid;
+    gap: var(--sp-4);
+    list-style: none;
+    counter-reset: ref;
+  }
+
+  .refs li {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    line-height: 1.65;
+    counter-increment: ref;
+  }
+
+  .refs li::before {
+    content: '[' counter(ref) ']';
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--c-text-3);
+  }
+
+  .refs strong {
+    font-weight: 700;
+    color: var(--c-ink);
+  }
+
+  .refs a {
+    color: var(--c-primary);
+    overflow-wrap: anywhere;
+  }
+
   .bio {
     display: grid;
     gap: 1em;
@@ -564,7 +717,6 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
     flex: none;
     width: 44px;
     height: 44px;
-    border-radius: 50%;
     background: var(--c-primary-soft);
     color: var(--c-primary);
   }
@@ -629,48 +781,44 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
     inset: 0;
   }
 
-  /* Mốc thời gian: học vấn, quá trình tham gia */
-  .timeline {
+  /* Danh sách có cột năm kiểu lý lịch khoa học: học vấn, giải thưởng, quá trình tham gia */
+  .cv {
     display: grid;
     list-style: none;
-    border-left: 3px solid var(--c-primary-soft);
+    border-bottom: 1px solid var(--c-line);
   }
 
-  .timeline li {
-    position: relative;
+  .cv li {
     display: grid;
-    grid-template-columns: 112px minmax(0, 1fr);
-    gap: var(--sp-4);
-    padding: var(--sp-3) 0 var(--sp-3) var(--sp-5);
-  }
-
-  .timeline li::before {
-    content: '';
-    position: absolute;
-    left: -8px;
-    top: calc(var(--sp-3) + 6px);
-    width: 13px;
-    height: 13px;
-    border-radius: 50%;
-    background: var(--c-paper);
-    border: 3px solid var(--c-primary);
+    grid-template-columns: 124px minmax(0, 1fr);
+    column-gap: var(--sp-4);
+    padding-block: var(--sp-3);
+    border-top: 1px solid var(--c-line);
   }
 
   .when {
     font-size: var(--fs-small);
     font-weight: 700;
-    line-height: 1.6;
+    line-height: 1.75;
+    font-variant-numeric: tabular-nums;
     color: var(--c-text-3);
   }
 
+  /* Dòng không ghi năm: nội dung vẫn thẳng cột với các dòng khác */
   .what {
     display: grid;
+    grid-column: 2;
     gap: 2px;
+    line-height: 1.6;
   }
 
-  /* Mục không ghi năm: nội dung chiếm cả hàng thay vì lọt vào cột năm 112px */
-  .what:first-child {
-    grid-column: 1 / -1;
+  /* Cả danh sách không có năm: bỏ cột năm */
+  .cv--plain li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cv--plain .what {
+    grid-column: 1;
   }
 
   .what h3 {
@@ -681,6 +829,10 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
 
   .what p {
     font-size: var(--fs-small);
+  }
+
+  .what a {
+    color: var(--c-primary);
   }
 
   .back {
@@ -694,14 +846,16 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
     }
   }
 
+  @media (max-width: 639px) {
+    .bullets--cols {
+      columns: 1;
+    }
+  }
+
   @media (max-width: 767px) {
     .layout {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--sp-7);
-    }
-
-    .side {
-      position: static;
     }
 
     .portrait {
@@ -713,9 +867,34 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
       padding: var(--sp-4);
     }
 
-    .timeline li {
+    .cv li {
       grid-template-columns: minmax(0, 1fr);
-      gap: 2px;
+      row-gap: 2px;
+    }
+
+    .what {
+      grid-column: 1;
+    }
+
+    .refs li {
+      grid-template-columns: 2.25rem minmax(0, 1fr);
     }
   }
 </style>
+
+<script>
+  // Cột trái dính khi cuộn: nếu cột cao hơn phần màn hình dưới header thì dính theo mép dưới,
+  // để các thẻ phía dưới (thông tin nhanh, liên kết) luôn nằm trong màn hình.
+  const side = document.querySelector<HTMLElement>('[data-profile-side]');
+  if (side && 'ResizeObserver' in window) {
+    const HEADER = 104;
+    const GAP = 24;
+    const update = () => {
+      const room = window.innerHeight - side.offsetHeight - GAP;
+      side.style.setProperty('--side-top', `${Math.min(HEADER, room)}px`);
+    };
+    new ResizeObserver(update).observe(side);
+    window.addEventListener('resize', update);
+    update();
+  }
+</script>

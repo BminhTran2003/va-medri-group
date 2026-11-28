@@ -6,14 +6,20 @@ import { hashString } from '../lib/seed';
 
 interface Props {
   person: CollectionEntry<'people'>;
-  /** portrait = thẻ dọc trong lưới; landscape = thẻ ngang của ban điều hành */
-  shape?: 'portrait' | 'landscape';
+  /** portrait = thẻ dọc trong lưới (4:5); landscape = 4:3; fill = lấp đầy khung do nơi dùng quy định
+   *  (thẻ ngang của người hướng dẫn, hàng thành viên trên điện thoại), canh theo phần trên để không cắt mặt. */
+  shape?: 'portrait' | 'landscape' | 'fill';
 }
 
 const { person, shape = 'portrait' } = Astro.props;
 // Chỉ hiện ảnh khi người đó đã đồng ý; nếu không, hiện chữ cái đầu tên trên nền chuyển màu.
 const photo = person.data.photoConsent ? person.data.photo : undefined;
-const sizes = shape === 'portrait' ? '(min-width: 1024px) 280px, 50vw' : '(min-width: 768px) 280px, 100vw';
+const sizes =
+  shape === 'portrait'
+    ? '(min-width: 1024px) 280px, 50vw'
+    : shape === 'fill'
+      ? '(min-width: 640px) 200px, 112px'
+      : '(min-width: 768px) 280px, 100vw';
 const gradients = [
   'linear-gradient(140deg, var(--c-ink), var(--c-hero))',
   'linear-gradient(140deg, var(--c-ink-2), color-mix(in srgb, var(--c-hero) 85%, #ffffff))',
@@ -60,6 +66,17 @@ const background = gradients[hashString(person.id) % gradients.length];
 
   .photo--landscape {
     aspect-ratio: 4 / 3;
+  }
+
+  .photo--fill {
+    width: 100%;
+    height: 100%;
+  }
+
+  .photo--fill :global(img) {
+    position: absolute;
+    inset: 0;
+    object-position: center 20%;
   }
 
   .photo :global(img) {
