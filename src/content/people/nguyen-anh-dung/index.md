@@ -31,11 +31,23 @@ bio_en: |
 
   At VA-MedRI Group, Dr Nguyen serves as a Research Supervisor, contributing his expertise in biophysics and biomedical research methodologies, fostering collaboration across fundamental sciences, engineering and medicine, and supporting the development of interdisciplinary research capabilities among emerging scientists.
 interests:
-  - Vật lý sinh học và cơ học tế bào
-  - Kính hiển vi lực nguyên tử trong nghiên cứu y sinh
+  - Lý sinh học
+  - Cơ sinh học tế bào
+  - Kỹ thuật hiển vi lực nguyên tử (AFM)
+  - Cơ học nano
+  - Kỹ thuật y sinh
+  - Lý sinh học thực nghiệm
+  - Đo lường và phân tích đặc trưng ở thang nano
+  - Cơ sinh học tế bào ung thư
 interests_en:
-  - Biophysics and cell mechanics
-  - Atomic force microscopy in biomedical research
+  - Biophysics
+  - Cellular Biomechanics
+  - Atomic Force Microscopy (AFM)
+  - Nanomechanics
+  - Biomedical Engineering
+  - Experimental Biophysics
+  - Nanoscale Measurement and Characterisation
+  - Cancer Cell Biomechanics
 # Luận án: https://theses.fr/2020LEMA1006
 # Ban Chấp hành: https://vietbiophysics.vn/ban-chap-hanh-hoi-ly-sinh-viet-nam/
 education:
