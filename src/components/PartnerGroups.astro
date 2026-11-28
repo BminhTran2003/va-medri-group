@@ -1,6 +1,6 @@
 ---
-// Các nhóm logo xếp chồng, mỗi nhóm có nhãn nhỏ phía trên: đơn vị bảo trợ, rồi đơn vị đồng sáng lập.
-// Nhóm trống thì ẩn.
+// Các nhóm logo, mỗi nhóm có nhãn nhỏ phía trên: đơn vị bảo trợ, rồi đơn vị đồng sáng lập.
+// Từ 1024px hai nhóm đặt cạnh nhau, ngăn bằng vạch dọc; hẹp hơn thì xếp chồng. Nhóm trống thì ẩn.
 import type { CollectionEntry } from 'astro:content';
 import PartnerLogos from './PartnerLogos.astro';
 import type { Lang } from '../i18n/routes';
@@ -58,5 +58,39 @@ const Heading = headingLevel === 2 ? 'h2' : 'h3';
     text-align: center;
     text-transform: uppercase;
     color: var(--c-text-3);
+  }
+
+  /* Máy tính: hai nhóm cạnh nhau, ngăn bằng vạch dọc đậm hơn vạch giữa các logo.
+     Thu lề và bề ngang tên dưới logo để cả bốn logo vừa một hàng. */
+  @media (min-width: 1024px) {
+    .partner-groups {
+      flex-direction: row;
+      align-items: stretch;
+      justify-content: center;
+      gap: 0;
+    }
+
+    .partner-group + .partner-group {
+      margin-left: var(--sp-6);
+      padding-left: var(--sp-6);
+      border-left: 1px solid var(--c-line-strong);
+    }
+
+    .partner-groups .partner-group :global(.item) {
+      padding-inline: var(--sp-5);
+    }
+
+    .partner-groups .partner-group :global(.name) {
+      max-width: 18ch;
+      text-wrap: balance;
+    }
+  }
+
+  /* Đủ rộng thì cho tên dài hơn: mỗi tên gọn trong hai dòng, ngắt tự nhiên ("…Việt Nam / tại Australia") */
+  @media (min-width: 1200px) {
+    .partner-groups .partner-group :global(.name) {
+      max-width: 22ch;
+      text-wrap: wrap;
+    }
   }
 </style>

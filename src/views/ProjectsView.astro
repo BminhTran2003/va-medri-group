@@ -1,11 +1,12 @@
 ---
 // Trang Dự án, hai phần:
-// 1. Các hướng nghiên cứu: ba thẻ bằng nhau, mỗi thẻ có neo #<slug> (ô lĩnh vực ở trang chủ trỏ tới qua
-//    areaUrl()); link "Xem dự án" lọc sẵn danh mục theo hướng đó.
+// 1. Các hướng nghiên cứu: ba thẻ AreaCard bằng nhau (dùng chung với trang chủ), mỗi thẻ có neo #<slug>
+//    (thẻ hướng ở trang chủ trỏ tới qua areaUrl()); link "Xem dự án" lọc sẵn danh mục theo hướng đó.
 // 2. Danh mục dự án: mỗi dự án một hàng có ảnh; lọc theo hướng và trạng thái bằng script cuối file.
 //    Tắt JavaScript thì thanh lọc ẩn và danh sách hiện đủ.
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import AreaCard from '../components/AreaCard.astro';
 import Avatar from '../components/Avatar.astro';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
@@ -77,82 +78,48 @@ const AVATARS = 4;
           <ul class="areas" role="list">
             {details.map(({ area, projects: areaProjects, people }) => {
               const name = loc(area.data, 'name', lang);
-              const summary = loc(area.data, 'summary', lang);
               return (
-                <li id={area.id} class="area surface">
-                  <div class="area-media">
-                    {area.data.cover ? (
-                      <Image
-                        src={area.data.cover}
-                        alt=""
-                        widths={[480, 800, 1200]}
-                        sizes="(min-width: 1024px) 380px, (min-width: 640px) 40vw, 100vw"
-                      />
-                    ) : (
-                      <ProjectArt seed={area.id} variant={areaProjects[0]?.data.art} />
-                    )}
-                    {area.data.recruiting && (
-                      <span class="area-badge">
-                        <StatusBadge status="recruiting" lang={lang} />
-                      </span>
-                    )}
-                    <span class="area-icon" aria-hidden="true">
-                      <Icon name={area.data.icon} size={24} />
-                    </span>
-                  </div>
-                  <div class="area-body">
-                    <h3 class="area-name" lang={differs(name.lang)}>
-                      {name.text}
-                    </h3>
-                    {lang === 'vi' && area.data.name_en && (
-                      <p class="area-name-en" lang="en">
-                        {area.data.name_en}
-                      </p>
-                    )}
-                    <p class="area-summary" lang={differs(summary.lang)}>
-                      {summary.text}
-                    </p>
-                    {(people.length > 0 || areaProjects.length > 0) && (
-                      <div class="area-foot">
-                        {people.length > 0 && (
-                          <details class="area-people">
-                            <summary>
-                              <span class="avatars" aria-hidden="true">
-                                {people.slice(0, AVATARS).map((person) => (
-                                  <Avatar person={person} size={32} />
-                                ))}
-                              </span>
-                              <span>
-                                {t(lang, 'research.people')} ({people.length})
-                              </span>
-                              <Icon name="chevron-right" size={18} class="area-people-chevron" />
-                            </summary>
-                            <ul class="people-list" role="list">
-                              {people.map((person) => {
-                                const url = profileUrl(person, lang);
-                                return <li>{url ? <a href={url}>{person.data.name}</a> : <span>{person.data.name}</span>}</li>;
-                              })}
-                            </ul>
-                          </details>
-                        )}
-                        {areaProjects.length > 0 && (
-                          <p class="area-projects">
-                            <span>
-                              {t(lang, 'research.projects')}: <strong>{areaProjects.length}</strong>
+                <li>
+                  <AreaCard area={area} lang={lang} art={areaProjects[0]?.data.art} id={area.id}>
+                    <Fragment slot="foot">
+                      {people.length > 0 && (
+                        <details class="area-people">
+                          <summary>
+                            <span class="avatars" aria-hidden="true">
+                              {people.slice(0, AVATARS).map((person) => (
+                                <Avatar person={person} size={32} />
+                              ))}
                             </span>
-                            <a class="arrow-link" href="#directory" data-filter-area={area.id}>
-                              {t(lang, 'home.ctaProjects')}
-                              <span class="sr-only" lang={differs(name.lang)}>
-                                {' '}
-                                — {name.text}
-                              </span>
-                              <Icon name="arrow-right" size={16} />
-                            </a>
-                          </p>
-                        )}
-                      </div>
-                    )}
-                  </div>
+                            <span>
+                              {t(lang, 'research.people')} ({people.length})
+                            </span>
+                            <Icon name="chevron-right" size={18} class="area-people-chevron" />
+                          </summary>
+                          <ul class="people-list" role="list">
+                            {people.map((person) => {
+                              const url = profileUrl(person, lang);
+                              return <li>{url ? <a href={url}>{person.data.name}</a> : <span>{person.data.name}</span>}</li>;
+                            })}
+                          </ul>
+                        </details>
+                      )}
+                      {areaProjects.length > 0 && (
+                        <p class="area-projects">
+                          <span>
+                            {t(lang, 'research.projects')}: <strong>{areaProjects.length}</strong>
+                          </span>
+                          <a class="arrow-link" href="#directory" data-filter-area={area.id}>
+                            {t(lang, 'home.ctaProjects')}
+                            <span class="sr-only" lang={differs(name.lang)}>
+                              {' '}
+                              — {name.text}
+                            </span>
+                            <Icon name="arrow-right" size={16} />
+                          </a>
+                        </p>
+                      )}
+                    </Fragment>
+                  </AreaCard>
                 </li>
               );
             })}
@@ -314,84 +281,7 @@ const AVATARS = 4;
     list-style: none;
   }
 
-  .area {
-    display: flex;
-    flex-direction: column;
-    /* Neo #<slug> không bị header dính che */
-    scroll-margin-top: 96px;
-  }
-
-  /* Khung ảnh tỉ lệ cố định; ảnh lấp đầy khung (thuộc tính height của <Image> không còn tác dụng) */
-  .area-media {
-    position: relative;
-    aspect-ratio: 16 / 10;
-    background: var(--c-ink);
-  }
-
-  .area-media > :global(img),
-  .area-media > :global(svg) {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .area-badge {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-  }
-
-  /* Ô biểu tượng của hướng, đè lên mép dưới ảnh */
-  .area-icon {
-    position: absolute;
-    bottom: -24px;
-    left: var(--sp-5);
-    display: grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    background: var(--c-ink);
-    color: var(--c-paper);
-    box-shadow: var(--shadow-sm);
-  }
-
-  .area-body {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: var(--sp-3);
-    padding: calc(var(--sp-5) + 24px) var(--sp-5) var(--sp-5);
-  }
-
-  .area-name {
-    font-size: 1.25rem;
-    font-weight: 700;
-    line-height: 1.3;
-    color: var(--c-primary);
-  }
-
-  .area-name-en {
-    margin-top: calc(-1 * var(--sp-2));
-    font-size: var(--fs-small);
-    color: var(--c-text-3);
-  }
-
-  .area-summary {
-    line-height: 1.7;
-    color: var(--c-text-2);
-  }
-
-  /* Chân thẻ luôn nằm sát đáy để ba thẻ thẳng hàng */
-  .area-foot {
-    display: grid;
-    gap: var(--sp-2);
-    margin-top: auto;
-    padding-top: var(--sp-3);
-    border-top: 1px solid var(--c-line);
-  }
-
+  /* Chân thẻ hướng (AreaCard): người tham gia, số dự án, link lọc danh mục */
   .area-people summary {
     display: flex;
     align-items: center;
@@ -760,29 +650,10 @@ const AVATARS = 4;
   }
 
   /* ---------- Màn hình hẹp ---------- */
+  /* Mỗi thẻ hướng một hàng (AreaCard tự đặt ảnh bên trái từ 640–1023px) */
   @media (max-width: 1023px) {
     .areas {
       grid-template-columns: minmax(0, 1fr);
-    }
-
-    /* Mỗi thẻ hướng một hàng: ảnh bên trái */
-    .area {
-      display: grid;
-      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    }
-
-    .area-media {
-      min-height: 260px;
-      aspect-ratio: auto;
-    }
-
-    .area-icon {
-      bottom: var(--sp-4);
-      left: var(--sp-4);
-    }
-
-    .area-body {
-      padding-top: var(--sp-5);
     }
   }
 
@@ -820,24 +691,6 @@ const AVATARS = 4;
   }
 
   @media (max-width: 639px) {
-    .area {
-      display: flex;
-    }
-
-    .area-media {
-      min-height: 0;
-      aspect-ratio: 16 / 10;
-    }
-
-    .area-icon {
-      bottom: -24px;
-      left: var(--sp-5);
-    }
-
-    .area-body {
-      padding-top: calc(var(--sp-5) + 24px);
-    }
-
     .people-list {
       grid-template-columns: minmax(0, 1fr);
     }

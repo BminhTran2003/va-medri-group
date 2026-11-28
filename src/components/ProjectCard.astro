@@ -1,6 +1,7 @@
 ---
-// Thẻ dự án theo Smart Health: ảnh, tiêu đề 2 dòng, tên nhóm màu navy ngăn bằng "|",
-// tóm tắt, link "Xem thêm →" màu đỏ căn phải.
+// Thẻ dự án theo Smart Health (trang chủ, trang Tham gia): ảnh, tiêu đề đầy đủ, nhóm thực hiện màu navy
+// ngăn bằng "|" (3 người đầu, còn lại gộp thành "+N"), tóm tắt, link "Đọc tiếp →" màu đỏ căn phải.
+// Ảnh bìa là sơ đồ khoa học thì đặt trọn trên nền nhạt, không cắt, như danh mục ở trang Dự án.
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import Icon from './Icon.astro';
@@ -25,14 +26,15 @@ const text = await getProjectText(project, lang);
 const areaName = area ? loc(area.data, 'name', lang) : undefined;
 const differs = (l: Lang) => (l !== lang ? l : undefined);
 
-// Nhóm thực hiện: chủ nhiệm, thành viên, cố vấn (không trùng người).
-const names = projectTeam(project, people)
-  .map((person) => person.data.name)
-  .join(' | ');
+// Nhóm thực hiện: chủ nhiệm, thành viên, cố vấn (không trùng người). Hiện 3 người đầu, số còn lại thành "+N".
+const TEAM_SHOWN = 3;
+const team = projectTeam(project, people).map((person) => person.data.name);
+const names = team.slice(0, TEAM_SHOWN).join(' | ');
+const more = team.length - TEAM_SHOWN;
 ---
 
 <article class="card surface lift">
-  <div class="cover">
+  <div class:list={['cover', data.cover && 'cover--figure']}>
     {
       data.cover ? (
         <Image src={data.cover} alt="" widths={[480, 960]} sizes="(min-width: 1024px) 380px, 100vw" />
@@ -43,12 +45,20 @@ const names = projectTeam(project, people)
     <span class="badge-pos"><StatusBadge status={data.status} lang={lang} /></span>
   </div>
   <div class="body">
-    <h3 class="clamp-2" lang={differs(text.title.lang)}>
+    <h3 lang={differs(text.title.lang)}>
       <a href={projectUrl(project.id, lang)}>{text.title.text}</a>
     </h3>
     {
       names ? (
-        <p class="team clamp-3">{names}</p>
+        <p class="team">
+          {names}
+          {more > 0 && (
+            <>
+              {' '}
+              <span class="team-more">+{more}</span>
+            </>
+          )}
+        </p>
       ) : (
         areaName && (
           <p class="team" lang={differs(areaName.lang)}>
@@ -93,12 +103,28 @@ const names = projectTeam(project, people)
     background: var(--c-ink);
   }
 
-  /* Chỉ ảnh bìa / hình minh hoạ (con trực tiếp), không đụng icon trong nhãn trạng thái */
+  /* Chỉ ảnh bìa / hình minh hoạ (con trực tiếp), không đụng icon trong nhãn trạng thái.
+     Ảnh lấp đầy khung (thuộc tính height của <Image> không còn tác dụng). */
   .cover > :global(img),
   .cover > :global(svg) {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  /* Ảnh bìa là sơ đồ khoa học: đặt trọn trên nền nhạt, không cắt chữ; chừa dải trên cho nhãn trạng thái */
+  .cover--figure {
+    --figure-top: 48px;
+    background: var(--c-paper-2);
+  }
+
+  .cover--figure > :global(img) {
+    inset: var(--figure-top) var(--sp-4) var(--sp-4);
+    width: calc(100% - 2 * var(--sp-4));
+    height: calc(100% - var(--figure-top) - var(--sp-4));
+    object-fit: contain;
   }
 
   .badge-pos {
@@ -145,6 +171,18 @@ const names = projectTeam(project, people)
     font-size: var(--fs-small);
     line-height: 1.6;
     color: var(--c-primary);
+  }
+
+  /* Số người còn lại của nhóm, sau 3 tên đầu */
+  .team-more {
+    display: inline-block;
+    margin-left: var(--sp-1);
+    padding: 0 6px;
+    background: var(--c-primary-soft);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.6;
+    white-space: nowrap;
   }
 
   .summary {
