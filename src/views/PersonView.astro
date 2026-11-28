@@ -264,7 +264,7 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
         interests.items.length > 0 && (
           <section aria-labelledby="interests-title">
             <SectionHead title={t(lang, 'person.interests')} id="interests-title" align="left" />
-            <ul class="chips" role="list" lang={differs(interests.lang)}>
+            <ul class="bullets" lang={differs(interests.lang)}>
               {interests.items.map((item) => (
                 <li>{item}</li>
               ))}
@@ -579,22 +579,6 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
     color: var(--c-text);
   }
 
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--sp-2);
-    list-style: none;
-  }
-
-  .chips li {
-    padding: 6px 14px;
-    background: var(--c-primary-soft);
-    font-size: var(--fs-small);
-    font-weight: 600;
-    color: var(--c-primary);
-  }
-
-  /* Công bố tiêu biểu, giải thưởng: gạch đầu dòng */
   /* Hàng thẻ: hướng nghiên cứu, dự án, kết quả, ghi chép */
   .rows {
     display: grid;
