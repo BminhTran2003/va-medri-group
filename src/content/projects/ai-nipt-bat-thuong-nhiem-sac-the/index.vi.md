@@ -1,5 +1,5 @@
 ---
-title: Ước tính xác suất bất thường nhiễm sắc thể sau kết quả NIPT nguy cơ cao bằng trí tuệ nhân tạo
+title: Ứng dụng trí tuệ nhân tạo trong ước tính xác suất cá thể hóa bất thường nhiễm sắc thể thai nhi sau kết quả NIPT nguy cơ cao
 summary: Nhóm phát triển và hiệu chuẩn mô hình ước tính xác suất xét nghiệm dịch ối xác nhận thể ba nhiễm 21, 18 hoặc 13 ở từng thai kỳ có kết quả NIPT nguy cơ cao. Sản phẩm dự kiến gồm một ứng dụng web phục vụ nghiên cứu.
 status: recruiting
 area: ai-sang-loc-truoc-sinh
@@ -19,40 +19,46 @@ mentors:
 startDate: 2026-11-01
 endDate: 2027-11-01
 featured: true
-updated: 2026-11-26
+updated: 2026-11-28
 ---
 
 **Hình 1.** Thiết kế nghiên cứu ước tính xác suất xác nhận thể ba nhiễm sau kết quả NIPT nguy cơ cao. Các đường cong và ước tính cho từng thai kỳ trong hình chỉ mang tính minh họa.
 
-Đề tài *Phát triển và hiệu chuẩn mô hình trí tuệ nhân tạo (AI) ước tính xác suất cá thể hóa các bất thường thường gặp từ kết quả NIPT nguy cơ cao: Nghiên cứu đoàn hệ hồi cứu* là đề tài nghiên cứu khoa học sinh viên cấp cơ sở của Trường Đại học Y Hà Nội. Thời gian thực hiện dự kiến là 12 tháng, từ tháng 11/2026 đến tháng 11/2027, tại Trung tâm Sàng lọc, Chẩn đoán trước sinh và Sơ sinh, Bệnh viện Phụ sản Trung ương.
+**Lĩnh vực nghiên cứu:** Trí tuệ nhân tạo trong sàng lọc trước sinh · Di truyền y học · Y học chính xác
 
-## Bối cảnh
+## Tổng quan dự án
 
-Xét nghiệm sàng lọc trước sinh không xâm lấn (NIPT) phát hiện khoảng 99% trường hợp thể ba nhiễm 21. Ở những thai kỳ có kết quả nguy cơ cao, xét nghiệm nhiễm sắc thể từ mẫu dịch ối giúp xác nhận bất thường. Nguy cơ sảy thai liên quan đến thủ thuật chọc ối ước tính khoảng 0,3%.
+Nghiên cứu hướng tới phát triển và hiệu chuẩn mô hình trí tuệ nhân tạo nhằm ước tính xác suất cá thể hóa bất thường nhiễm sắc thể thai nhi đối với các trường hợp có kết quả xét nghiệm sàng lọc trước sinh không xâm lấn (NIPT) nguy cơ cao, góp phần cung cấp thêm bằng chứng khoa học phục vụ tư vấn và chẩn đoán trước sinh.
 
-Trong số các trường hợp có kết quả NIPT “nguy cơ cao”, xác suất xét nghiệm dịch ối xác nhận bất thường vẫn khác nhau giữa các thai kỳ. Xác suất này phụ thuộc vào loại thể ba nhiễm, điểm Z (Z-score), tỷ lệ ADN tự do có nguồn gốc thai (fetal fraction, FF) và nguy cơ nền của từng thai kỳ. Các thông số về hiệu năng xét nghiệm trên phiếu kết quả chủ yếu dựa trên y văn quốc tế. Trong phạm vi tài liệu đã rà soát, nhóm chưa ghi nhận nghiên cứu trong nước nào xây dựng và đánh giá độ hiệu chuẩn của mô hình ước tính xác suất này ở thai phụ Việt Nam.
+## Bối cảnh nghiên cứu
 
-## Mục tiêu
+Xét nghiệm sàng lọc trước sinh không xâm lấn (Non-invasive Prenatal Testing – NIPT) đã mở ra những bước tiến quan trọng trong sàng lọc bất thường nhiễm sắc thể thai nhi. Tuy nhiên, kết quả NIPT nguy cơ cao không đồng nghĩa với chẩn đoán xác định bất thường nhiễm sắc thể.
 
-1. Mô tả kết quả xét nghiệm nhiễm sắc thể từ dịch ối ở những thai kỳ có kết quả NIPT nguy cơ cao đối với thể ba nhiễm 21, 18 hoặc 13.
-2. Xây dựng và hiệu chuẩn mô hình AI để ước tính xác suất xét nghiệm dịch ối xác nhận thể ba nhiễm tương ứng ở từng thai kỳ.
+Xác suất xác nhận bất thường nhiễm sắc thể có thể khác nhau giữa các thai phụ, phụ thuộc vào nhiều yếu tố liên quan đến đặc điểm lâm sàng, tiền sử sản khoa và các thông số xét nghiệm. Việc tích hợp những nguồn thông tin này bằng các phương pháp phân tích dữ liệu và trí tuệ nhân tạo mở ra tiềm năng cá thể hóa đánh giá nguy cơ, hỗ trợ bác sĩ trong quá trình tư vấn trước sinh.
 
-## Dữ liệu và phương pháp
+## Mục tiêu nghiên cứu
 
-- **Thiết kế nghiên cứu.** Nhóm sử dụng hồ sơ chẩn đoán trước sinh giai đoạn 2021–2025 để thực hiện nghiên cứu đoàn hệ hồi cứu. Nhóm áp dụng hướng dẫn TRIPOD+AI khi thiết kế và báo cáo nghiên cứu, đồng thời sử dụng PROBAST+AI để tự đánh giá nguy cơ sai lệch.
-- **Đối tượng nghiên cứu.** Nhóm chọn hồ sơ của các thai phụ mang đơn thai có kết quả NIPT nguy cơ cao, có số liệu định lượng về điểm Z và FF, đồng thời có kết quả nhiễm sắc thể đồ từ dịch ối. Cỡ mẫu mục tiêu là ít nhất 500 trường hợp, xác định theo phương pháp Riley.
-- **Biến dự báo.** Các biến gồm loại thể ba nhiễm, điểm Z và FF từ NIPT, cùng với tuổi mẹ, chỉ số khối cơ thể, tuổi thai khi lấy máu và phương pháp thụ thai. Các đặc điểm siêu âm trước thủ thuật gồm độ mờ da gáy, dấu hiệu mềm và bất thường cấu trúc.
-- **Mô hình.** Nhóm so sánh bốn cách tiếp cận theo cùng một quy trình thẩm định nội bộ. Các cách tiếp cận gồm phân nhóm theo khoảng điểm Z trong y văn, hồi quy logistic tối giản, hồi quy logistic có phạt sử dụng hàm spline cho điểm Z và các thuật toán học máy (gradient boosting, rừng ngẫu nhiên).
-- **Đánh giá.** Nhóm lặp lại toàn bộ quy trình phân tích trên ít nhất 500 mẫu bootstrap. Tiêu chí lựa chọn chính là độ hiệu chuẩn, tức mức độ phù hợp giữa xác suất dự báo và tỷ lệ xác nhận quan sát được. Nhóm đánh giá tiêu chí này qua đồ thị hiệu chuẩn, hệ số chặn, độ dốc và chỉ số hiệu chuẩn tích hợp (ICI), sau đó xem xét điểm Brier và diện tích dưới đường cong ROC (AUC).
+- Phát triển mô hình ước tính xác suất cá thể hóa xác nhận thể ba nhiễm 21, 18 và 13 ở thai nhi sau kết quả NIPT nguy cơ cao.
+- Đánh giá và so sánh hiệu năng của các phương pháp học máy và mô hình thống kê.
+- Hiệu chuẩn và thẩm định mô hình nhằm nâng cao độ tin cậy của xác suất dự báo.
+- Phát triển nguyên mẫu công cụ hỗ trợ đánh giá nguy cơ phục vụ mục đích nghiên cứu.
 
-## Sản phẩm dự kiến
+## Phương pháp nghiên cứu
 
-- Một nguyên mẫu ứng dụng web trên nền tảng R Shiny. Từ loại thể ba nhiễm, điểm Z, FF và đặc điểm thai kỳ, ứng dụng sẽ ước tính xác suất xét nghiệm dịch ối xác nhận bất thường tương ứng, kèm khoảng bất định và giới hạn sử dụng. Ứng dụng chỉ trả kết quả khi có đủ dữ liệu bắt buộc và các giá trị nằm trong phạm vi đã đánh giá.
-- Một bài báo trên tạp chí thuộc danh mục tính điểm của Hội đồng Giáo sư nhà nước và một báo cáo tại hội nghị khoa học.
-- Bộ công cụ trích xuất dữ liệu, từ điển dữ liệu và mã nguồn R để tái lập quy trình phân tích.
+Nghiên cứu được thiết kế theo phương pháp đoàn hệ hồi cứu, khai thác dữ liệu xét nghiệm NIPT, các đặc điểm lâm sàng của thai phụ và kết quả xét nghiệm chẩn đoán nhiễm sắc thể từ dịch ối.
 
-## Đạo đức nghiên cứu và phạm vi sử dụng
+Các phương pháp học máy và mô hình thống kê được phát triển, so sánh và đánh giá một cách có hệ thống, tập trung vào khả năng phân biệt, độ hiệu chuẩn xác suất và tính ổn định của mô hình. Nghiên cứu đồng thời chú trọng khả năng diễn giải, tính minh bạch, khả năng tái lập kết quả và các nguyên tắc đạo đức trong nghiên cứu y sinh học.
 
-Nghiên cứu sử dụng hồ sơ và kết quả xét nghiệm sẵn có. Nhóm không tiếp xúc với thai phụ và không can thiệp vào quá trình chẩn đoán hoặc các quyết định liên quan đến thai kỳ. Nghiên cứu chỉ được triển khai sau khi Hội đồng Đạo đức trong nghiên cứu y sinh học Trường Đại học Y Hà Nội chấp thuận và bệnh viện cho phép tiếp cận hồ sơ. Nhóm mã hóa dữ liệu, loại bỏ thông tin định danh trước khi phân tích và chỉ công bố kết quả tổng hợp.
+## Kết quả kỳ vọng
 
-Mô hình và ứng dụng web chỉ phục vụ nghiên cứu. Công cụ chưa được sử dụng trong tư vấn lâm sàng, không thay thế xét nghiệm chẩn đoán xâm lấn và không được dùng làm căn cứ quyết định chọc ối. Phạm vi đánh giá chưa bao gồm đa thai và thể khảm. Mô hình cần được thẩm định ngoài tại nhiều trung tâm trước khi xem xét ứng dụng lâm sàng.
+Dự án hướng tới phát triển một mô hình dự báo có cơ sở khoa học, được hiệu chuẩn và thẩm định phù hợp trên dữ liệu nghiên cứu, góp phần nâng cao khả năng cá thể hóa đánh giá nguy cơ trong sàng lọc trước sinh.
+
+Các sản phẩm dự kiến bao gồm công trình công bố khoa học, mô hình dự báo và nguyên mẫu ứng dụng web phục vụ nghiên cứu.
+
+## Ý nghĩa khoa học và thực tiễn
+
+Thông qua sự kết hợp giữa trí tuệ nhân tạo, khoa học dữ liệu, di truyền y học và sản phụ khoa, dự án hướng tới khai thác hiệu quả hơn giá trị của dữ liệu xét nghiệm và thông tin lâm sàng trong đánh giá nguy cơ bất thường nhiễm sắc thể thai nhi.
+
+Nghiên cứu kỳ vọng đóng góp vào quá trình phát triển y học chính xác trong lĩnh vực chăm sóc sức khỏe bà mẹ và thai nhi, đồng thời tạo nền tảng cho những nghiên cứu tiếp theo về ứng dụng trí tuệ nhân tạo trong sàng lọc và chẩn đoán trước sinh.
+
+Mô hình được phát triển nhằm phục vụ nghiên cứu và không thay thế các xét nghiệm chẩn đoán xác định hoặc quyết định chuyên môn của bác sĩ.
