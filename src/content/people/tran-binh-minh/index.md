@@ -1,5 +1,7 @@
 ---
 name: Trần Bình Minh
+qualifications: Cử nhân Khoa học máy tính nâng cao (hệ Danh dự)
+qualifications_en: Bachelor of Advanced Computing (Honours)
 # Giới thiệu VI/EN: bản chính thức do Minh cung cấp (27/11/2026). Ảnh, học vấn, công bố, giải thưởng: trang cá nhân https://binhminhtran203.github.io/.
 photo: ./photo.jpg
 photoConsent: true

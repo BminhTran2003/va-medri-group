@@ -153,6 +153,8 @@ const people = defineCollection({
       affiliation_en: z.string().optional(),
       cardAffiliation: z.string().optional(),
       cardAffiliation_en: z.string().optional(),
+      qualifications: z.string().optional(),
+      qualifications_en: z.string().optional(),
       /** Nội dung thẻ người hướng dẫn trên trang Đội ngũ nghiên cứu. */
       supervisorCard: z.object({
         order: z.number().int().positive(),

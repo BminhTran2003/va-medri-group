@@ -371,6 +371,8 @@ collections:
       - { name: affiliation_en, label: Trường hoặc đơn vị (EN), widget: string, required: false }
       - { name: cardAffiliation, label: Dòng thay thế đơn vị trên thẻ thành viên, widget: string, required: false }
       - { name: cardAffiliation_en, label: Dòng thay thế đơn vị trên thẻ thành viên (EN), widget: string, required: false }
+      - { name: qualifications, label: Học hàm và học vị trong danh sách người tham gia, widget: string, required: false, hint: 'Chỉ ghi chức danh đã được công nhận và bằng đã được cấp. Nếu đã điền trong thẻ người hướng dẫn, danh sách dùng lại thông tin đó.' }
+      - { name: qualifications_en, label: Học hàm và học vị trong danh sách người tham gia (EN), widget: string, required: false }
       - name: supervisorCard
         label: Thẻ người hướng dẫn khoa học trên trang Đội ngũ nghiên cứu
         widget: object

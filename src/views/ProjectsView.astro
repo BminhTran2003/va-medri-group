@@ -98,7 +98,17 @@ const AVATARS = 4;
                           <ul class="people-list" role="list">
                             {people.map((person) => {
                               const url = profileUrl(person, lang);
-                              return <li>{url ? <a href={url}>{person.data.name}</a> : <span>{person.data.name}</span>}</li>;
+                              const qualifications = loc(person.data.supervisorCard ?? person.data, 'qualifications', lang);
+                              return (
+                                <li>
+                                  {url ? <a href={url}>{person.data.name}</a> : <span>{person.data.name}</span>}
+                                  {qualifications.text && (
+                                    <span class="person-qualifications" lang={differs(qualifications.lang)}>
+                                      {qualifications.text}
+                                    </span>
+                                  )}
+                                </li>
+                              );
                             })}
                           </ul>
                         </details>
@@ -339,6 +349,12 @@ const AVATARS = 4;
 
   .people-list a {
     color: var(--c-primary);
+  }
+
+  .person-qualifications {
+    display: block;
+    color: var(--c-text-2);
+    line-height: 1.4;
   }
 
   .area-projects {
