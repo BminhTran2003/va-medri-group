@@ -99,9 +99,9 @@ const vi = {
   'join.openCta': 'Xem vị trí và cách ứng tuyển',
   'join.medseedTitle': 'Hỗ trợ đề tài nghiên cứu',
   'join.medseedText': 'Quỹ MEDSEED hỗ trợ kinh phí khởi tạo và kết nối nhóm nghiên cứu với cố vấn chuyên môn. Đối tượng tham gia gồm người học tại Trường Đại học Y Hà Nội và du học sinh Việt Nam tại Australia.',
-  'people.title': 'Đội ngũ nghiên cứu',
+  'people.title': 'ĐỘI NGŨ NGHIÊN CỨU',
   'people.tagline':
-    'Sinh viên, bác sĩ và nhà khoa học tại Việt Nam và Australia cùng tham gia các nhóm nghiên cứu liên ngành.',
+    'Nơi hội tụ các nhà khoa học, chuyên gia và thế hệ trí thức trẻ Việt Nam trong và ngoài nước, cùng chia sẻ niềm đam mê khoa học, phát huy thế mạnh liên ngành và chung tay kiến tạo những giá trị mới cho y học và sức khỏe con người.',
   'people.intro':
     'Đội ngũ gồm ban điều hành, cố vấn khoa học và các nghiên cứu viên. Hồ sơ thành viên giới thiệu chuyên môn và các dự án, công bố có liên quan.',
   'home.allPeople': 'Tất cả thành viên',
@@ -318,9 +318,9 @@ const en: Record<UIKey, string> = {
   'join.openCta': 'View positions and how to apply',
   'join.medseedTitle': 'Support for research projects',
   'join.medseedText': 'The MEDSEED Fund provides seed funding and connects research teams with academic mentors. Eligible participants include undergraduate and postgraduate students at Hanoi Medical University and Vietnamese students studying in Australia.',
-  'people.title': 'Research team',
+  'people.title': 'OUR PEOPLE',
   'people.tagline':
-    'Students, clinicians and scientists in Vietnam and Australia work together in interdisciplinary research teams.',
+    'Bringing together scientists, experts and the next generation of Vietnamese researchers across borders, united by a shared passion for scientific discovery, interdisciplinary collaboration and advancing medicine and human health.',
   'people.intro':
     'The team includes the group’s leadership, scientific advisors and investigators. Member profiles describe their areas of expertise, projects and publications.',
   'home.allPeople': 'All team members',
