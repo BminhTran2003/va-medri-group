@@ -103,7 +103,7 @@ const vi = {
   'join.medseedText': 'Quỹ MEDSEED hỗ trợ kinh phí khởi tạo và kết nối nhóm nghiên cứu với cố vấn chuyên môn. Đối tượng tham gia gồm người học tại Trường Đại học Y Hà Nội và du học sinh Việt Nam tại Australia.',
   'people.title': 'ĐỘI NGŨ NGHIÊN CỨU',
   'people.tagline':
-    'Nơi hội tụ các nhà khoa học, chuyên gia và thế hệ trí thức trẻ Việt Nam trong và ngoài nước, cùng chia sẻ niềm đam mê khoa học, phát huy thế mạnh liên ngành và chung tay kiến tạo những giá trị mới cho y học và sức khỏe con người.',
+    'Hội tụ các nhà khoa học, chuyên gia và thế hệ trí thức trẻ Việt Nam trong và ngoài nước, cùng chia sẻ niềm đam mê khám phá, phát huy sức mạnh của tri thức liên ngành và nuôi dưỡng khát vọng cống hiến cho tương lai y học.',
   'people.intro':
     'Đội ngũ gồm ban điều hành, cố vấn khoa học và các thành viên tham gia nghiên cứu. Hồ sơ thành viên giới thiệu chuyên môn và các dự án, công bố có liên quan.',
   'home.allPeople': 'Tất cả thành viên',
@@ -323,7 +323,7 @@ const en: Record<UIKey, string> = {
   'join.medseedText': 'The MEDSEED Fund provides seed funding and connects research teams with academic mentors. Eligible participants include undergraduate and postgraduate students at Hanoi Medical University and Vietnamese students studying in Australia.',
   'people.title': 'OUR PEOPLE',
   'people.tagline':
-    'Bringing together scientists, experts and the next generation of Vietnamese researchers across borders, united by a shared passion for scientific discovery, interdisciplinary collaboration and advancing medicine and human health.',
+    'Bringing together Vietnamese scientists, experts and emerging researchers across borders, united by a shared passion for scientific discovery, the strength of interdisciplinary collaboration and a commitment to shaping the future of medicine.',
   'people.intro':
     'The team includes the group’s leadership, scientific advisors and research team members. Member profiles describe their areas of expertise, projects and publications.',
   'home.allPeople': 'All team members',
