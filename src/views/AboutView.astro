@@ -187,7 +187,7 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
   {
     (alignment || documents.length > 0 || themes.items.length > 0) && (
       <section class="section" aria-labelledby="alignment-title">
-        <div class="wrap align-grid">
+        <div class:list={['wrap', { 'align-grid': documents.length > 0 }]}>
           <div class="align-text">
             <SectionHead align="left" title={t(lang, 'about.alignment')} id="alignment-title" />
             {alignment && (
@@ -531,6 +531,7 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
   }
 
   .align-paras {
+    max-width: 80ch;
     display: grid;
     gap: var(--sp-4);
   }

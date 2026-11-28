@@ -1,8 +1,6 @@
 # Nội dung trang Giới thiệu (/gioi-thieu/, /en/about/). Câu khẩu hiệu và tên đầy đủ trên banner
 # lấy từ Cài đặt chung (heroTitle, heroEyebrow), dùng chung với trang chủ.
 # Nội dung song ngữ biên tập từ bản giới thiệu do nhóm cung cấp (27/11/2026).
-# Ba văn bản cấp quốc gia có liên kết tới nguồn của Chính phủ. Tên hai tài liệu của Trường
-# Đại học Y Hà Nội ghi theo bản nhóm cung cấp.
 description: VA-MedRI Group là nhóm nghiên cứu và đổi mới sáng tạo liên ngành trong y học, do SVAU và Hội Sinh viên Việt Nam Trường Đại học Y Hà Nội đồng sáng lập.
 description_en: An interdisciplinary medical research and innovation group co-founded by SVAU and the Vietnamese Students’ Association of Hanoi Medical University.
 
@@ -119,40 +117,6 @@ alignment_en: |-
   The group’s research reflects the priorities for science, technology and innovation set out in Resolution 57-NQ/TW. In medicine, its teams focus on questions relevant to healthcare and public health, in line with the aims of Resolution 72-NQ/TW.
 
   Through joint projects involving students, clinicians and scientists in Vietnam and Australia, the group aims to support Hanoi Medical University’s goals for research and international collaboration.
-documents:
-  - name: Nghị quyết 57-NQ/TW
-    name_en: Resolution 57-NQ/TW
-    issuer: Bộ Chính trị · 22/12/2024
-    issuer_en: Politburo · 22 December 2024
-    url: https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-ve-dot-pha-phat-trien-khoa-hoc-cong-nghe-doi-moi-sang-tao-va-chuyen-doi-so-quoc-gia-119241224180048642.htm
-    text: Đột phá phát triển khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số quốc gia
-    text_en: Breakthroughs in science, technology, innovation and national digital transformation
-  - name: Nghị quyết 72-NQ/TW
-    name_en: Resolution 72-NQ/TW
-    issuer: Bộ Chính trị · 09/9/2025
-    issuer_en: Politburo · 9 September 2025
-    url: https://xaydungchinhsach.chinhphu.vn/nghi-quyet-72-nq-tw-cua-bo-chinh-tri-ve-mot-so-giai-phap-dot-pha-tang-cuong-bao-ve-cham-soc-va-nang-cao-suc-khoe-nhan-dan-119250912060746502.htm
-    text: Một số giải pháp đột phá, tăng cường bảo vệ, chăm sóc và nâng cao sức khỏe nhân dân
-    text_en: Measures to strengthen healthcare, protect public health and improve health outcomes
-  - name: Quyết định 714/QĐ-TTg
-    name_en: Decision 714/QĐ-TTg
-    issuer: Thủ tướng Chính phủ · 03/4/2025
-    issuer_en: Prime Minister · 3 April 2025
-    url: https://vanban.chinhphu.vn/?classid=0&docid=213306&pageid=27160
-    text: Phê duyệt Đề án phát triển Trường Đại học Y Hà Nội thành cơ sở giáo dục đại học trọng điểm quốc gia thuộc nhóm hàng đầu châu Á
-    text_en: Approval of the plan to develop Hanoi Medical University into a key national university and one of Asia’s leading higher education institutions
-  - name: Kế hoạch phát triển Trường Đại học Y Hà Nội 2026–2030
-    name_en: Hanoi Medical University Development Plan 2026–2030
-    issuer: Theo tài liệu do nhóm cung cấp
-    issuer_en: Source — material provided by the group
-    text: Nghiên cứu khoa học, chuyển giao công nghệ và hợp tác quốc tế
-    text_en: Research, technology transfer and international cooperation
-  - name: Chiến lược khoa học, công nghệ và đổi mới sáng tạo Trường Đại học Y Hà Nội 2035–2050
-    name_en: Hanoi Medical University Science, Technology and Innovation Strategy 2035–2050
-    issuer: Theo tài liệu do nhóm cung cấp
-    issuer_en: Source — material provided by the group
-    text: Phát triển nghiên cứu chuyên sâu, nghiên cứu liên ngành và ứng dụng công nghệ tiên tiến
-    text_en: In-depth research, interdisciplinary research and the application of advanced technologies
 themesLabel: Các ưu tiên liên quan đến hoạt động của nhóm
 themesLabel_en: Priorities relevant to the group’s work
 themes:
