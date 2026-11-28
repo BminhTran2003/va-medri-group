@@ -75,39 +75,39 @@ values:
 focus:
   - icon: microscope
     title: Nghiên cứu khoa học
-    title_en: Scientific research
-    text: Mỗi đề tài bắt đầu từ một câu hỏi y học cụ thể. Các nhóm lựa chọn thiết kế phù hợp, phân tích dữ liệu và trình bày kết quả trong bài báo hoặc báo cáo tại hội nghị.
-    text_en: Each project starts with a specific medical question. The team designs a study, analyses the data and communicates its findings in a paper or scientific presentation.
+    title_en: Scientific Research
+    text: Thúc đẩy nghiên cứu khoa học liên ngành, khám phá tri thức mới và phát triển các công trình có giá trị học thuật, hướng tới giải quyết những thách thức trong y học và khoa học sức khỏe.
+    text_en: Advancing interdisciplinary research, expanding scientific knowledge and developing meaningful research contributions to address challenges in medicine and health sciences.
     link: projects
   - icon: cpu
-    title: Phát triển phương pháp và công nghệ
-    title_en: Methods and technology
-    text: Các nhóm xây dựng và đánh giá mô hình trí tuệ nhân tạo trên hình ảnh y khoa, dữ liệu lâm sàng và dữ liệu phân tử, tùy theo câu hỏi của từng đề tài.
-    text_en: Teams develop and evaluate AI models using medical images, clinical records or molecular data, depending on the research question.
+    title: Đổi mới sáng tạo và công nghệ
+    title_en: Innovation and Technology
+    text: Khai phá tiềm năng của khoa học và công nghệ tiên tiến, phát triển các phương pháp tiếp cận mới và chuyển hóa những ý tưởng sáng tạo thành giải pháp có giá trị thực tiễn trong y học.
+    text_en: Harnessing the potential of emerging science and technology, exploring novel approaches and translating innovative ideas into practical solutions for medicine.
     link: research
   - icon: seedling
-    title: Đào tạo nghiên cứu viên trẻ
-    title_en: Research training
-    text: Sinh viên và học viên rèn kỹ năng đọc y văn, xử lý dữ liệu và viết bài khoa học khi thực hiện nhiệm vụ trong nhóm, dưới sự hướng dẫn của nghiên cứu viên và cố vấn khoa học.
-    text_en: Students and trainees learn to appraise the literature, analyse data and write scientific papers through project work guided by investigators and scientific advisors.
+    title: Phát triển tài năng trẻ
+    title_en: Research Talent Development
+    text: Ươm mầm đam mê khoa học, bồi dưỡng năng lực nghiên cứu và tạo môi trường để thế hệ trí thức trẻ phát huy tiềm năng, từng bước khẳng định mình trong cộng đồng khoa học quốc tế.
+    text_en: Nurturing scientific curiosity, developing research capabilities and empowering the next generation of Vietnamese researchers to realise their potential and contribute to the global scientific community.
     link: opportunities
-  - icon: affiliate
+  - icon: world
     title: Hợp tác quốc tế
-    title_en: International collaboration
-    text: Nhóm kết nối sinh viên, bác sĩ và nhà khoa học tại các trường, viện nghiên cứu và bệnh viện ở hai nước để cùng triển khai đề tài.
-    text_en: The group brings together students, clinicians and scientists based at universities, research institutes and hospitals in both countries to work on joint projects.
+    title_en: International Collaboration
+    text: Kết nối nguồn lực trí thức trong và ngoài nước, mở rộng mạng lưới hợp tác với các trường đại học, viện nghiên cứu, cơ sở y tế và cộng đồng khoa học quốc tế.
+    text_en: Connecting Vietnamese intellectual talent across borders and fostering partnerships with universities, research institutes, healthcare institutions and the international scientific community.
     link: people
   - icon: rocket
-    title: Hỗ trợ phát triển đề tài
-    title_en: Support for new projects
-    text: Các nhóm đang xây dựng đề cương có thể tìm hiểu điều kiện nhận kinh phí khởi tạo và hỗ trợ chuyên môn từ Quỹ MEDSEED. Thông tin đăng ký được công bố cùng kế hoạch hằng năm của Quỹ.
-    text_en: Teams developing a proposal can consult the MEDSEED Fund’s eligibility criteria for seed funding and academic mentorship. The Fund publishes application details with its annual plan.
+    title: Ươm tạo và hỗ trợ nghiên cứu
+    title_en: Research Incubation and Support
+    text: Đồng hành cùng những ý tưởng khoa học tiềm năng thông qua kết nối nguồn lực, hỗ trợ kinh phí và cố vấn chuyên môn, tạo nền tảng để phát triển các công trình nghiên cứu có giá trị.
+    text_en: Nurturing promising scientific ideas through access to resources, research funding and expert mentorship, laying the foundations for meaningful research outcomes.
     link: medseed
   - icon: speakerphone
-    title: Chia sẻ tri thức
-    title_en: Sharing research
-    text: Thành viên trao đổi phương pháp và kết quả tại hội nghị, hội thảo và tọa đàm, đồng thời giới thiệu các công trình của nhóm qua ấn phẩm khoa học.
-    text_en: Members discuss methods and findings at conferences, workshops and seminars, and share their work through scientific publications.
+    title: Lan tỏa tri thức
+    title_en: Knowledge Dissemination
+    text: Thúc đẩy trao đổi học thuật, chia sẻ thành tựu khoa học và lan tỏa tinh thần nghiên cứu thông qua các hội nghị, hội thảo, ấn phẩm khoa học và hoạt động kết nối cộng đồng.
+    text_en: Promoting academic exchange, sharing scientific advances and fostering a culture of research through conferences, seminars, scientific publications and community engagement.
     link: notes
 
 # Bối cảnh chính sách và các định hướng được nhóm tham chiếu.
