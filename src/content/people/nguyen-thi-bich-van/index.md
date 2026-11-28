@@ -6,6 +6,8 @@ supervisorCard:
   name_en: Dr Thi Bich Van Nguyen
   qualifications: Tiến sĩ, Bác sĩ chuyên khoa II
   qualifications_en: MD, PhD, Level II Specialist in Obstetrics and Gynaecology
+  position: Trưởng khoa Phụ sản, Bệnh viện Đại học Y Hà Nội
+  position_en: Head, Department of Obstetrics and Gynaecology, Hanoi Medical University Hospital
   interests_en:
     - Fetal Medicine
     - Fetal Morphology Ultrasound

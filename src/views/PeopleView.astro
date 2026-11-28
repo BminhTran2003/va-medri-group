@@ -245,6 +245,7 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
                   const title = roleTitle(role);
                   const name = supervisor ? loc(supervisor, 'name', lang).text : person.data.name;
                   const qualifications = supervisor && loc(supervisor, 'qualifications', lang);
+                  const position = supervisor && loc(supervisor, 'position', lang);
                   const experience = supervisor && loc(supervisor, 'researchExperience', lang);
                   const url = profileUrl(person, lang);
                   const links = personLinks(person);
@@ -281,6 +282,12 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
                               <dt>{t(lang, `people.card.${supervisor.qualificationLabel}`)}</dt>
                               <dd lang={differs(qualifications.lang)}>{qualifications.text}</dd>
                             </div>
+                            {position?.text && (
+                              <div>
+                                <dt>{t(lang, 'person.position')}</dt>
+                                <dd lang={differs(position.lang)}>{position.text}</dd>
+                              </div>
+                            )}
                             {affiliation.text && (
                               <div>
                                 <dt>{t(lang, affiliation.text.includes(';') ? 'people.card.affiliations' : 'people.card.affiliation')}</dt>

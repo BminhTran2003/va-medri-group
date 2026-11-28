@@ -393,6 +393,8 @@ collections:
               - { label: 'Học hàm, học vị · Academic titles and qualifications', value: academicTitles }
               - { label: Học vị · Qualification, value: qualification }
               - { label: Học vị · Qualifications, value: qualifications }
+          - { name: position, label: Chức vụ hiển thị trên thẻ, widget: string, required: false }
+          - { name: position_en, label: Chức vụ hiển thị trên thẻ (EN), widget: string, required: false }
           - { name: researchExperience, label: Kinh nghiệm nghiên cứu, widget: string, required: false }
           - { name: researchExperience_en, label: Kinh nghiệm nghiên cứu (EN), widget: string, required: false }
           - { name: interests, label: Lĩnh vực tiêu biểu trên thẻ, widget: list, min: 1, max: 3, required: false, hint: 'Để trống để hiển thị ba lĩnh vực đầu tiên trong hồ sơ.', field: { name: item, label: Lĩnh vực, widget: string } }
