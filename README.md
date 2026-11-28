@@ -116,5 +116,6 @@ Web chạy ở **https://bminhtran2003.github.io/va-medri-group/**, build và đ
 - Workflow chạy `npm run verify` trước khi đăng: kiểm tra lỗi thì web không đổi.
 - CI (`.github/workflows/ci.yml`) chạy cùng `npm run verify` cho mỗi PR, kể cả PR do trang quản trị tạo.
 - `robots.txt` chỉ có tác dụng khi web nằm ở gốc tên miền; trên GitHub Pages, hãy khai báo sitemap (`/va-medri-group/sitemap-index.xml`) trong Google Search Console.
+- Địa chỉ cũ `https://bminhtran2003.github.io/va-medri-lab/` (dùng đến 28/11/2026) do repo riêng `BminhTran2003/va-medri-lab` giữ: repo đó chỉ có `index.html` và `404.html`, chuyển mọi link cũ sang trang tương ứng ở địa chỉ mới (giữ tham số và neo `#`). Đừng xoá repo đó khi link cũ còn lưu hành.
 
 Chuyển sang tên miền riêng sau này: build với `SITE_URL` là địa chỉ mới và `BASE_PATH=/` (sửa `build:site` và `verify` trong `package.json`); sửa `site_url`/`display_url` trong `public/admin/config.yml`.
