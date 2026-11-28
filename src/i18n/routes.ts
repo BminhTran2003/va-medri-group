@@ -33,10 +33,10 @@ export const ROUTES: Record<RouteKey, { vi: string; en: string }> = {
   about: { vi: '/gioi-thieu/', en: '/en/about/' },
 };
 
-/** Thư mục gốc của web (GitHub Pages: "/va-medri-lab"; tên miền riêng: ""). */
+/** Thư mục gốc của web (GitHub Pages: "/va-medri-group"; tên miền riêng: ""). */
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-/** Thêm thư mục gốc vào đường dẫn tuyệt đối trong site ("/favicon.svg" → "/va-medri-lab/favicon.svg"). */
+/** Thêm thư mục gốc vào đường dẫn tuyệt đối trong site ("/favicon.svg" → "/va-medri-group/favicon.svg"). */
 export const withBase = (path: string): string => (path.startsWith('/') ? `${BASE}${path}` : path);
 
 export const route = (key: RouteKey, lang: Lang): string => withBase(ROUTES[key][lang]);

@@ -167,7 +167,7 @@ const PLACEHOLDER = 'Nhóm nghiên cứu SVAU – Trường Đại học Y Hà N
 for (const file of await allFiles(contentDir)) {
   if (file.includes(`${path.sep}ho-so-mau${path.sep}`)) continue; // hồ sơ mẫu không lên web thật
   const text = await readFile(file, 'utf8');
-  // Ảnh tải lên phải nằm cạnh nội dung (./anh.jpg); đường dẫn /uploads/ hỏng khi web chạy trong /va-medri-lab/.
+  // Ảnh tải lên phải nằm cạnh nội dung (./anh.jpg); đường dẫn /uploads/ hỏng khi web chạy trong /va-medri-group/.
   if (/["'(\s]\/uploads\//.test(text)) fail(file, 'ảnh dùng đường dẫn /uploads/; đặt ảnh cạnh file nội dung và ghi ./ten-anh.jpg');
   if (launch && /\bTODO\b/.test(text)) fail(file, 'còn ghi chú TODO (web đã tắt chế độ bản dựng thử)');
   if (launch && text.includes(PLACEHOLDER)) fail(file, `còn tác giả tạm "${PLACEHOLDER}"`);

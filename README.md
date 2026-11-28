@@ -1,6 +1,6 @@
 # VA-MedRI Group
 
-Website của VA-MedRI Group (Vietnam–Australia Medical Research and Innovation Group) — nhóm nghiên cứu khoa học và đổi mới sáng tạo liên ngành giữa Hội Sinh viên Việt Nam tại Australia (SVAU) và Hội Sinh viên Việt Nam Trường Đại học Y Hà Nội. Trình bày theo kiểu một research group: hướng nghiên cứu, dự án, kết quả, con người, tin tức, Quỹ MEDSEED. Site tĩnh dựng bằng Astro 7, nội dung sửa qua trang quản trị Sveltia CMS, chạy trên GitHub Pages tại https://bminhtran2003.github.io/va-medri-lab/.
+Website của VA-MedRI Group (Vietnam–Australia Medical Research and Innovation Group) — nhóm nghiên cứu khoa học và đổi mới sáng tạo liên ngành giữa Hội Sinh viên Việt Nam tại Australia (SVAU) và Hội Sinh viên Việt Nam Trường Đại học Y Hà Nội. Trình bày theo kiểu một research group: hướng nghiên cứu, dự án, kết quả, con người, tin tức, Quỹ MEDSEED. Site tĩnh dựng bằng Astro 7, nội dung sửa qua trang quản trị Sveltia CMS, chạy trên GitHub Pages tại https://bminhtran2003.github.io/va-medri-group/.
 
 > Tên nhóm, dòng trực thuộc và màu nhấn sửa trong `src/content/settings/site.yml` (hoặc trang quản trị → Cài đặt chung). Bố cục bám theo hai web VinUni CEI và VinUni-Illinois Smart Health Center: font Montserrat, header trắng, hero có địa cầu Việt Nam – Australia, tiêu đề mục in hoa có gạch chân, thẻ trắng góc vuông đổ bóng. Màu theo nhận diện SVAU × Trường ĐH Y Hà Nội: hero xanh Y Hà Nội, nhãn mục đỏ thẫm, dải đỏ thẫm – cam – vàng của SVAU ở gạch chân tiêu đề và footer (xem `src/styles/tokens.css`).
 
@@ -11,14 +11,14 @@ Cần Node 24 (xem `.node-version`).
 ```bash
 npm install
 npm run dev        # http://localhost:4322
-npm run verify     # kiểm tra kiểu + nội dung + build theo /va-medri-lab/ + kiểm tra dist/, giống CI
+npm run verify     # kiểm tra kiểu + nội dung + build theo /va-medri-group/ + kiểm tra dist/, giống CI
 ```
 
 Các lệnh khác:
 
 - `npm run check`: kiểu và schema.
 - `npm run check:content`: slug, bản dịch, tham chiếu, vai trò trong dự án, màu nhấn, chữ tạm.
-- `npm run build`: build ra `dist/` (chạy ở gốc `/`); `npm run build:site`: build theo đường dẫn GitHub Pages `/va-medri-lab/`.
+- `npm run build`: build ra `dist/` (chạy ở gốc `/`); `npm run build:site`: build theo đường dẫn GitHub Pages `/va-medri-group/`.
 - `npm run check:dist`: sau khi build, kiểm tra mọi link nội bộ trỏ tới file có thật, mỗi trang có h1/title/description, không còn chữ tạm.
 - `npm run og`: làm lại ảnh chia sẻ mạng xã hội trong `public/og/` (chữ ở `scripts/og/cards.mjs`, cần Google Chrome).
 - `npm run preview`: xem bản build.
@@ -94,10 +94,10 @@ Mục Chương trình và Đối tác đã được bỏ khỏi web cho tới kh
 
 Địa chỉ: `/admin/`. Khi chạy trên máy: `http://localhost:4322/admin/index.html`, chọn **Work with Local Repository** (Chrome hoặc Edge) rồi chọn thư mục dự án để sửa nội dung trực tiếp mà chưa cần đăng nhập.
 
-Trên web thật: repo là `BminhTran2003/va-medri-lab` (công khai). Người sửa nội dung:
+Trên web thật: repo là `BminhTran2003/va-medri-group` (công khai). Người sửa nội dung:
 
 1. Được mời vào repo (Settings → Collaborators) với quyền Write.
-2. Tạo một fine-grained token trên GitHub (Settings → Developer settings → Personal access tokens): chỉ chọn repo `va-medri-lab`, quyền **Contents** và **Pull requests** là Read and write.
+2. Tạo một fine-grained token trên GitHub (Settings → Developer settings → Personal access tokens): chỉ chọn repo `va-medri-group`, quyền **Contents** và **Pull requests** là Read and write.
 3. Mở `/admin/`, chọn **Sign In Using Access Token** và dán token.
 
 Muốn có nút "Sign In with GitHub" (không cần token): dựng [Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth) trên Cloudflare Workers rồi thêm `base_url` vào `backend` trong `public/admin/config.yml`. Khi chuyển repo sang GitHub organization của Ban, sửa `repo` trong file đó.
@@ -108,13 +108,13 @@ Phiên bản Sveltia được ghim trong `package.json` (`@sveltia/cms`) và cop
 
 ## Deploy (GitHub Pages)
 
-Web chạy ở **https://bminhtran2003.github.io/va-medri-lab/**, build và đăng bằng workflow `.github/workflows/deploy.yml`:
+Web chạy ở **https://bminhtran2003.github.io/va-medri-group/**, build và đăng bằng workflow `.github/workflows/deploy.yml`:
 
 - Tự chạy mỗi khi nhánh `main` thay đổi, mỗi đêm (để mục quá hạn rời trang chủ), hoặc bấm tay ở tab Actions → Deploy GitHub Pages → Run workflow.
-- Vì web nằm trong thư mục con `/va-medri-lab/`, workflow build với `BASE_PATH=/va-medri-lab/`. Trong code, mọi đường dẫn nội bộ đi qua `route()` / `withBase()` trong `src/i18n/routes.ts`; không viết cứng `href="/..."`.
+- Vì web nằm trong thư mục con `/va-medri-group/`, workflow build với `BASE_PATH=/va-medri-group/`. Trong code, mọi đường dẫn nội bộ đi qua `route()` / `withBase()` trong `src/i18n/routes.ts`; không viết cứng `href="/..."`.
 - Repo phải để công khai (GitHub Pages miễn phí chỉ chạy với repo công khai).
 - Workflow chạy `npm run verify` trước khi đăng: kiểm tra lỗi thì web không đổi.
 - CI (`.github/workflows/ci.yml`) chạy cùng `npm run verify` cho mỗi PR, kể cả PR do trang quản trị tạo.
-- `robots.txt` chỉ có tác dụng khi web nằm ở gốc tên miền; trên GitHub Pages, hãy khai báo sitemap (`/va-medri-lab/sitemap-index.xml`) trong Google Search Console.
+- `robots.txt` chỉ có tác dụng khi web nằm ở gốc tên miền; trên GitHub Pages, hãy khai báo sitemap (`/va-medri-group/sitemap-index.xml`) trong Google Search Console.
 
 Chuyển sang tên miền riêng sau này: build với `SITE_URL` là địa chỉ mới và `BASE_PATH=/` (sửa `build:site` và `verify` trong `package.json`); sửa `site_url`/`display_url` trong `public/admin/config.yml`.
