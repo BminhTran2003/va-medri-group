@@ -1,5 +1,5 @@
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
-import { personUrl, type Lang } from '../i18n/routes';
+import { opportunityUrl, personUrl, route, type Lang } from '../i18n/routes';
 import type { UIKey } from '../i18n/ui';
 import { BUILD_TIME, isPast } from './dates';
 
@@ -38,7 +38,10 @@ export async function getAreas() {
   return areas.sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name, 'vi'));
 }
 
-const STATUS_ORDER = { recruiting: 0, active: 1, completed: 2, development: 3, collaborative: 4 } as const;
+/** Trạng thái dự án theo thứ tự hiển thị (đang tuyển trước); khớp enum `status` trong content.config.ts. */
+export const PROJECT_STATUSES = ['recruiting', 'active', 'completed', 'development', 'collaborative'] as const;
+export type ProjectStatus = (typeof PROJECT_STATUSES)[number];
+const STATUS_ORDER = Object.fromEntries(PROJECT_STATUSES.map((status, index) => [status, index])) as Record<ProjectStatus, number>;
 
 export async function getProjects() {
   const projects = await getCollection('projects');
@@ -48,6 +51,35 @@ export async function getProjects() {
       STATUS_ORDER[a.data.status] - STATUS_ORDER[b.data.status] ||
       (b.data.updated?.getTime() ?? 0) - (a.data.updated?.getTime() ?? 0),
   );
+}
+
+/** Nhóm thực hiện một dự án: chủ nhiệm, thành viên rồi người hướng dẫn; mỗi người một lần. */
+export function projectTeam(
+  project: CollectionEntry<'projects'>,
+  peopleById: Map<string, CollectionEntry<'people'>>,
+): CollectionEntry<'people'>[] {
+  const team: CollectionEntry<'people'>[] = [];
+  for (const ref of [...project.data.leads, ...project.data.members, ...project.data.mentors]) {
+    const person = ref ? peopleById.get(ref.id) : undefined;
+    if (person && !team.includes(person)) team.push(person);
+  }
+  return team;
+}
+
+/**
+ * Đích của nút ứng tuyển: vị trí đang mở của dự án trên trang Cơ hội; dự án đang tuyển mà chưa có
+ * vị trí thì dùng link riêng của dự án, form chung hoặc trang Tham gia. Không tuyển thì undefined.
+ */
+export function projectApplyHref(
+  project: CollectionEntry<'projects'>,
+  lang: Lang,
+  settings: Settings,
+  openings: CollectionEntry<'opportunities'>[],
+): string | undefined {
+  const opening = openings.find((item) => item.data.project.id === project.id);
+  if (opening) return opportunityUrl(opening.id, lang);
+  if (project.data.status !== 'recruiting') return undefined;
+  return project.data.joinUrl ?? settings.forms.join ?? route('join', lang);
 }
 
 type TextOf<C extends 'projectsEn' | 'notesEn' | 'programsEn'> = {

@@ -8,7 +8,7 @@ import ProjectArt from './ProjectArt.astro';
 import StatusBadge from './StatusBadge.astro';
 import { projectUrl, type Lang } from '../i18n/routes';
 import { t } from '../i18n/ui';
-import { getProjectText, loc } from '../lib/content';
+import { getProjectText, loc, projectTeam } from '../lib/content';
 
 type Person = CollectionEntry<'people'>;
 
@@ -26,12 +26,9 @@ const areaName = area ? loc(area.data, 'name', lang) : undefined;
 const differs = (l: Lang) => (l !== lang ? l : undefined);
 
 // Nhóm thực hiện: chủ nhiệm, thành viên, cố vấn (không trùng người).
-const team: Person[] = [];
-for (const ref of [...data.leads, ...data.members, ...data.mentors]) {
-  const person = ref ? people.get(ref.id) : undefined;
-  if (person && !team.includes(person)) team.push(person);
-}
-const names = team.map((person) => person.data.name).join(' | ');
+const names = projectTeam(project, people)
+  .map((person) => person.data.name)
+  .join(' | ');
 ---
 
 <article class="card surface lift">

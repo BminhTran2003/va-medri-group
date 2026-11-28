@@ -8,11 +8,12 @@ import PageHero from '../components/PageHero.astro';
 import ProjectArt from '../components/ProjectArt.astro';
 import StatusBadge from '../components/StatusBadge.astro';
 import '../styles/prose.css';
-import { otherLang, projectUrl, route, type Lang, opportunityUrl } from '../i18n/routes';
+import { otherLang, projectUrl, route, type Lang } from '../i18n/routes';
 import { t, type UIKey } from '../i18n/ui';
 import {
-  getOpenOpportunities, getPeopleById, getProjectOutputs, getProjectText, getSettings, loc, outputHref, profileUrl } from '../lib/content';
-import { yearOf } from '../lib/dates';
+  getOpenOpportunities, getPeopleById, getProjectOutputs, getProjectText, getSettings, loc, outputHref, profileUrl,
+  projectApplyHref } from '../lib/content';
+import { projectPeriod, yearOf } from '../lib/dates';
 import { outputNote, outputTitle, outputVenue } from '../lib/citation';
 import type { IconName } from '../lib/icons';
 
@@ -52,14 +53,7 @@ const team: { person: Person; role: string }[] = [
   }),
 ];
 
-const period = data.startDate
-  ? (() => {
-      const start = yearOf(data.startDate);
-      const end = data.endDate ? yearOf(data.endDate) : undefined;
-      if (end === start) return String(start);
-      return `${start}–${end ?? t(lang, 'project.now')}`;
-    })()
-  : undefined;
+const period = projectPeriod(data, lang);
 
 const linkDefs: { key: keyof typeof data.links; icon: IconName }[] = [
   { key: 'paper', icon: 'file-description' },
@@ -73,12 +67,7 @@ const links = linkDefs.flatMap(({ key, icon }) => {
 });
 
 // Dự án có vị trí đang mở thì nút dẫn tới vị trí đó trên trang Cơ hội.
-const opening = (await getOpenOpportunities()).find((item) => item.data.project.id === project.id);
-const applyHref = opening
-  ? opportunityUrl(opening.id, lang)
-  : data.status === 'recruiting'
-    ? (data.joinUrl ?? settings.forms.join ?? route('join', lang))
-    : undefined;
+const applyHref = projectApplyHref(project, lang, settings, await getOpenOpportunities());
 const areaName = area ? loc(area.data, 'name', lang) : undefined;
 const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
 ---

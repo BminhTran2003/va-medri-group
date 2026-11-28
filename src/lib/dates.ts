@@ -1,4 +1,5 @@
 import type { Lang } from '../i18n/routes';
+import { t } from '../i18n/ui';
 
 /** Mọi ngày giờ hiển thị theo giờ Sydney. */
 export const TIME_ZONE = 'Australia/Sydney';
@@ -38,6 +39,15 @@ export const yearOf = (date: Date): number =>
   Number(new Intl.DateTimeFormat('en-AU', { timeZone: TIME_ZONE, year: 'numeric' }).format(date));
 
 export const isoDate = (date: Date): string => date.toISOString().slice(0, 10);
+
+/** Thời gian của dự án theo năm: "2026", "2026–2027" hoặc "2026–nay"; chưa có ngày bắt đầu thì undefined. */
+export function projectPeriod(data: { startDate?: Date; endDate?: Date }, lang: Lang): string | undefined {
+  if (!data.startDate) return undefined;
+  const start = yearOf(data.startDate);
+  const end = data.endDate ? yearOf(data.endDate) : undefined;
+  if (end === start) return String(start);
+  return `${start}–${end ?? t(lang, 'project.now')}`;
+}
 
 /** Hạn đã qua chưa — tính hết ngày hạn theo giờ Sydney (cho phép nộp tới 23:59). */
 export function isPast(deadline: Date, now: Date = BUILD_TIME): boolean {
