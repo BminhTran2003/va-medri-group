@@ -55,6 +55,7 @@ const contentLang = fund.lang !== lang ? fund.lang : undefined;
         }
         <SectionHead align="left" title={t(lang, 'medseed.about')} id="fund-about" />
         <div class="lede">
+          {data.tagline && <p><strong>{data.tagline}</strong></p>}
           {paragraphs(data.lede).map((para) => (
             <p>{para}</p>
           ))}

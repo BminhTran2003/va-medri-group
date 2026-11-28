@@ -597,6 +597,7 @@ collections:
         fields: &medseed_fields
           - { name: title, label: Tên ngắn, widget: string }
           - { name: fullName, label: Tên đầy đủ, widget: string }
+          - { name: tagline, label: Khẩu hiệu, widget: string, required: false }
           - { name: lede, label: Đoạn giới thiệu, widget: text, hint: 'Để một dòng trống giữa hai đoạn.' }
           - { name: description, label: Mô tả ngắn cho Google và khi chia sẻ link (tối đa 160 ký tự), widget: string, required: false }
           - { name: founders, label: Đơn vị sáng lập Quỹ, widget: list, required: false, hint: 'Mã đơn vị trong src/content/partners, ví dụ dai-hoc-y-ha-noi, svau.' }

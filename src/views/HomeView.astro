@@ -292,7 +292,8 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
           <div class="fund-text">
             <p class="fund-kicker">{fund.data.fullName}</p>
             <h2 id="fund-title">{fund.data.title}</h2>
-            <p class="fund-lede clamp-4">{paragraphs(fund.data.lede)[0]}</p>
+            {fund.data.tagline && <p><strong>{fund.data.tagline}</strong></p>}
+            {paragraphs(fund.data.lede).map((para) => <p class="fund-lede">{para}</p>)}
             <a class="btn btn--light" href={route('medseed', lang)}>
               {t(lang, 'medseed.more')}
             </a>

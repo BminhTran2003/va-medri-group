@@ -346,7 +346,7 @@ const en: Record<UIKey, string> = {
   'medseed.ack': 'Acknowledging the Fund',
   'medseed.ackLede': 'Research teams should use the wording below to acknowledge the Fund in publications and reports.',
   'medseed.register': 'Submit a project',
-  'medseed.more': 'About the MEDSEED Fund',
+  'medseed.more': 'Discover MEDSEED',
   'about.title': 'About VA-MedRI Group',
   'about.glance': 'VA-MedRI Group at a glance',
   'about.visionMission': 'Vision and mission',

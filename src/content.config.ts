@@ -333,6 +333,7 @@ const medseed = defineCollection({
   schema: z.object({
     title: z.string(),
     fullName: z.string(),
+    tagline: z.string().optional(),
     lede: z.string(),
     /** Mô tả ngắn (≤ 160 ký tự) cho Google và khi chia sẻ link. */
     description: z.string().max(170).optional(),

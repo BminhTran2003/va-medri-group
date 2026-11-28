@@ -2,11 +2,12 @@
 # When the charter is issued: check the content against it, then delete the statusNote line.
 # When applications open: fill registerUrl (the "Apply" button replaces registerNote).
 title: MEDSEED Fund
-fullName: Hanoi Medical University – Australia Young Researchers Seed Fund
+fullName: Hanoi Medical University – Australia Young Research Talent Fund
+tagline: Seeding Ideas. Nurturing Talent. Shaping the Future.
 lede: |-
-  Hanoi Medical University and the Vietnamese Students’ Association in Australia (SVAU) jointly established MEDSEED to support research and innovation. The University administers the Fund on a not-for-profit basis.
+  Co-founded by Hanoi Medical University and the Vietnamese Students’ Association in Australia (SVAU), MEDSEED is dedicated to inspiring scientific curiosity, unlocking creative potential and empowering the next generation of Vietnamese researchers.
 
-  The Fund provides seed funding and connects students, postgraduate trainees and doctoral candidates with specialists and academic mentors. This support helps researchers develop their ideas into projects that address practical questions in medicine and the health sciences.
+  Operating on a non-profit basis under the governance of Hanoi Medical University, MEDSEED seeks to transform promising scientific ideas into meaningful research contributions and lasting value for medicine and society.
 description: Seed funding and academic mentorship for medical research by Hanoi Medical University students and Vietnamese students in Australia.
 statusNote: This page summarises the fourth draft of the Fund’s charter (November 2026). The Fund will update this information once the charter is formally issued.
 registerNote: The Fund publishes application details with its annual plan.
