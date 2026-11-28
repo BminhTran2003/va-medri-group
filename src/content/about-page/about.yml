@@ -42,29 +42,29 @@ mission_en: To connect, nurture and empower the next generation of Vietnamese re
 values:
   - icon: shield-check
     title: Liêm chính khoa học
-    title_en: Research integrity
-    text: Các nhóm tôn trọng người tham gia nghiên cứu, bảo mật dữ liệu và báo cáo trung thực kết quả cũng như giới hạn của từng công trình.
-    text_en: We respect research participants, protect their data and report both our findings and their limitations.
+    title_en: Research Integrity
+    text: Lấy sự trung thực, khách quan, minh bạch và trách nhiệm làm nền tảng cho mọi hoạt động nghiên cứu; tôn trọng đạo đức nghiên cứu và các chuẩn mực khoa học quốc tế.
+    text_en: Upholding honesty, objectivity, transparency and accountability as the foundations of all research activities, while respecting research ethics and international scientific standards.
   - icon: bulb
     title: Đổi mới sáng tạo
     title_en: Innovation
-    text: Thành viên được khuyến khích đề xuất cách tiếp cận mới. Nhóm kiểm nghiệm từng ý tưởng và đối chiếu kết quả với các phương pháp hiện có.
-    text_en: We encourage members to propose new approaches. Teams test these ideas and compare their results with existing methods.
+    text: Nuôi dưỡng tinh thần khám phá, khuyến khích tư duy đột phá và không ngừng tìm kiếm những hướng tiếp cận mới nhằm kiến tạo giá trị cho y học và khoa học sức khỏe.
+    text_en: Cultivating a spirit of discovery, encouraging innovative thinking and continuously exploring new approaches to advance medicine and health sciences.
   - icon: puzzle
     title: Hợp tác liên ngành
-    title_en: Interdisciplinary collaboration
-    text: Bác sĩ và nhà nghiên cứu từ các lĩnh vực khác nhau cùng xác định câu hỏi, lựa chọn phương pháp và diễn giải kết quả.
-    text_en: Clinicians and researchers from different disciplines frame questions, choose methods and interpret findings together.
+    title_en: Interdisciplinary Collaboration
+    text: Trân trọng sự đa dạng về tri thức và chuyên môn, thúc đẩy sự giao thoa giữa các lĩnh vực khoa học, cùng chia sẻ, cộng tác và đồng kiến tạo tri thức mới.
+    text_en: Embracing diverse knowledge and expertise, fostering collaboration across scientific disciplines and collectively creating new knowledge.
   - icon: world
     title: Hội nhập quốc tế
-    title_en: International engagement
-    text: Chia sẻ kinh nghiệm giữa các nhóm ở Việt Nam và Australia, đồng thời trao đổi phương pháp và kết quả với cộng đồng khoa học quốc tế.
-    text_en: Teams in Vietnam and Australia share experience with one another and discuss their methods and findings with the wider research community.
+    title_en: Global Engagement
+    text: Vượt qua ranh giới địa lý, kết nối nguồn lực trí thức Việt Nam với cộng đồng khoa học toàn cầu, thúc đẩy trao đổi học thuật và xây dựng những mối quan hệ hợp tác bền vững.
+    text_en: Transcending geographical boundaries, connecting Vietnamese intellectual talent with the global scientific community, and fostering academic exchange and sustainable partnerships.
   - icon: heart-handshake
     title: Phụng sự cộng đồng
-    title_en: Service to the community
-    text: Khi lựa chọn đề tài, nhóm xem xét nhu cầu của người bệnh và ý nghĩa của câu hỏi nghiên cứu đối với thực hành y học và sức khỏe cộng đồng.
-    text_en: When choosing a project, we consider patients’ needs and what the research question means for clinical practice and community health.
+    title_en: Service to Society
+    text: Lấy con người làm trung tâm, hướng nghiên cứu khoa học và đổi mới sáng tạo tới những giá trị nhân văn, góp phần nâng cao sức khỏe và chất lượng cuộc sống của cộng đồng.
+    text_en: Placing people at the heart of research and innovation, advancing human health, improving quality of life and contributing to the well-being of society.
 
 # Các hướng hoạt động và trang liên quan.
 focus:
