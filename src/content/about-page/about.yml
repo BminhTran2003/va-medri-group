@@ -43,28 +43,33 @@ values:
   - icon: shield-check
     title: Liêm chính khoa học
     title_en: Research Integrity
-    text: Lấy sự trung thực, khách quan, minh bạch và trách nhiệm làm nền tảng cho mọi hoạt động nghiên cứu; tôn trọng đạo đức nghiên cứu và các chuẩn mực khoa học quốc tế.
-    text_en: Upholding honesty, objectivity, transparency and accountability as the foundations of all research activities, while respecting research ethics and international scientific standards.
+    text: Lấy sự trung thực, khách quan, minh bạch và trách nhiệm làm nền tảng cho mọi hoạt động nghiên cứu; đề cao đạo đức và tôn trọng các chuẩn mực khoa học quốc tế.
+    text_en: Upholding honesty, objectivity, transparency and accountability as the foundations of research, while respecting research ethics and international scientific standards.
   - icon: bulb
     title: Đổi mới sáng tạo
     title_en: Innovation
-    text: Nuôi dưỡng tinh thần khám phá, khuyến khích tư duy đột phá và không ngừng tìm kiếm những hướng tiếp cận mới nhằm kiến tạo giá trị cho y học và khoa học sức khỏe.
-    text_en: Cultivating a spirit of discovery, encouraging innovative thinking and continuously exploring new approaches to advance medicine and health sciences.
+    text: Nuôi dưỡng tinh thần khám phá, khuyến khích tư duy đột phá và không ngừng tìm kiếm những hướng tiếp cận mới để thúc đẩy tiến bộ trong y học và khoa học sức khỏe.
+    text_en: Cultivating curiosity, encouraging original thinking and continuously exploring new approaches to advance medicine and health sciences.
   - icon: puzzle
     title: Hợp tác liên ngành
     title_en: Interdisciplinary Collaboration
-    text: Trân trọng sự đa dạng về tri thức và chuyên môn, thúc đẩy sự giao thoa giữa các lĩnh vực khoa học, cùng chia sẻ, cộng tác và đồng kiến tạo tri thức mới.
-    text_en: Embracing diverse knowledge and expertise, fostering collaboration across scientific disciplines and collectively creating new knowledge.
+    text: Trân trọng sự đa dạng về tri thức và chuyên môn, phát huy sức mạnh của sự giao thoa giữa các lĩnh vực khoa học, cùng chia sẻ và đồng kiến tạo tri thức mới.
+    text_en: Embracing diverse knowledge and expertise, harnessing the strength of cross-disciplinary collaboration and collectively creating new knowledge.
   - icon: world
     title: Hội nhập quốc tế
     title_en: Global Engagement
-    text: Vượt qua ranh giới địa lý, kết nối nguồn lực trí thức Việt Nam với cộng đồng khoa học toàn cầu, thúc đẩy trao đổi học thuật và xây dựng những mối quan hệ hợp tác bền vững.
-    text_en: Transcending geographical boundaries, connecting Vietnamese intellectual talent with the global scientific community, and fostering academic exchange and sustainable partnerships.
+    text: Vượt qua ranh giới địa lý, kết nối trí tuệ Việt Nam với cộng đồng khoa học toàn cầu, thúc đẩy trao đổi học thuật và xây dựng những mối quan hệ hợp tác bền vững.
+    text_en: Transcending geographical boundaries, connecting Vietnamese intellectual talent with the global scientific community, fostering academic exchange and building sustainable partnerships.
+  - icon: seedling
+    title: Phát triển tài năng trẻ
+    title_en: Talent Development
+    text: Ươm mầm đam mê khoa học, phát huy tiềm năng và trao cơ hội để thế hệ trí thức trẻ trưởng thành, khẳng định năng lực và đóng góp cho sự phát triển của khoa học Việt Nam.
+    text_en: Nurturing scientific curiosity, unlocking potential and empowering the next generation of Vietnamese researchers to grow, excel and contribute to scientific advancement.
   - icon: heart-handshake
     title: Phụng sự cộng đồng
     title_en: Service to Society
-    text: Lấy con người làm trung tâm, hướng nghiên cứu khoa học và đổi mới sáng tạo tới những giá trị nhân văn, góp phần nâng cao sức khỏe và chất lượng cuộc sống của cộng đồng.
-    text_en: Placing people at the heart of research and innovation, advancing human health, improving quality of life and contributing to the well-being of society.
+    text: Lấy con người làm trung tâm, lấy trách nhiệm xã hội làm kim chỉ nam, hướng những thành tựu khoa học và đổi mới sáng tạo tới mục tiêu nâng cao sức khỏe và chất lượng cuộc sống.
+    text_en: Placing people at the heart of research, guided by social responsibility and committed to translating scientific discovery and innovation into better health and quality of life.
 
 # Các hướng hoạt động và trang liên quan.
 focus:
