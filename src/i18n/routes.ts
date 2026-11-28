@@ -57,4 +57,4 @@ export const personUrl = (slug: string, lang: Lang): string =>
   withBase(lang === 'vi' ? `/thanh-vien/${slug}/` : `/en/people/${slug}/`);
 
 /** Menu chính, theo thứ tự trên header. */
-export const NAV: RouteKey[] = ['research', 'projects', 'outputs', 'people', 'notes', 'opportunities', 'medseed'];
+export const NAV: RouteKey[] = ['about', 'research', 'projects', 'outputs', 'people', 'notes', 'opportunities', 'medseed'];

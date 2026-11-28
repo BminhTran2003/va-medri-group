@@ -236,7 +236,7 @@ const en: Record<UIKey, string> = {
   'nav.medseed': 'MEDSEED Fund',
   'nav.opportunities': 'Opportunities',
   'nav.join': 'Join',
-  'nav.about': 'About',
+  'nav.about': 'About us',
   'nav.language': 'Language',
 
   'home.ctaProjects': 'See projects',
