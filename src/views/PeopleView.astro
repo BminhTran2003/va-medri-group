@@ -9,6 +9,7 @@ import SectionHead from '../components/SectionHead.astro';
 import { otherLang, route, type Lang } from '../i18n/routes';
 import { t, type UIKey } from '../i18n/ui';
 import {
+  cardAffiliation,
   getAreaDetails,
   getOpenOpportunities,
   getPeople,
@@ -65,8 +66,7 @@ const current = people.flatMap((person) => {
     .filter((role) => role.term === term)
     .sort((a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group));
   if (!roles.length) return [];
-  const cardLine = loc(person.data, 'cardAffiliation', lang);
-  const affiliation = cardLine.text.trim() ? cardLine : loc(person.data, 'affiliation', lang);
+  const affiliation = cardAffiliation(person, lang);
   const interests: { items: string[]; lang: Lang } =
     lang === 'en' && person.data.interests_en.length > 0
       ? { items: person.data.interests_en, lang: 'en' }

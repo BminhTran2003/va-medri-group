@@ -19,6 +19,7 @@ import { areaUrl, noteUrl, otherLang, projectUrl, route, type Lang } from '../i1
 import { t, type UIKey } from '../i18n/ui';
 import {
   asWritten,
+  cardAffiliation,
   getAboutPage,
   getAreas,
   getFounders,
@@ -306,7 +307,7 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
           <ul class="people" role="list">
             {shownPeople.map(({ person, role, url }) => {
               const title = role.title ? loc(role, 'title', lang) : undefined;
-              const affiliation = person.data.affiliation ? loc(person.data, 'affiliation', lang) : undefined;
+              const affiliation = cardAffiliation(person, lang);
               return (
                 <li class:list={['person', 'surface', url && 'lift']}>
                   <PersonPhoto person={person} />
@@ -326,7 +327,7 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
                         {title.text}
                       </p>
                     )}
-                    {affiliation && (
+                    {affiliation.text && (
                       <p class="person-affiliation clamp-2" lang={differs(affiliation.lang)}>
                         {affiliation.text}
                       </p>

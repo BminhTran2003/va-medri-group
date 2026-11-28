@@ -214,6 +214,15 @@ export function hasProfile(person: CollectionEntry<'people'>): boolean {
 export const profileUrl = (person: CollectionEntry<'people'>, lang: Lang): string | undefined =>
   hasProfile(person) ? personUrl(person.id, lang) : undefined;
 
+/**
+ * Dòng đơn vị trên thẻ thành viên (trang chủ, trang Thành viên): `cardAffiliation` khi có, không thì
+ * `affiliation`. Trang hồ sơ vẫn ghi `affiliation` đầy đủ. Chữ rỗng khi không có cả hai.
+ */
+export function cardAffiliation(person: CollectionEntry<'people'>, lang: Lang): Localized {
+  const line = loc(person.data, 'cardAffiliation', lang);
+  return line.text.trim() ? line : loc(person.data, 'affiliation', lang);
+}
+
 /** Những người được sinh trang hồ sơ (hồ sơ mẫu chỉ sinh khi chạy trên máy). */
 export async function getProfilePeople() {
   const people = await getCollection('people');
