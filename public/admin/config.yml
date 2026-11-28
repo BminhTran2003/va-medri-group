@@ -746,7 +746,7 @@ collections:
             label: Màu nhấn
             widget: color
             allowInput: true
-            hint: Màu chữ cho nhãn mục và link trên nền trắng. Build sẽ báo lỗi nếu độ tương phản dưới 4.5:1.
+            hint: Màu chữ cho nhãn mục và link trên nền trắng. Màu chuẩn là đỏ thẫm của logo Trường ĐH Y Hà Nội (#C61E54). Build sẽ báo lỗi nếu độ tương phản dưới 4.5:1.
           - name: currentTerm
             label: Nhiệm kỳ hiện tại
             widget: string

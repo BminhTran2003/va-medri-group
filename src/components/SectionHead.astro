@@ -54,9 +54,10 @@ const { title, id, lede, align = 'center', tone = 'light' } = Astro.props;
     background-position: left bottom;
   }
 
+  /* Gạch chân là dải "cầu nối" SVAU × HMU (đỏ thẫm → cam → vàng) */
   .head--light h2 {
     color: var(--accent);
-    background-image: linear-gradient(var(--accent), var(--accent));
+    background-image: var(--grad-bridge);
   }
 
   .head--light .lede {
@@ -65,7 +66,7 @@ const { title, id, lede, align = 'center', tone = 'light' } = Astro.props;
 
   .head--dark h2 {
     color: #ffffff;
-    background-image: linear-gradient(var(--c-coral-soft), var(--c-coral-soft));
+    background-image: var(--grad-bridge-on-dark);
   }
 
   .head--dark .lede {

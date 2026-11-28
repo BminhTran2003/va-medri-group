@@ -208,12 +208,13 @@ const TAG_SPOTS = ['right: 11%; top: 17%', 'left: 13%; top: 74%', 'right: 6%; to
     stop-color: var(--c-on-ink);
   }
 
+  /* Hai đầu cung theo logo: đỏ thẫm Y Hà Nội ở Hà Nội, vàng SVAU ở Australia */
   .stop-vn {
-    stop-color: var(--c-coral);
+    stop-color: var(--c-brand-vn-on-ink);
   }
 
   .stop-au {
-    stop-color: color-mix(in srgb, var(--c-brand-au-on-ink) 55%, #ffffff);
+    stop-color: var(--c-brand-au-on-ink);
   }
 
   .ring {
@@ -320,12 +321,12 @@ const TAG_SPOTS = ['right: 11%; top: 17%', 'left: 13%; top: 74%', 'right: 6%; to
   }
 
   .node--vn .node-halo {
-    fill: var(--c-coral);
+    fill: var(--c-brand-vn-on-ink);
     fill-opacity: 0.28;
   }
 
   .node--vn .node-core {
-    fill: var(--c-coral);
+    fill: var(--c-brand-vn-on-ink);
     stroke: var(--c-on-ink);
     stroke-width: 1.5;
   }
@@ -335,22 +336,24 @@ const TAG_SPOTS = ['right: 11%; top: 17%', 'left: 13%; top: 74%', 'right: 6%; to
   }
 
   .node--au .node-halo {
-    fill: var(--c-on-ink);
-    fill-opacity: 0.2;
+    fill: var(--c-brand-au-on-ink);
+    fill-opacity: 0.24;
   }
 
   .node--au .node-core {
-    fill: var(--c-on-ink);
+    fill: var(--c-brand-au-on-ink);
+    stroke: var(--c-on-ink);
+    stroke-width: 1;
   }
 
   .node-minor {
-    fill: var(--c-coral);
+    fill: var(--c-brand-vn-on-ink);
     stroke: var(--c-on-ink);
     stroke-width: 1;
   }
 
   /* ---------- Nhãn hai đầu cầu ---------- */
-  /* Ô nhỏ có vạch màu bên trái: đỏ cho Việt Nam, xanh cho Australia */
+  /* Ô nhỏ có vạch màu bên trái: đỏ thẫm cho Việt Nam, vàng cho Australia (như logo) */
   .place {
     position: absolute;
     display: grid;
@@ -378,7 +381,7 @@ const TAG_SPOTS = ['right: 11%; top: 17%', 'left: 13%; top: 74%', 'right: 6%; to
   }
 
   .place--vn {
-    border-color: var(--c-coral);
+    border-color: var(--c-brand-vn-on-ink);
     transform: translate(calc(-100% - 16px), calc(-100% - 6px));
   }
 
@@ -431,7 +434,7 @@ const TAG_SPOTS = ['right: 11%; top: 17%', 'left: 13%; top: 74%', 'right: 6%; to
     width: 30px;
     height: 30px;
     background: color-mix(in srgb, var(--c-on-ink) 12%, transparent);
-    color: var(--c-coral-soft);
+    color: var(--c-highlight-soft);
   }
 
   /* ---------- Chuyển động ---------- */

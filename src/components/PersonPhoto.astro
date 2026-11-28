@@ -15,10 +15,10 @@ const { person, shape = 'portrait' } = Astro.props;
 const photo = person.data.photoConsent ? person.data.photo : undefined;
 const sizes = shape === 'portrait' ? '(min-width: 1024px) 280px, 50vw' : '(min-width: 768px) 280px, 100vw';
 const gradients = [
-  'linear-gradient(140deg, #13294b, #2a57d6)',
-  'linear-gradient(140deg, #1c3763, #3a6fd8)',
-  'linear-gradient(140deg, #2e5288, #13294b)',
-  'linear-gradient(140deg, #1e3f9e, #2e5288)',
+  'linear-gradient(140deg, var(--c-ink), var(--c-hero))',
+  'linear-gradient(140deg, var(--c-ink-2), color-mix(in srgb, var(--c-hero) 85%, #ffffff))',
+  'linear-gradient(140deg, var(--c-primary), var(--c-ink))',
+  'linear-gradient(140deg, var(--c-hero-2), var(--c-primary))',
 ];
 const background = gradients[hashString(person.id) % gradients.length];
 ---

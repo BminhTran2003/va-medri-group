@@ -18,7 +18,9 @@ const uid = `art-${hashString(`${variant}:${seed}`).toString(36)}`;
 const W = 400;
 const H = 225;
 const r1 = (n: number) => Math.round(n * 10) / 10;
-const CORAL = '#ff6b6b';
+// Điểm nhấn (vùng tổn thương, nhóm ba nhiễm sắc thể, nút nổi bật) theo màu chữ của khung SVG,
+// tức --c-highlight (vàng SVAU). Thuộc tính fill/stroke không đọc được var() nhưng đọc được currentColor.
+const HOT = 'currentColor';
 
 /* ---------- Tế bào ---------- */
 const cells =
@@ -127,8 +129,8 @@ const ringCenter = { x: r1(120 + rand() * 160), y: r1(60 + rand() * 100) };
 >
   <defs>
     <linearGradient id={`${uid}-bg`} x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#13294b"></stop>
-      <stop offset="1" stop-color="#2a57d6"></stop>
+      <stop offset="0" style="stop-color: var(--c-ink)"></stop>
+      <stop offset="1" style="stop-color: var(--c-hero)"></stop>
     </linearGradient>
     <radialGradient id={`${uid}-glow`} cx="0.8" cy="0.1" r="0.75">
       <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"></stop>
@@ -157,10 +159,10 @@ const ringCenter = { x: r1(120 + rand() * 160), y: r1(60 + rand() * 100) };
         ))}
         {focus && (
           <g>
-            <circle cx={focus.x} cy={focus.y} r={focus.r + 8} fill="none" stroke={CORAL} stroke-width="1.6" stroke-dasharray="5 4" />
+            <circle cx={focus.x} cy={focus.y} r={focus.r + 8} fill="none" stroke={HOT} stroke-width="1.6" stroke-dasharray="5 4" />
             <path
               d={`M${focus.x - focus.r - 16},${focus.y} h8 M${focus.x + focus.r + 8},${focus.y} h8 M${focus.x},${focus.y - focus.r - 16} v8 M${focus.x},${focus.y + focus.r + 8} v8`}
-              stroke={CORAL}
+              stroke={HOT}
               stroke-width="1.6"
               stroke-linecap="round"
             />
@@ -189,11 +191,11 @@ const ringCenter = { x: r1(120 + rand() * 160), y: r1(60 + rand() * 100) };
           height="54"
           rx="3"
           fill="none"
-          stroke={CORAL}
+          stroke={HOT}
           stroke-width="1.6"
           stroke-dasharray="5 4"
         />
-        <rect x={lesion.x - 36} y={lesion.y - 43} width="32" height="14" rx="2" fill={CORAL} />
+        <rect x={lesion.x - 36} y={lesion.y - 43} width="32" height="14" rx="2" fill={HOT} />
         <text
           x={lesion.x - 20}
           y={lesion.y - 33}
@@ -201,7 +203,7 @@ const ringCenter = { x: r1(120 + rand() * 160), y: r1(60 + rand() * 100) };
           font-size="9"
           font-weight="700"
           font-family="ui-monospace, monospace"
-          fill="#ffffff"
+          style="fill: var(--c-ink)"
         >
           ROI
         </text>
@@ -222,11 +224,11 @@ const ringCenter = { x: r1(120 + rand() * 160), y: r1(60 + rand() * 100) };
                   width={barW}
                   height={bar.h}
                   rx="3.5"
-                  fill={group.hot ? CORAL : '#ffffff'}
+                  fill={group.hot ? HOT : '#ffffff'}
                   fill-opacity={group.hot ? 0.95 : 0.8}
                 />
-                <rect x={bar.x} y={r1(bar.y + bar.h * 0.32)} width={barW} height="1.4" fill="#13294b" fill-opacity="0.45" />
-                <rect x={bar.x} y={r1(bar.y + bar.h * 0.64)} width={barW} height="1.4" fill="#13294b" fill-opacity="0.45" />
+                <rect x={bar.x} y={r1(bar.y + bar.h * 0.32)} width={barW} height="1.4" style="fill: var(--c-ink)" fill-opacity="0.45" />
+                <rect x={bar.x} y={r1(bar.y + bar.h * 0.64)} width={barW} height="1.4" style="fill: var(--c-ink)" fill-opacity="0.45" />
               </g>
             ))}
             {group.hot && (
@@ -237,7 +239,7 @@ const ringCenter = { x: r1(120 + rand() * 160), y: r1(60 + rand() * 100) };
                 font-size="9"
                 font-weight="700"
                 font-family="ui-monospace, monospace"
-                fill={CORAL}
+                fill={HOT}
               >
                 21
               </text>
@@ -259,8 +261,8 @@ const ringCenter = { x: r1(120 + rand() * 160), y: r1(60 + rand() * 100) };
         {nodes.map((n) =>
           n.hot ? (
             <g>
-              <circle cx={n.x} cy={n.y} r="9" fill={CORAL} fill-opacity="0.2" />
-              <circle cx={n.x} cy={n.y} r="4" fill={CORAL} />
+              <circle cx={n.x} cy={n.y} r="9" fill={HOT} fill-opacity="0.2" />
+              <circle cx={n.x} cy={n.y} r="4" fill={HOT} />
             </g>
           ) : (
             <circle cx={n.x} cy={n.y} r={n.r} fill="#ffffff" fill-opacity="0.85" />
@@ -278,5 +280,6 @@ const ringCenter = { x: r1(120 + rand() * 160), y: r1(60 + rand() * 100) };
     display: block;
     width: 100%;
     height: 100%;
+    color: var(--c-highlight);
   }
 </style>

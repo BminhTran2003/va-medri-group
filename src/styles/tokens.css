@@ -1,32 +1,55 @@
 /* Design tokens — mọi màu, chữ, khoảng cách lấy từ đây.
-   Hệ thiết kế theo hai web VinUni CEI và VinUni-Illinois Smart Health Center:
-   font Montserrat, header trắng đổ bóng, tiêu đề mục đỏ in hoa có gạch chân 50×3px,
-   thẻ trắng góc vuông đổ bóng mềm, nút chữ nhật màu navy, footer navy có dải đỏ ở đáy.
-   Màu nhấn --accent (đỏ) được ghi đè từ settings (thẻ <html style="--accent: …">).
+   Bố cục theo hai web VinUni CEI và VinUni-Illinois Smart Health Center: font Montserrat,
+   header trắng đổ bóng, tiêu đề mục in hoa có gạch chân 50×3px, thẻ trắng góc vuông đổ bóng
+   mềm, nút chữ nhật, footer navy có dải màu ở đáy.
+   Màu theo nhận diện SVAU × HMU, lấy từ logo các đơn vị (src/content/partners/): xanh và đỏ
+   thẫm của Trường ĐH Y Hà Nội, xanh da trời của Hội Sinh viên Việt Nam, dải đỏ – cam – vàng
+   của SVAU.
+   Màu nhấn --accent được ghi đè từ settings (thẻ <html style="--accent: …">).
    Các cặp màu chữ/nền dưới đây đều đạt WCAG AA (≥ 4.5:1). */
 :root {
-  /* Navy đậm: footer, nền minh hoạ */
-  --c-ink: #13294b;
-  --c-ink-2: #1c3763;
-  --c-ink-line: #2c4a78;
-  --c-on-ink: #ffffff;
-  --c-on-ink-2: #c5d0e3;
+  /* Màu gốc của nhận diện SVAU × HMU. Component dùng các biến vai trò bên dưới, không dùng thẳng. */
+  --c-hmu-crimson: #c61e54; /* Trường ĐH Y Hà Nội: viền khiên */
+  --c-hmu-blue: #0c5aa8; /* Trường ĐH Y Hà Nội: cành nguyệt quế */
+  --c-hsv-sky: #0090de; /* Hội Sinh viên Việt Nam: chỉ dùng bản pha nhạt làm nền */
+  --c-svau-orange: #f04f01; /* SVAU: giữa dải chuyển của logo */
+  --c-svau-amber: #ffa507; /* SVAU: đầu vàng của dải chuyển */
 
-  /* Xanh dương: hero và banner đầu trang con */
-  --c-hero: #2a57d6;
-  --c-hero-2: #1e3f9e;
+  /* Dải "cầu nối" đỏ thẫm Y Hà Nội → cam → vàng SVAU: gạch chân tiêu đề mục, dải đáy footer.
+     Chỉ để trang trí, không đặt chữ lên trên. */
+  --grad-bridge: linear-gradient(
+    90deg,
+    var(--c-hmu-crimson) 0%,
+    var(--c-svau-orange) 55%,
+    var(--c-svau-amber) 100%
+  );
+  /* Bản cho nền navy/xanh: đỏ thẫm sáng → vàng (đỏ thẫm gốc quá tối trên navy) */
+  --grad-bridge-on-dark: linear-gradient(90deg, var(--c-brand-vn-on-ink) 0%, var(--c-svau-amber) 100%);
+
+  /* Navy đậm: footer, dải tối, nền minh hoạ */
+  --c-ink: #0e2a4f;
+  --c-ink-2: #15365f;
+  --c-ink-line: #284a74;
+  --c-on-ink: #ffffff;
+  --c-on-ink-2: #c3d2e6;
+
+  /* Xanh Y Hà Nội: hero và banner đầu trang con */
+  --c-hero: var(--c-hmu-blue);
+  --c-hero-2: #0a4785;
   --c-on-hero: #ffffff;
-  --c-on-hero-2: #e3eaf7;
+  --c-on-hero-2: #e1edf9;
   --c-hero-line: rgba(255, 255, 255, 0.3);
 
-  /* Điểm nhấn trang trí trên nền xanh/navy (minh hoạ, icon). Không dùng làm màu chữ trên nền trắng. */
-  --c-coral: #ff6b6b;
-  --c-coral-soft: #ff8a8a;
+  /* Điểm nhấn trên nền xanh/navy: vàng SVAU. --c-highlight cho vạch, chấm, viền (≥ 3:1 trên
+     xanh); --c-highlight-soft cho chữ và icon (≥ 4.5:1 trên cả xanh và navy).
+     Không dùng trên nền trắng. */
+  --c-highlight: var(--c-svau-amber);
+  --c-highlight-soft: #ffcc66;
 
-  /* Xanh navy: nút, tiêu đề thẻ, chức danh, mục menu đang chọn */
-  --c-primary: #2e5288;
-  --c-primary-hover: #13294b;
-  --c-primary-soft: #e6eefb;
+  /* Xanh Y đậm: nút, tiêu đề thẻ, link, mục menu đang chọn. Nền nhạt lấy từ xanh Hội Sinh viên. */
+  --c-primary: #0a4a8a;
+  --c-primary-hover: var(--c-ink);
+  --c-primary-soft: #e3f1fb;
 
   /* Nền và chữ */
   --c-paper: #ffffff;
@@ -37,23 +60,24 @@
   --c-text-2: #3e3e3e;
   --c-text-3: #6b6b6b;
 
-  /* Màu nhấn đỏ: tiêu đề mục, gạch chân, link "xem thêm" (đạt 5.6:1 trên nền trắng) */
-  --accent: #c62127;
+  /* Màu nhấn đỏ thẫm Y Hà Nội: tiêu đề mục, link "xem thêm" (5.65:1 trên nền trắng) */
+  --accent: var(--c-hmu-crimson);
 
   /* Logo (cố định, không đổi theo --accent). Nguồn: scripts/logo/build_logo.py.
-     Cánh dọc đỏ = Việt Nam, cánh ngang xanh = Australia, phần giao navy = phòng lab. */
-  --c-brand-core: #13294b;
-  --c-brand-vn: #c62127;
-  --c-brand-au: #2a57d6;
+     Cánh dọc đỏ thẫm = Việt Nam (Trường ĐH Y Hà Nội), cánh ngang cam = Australia (SVAU),
+     phần giao navy = phòng lab. Bản "on-ink" dùng trên nền navy và xanh. */
+  --c-brand-core: #0e2a4f;
+  --c-brand-vn: #c61e54;
+  --c-brand-au: #f04f01;
   --c-brand-tag: #5a6b85;
-  --c-brand-vn-on-ink: #ff4f5a;
-  --c-brand-au-on-ink: #6f95ff;
+  --c-brand-vn-on-ink: #ff8fab;
+  --c-brand-au-on-ink: #ffa507;
 
-  /* Nhãn trạng thái dự án */
+  /* Nhãn trạng thái dự án (màu theo nghĩa, không theo thương hiệu) */
   --c-recruit-bg: #e3f4ea;
   --c-recruit-fg: #14532d;
-  --c-active-bg: #e6eefb;
-  --c-active-fg: #2e5288;
+  --c-active-bg: #e3f1fb;
+  --c-active-fg: #0a4a8a;
   --c-done-bg: #eef0f3;
   --c-done-fg: #45484d;
 
@@ -95,8 +119,8 @@
   --gutter: clamp(16px, 4vw, 32px);
 
   /* Bóng đổ mềm thay cho viền thẻ */
-  --shadow-sm: 0 5px 20px rgba(19, 41, 75, 0.1);
-  --shadow-md: 0 10px 30px rgba(19, 41, 75, 0.18);
+  --shadow-sm: 0 5px 20px rgba(14, 42, 79, 0.1);
+  --shadow-md: 0 10px 30px rgba(14, 42, 79, 0.18);
   --shadow-header: 0 1px 25px rgba(0, 0, 0, 0.16);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }

@@ -1,5 +1,6 @@
 ---
-// Footer theo CEI / Smart Health: nền navy, cột link có mũi tên, cột Liên hệ, dải đỏ bản quyền ở đáy.
+// Footer theo CEI / Smart Health: vạch màu SVAU × HMU ở đỉnh, nền navy, cột link có mũi tên,
+// cột Liên hệ, dải đỏ thẫm bản quyền ở đáy.
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import PartnerLogos from './PartnerLogos.astro';
@@ -135,6 +136,14 @@ const columns = [
     font-size: var(--fs-small);
   }
 
+  /* Vạch "cầu nối" SVAU × HMU ngăn nội dung trang với footer */
+  .site-footer::before {
+    content: '';
+    display: block;
+    height: 4px;
+    background: var(--grad-bridge);
+  }
+
   .top {
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, 1.5fr);
@@ -211,7 +220,7 @@ const columns = [
     list-style: none;
   }
 
-  /* Dải đỏ bản quyền ở đáy */
+  /* Dải đỏ thẫm (màu nhấn) bản quyền ở đáy; chữ trắng đạt 5.6:1 */
   .copyright {
     background: var(--accent);
     color: #ffffff;

@@ -593,7 +593,7 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     flex: none;
     width: 32px;
     height: 2px;
-    background: var(--c-coral);
+    background: var(--grad-bridge-on-dark);
   }
 
   .hero h1 {
@@ -758,11 +758,18 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     transform: scale(1.05);
   }
 
+  /* Lớp phủ navy sẫm (navy pha đen) để nhãn trắng đọc được trên ảnh */
   .tile::after {
+    --shade: color-mix(in srgb, var(--c-ink) 65%, #000000);
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(10, 22, 45, 0.88) 0%, rgba(10, 22, 45, 0.35) 45%, rgba(10, 22, 45, 0) 70%);
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--shade) 88%, transparent) 0%,
+      color-mix(in srgb, var(--shade) 35%, transparent) 45%,
+      transparent 70%
+    );
   }
 
   .tile-label {
@@ -889,7 +896,7 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     font-size: var(--fs-small);
     font-weight: 700;
     text-transform: uppercase;
-    color: var(--c-coral-soft);
+    color: var(--c-highlight-soft);
   }
 
   .fund h2 {

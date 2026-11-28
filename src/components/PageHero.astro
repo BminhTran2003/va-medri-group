@@ -94,12 +94,18 @@ const lines = title.split('\n');
 }
 
 <style>
-  /* Nền xanh loang mềm, gợi ảnh banner mờ của CEI */
+  /* Nền xanh Y Hà Nội loang mềm, gợi ảnh banner mờ của CEI. Chỗ sáng nhất pha tối đa 10% trắng
+     để chữ trắng vẫn đạt 4.5:1. */
   .banner {
     background:
-      radial-gradient(60% 130% at 12% 15%, #3a69de 0%, transparent 60%),
-      radial-gradient(45% 110% at 88% 85%, #3565dc 0%, transparent 60%),
-      linear-gradient(120deg, #1e3f9e 0%, #2a57d6 55%, #1c3a8f 100%);
+      radial-gradient(60% 130% at 12% 15%, color-mix(in srgb, var(--c-hero) 90%, #ffffff) 0%, transparent 60%),
+      radial-gradient(45% 110% at 88% 85%, color-mix(in srgb, var(--c-hero) 94%, #ffffff) 0%, transparent 60%),
+      linear-gradient(
+        120deg,
+        var(--c-hero-2) 0%,
+        var(--c-hero) 55%,
+        color-mix(in srgb, var(--c-hero-2) 80%, var(--c-ink)) 100%
+      );
     color: var(--c-on-hero);
   }
 

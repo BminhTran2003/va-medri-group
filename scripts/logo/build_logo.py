@@ -1,8 +1,8 @@
 """Sinh bộ logo VA-MedRI Lab từ một nguồn hình học duy nhất.
 
-Ký hiệu "ngôi sao hội tụ": hai cánh thấu kính bắt chéo nhau — cánh dọc đỏ (Việt Nam),
-cánh ngang xanh (Australia). Phần hai cánh chồng lên nhau tô navy: đó là phòng lab, nơi hai
-bên gặp nhau. Toàn hình vừa là dấu cộng y tế, vừa là ngôi sao (cờ hai nước đều có sao),
+Ký hiệu "ngôi sao hội tụ": hai cánh thấu kính bắt chéo nhau — cánh dọc đỏ thẫm (Việt Nam,
+màu logo Trường ĐH Y Hà Nội), cánh ngang cam (Australia, màu logo SVAU). Phần hai cánh chồng
+lên nhau tô navy: đó là phòng lab, nơi hai bên gặp nhau. Toàn hình vừa là dấu cộng y tế, vừa là ngôi sao (cờ hai nước đều có sao),
 vừa gợi tia sáng của đổi mới sáng tạo. Hình phẳng, ít màu, phần chồng tạo màu thứ ba —
 cùng cách làm với logo các viện như Doherty, Francis Crick, Garvan.
 
@@ -33,13 +33,13 @@ PUBLIC = os.path.join(ROOT, 'public')
 COMPONENT = os.path.join(ROOT, 'src/components/LogoMark.astro')
 
 # ---------- Màu (khớp nhóm --c-brand-* trong src/styles/tokens.css) ----------
-INK = '#13294b'         # --c-brand-core: phần giao, tên lab
-VN = '#c62127'          # --c-brand-vn: cánh dọc
-AU = '#2a57d6'          # --c-brand-au: cánh ngang
+INK = '#0e2a4f'         # --c-brand-core: phần giao, tên lab
+VN = '#c61e54'          # --c-brand-vn: cánh dọc, đỏ thẫm Trường ĐH Y Hà Nội
+AU = '#f04f01'          # --c-brand-au: cánh ngang, cam SVAU
 SLATE = '#5a6b85'       # --c-brand-tag: dòng phụ
-VN_INK = '#ff4f5a'      # --c-brand-vn-on-ink (đạt 4.5:1 trên navy)
-AU_INK = '#6f95ff'      # --c-brand-au-on-ink (5.1:1 trên navy)
-TAG_INK = '#c5d0e3'     # --c-on-ink-2
+VN_INK = '#ff8fab'      # --c-brand-vn-on-ink (6.7:1 trên navy)
+AU_INK = '#ffa507'      # --c-brand-au-on-ink, vàng SVAU (7.3:1 trên navy)
+TAG_INK = '#c3d2e6'     # --c-on-ink-2
 WHITE = '#ffffff'
 
 # ---------- Hình học ký hiệu (tâm ở 0,0, nằm gọn trong ô SIZE × SIZE) ----------
@@ -179,7 +179,7 @@ def words(x, top, cap_h, gap, scheme, align='left'):
     d1, _ = text(NAME, size, x0, nb, NAME_W, NAME_TRK)
     d2, _ = text(LAB, size, x0 + w1 + SPACE * size, nb, LAB_W, NAME_TRK)
     d3, _ = text(TAG, tsize, x0, tb, TAG_W)
-    # "Lab" màu đỏ (cánh Việt Nam) ở bản màu; bản một màu giữ nguyên một màu
+    # "Lab" màu đỏ thẫm (cánh Việt Nam) ở bản màu; bản một màu giữ nguyên một màu
     body = f'<path d="{d1}" fill="{c_name}"/><path d="{d2}" fill="{c_lab}"/><path d="{d3}" fill="{c_tag}"/>'
     return body, name_w, tb, tsize / size
 
@@ -239,8 +239,9 @@ def component():
     g = g.replace('><', '>\n  <')
     h = SIZE / 2
     return f'''---
-// Ký hiệu VA-MedRI Lab "ngôi sao hội tụ": cánh dọc đỏ (Việt Nam) bắt chéo cánh ngang xanh
-// (Australia), phần giao navy là phòng lab. Vừa là dấu cộng y tế, vừa là ngôi sao.
+// Ký hiệu VA-MedRI Lab "ngôi sao hội tụ": cánh dọc đỏ thẫm (Việt Nam, Trường ĐH Y Hà Nội) bắt
+// chéo cánh ngang cam (Australia, SVAU), phần giao navy là phòng lab. Vừa là dấu cộng y tế, vừa
+// là ngôi sao.
 // FILE TỰ SINH bởi scripts/logo/build_logo.py — sửa hình trong script rồi chạy lại, đừng sửa tay.
 interface Props {{
   /** color = nền sáng; reverse = nền navy/tối. */

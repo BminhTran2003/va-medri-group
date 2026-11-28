@@ -26,6 +26,8 @@ function partnerLogo(id) {
 
 const esc = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
+// Màu theo nhận diện SVAU × HMU trong src/styles/tokens.css: nền xanh Y Hà Nội, vạch "cầu nối"
+// (bản nền tối trên nền xanh, bản đầy đủ đỏ thẫm → cam → vàng ở đỉnh dải chân).
 function html(card) {
   const fontVi = b64(`${FONTS}/montserrat-vietnamese-wght-normal.woff2`);
   const fontLatin = b64(`${FONTS}/montserrat-latin-wght-normal.woff2`);
@@ -36,19 +38,20 @@ function html(card) {
 @font-face{font-family:M;src:url(data:font/woff2;base64,${fontLatin}) format('woff2');font-weight:100 900}
 *{margin:0;box-sizing:border-box}
 html,body{width:1200px;height:630px;overflow:hidden}
-body{font-family:M,sans-serif;background:linear-gradient(120deg,#2a57d6 0%,#1e3f9e 100%);color:#fff;position:relative}
+body{font-family:M,sans-serif;background:linear-gradient(120deg,#0c5aa8 0%,#0a4785 100%);color:#fff;position:relative}
 .rings{position:absolute;right:-160px;top:-160px;width:620px;height:620px;border-radius:50%;border:2px solid rgba(255,255,255,.14)}
 .rings::after{content:"";position:absolute;inset:80px;border-radius:50%;border:2px solid rgba(255,255,255,.1)}
 .main{position:absolute;left:80px;top:64px;right:80px}
-.kicker{font-size:22px;font-weight:700;letter-spacing:.02em;color:#e3eaf7}
+.kicker{font-size:22px;font-weight:700;letter-spacing:.02em;color:#e1edf9}
 .title{display:flex;align-items:center;gap:26px;margin-top:20px}
 .mark{width:96px;height:96px}
 h1{font-size:84px;font-weight:800;line-height:1.1}
-.bar{width:90px;height:6px;background:#c62127;margin:26px 0 24px}
+.bar{width:120px;height:6px;background:linear-gradient(90deg,#ff8fab 0%,#ffa507 100%);margin:26px 0 24px}
 .sub{font-size:34px;font-weight:600;line-height:1.3;max-width:1040px}
-.line{margin-top:14px;font-size:23px;line-height:1.45;color:#e3eaf7;max-width:1040px}
+.line{margin-top:14px;font-size:23px;line-height:1.45;color:#e1edf9;max-width:1040px}
 .foot{position:absolute;left:0;right:0;bottom:0;height:120px;background:#fff;display:flex;align-items:center;gap:34px;padding:0 80px}
-.foot span{font-size:20px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#2e5288}
+.foot::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#c61e54 0%,#f04f01 55%,#ffa507 100%)}
+.foot span{font-size:20px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0a4a8a}
 .foot img{height:72px;width:auto}
 </style></head><body><div class="rings"></div>
 <div class="main"><p class="kicker">${esc(card.kicker)}</p><div class="title">${mark}<h1>${esc(card.title)}</h1></div>
