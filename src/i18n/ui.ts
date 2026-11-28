@@ -17,7 +17,7 @@ const vi = {
   'nav.medseed': 'Quỹ MEDSEED',
   'nav.opportunities': 'Cơ hội',
   'nav.join': 'Tham gia',
-  'nav.about': 'Giới thiệu',
+  'nav.about': 'Về chúng tôi',
   'nav.language': 'Ngôn ngữ',
 
   'home.ctaProjects': 'Xem dự án',
