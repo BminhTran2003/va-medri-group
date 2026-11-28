@@ -1,7 +1,8 @@
 ---
-// Danh sách công bố, preprint, sản phẩm khác trên trang Kết quả: mỗi mục một thẻ gồm nơi công bố,
-// trạng thái (ghi chú `note`), tiêu đề (dẫn tới DOI/bài khi có), tác giả (thành viên nhóm có link
-// hồ sơ), chi tiết tập/trang và hàng link DOI, PDF, dự án.
+// Danh sách công bố, preprint, sản phẩm khác trên trang Kết quả: mỗi mục một thẻ trắng gồm nơi công
+// bố, trạng thái (ghi chú `note`), tiêu đề (dẫn tới DOI/bài khi có, kèm icon link ngoài), tác giả
+// (thành viên nhóm có link hồ sơ), chi tiết tập/trang; chân thẻ có nút viền DOI, Xem bài, PDF và
+// link dự án.
 import type { CollectionEntry } from 'astro:content';
 import Icon from './Icon.astro';
 import { projectUrl, type Lang } from '../i18n/routes';
@@ -74,6 +75,7 @@ const items = await Promise.all(
           {item.href ? (
             <a href={item.href} rel="noopener">
               {item.title.text}
+              <Icon name="arrow-up-right" size={16} class="pub-ext" />
             </a>
           ) : (
             item.title.text
@@ -89,44 +91,46 @@ const items = await Promise.all(
         )}
         {item.details && <p class="pub-details">{item.details}</p>}
         {(item.doi || item.url || item.pdf || item.project) && (
-          <ul class="pub-links" role="list">
-            {item.doi && (
-              <li>
-                <a class="pub-doi" href={`https://doi.org/${item.doi}`} rel="noopener">
-                  <Icon name="arrow-up-right" size={16} />
-                  <span>
-                    {t(lang, 'outputs.doi')}: {item.doi}
-                  </span>
-                </a>
-              </li>
-            )}
-            {item.url && (
-              <li>
-                <a href={item.url} rel="noopener">
-                  <Icon name="arrow-up-right" size={16} />
-                  {t(lang, 'outputs.link')}
-                </a>
-              </li>
-            )}
-            {item.pdf && (
-              <li>
-                <a href={item.pdf} rel="noopener">
-                  <Icon name="file-description" size={16} />
-                  {t(lang, 'outputs.pdf')}
-                </a>
-              </li>
+          <div class="pub-foot">
+            {(item.doi || item.url || item.pdf) && (
+              <ul class="pub-actions" role="list">
+                {item.doi && (
+                  <li>
+                    <a class="pub-btn" href={`https://doi.org/${item.doi}`} rel="noopener">
+                      <Icon name="arrow-up-right" size={16} />
+                      <span class="pub-doi">
+                        {t(lang, 'outputs.doi')}: {item.doi}
+                      </span>
+                    </a>
+                  </li>
+                )}
+                {item.url && (
+                  <li>
+                    <a class="pub-btn" href={item.url} rel="noopener">
+                      <Icon name="arrow-up-right" size={16} />
+                      {t(lang, 'outputs.link')}
+                    </a>
+                  </li>
+                )}
+                {item.pdf && (
+                  <li>
+                    <a class="pub-btn" href={item.pdf} rel="noopener">
+                      <Icon name="file-description" size={16} />
+                      {t(lang, 'outputs.pdf')}
+                    </a>
+                  </li>
+                )}
+              </ul>
             )}
             {item.project && (
-              <li>
-                <a href={item.project.href}>
-                  <Icon name="flask" size={16} />
-                  <span>
-                    {t(lang, 'outputs.project')}: <span lang={differs(item.project.title.lang)}>{item.project.title.text}</span>
-                  </span>
-                </a>
-              </li>
+              <a class="pub-project" href={item.project.href}>
+                <Icon name="flask" size={16} />
+                <span>
+                  {t(lang, 'outputs.project')}: <span lang={differs(item.project.title.lang)}>{item.project.title.text}</span>
+                </span>
+              </a>
             )}
-          </ul>
+          </div>
         )}
       </li>
     ))
@@ -140,9 +144,14 @@ const items = await Promise.all(
     list-style: none;
   }
 
+  /* Thẻ trắng không viền, bóng đổ đậm lên nhẹ khi rê chuột */
   .pub {
-    padding: var(--sp-5);
-    border-left: 3px solid var(--c-primary);
+    padding: var(--sp-5) var(--sp-6);
+    transition: box-shadow 0.2s var(--ease);
+  }
+
+  .pub:hover {
+    box-shadow: var(--shadow-md);
   }
 
   .pub-meta {
@@ -190,18 +199,13 @@ const items = await Promise.all(
   }
 
   .pub-title {
+    max-width: 75ch;
     font-family: var(--font-heading);
-    font-size: 1.0625rem;
+    font-size: 1.125rem;
     font-weight: 700;
     line-height: 1.4;
     color: var(--c-primary);
     text-wrap: pretty;
-  }
-
-  .pub-title,
-  .pub-authors,
-  .pub-details {
-    max-width: 92ch;
   }
 
   .pub-title a {
@@ -211,6 +215,19 @@ const items = await Promise.all(
 
   .pub-title a:hover {
     text-decoration: underline;
+  }
+
+  /* Icon link ngoài ở cuối tiêu đề */
+  .pub-title :global(.pub-ext) {
+    display: inline-block;
+    margin-left: 6px;
+    vertical-align: -0.12em;
+    color: var(--c-text-3);
+  }
+
+  .pub-authors,
+  .pub-details {
+    max-width: 90ch;
   }
 
   .pub-authors {
@@ -237,38 +254,81 @@ const items = await Promise.all(
     color: var(--c-text-3);
   }
 
-  .pub-links {
+  /* Chân thẻ: nút viền DOI / Xem bài / PDF, rồi link dự án (xuống dòng khi không đủ chỗ, vẫn thẳng lề trái) */
+  .pub-foot {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 var(--sp-5);
-    margin-top: var(--sp-3);
-    padding-top: var(--sp-2);
+    align-items: center;
+    gap: var(--sp-3) var(--sp-5);
+    margin-top: var(--sp-4);
+    padding-top: var(--sp-4);
     border-top: 1px solid var(--c-line);
+  }
+
+  .pub-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
     list-style: none;
   }
 
-  .pub-links a {
+  .pub-btn {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     min-height: 44px;
+    padding: 6px var(--sp-4);
+    border: 1px solid var(--c-line-strong);
     font-size: var(--fs-small);
     font-weight: 600;
+    line-height: 1.35;
+    color: var(--c-primary);
+    text-decoration: none;
+    transition:
+      border-color 0.15s var(--ease),
+      background-color 0.15s var(--ease);
+  }
+
+  .pub-btn:hover {
+    border-color: var(--c-primary);
+    background: var(--c-primary-soft);
+  }
+
+  .pub-btn:focus-visible,
+  .pub-project:focus-visible {
+    outline: 2px solid var(--c-primary);
+    outline-offset: 2px;
+  }
+
+  .pub-doi {
+    overflow-wrap: anywhere;
+  }
+
+  .pub-project {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    max-width: 100%;
+    font-size: var(--fs-small);
+    font-weight: 600;
+    line-height: 1.4;
     color: var(--c-primary);
     text-decoration: none;
   }
 
-  .pub-links a:hover {
+  .pub-project:hover {
     text-decoration: underline;
-  }
-
-  .pub-doi span {
-    overflow-wrap: anywhere;
   }
 
   @media (max-width: 639px) {
     .pub {
       padding: var(--sp-4);
+    }
+
+    .pub-foot {
+      margin-top: var(--sp-3);
+      padding-top: var(--sp-3);
     }
   }
 </style>

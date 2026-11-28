@@ -1,7 +1,9 @@
 ---
-// Giải thưởng trên trang Kết quả: mỗi giải một thẻ gồm năm, hạng giải, tên hội nghị/cuộc thi,
-// đơn vị trao, thành viên nhóm trong nhóm (có link hồ sơ) và dự án liên quan.
+// Giải thưởng trên trang Kết quả: mỗi giải một thẻ trắng gồm ô huy chương (nền navy, icon vàng SVAU),
+// năm, hạng giải, tên hội nghị/cuộc thi, đơn vị trao, thành viên nhóm (ảnh đại diện và tên có link
+// hồ sơ) và dự án liên quan ở chân thẻ.
 import type { CollectionEntry } from 'astro:content';
+import Avatar from './Avatar.astro';
 import Icon from './Icon.astro';
 import { projectUrl, type Lang } from '../i18n/routes';
 import { t } from '../i18n/ui';
@@ -18,6 +20,8 @@ const { outputs, lang } = Astro.props;
 const differs = (l: Lang) => (l !== lang ? l : undefined);
 const people = await getPeopleById();
 const projects = new Map((await getProjects()).map((project) => [project.id, project]));
+/** Số ảnh đại diện tối đa trên một thẻ. */
+const AVATARS = 5;
 
 const items = await Promise.all(
   outputs.map(async (output) => {
@@ -45,8 +49,8 @@ const items = await Promise.all(
     items.map((item) => (
       <li class="award surface">
         <div class="award-top">
-          <span class="award-icon">
-            <Icon name="award" size={24} />
+          <span class="award-medal" aria-hidden="true">
+            <Icon name="award" size={26} />
           </span>
           <span class="award-year">{item.year}</span>
         </div>
@@ -62,7 +66,12 @@ const items = await Promise.all(
         {item.members.length > 0 && (
           <div class="award-team">
             <p class="award-label">{t(lang, 'outputs.members')}</p>
-            <p>
+            <span class="avatars" aria-hidden="true">
+              {item.members.slice(0, AVATARS).map((person) => (
+                <Avatar person={person} size={28} />
+              ))}
+            </span>
+            <p class="award-names">
               {item.members.map((person, index) => {
                 const href = profileUrl(person, lang);
                 return (
@@ -76,12 +85,14 @@ const items = await Promise.all(
           </div>
         )}
         {item.project && (
-          <a class="award-project" href={item.project.href}>
-            <Icon name="flask" size={16} />
-            <span>
-              {t(lang, 'outputs.project')}: <span lang={differs(item.project.title.lang)}>{item.project.title.text}</span>
-            </span>
-          </a>
+          <div class="award-foot">
+            <a class="award-project" href={item.project.href}>
+              <Icon name="flask" size={16} />
+              <span>
+                {t(lang, 'outputs.project')}: <span lang={differs(item.project.title.lang)}>{item.project.title.text}</span>
+              </span>
+            </a>
+          </div>
         )}
       </li>
     ))
@@ -96,44 +107,54 @@ const items = await Promise.all(
     list-style: none;
   }
 
+  /* Thẻ trắng không viền, cao bằng nhau; chân thẻ nằm sát đáy */
   .award {
     display: flex;
     flex-direction: column;
-    padding: var(--sp-5);
-    border-top: 3px solid var(--accent);
+    padding: var(--sp-5) var(--sp-5) var(--sp-4);
+    transition: box-shadow 0.2s var(--ease);
+  }
+
+  .award:hover {
+    box-shadow: var(--shadow-md);
   }
 
   .award-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: var(--sp-4);
+    margin-bottom: var(--sp-5);
   }
 
-  .award-icon {
+  /* Ô huy chương: nền navy, icon vàng SVAU (màu vàng chỉ dùng trên nền tối) */
+  .award-medal {
     display: grid;
     place-items: center;
     width: 48px;
     height: 48px;
-    border-radius: 50%;
-    background: var(--c-primary-soft);
-    color: var(--c-primary);
+    background: var(--c-ink);
+    color: var(--c-highlight-soft);
   }
 
   .award-year {
+    font-family: var(--font-heading);
     font-size: 1.125rem;
     font-weight: 700;
     line-height: 1;
+    font-variant-numeric: tabular-nums;
     color: var(--c-text-3);
   }
 
   .award-title {
     display: grid;
-    gap: var(--sp-1);
+    gap: var(--sp-2);
     font-family: var(--font-heading);
   }
 
   .award-rank {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
     font-size: var(--fs-small);
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -141,8 +162,17 @@ const items = await Promise.all(
     color: var(--accent);
   }
 
+  /* Vạch ngắn trước hạng giải */
+  .award-rank::before {
+    content: '';
+    flex: none;
+    width: 20px;
+    height: 2px;
+    background: var(--accent);
+  }
+
   .award-event {
-    font-size: 1.0625rem;
+    font-size: 1.125rem;
     font-weight: 700;
     line-height: 1.4;
     color: var(--c-primary);
@@ -157,14 +187,15 @@ const items = await Promise.all(
   }
 
   .award-team {
-    margin-top: var(--sp-4);
+    display: grid;
+    gap: var(--sp-2);
+    margin-top: var(--sp-5);
     font-size: var(--fs-small);
     line-height: 1.6;
     color: var(--c-text-2);
   }
 
   .award-label {
-    margin-bottom: 2px;
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -172,24 +203,41 @@ const items = await Promise.all(
     color: var(--c-text-3);
   }
 
-  .award-team a {
+  .avatars {
+    display: flex;
+  }
+
+  .avatars > :global(*) {
+    box-shadow: 0 0 0 2px var(--c-paper);
+  }
+
+  .avatars > :global(* + *) {
+    margin-left: -6px;
+  }
+
+  .award-names a {
     font-weight: 600;
     color: var(--c-primary);
     text-decoration-color: var(--c-line-strong);
     text-underline-offset: 3px;
   }
 
-  .award-team a:hover {
+  .award-names a:hover {
     text-decoration-color: currentColor;
   }
 
+  .award-foot {
+    margin-top: auto;
+    padding-top: var(--sp-5);
+  }
+
   .award-project {
-    display: inline-flex;
+    display: flex;
     align-items: flex-start;
     gap: 6px;
     min-height: 44px;
-    margin-top: auto;
-    padding-top: var(--sp-4);
+    padding-top: var(--sp-3);
+    border-top: 1px solid var(--c-line);
     font-size: var(--fs-small);
     font-weight: 600;
     line-height: 1.4;
@@ -205,6 +253,11 @@ const items = await Promise.all(
     text-decoration: underline;
   }
 
+  .award-project:focus-visible {
+    outline: 2px solid var(--c-primary);
+    outline-offset: 2px;
+  }
+
   @media (max-width: 1023px) {
     .awards {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -218,6 +271,18 @@ const items = await Promise.all(
 
     .award {
       padding: var(--sp-4);
+    }
+
+    .award-top {
+      margin-bottom: var(--sp-4);
+    }
+
+    .award-team {
+      margin-top: var(--sp-4);
+    }
+
+    .award-foot {
+      padding-top: var(--sp-4);
     }
   }
 </style>
