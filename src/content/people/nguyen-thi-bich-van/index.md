@@ -23,17 +23,17 @@ photoConsent: true
 position: |
   Giảng viên chính (hạng II), Bộ môn Phụ sản, Trường Đại học Y Hà Nội
   Trưởng phòng Thanh tra – Pháp chế, Trường Đại học Y Hà Nội
-  Phó Trưởng khoa Phụ sản, Bệnh viện Đại học Y Hà Nội
+  Trưởng khoa Phụ sản, Bệnh viện Đại học Y Hà Nội
 position_en: |
   Senior Lecturer (Grade II), Department of Obstetrics and Gynaecology, Hanoi Medical University
   Head, Inspection and Legal Affairs Office, Hanoi Medical University
-  Deputy Head, Department of Obstetrics and Gynaecology, Hanoi Medical University Hospital
+  Head, Department of Obstetrics and Gynaecology, Hanoi Medical University Hospital
 affiliation: Trường Đại học Y Hà Nội; Bệnh viện Phụ sản Trung ương; Bệnh viện Đại học Y Hà Nội
 affiliation_en: Hanoi Medical University; National Hospital of Obstetrics and Gynecology; Hanoi Medical University Hospital
 bio: |
   TS.BS.CKII. Nguyễn Thị Bích Vân là Giảng viên chính Bộ môn Phụ sản, Trường Đại học Y Hà Nội, với hơn 25 năm kinh nghiệm trong thực hành lâm sàng, đào tạo y khoa và nghiên cứu khoa học. Bà tốt nghiệp chương trình Bác sĩ đa khoa và Bác sĩ nội trú tại Trường Đại học Y Hà Nội, sau đó hoàn thành chương trình đào tạo Bác sĩ chuyên khoa cấp II và Tiến sĩ chuyên ngành Sản phụ khoa.
 
-  TS.BS. Nguyễn Thị Bích Vân công tác tại Bệnh viện Phụ sản Trung ương từ năm 2001. Bà đồng thời là Phó Trưởng khoa Phụ sản, Bệnh viện Đại học Y Hà Nội và Trưởng phòng Thanh tra – Pháp chế, Trường Đại học Y Hà Nội.
+  TS.BS. Nguyễn Thị Bích Vân công tác tại Bệnh viện Phụ sản Trung ương từ năm 2001. Bà đồng thời là Trưởng khoa Phụ sản, Bệnh viện Đại học Y Hà Nội và Trưởng phòng Thanh tra – Pháp chế, Trường Đại học Y Hà Nội.
 
   Các lĩnh vực chuyên môn và nghiên cứu chuyên sâu của bà bao gồm y học bào thai, siêu âm hình thái thai nhi, sàng lọc và chẩn đoán trước sinh, di truyền y học, các kỹ thuật chẩn đoán trước sinh xâm lấn và phẫu thuật sản phụ khoa ít xâm lấn. Định hướng nghiên cứu đặc biệt chú trọng ứng dụng trí tuệ nhân tạo và các công nghệ tiên tiến trong sàng lọc, chẩn đoán và cá thể hóa chăm sóc sức khỏe bà mẹ và thai nhi.
 
@@ -45,7 +45,7 @@ bio: |
 bio_en: |
   Dr Thi Bich Van Nguyen is a Senior Lecturer in the Department of Obstetrics and Gynaecology at Hanoi Medical University, with over 25 years of experience in clinical practice, medical education and scientific research. She completed her medical degree and residency training at Hanoi Medical University, followed by a Level II Specialist qualification and a PhD in Obstetrics and Gynaecology.
 
-  Dr Nguyen has worked at the National Hospital of Obstetrics and Gynecology since 2001. She also serves as Deputy Head of the Department of Obstetrics and Gynaecology at Hanoi Medical University Hospital and Head of the Inspection and Legal Affairs Office at Hanoi Medical University.
+  Dr Nguyen has worked at the National Hospital of Obstetrics and Gynecology since 2001. She also serves as Head of the Department of Obstetrics and Gynaecology at Hanoi Medical University Hospital and Head of the Inspection and Legal Affairs Office at Hanoi Medical University.
 
   Her clinical expertise and research interests encompass fetal medicine, fetal ultrasound, prenatal screening and diagnosis, medical genetics, invasive prenatal diagnostic procedures and minimally invasive obstetric and gynaecological surgery. Her research places particular emphasis on the application of artificial intelligence and emerging technologies in prenatal screening, diagnosis and personalised maternal and fetal healthcare.
 
