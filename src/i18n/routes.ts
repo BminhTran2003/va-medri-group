@@ -5,7 +5,6 @@ export const otherLang = (lang: Lang): Lang => (lang === 'vi' ? 'en' : 'vi');
 
 export type RouteKey =
   | 'home'
-  | 'research'
   | 'projects'
   | 'outputs'
   | 'people'
@@ -19,10 +18,11 @@ export type RouteKey =
  * Bản đồ đường dẫn hai ngôn ngữ (VI ở gốc, EN dưới /en/ với từ tiếng Anh).
  * Thêm một mục mới: thêm khoá ở đây và ở RouteKey, một view trong src/views/, hai file vỏ trong
  * src/pages/ và src/pages/en/, khoá `nav.<key>` trong ui.ts, rồi đưa vào NAV hoặc chân trang.
+ * Gộp hoặc bỏ một mục: xoá khoá ở đây nhưng giữ hai file vỏ ở đường dẫn cũ, cho chúng dùng
+ * RedirectView (chuyển sang trang thay thế), rồi thêm đường dẫn cũ vào MOVED trong astro.config.mjs.
  */
 export const ROUTES: Record<RouteKey, { vi: string; en: string }> = {
   home: { vi: '/', en: '/en/' },
-  research: { vi: '/nghien-cuu/', en: '/en/research/' },
   projects: { vi: '/du-an/', en: '/en/projects/' },
   outputs: { vi: '/ket-qua/', en: '/en/outputs/' },
   people: { vi: '/thanh-vien/', en: '/en/people/' },
@@ -41,8 +41,8 @@ export const withBase = (path: string): string => (path.startsWith('/') ? `${BAS
 
 export const route = (key: RouteKey, lang: Lang): string => withBase(ROUTES[key][lang]);
 
-/** Một hướng nghiên cứu: neo trên trang Nghiên cứu. */
-export const areaUrl = (slug: string, lang: Lang): string => `${route('research', lang)}#${slug}`;
+/** Một hướng nghiên cứu: neo trên trang Dự án (trang này gộp cả trang Nghiên cứu cũ). */
+export const areaUrl = (slug: string, lang: Lang): string => `${route('projects', lang)}#${slug}`;
 
 export const projectUrl = (slug: string, lang: Lang): string =>
   withBase(lang === 'vi' ? `/du-an/${slug}/` : `/en/projects/${slug}/`);
@@ -57,4 +57,4 @@ export const personUrl = (slug: string, lang: Lang): string =>
   withBase(lang === 'vi' ? `/thanh-vien/${slug}/` : `/en/people/${slug}/`);
 
 /** Menu chính, theo thứ tự trên header. */
-export const NAV: RouteKey[] = ['about', 'research', 'projects', 'outputs', 'people', 'notes', 'opportunities', 'medseed'];
+export const NAV: RouteKey[] = ['about', 'projects', 'outputs', 'people', 'notes', 'opportunities', 'medseed'];

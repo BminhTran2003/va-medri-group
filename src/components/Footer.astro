@@ -24,12 +24,11 @@ const patrons = await getPatrons();
 const columns = [
   [
     { href: route('about', lang), label: t(lang, 'nav.about') },
-    { href: route('research', lang), label: t(lang, 'nav.research') },
     { href: route('projects', lang), label: t(lang, 'nav.projects') },
+    { href: route('outputs', lang), label: t(lang, 'nav.outputs') },
     { href: route('people', lang), label: t(lang, 'nav.people') },
   ],
   [
-    { href: route('outputs', lang), label: t(lang, 'nav.outputs') },
     { href: route('notes', lang), label: t(lang, 'nav.notes') },
     { href: route('medseed', lang), label: t(lang, 'nav.medseed') },
     { href: route('opportunities', lang), label: t(lang, 'nav.opportunities') },

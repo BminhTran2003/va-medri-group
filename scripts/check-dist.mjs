@@ -2,7 +2,7 @@
 // - mọi đường dẫn nội bộ (href, src, srcset, ảnh chia sẻ, canonical, hreflang) nằm dưới thư mục gốc
 //   của web và trỏ tới file có thật; neo #id tồn tại trên trang đích;
 // - mỗi trang có đúng một h1, có title, description, canonical; cặp hreflang trỏ qua lại;
-// - sitemap chỉ chứa trang có thật;
+// - sitemap chỉ chứa trang có thật, không chứa trang noindex (như trang chuyển hướng);
 // - không còn chữ tạm trên trang (cảnh báo khi đang là bản dựng thử, lỗi khi sampleContent: false).
 // Không dùng thư viện ngoài, chỉ đọc file.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -172,6 +172,9 @@ for (const sm of sitemapFiles) {
   for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
     const r = resolveUrl(m[1]);
     if (!r || r.error) err(sm, r?.error ?? `URL lạ ${m[1]}`);
+    else if (/<meta name="robots" content="noindex"/.test(pages.get(r.file)?.html ?? '')) {
+      err(sm, `${m[1]} mang noindex (trang chuyển hướng?) nhưng nằm trong sitemap; thêm vào MOVED trong astro.config.mjs`);
+    }
     if (m[1].includes('ho-so-mau')) err(sm, 'hồ sơ mẫu nằm trong sitemap');
   }
 }

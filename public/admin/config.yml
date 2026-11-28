@@ -296,7 +296,7 @@ collections:
       - { name: summary, label: Mô tả ngắn, widget: text }
       - { name: summary_en, label: Mô tả ngắn (EN), widget: text, required: false }
       - name: cover
-        label: Ảnh ô lĩnh vực (trang chủ)
+        label: Ảnh (trang chủ và trang Dự án)
         widget: image
         required: false
         hint: Ảnh ngang khoảng 1600×1000, có quyền dùng (ví dụ Unsplash). Không có thì web dùng hình minh hoạ tự sinh.
@@ -553,7 +553,6 @@ collections:
                 widget: select
                 required: false
                 options:
-                  - { label: Nghiên cứu, value: research }
                   - { label: Dự án, value: projects }
                   - { label: Kết quả, value: outputs }
                   - { label: Thành viên, value: people }

@@ -10,6 +10,10 @@ const site = process.env.SITE_URL ?? 'https://bminhtran2003.github.io';
 const base = process.env.BASE_PATH ?? '/';
 const baseNoSlash = base.replace(/\/$/, '');
 
+// Địa chỉ cũ của các trang đã gộp: chỉ còn trang chuyển hướng (src/views/RedirectView.astro),
+// không đưa vào sitemap. Trang Nghiên cứu đã gộp vào trang Dự án.
+const MOVED = ['/nghien-cuu/', '/en/research/'];
+
 export default defineConfig({
   site,
   base,
@@ -24,7 +28,7 @@ export default defineConfig({
     sitemap({
       filter: (page) => {
         const path = new URL(page).pathname.slice(baseNoSlash.length) || '/';
-        return !path.startsWith('/admin/');
+        return !path.startsWith('/admin/') && !MOVED.includes(path);
       },
     }),
   ],

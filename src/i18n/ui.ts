@@ -9,7 +9,6 @@ const vi = {
   'nav.main': 'Điều hướng chính',
   'nav.menu': 'Danh mục',
   'nav.home': 'Trang chủ',
-  'nav.research': 'Nghiên cứu',
   'nav.projects': 'Dự án',
   'nav.outputs': 'Kết quả',
   'nav.people': 'Thành viên',
@@ -216,6 +215,8 @@ const vi = {
 
   '404.title': 'Không tìm thấy trang',
   '404.body': 'Địa chỉ trang có thể đã thay đổi. Bạn có thể truy cập các mục dưới đây để tìm nội dung cần xem.',
+  'moved.title': 'Trang đã chuyển',
+  'moved.text': 'Trang này đã gộp vào trang {page}.',
 } as const;
 
 export type UIKey = keyof typeof vi;
@@ -229,7 +230,6 @@ const en: Record<UIKey, string> = {
   'nav.main': 'Main navigation',
   'nav.menu': 'Menu',
   'nav.home': 'Home',
-  'nav.research': 'Research',
   'nav.projects': 'Projects',
   'nav.outputs': 'Outputs',
   'nav.people': 'People',
@@ -436,6 +436,8 @@ const en: Record<UIKey, string> = {
 
   '404.title': 'Page not found',
   '404.body': 'The page address may have changed. Use the links below to find the information you need.',
+  'moved.title': 'This page has moved',
+  'moved.text': 'This page is now part of the {page} page.',
 };
 
 const dict: Record<Lang, Record<UIKey, string>> = { vi, en };

@@ -133,7 +133,7 @@ const areas = defineCollection({
       summary: z.string(),
       summary_en: z.string().optional(),
       icon: icon.default('flask'),
-      /** Ảnh ô lĩnh vực ở trang chủ (ngang, ~1600×1000). Không có thì dùng hình minh hoạ tự sinh. */
+      /** Ảnh ô lĩnh vực ở trang chủ và đầu mục của hướng ở trang Dự án (ngang, ~1600×1000). Không có thì dùng hình minh hoạ tự sinh. */
       cover: image().optional(),
       lead: reference('people').optional(),
       recruiting: z.boolean().default(false),
@@ -426,7 +426,7 @@ const aboutPage = defineCollection({
     focus: z
       .array(
         aboutItem.extend({
-          link: z.enum(['research', 'projects', 'outputs', 'people', 'notes', 'opportunities', 'medseed', 'join']).optional(),
+          link: z.enum(['projects', 'outputs', 'people', 'notes', 'opportunities', 'medseed', 'join']).optional(),
         }),
       )
       .default([]),

@@ -88,6 +88,8 @@ Trang `/medseed/` (và `/en/medseed/`) lấy nội dung từ `src/content/medsee
 3. Thêm `nav.<khoá>` vào cả `vi` và `en` trong `src/i18n/ui.ts`, rồi đưa vào `NAV` (menu) hoặc cột link ở `src/components/Footer.astro`.
 4. Chạy `npm run verify`: link hỏng hoặc trang thiếu h1/description sẽ bị báo.
 
+Gộp hoặc bỏ một mục mà không làm hỏng link cũ: xoá khoá khỏi `RouteKey`, `ROUTES`, `NAV` và chân trang, nhưng giữ hai file vỏ ở đường dẫn cũ và cho chúng dùng `RedirectView` (`<RedirectView lang="vi" to="projects" />`): trang này chuyển người xem sang trang thay thế, giữ cả neo `#`. Thêm đường dẫn cũ vào `MOVED` trong `astro.config.mjs` để nó không vào sitemap. Trang Nghiên cứu (`/nghien-cuu/`, `/en/research/`) đã gộp vào trang Dự án theo cách này.
+
 Mục Chương trình và Đối tác đã được bỏ khỏi web cho tới khi có nội dung thật; schema của chúng (`programs`, `editions`, `events`, `training`, `problems`, `partners`) vẫn giữ trong `src/content.config.ts`.
 
 ## Trang quản trị
