@@ -125,13 +125,13 @@ const founders = await getEntries(data.founders);
   </section>
 
   <div class="section section--alt" id="fund-governance">
-    <div class="wrap paired">
-      <section aria-labelledby="fund-founders">
-        <SectionHead align="left" title={t(lang, 'medseed.founders')} id="fund-founders" />
-        <PartnerLogos partners={founders} lang={lang} size={80} align="start" />
+    <div class="wrap">
+      <section class="fund-founders" aria-labelledby="fund-founders">
+        <SectionHead title={t(lang, 'medseed.founders')} id="fund-founders" />
+        <PartnerLogos partners={founders} lang={lang} size={80} />
       </section>
-      <section aria-labelledby="fund-manager">
-        <SectionHead align="left" title={t(lang, 'medseed.manager')} id="fund-manager" />
+      <section class="fund-manager" aria-labelledby="fund-manager">
+        <h2 id="fund-manager">{t(lang, 'medseed.manager')}</h2>
         <p lang={contentLang}>{data.manager}</p>
       </section>
     </div>
@@ -183,6 +183,45 @@ const founders = await getEntries(data.founders);
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--sp-6) var(--sp-7);
+  }
+
+  .fund-founders,
+  .fund-manager {
+    max-width: 42rem;
+    margin-inline: auto;
+  }
+
+  .fund-founders :global(.partner-logos) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row;
+    row-gap: var(--sp-4);
+  }
+
+  .fund-founders :global(.item) {
+    width: 100%;
+    padding-inline: clamp(var(--sp-2), 2vw, var(--sp-5));
+  }
+
+  .fund-founders :global(li:nth-child(odd)) {
+    border-inline-start: 0;
+  }
+
+  .fund-manager {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: var(--sp-1) var(--sp-3);
+    margin-top: var(--sp-6);
+    padding-top: var(--sp-4);
+    border-top: 1px solid var(--c-line);
+    text-align: center;
+  }
+
+  .fund-manager h2 {
+    font-size: 1rem;
+    color: var(--c-primary);
   }
 
   h3 {
