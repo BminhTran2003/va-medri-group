@@ -353,7 +353,7 @@ const en: Record<UIKey, string> = {
   'about.mission': 'Our Mission',
   'about.values': 'Core values',
   'about.focus': 'Areas of activity',
-  'about.alignment': 'Strategic alignment',
+  'about.alignment': 'Strategic context and alignment',
   'about.documents': 'Guiding documents',
   'about.founders': 'Co-founding organisations',
   'about.website': 'Visit website',
