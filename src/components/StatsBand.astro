@@ -1,0 +1,191 @@
+---
+// Dải số liệu (trang chủ, trang Giới thiệu): nền xám nhạt tràn hết bề ngang, mỗi ô một số lớn màu
+// xanh đậm, vạch đỏ thẫm và nhãn in hoa. Khi cuộn tới, các ô hiện dần và số đếm từ 0 lên.
+// Số liệu tự đếm từ nội dung (getStats() trong src/lib/content.ts).
+import type { Lang } from '../i18n/routes';
+import { t, type UIKey } from '../i18n/ui';
+
+interface Props {
+  stats: { key: UIKey; value: number }[];
+  lang: Lang;
+  /** Tiêu đề cho trình đọc màn hình (không hiện trên trang). */
+  title: string;
+  id?: string;
+}
+
+const { stats, lang, title, id = 'stats-title' } = Astro.props;
+---
+
+{
+  stats.length > 0 && (
+    <section class="stats-band" aria-labelledby={id}>
+      <div class="wrap">
+        <h2 id={id} class="sr-only">
+          {title}
+        </h2>
+        <dl class="stats" style={`--n: ${stats.length}`}>
+          {stats.map((stat, i) => (
+            <div class="stat" style={`--i: ${i}`}>
+              <dt>{t(lang, stat.key)}</dt>
+              <dd>
+                <span class="stat-num" data-count={stat.value}>
+                  {stat.value}
+                </span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .stats-band {
+    background: var(--c-paper-2);
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+    margin: 0;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 2px;
+    padding: var(--sp-6) var(--sp-3);
+    text-align: center;
+  }
+
+  .stat + .stat {
+    border-left: 1px solid var(--c-line-strong);
+  }
+
+  .stat dd {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.875rem, 1.5rem + 1.4vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    color: var(--c-primary);
+    transition: color 0.2s var(--ease);
+  }
+
+  /* Vạch đỏ nhỏ dưới số: mọc ra khi dải số liệu hiện, dài thêm khi rê chuột */
+  .stat dd::after {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 3px;
+    margin: var(--sp-2) auto var(--sp-1);
+    background: var(--accent);
+    transition: width 0.25s var(--ease);
+  }
+
+  .stat:hover dd {
+    color: var(--c-primary-hover);
+  }
+
+  .stat:hover dd::after {
+    width: 48px;
+  }
+
+  /* Hiệu ứng khi cuộn tới (script bên dưới bật lớp is-armed / is-in; không có JS hoặc
+     người xem tắt chuyển động thì giữ nguyên trạng thái tĩnh ở trên). */
+  .stats-band.is-armed .stat {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  .stats-band.is-armed .stat dd::after {
+    transform: scaleX(0);
+  }
+
+  .stats-band.is-in .stat {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.6s var(--ease),
+      transform 0.6s var(--ease);
+    transition-delay: calc(var(--i, 0) * 120ms);
+  }
+
+  .stats-band.is-in .stat dd::after {
+    transform: none;
+    transition:
+      transform 0.7s var(--ease) calc(var(--i, 0) * 120ms + 0.5s),
+      width 0.25s var(--ease);
+  }
+
+  .stat dt {
+    font-size: var(--fs-small);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--c-text-2);
+  }
+
+  @media (max-width: 767px) {
+    .stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stat {
+      padding-block: var(--sp-5);
+    }
+
+    .stat + .stat:nth-child(odd) {
+      border-left: 0;
+    }
+
+    .stat:nth-child(n + 3) {
+      border-top: 1px solid var(--c-line-strong);
+    }
+
+    /* Số ô lẻ: ô cuối trải hết hàng thay vì đứng lẻ một nửa */
+    .stat:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
+
+<script>
+  // Dải số liệu: khi cuộn tới, các ô hiện dần và số đếm từ 0 lên giá trị thật.
+  // HTML luôn chứa số thật (cho máy tìm kiếm, trình đọc màn hình, khi không có JS).
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (const band of document.querySelectorAll<HTMLElement>('.stats-band')) {
+    if (reduce || !('IntersectionObserver' in window)) break;
+    const nums = [...band.querySelectorAll<HTMLElement>('[data-count]')];
+    band.classList.add('is-armed');
+    for (const el of nums) el.textContent = '0';
+
+    const count = (el: HTMLElement, delay: number) => {
+      const target = Number(el.dataset.count);
+      if (!Number.isFinite(target)) return;
+      const duration = 1400;
+      let start: number | undefined;
+      const tick = (now: number) => {
+        start ??= now + delay;
+        const p = Math.min(1, Math.max(0, (now - start) / duration));
+        el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        io.disconnect();
+        band.classList.add('is-in');
+        nums.forEach((el, i) => count(el, i * 120 + 150));
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(band);
+  }
+</script>
