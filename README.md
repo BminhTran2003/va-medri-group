@@ -73,10 +73,10 @@ Trang `/co-hoi/` (và `/en/opportunities/`) liệt kê các vị trí đang tuy�
 
 ## Mục Quỹ MEDSEED
 
-Trang `/medseed/` (và `/en/medseed/`) lấy nội dung từ `src/content/medseed/vi.yml` và `en.yml`, tóm tắt từ Quy chế tổ chức và hoạt động của Quỹ. Hai file có cùng cấu trúc; sửa qua trang quản trị → Quỹ MEDSEED. Nội dung đang theo Dự thảo lần 4 (11/2026):
+Trang `/medseed/` và `/en/medseed/` giới thiệu Quỹ, định hướng hỗ trợ, đối tượng và mục tiêu hoạt động. Mục **Khám phá cơ hội** trình bày hướng dẫn theo Dự thảo lần 4 của Quy chế Quỹ (11/2026). Có thể chỉnh sửa hai bản trong trang quản trị Quỹ MEDSEED hoặc tại `src/content/medseed/vi.yml` và `en.yml`.
 
 - `statusNote` báo Quy chế đang được hoàn thiện. Khi Quy chế ban hành: đối chiếu lại nội dung, rồi xoá dòng này.
-- `registerNote` hiện ở cuối trang khi chưa mở đăng ký. Khi có link, điền `registerUrl`: nút "Đăng ký đề tài" sẽ thay cho dòng ghi chú.
+- `registerNote` hiện trong mục **Đề xuất ý tưởng và đề tài nghiên cứu** khi chưa mở đăng ký. Điền `registerUrl` khi Quỹ có đường dẫn tiếp nhận hồ sơ.
 - `description` là mô tả ngắn cho Google và khi chia sẻ link (≤ 160 ký tự).
 - Ảnh chia sẻ mạng xã hội (1200×630) nằm ở `public/og/medseed-vi.jpg` và `medseed-en.jpg`; chữ trên ảnh ở `scripts/og/cards.mjs`, làm lại bằng `npm run og`.
 - Trang MEDSEED không hiện dải "Bản dựng thử" (`sampleBanner={false}`), vì nội dung không phải nội dung mẫu.

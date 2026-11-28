@@ -337,6 +337,14 @@ const medseed = defineCollection({
     fullName: z.string(),
     tagline: z.string().optional(),
     lede: z.string(),
+    about: z.string(),
+    vision: z.string(),
+    mission: z.string(),
+    support: titled,
+    audience: z.string(),
+    principles: titled,
+    manager: z.string(),
+    closing: z.object({ opening: z.string(), text: z.string(), signoff: z.string() }),
     /** Mô tả ngắn (≤ 160 ký tự) cho Google và khi chia sẻ link. */
     description: z.string().max(170).optional(),
     /** Ghi chú trạng thái (ví dụ đang là dự thảo); xoá khi không còn cần. */
@@ -347,7 +355,6 @@ const medseed = defineCollection({
     /** Hiện thay nút đăng ký khi chưa có registerUrl. */
     registerNote: z.string().optional(),
     facts: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
-    goals: z.array(z.string()).default([]),
     requirements: z.array(z.string()).default([]),
     benefits: z.array(z.string()).default([]),
     fundingAllowed: z.array(z.string()).default([]),
@@ -356,7 +363,7 @@ const medseed = defineCollection({
     governance: titled,
     ethics: z.array(z.string()).default([]),
     sponsors: z.array(z.string()).default([]),
-    /** Đơn vị sáng lập Quỹ (id trong collection partners), hiện logo ở đầu trang. */
+    /** Đơn vị đồng sáng lập Quỹ (id trong collection partners). */
     founders: z.array(reference('partners')).default([]),
     acknowledgementVi: z.string().optional(),
     acknowledgementEn: z.string().optional(),

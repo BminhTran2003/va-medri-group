@@ -1,4 +1,4 @@
-# MEDSEED Fund section (English). Summarised from the 4th draft of the Fund's charter (11/2026).
+# The programme guidance draws on the fourth draft of the Fund's charter (November 2026).
 # When the charter is issued: check the content against it, then delete the statusNote line.
 # When applications open: fill registerUrl (the "Apply" button replaces registerNote).
 title: MEDSEED Fund
@@ -9,24 +9,62 @@ lede: |-
 
   Operating on a non-profit basis under the governance of Hanoi Medical University, MEDSEED seeks to transform promising scientific ideas into meaningful research contributions and lasting value for medicine and society.
 description: Seed funding and academic mentorship for medical research by Hanoi Medical University students and Vietnamese students in Australia.
-statusNote: This page summarises the fourth draft of the Fund’s charter (November 2026). The Fund will update this information once the charter is formally issued.
+statusNote: The following guidance summarises the fourth draft of the Fund’s charter (November 2026). The Fund will update this information once the charter is formally issued.
 registerNote: The Fund publishes application details with its annual plan.
 launchNote: The draft charter provides for the Fund to announce its first annual plan at its launch during the seminar “Nhịp cầu tri thức trẻ y khoa Việt Nam – Thế giới”.
-# Đơn vị sáng lập Quỹ (id trong src/content/partners), hiện logo ở đầu trang.
+# Co-founding organisations from src/content/partners.
 founders: [dai-hoc-y-ha-noi, svau]
+about: |-
+  Hanoi Medical University and the Vietnamese Students’ Association in Australia (SVAU) co-founded the Hanoi Medical University – Australia Young Research Talent Fund (MEDSEED) to support research and innovation. The Fund operates on a non-profit basis under the management of Hanoi Medical University.
+
+  MEDSEED grew from the belief that even a small idea can lead to a significant scientific advance. It encourages young Vietnamese researchers to follow their curiosity, develop ideas of their own and pursue new knowledge.
+
+  Through seed funding, access to resources and research supervision, MEDSEED helps teams turn promising ideas into studies that contribute to medical knowledge and human health.
+vision: To become a trusted source of research and innovation funding for emerging Vietnamese researchers, help sustain a research community for the long term, strengthen international collaboration and advance the standing of Vietnamese medical science.
+mission: To nurture scientific ideas, help early-career researchers develop their potential and connect them with expertise in Vietnam and abroad so they can pursue research of scientific value and practical benefit to public health.
+support:
+  - title: Research seed funding
+    text: Provide early funding so researchers can develop promising ideas and put their projects into practice.
+  - title: Research supervision
+    text: Connect research teams with experienced academics, clinicians, scientists and other specialists who can guide them throughout their projects.
+  - title: Developing research talent
+    text: Help the next generation of scientists strengthen their research skills, think creatively and develop their potential.
+  - title: International research collaboration
+    text: Bring young Vietnamese researchers in Vietnam and Australia together across disciplines and help them build international academic partnerships.
+  - title: Support for scientific publication
+    text: Help teams bring studies to completion, publish their findings and share what they learn with the research community.
+  - title: Fostering innovation
+    text: Encourage ideas, methods and technologies with scientific merit and the potential for practical use in medicine and the health sciences.
+audience: |-
+  MEDSEED aims to support undergraduates, postgraduate students and doctoral candidates at Hanoi Medical University, as well as Vietnamese students studying in Australia. The Fund welcomes students who are keen to pursue research and innovation in medicine and the health sciences.
+
+  The Fund encourages interdisciplinary proposals that combine scientific merit, practical potential and international collaboration. It particularly welcomes projects that draw on the complementary strengths of young Vietnamese researchers in both countries.
 facts:
   - value: 5+
-    label: projects funded each year
+    label: research projects supported each year.
   - value: 50+
-    label: million VND in funding each year
+    label: million VND in research funding each year.
   - value: 1+
-    label: Vietnamese student in Australia on every project
+    label: Vietnamese student studying in Australia on each project.
   - value: 1+
-    label: journal article per project
-goals:
-  - Provide seed funding and specialist mentorship for research and innovation projects undertaken by Hanoi Medical University students and trainees and by Vietnamese students studying in Australia.
-  - Support joint research by students and early-career researchers at the University and their Vietnamese counterparts in Australia. These projects enable Vietnamese researchers abroad to contribute their expertise to research in Vietnam.
-  - Contribute to Vietnam’s priorities in science, technology, innovation and digital transformation, and to national efforts to protect and improve public health.
+    label: scientific publication expected per project.
+principles:
+  - title: Transparency and accountability
+    text: Manage, allocate and account for research resources openly and responsibly.
+  - title: Research integrity
+    text: Uphold honesty, objectivity, research ethics and academic standards at every stage of a project.
+  - title: Fairness and impartiality
+    text: Assess proposals on their scientific merit, feasibility, potential for development and contribution to the community.
+  - title: Sustainable development
+    text: Build lasting research capacity by investing in people, strengthening research skills and sustaining international partnerships.
+manager: Hanoi Medical University
+closing:
+  opening: Every scientific idea holds the potential to make a difference.
+  text: |-
+    MEDSEED believes that investing in emerging researchers today lays the foundations for tomorrow’s medical advances.
+
+    Together, we can nurture curiosity, encourage creativity and help researchers put their knowledge to work for the communities they serve.
+  signoff: Nurturing knowledge today. Shaping medicine tomorrow.
 requirements:
   - The principal investigator must be a student, postgraduate trainee or doctoral candidate at Hanoi Medical University, or a Vietnamese student studying in Australia.
   - Each team must include at least one Vietnamese student studying in Australia who carries out a defined task, either in person or online.

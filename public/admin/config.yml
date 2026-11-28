@@ -590,7 +590,7 @@ collections:
   # ---------------------------------------------------------------- Quỹ MEDSEED
   - name: medseed
     label: Quỹ MEDSEED
-    description: Nội dung mục MEDSEED, mỗi ngôn ngữ một file. Nội dung tóm tắt từ Quy chế của Quỹ.
+    description: Giới thiệu Quỹ MEDSEED và hướng dẫn tham gia chương trình hỗ trợ nghiên cứu.
     editor:
       preview: false
     files:
@@ -601,7 +601,26 @@ collections:
           - { name: title, label: Tên ngắn, widget: string }
           - { name: fullName, label: Tên đầy đủ, widget: string }
           - { name: tagline, label: Khẩu hiệu, widget: string, required: false }
-          - { name: lede, label: Đoạn giới thiệu, widget: text, hint: 'Để một dòng trống giữa hai đoạn.' }
+          - { name: lede, label: Giới thiệu ngắn trên trang chủ, widget: text }
+          - { name: about, label: Về Quỹ MEDSEED, widget: text, hint: 'Để một dòng trống giữa hai đoạn.' }
+          - { name: vision, label: Tầm nhìn, widget: text }
+          - { name: mission, label: Sứ mệnh, widget: text }
+          - name: support
+            label: Định hướng hỗ trợ
+            widget: list
+            fields: &medseed_sections
+              - { name: title, label: Tiêu đề, widget: string }
+              - { name: text, label: Mô tả, widget: text }
+          - { name: audience, label: Đối tượng hỗ trợ, widget: text }
+          - { name: principles, label: Nguyên tắc hoạt động, widget: list, fields: *medseed_sections }
+          - { name: manager, label: Đơn vị quản lý, widget: string }
+          - name: closing
+            label: Đồng hành cùng MEDSEED
+            widget: object
+            fields:
+              - { name: opening, label: Câu mở đầu, widget: string }
+              - { name: text, label: Nội dung, widget: text }
+              - { name: signoff, label: Câu kết, widget: string }
           - { name: description, label: Mô tả ngắn cho Google và khi chia sẻ link (tối đa 160 ký tự), widget: string, required: false }
           - { name: founders, label: Đơn vị sáng lập Quỹ, widget: list, required: false, hint: 'Mã đơn vị trong src/content/partners, ví dụ dai-hoc-y-ha-noi, svau.' }
           - { name: statusNote, label: Ghi chú trạng thái (xoá khi Quy chế đã ban hành), widget: text, required: false }
@@ -609,13 +628,12 @@ collections:
           - { name: registerUrl, label: Link đăng ký đề tài, widget: string, required: false, hint: 'Khi có link, nút "Đăng ký đề tài" thay cho dòng ghi chú bên dưới.' }
           - { name: registerNote, label: Ghi chú khi chưa mở đăng ký, widget: string, required: false }
           - name: facts
-            label: Số liệu chính
-            label_singular: Số liệu
+            label: Mục tiêu hoạt động
+            label_singular: Chỉ tiêu
             widget: list
             fields:
               - { name: value, label: Con số, widget: string }
               - { name: label, label: Chú thích, widget: string }
-          - { name: goals, label: Mục tiêu, widget: list, field: { name: item, label: Mục tiêu, widget: text } }
           - { name: requirements, label: Điều kiện đối với đề tài, widget: list, field: { name: item, label: Điều kiện, widget: text } }
           - { name: benefits, label: Quyền lợi của nhóm nghiên cứu, widget: list, field: { name: item, label: Quyền lợi, widget: text } }
           - { name: fundingAllowed, label: Kinh phí được dùng cho, widget: list, field: { name: item, label: Khoản chi, widget: string } }

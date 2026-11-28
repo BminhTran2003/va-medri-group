@@ -1,13 +1,12 @@
 ---
-// Mục Quỹ MEDSEED. Nội dung lấy từ src/content/medseed/{vi,en}.yml (tóm tắt Quy chế của Quỹ).
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Icon from '../components/Icon.astro';
+import { getEntries } from 'astro:content';
+import MedseedOpportunities from '../components/MedseedOpportunities.astro';
 import PageHero from '../components/PageHero.astro';
 import PartnerLogos from '../components/PartnerLogos.astro';
 import SectionHead from '../components/SectionHead.astro';
 import { otherLang, route, type Lang } from '../i18n/routes';
 import { t } from '../i18n/ui';
-import { getEntries } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
 import { getMedseed, paragraphs } from '../lib/content';
 
 interface Props {
@@ -15,600 +14,241 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const fund = await getMedseed(lang);
+const alternateLang = otherLang(lang);
+const [fund, translation] = await Promise.all([getMedseed(lang), getMedseed(alternateLang)]);
 if (!fund) throw new Error('Thiếu file src/content/medseed/vi.yml');
 const { data } = fund;
-const founders = await getEntries(data.founders);
-/** Gắn lang cho khối nội dung khi đang hiện bản tiếng Việt trên trang tiếng Anh. */
 const contentLang = fund.lang !== lang ? fund.lang : undefined;
+const founders = await getEntries(data.founders);
 ---
 
 <BaseLayout
   lang={lang}
   title={data.title}
-  description={data.description ?? paragraphs(data.lede)[0]}
-  alternate={route('medseed', otherLang(lang))}
+  description={data.description ?? paragraphs(data.about)[0]}
+  alternate={route('medseed', alternateLang)}
   image={`/og/medseed-${lang}.jpg`}
-  imageAlt={`${data.title}: ${data.fullName}`}
+  imageAlt={data.fullName}
   sampleBanner={false}
 >
   <PageHero
     lang={lang}
-    title={data.title}
-    titleLang={fund.lang}
-    lede={data.fullName}
-    ledeLang={fund.lang}
+    feature
+    title="MEDSEED"
+    eyebrow={data.fullName.toLocaleUpperCase(fund.lang)}
+    eyebrowLang={fund.lang}
+    crumb={data.title}
     breadcrumb={[{ href: route('home', lang), label: t(lang, 'nav.home') }]}
-  />
+  >
+    <div slot="after-title" class="taglines">
+      <p lang={contentLang}><strong>{data.tagline}</strong></p>
+      {translation && translation.lang !== fund.lang && (
+        <p class="translation" lang={translation.lang}><em>{translation.data.tagline}</em></p>
+      )}
+    </div>
+  </PageHero>
 
-  <div lang={contentLang}>
-    {/* Giới thiệu + số liệu chính */}
-    <section class="intro" aria-labelledby="fund-about">
-      <div class="wrap">
-        {
-          data.statusNote && (
-            <p class="status">
-              <Icon name="file-description" size={20} />
-              <span>{data.statusNote}</span>
-            </p>
-          )
-        }
-        <SectionHead align="left" title={t(lang, 'medseed.about')} id="fund-about" />
-        <div class="lede">
-          {data.tagline && <p><strong>{data.tagline}</strong></p>}
-          {paragraphs(data.lede).map((para) => (
-            <p>{para}</p>
-          ))}
+  <section class="section intro" aria-labelledby="fund-about">
+    <div class="wrap editorial">
+      <SectionHead align="left" title={t(lang, 'medseed.about')} id="fund-about" />
+      <div class="copy" lang={contentLang}>
+        {paragraphs(data.about).map((para) => <p>{para}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="fund-vision-mission">
+    <div class="wrap">
+      <SectionHead align="left" title={t(lang, 'medseed.visionMission')} id="fund-vision-mission" />
+      <div class="paired">
+        <div>
+          <h3>{t(lang, 'medseed.vision')}</h3>
+          <p lang={contentLang}>{data.vision}</p>
         </div>
-        {
-          founders.length > 0 && (
-            <div class="founders">
-              <h3 class="founders-label" lang={contentLang ? lang : undefined}>{t(lang, 'medseed.founders')}</h3>
-              <PartnerLogos partners={founders} lang={lang} size={88} align="start" />
-            </div>
-          )
-        }
-        {
-          data.facts.length > 0 && (
-            <ul class="facts" role="list">
-              {data.facts.map((fact) => (
-                <li class="fact surface">
-                  <span class="fact-value">{fact.value}</span>
-                  <span class="fact-label">{fact.label}</span>
-                </li>
-              ))}
-            </ul>
-          )
-        }
+        <div>
+          <h3>{t(lang, 'medseed.mission')}</h3>
+          <p lang={contentLang}>{data.mission}</p>
+        </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    {/* Mục tiêu */}
-    {
-      data.goals.length > 0 && (
-        <section class="section section--alt" aria-labelledby="fund-goals">
-          <div class="wrap">
-            <SectionHead title={t(lang, 'medseed.goals')} id="fund-goals" />
-            <ol class="goals" role="list">
-              {data.goals.map((goal, index) => (
-                <li class="goal surface">
-                  <span class="goal-num" aria-hidden="true">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <p>{goal}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-      )
-    }
+  <section class="section" aria-labelledby="fund-support">
+    <div class="wrap">
+      <SectionHead align="left" title={t(lang, 'medseed.support')} id="fund-support" />
+      <ul class="grid-3 entries" role="list" lang={contentLang}>
+        {data.support.map((item) => (
+          <li>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 
-    {/* Điều kiện và quyền lợi */}
-    <section class="section" aria-label={t(lang, 'medseed.requirements')}>
-      <div class="wrap two-col">
-        {
-          data.requirements.length > 0 && (
-            <div>
-              <SectionHead align="left" title={t(lang, 'medseed.requirements')} />
-              <ul class="checks" role="list">
-                {data.requirements.map((item) => (
-                  <li>
-                    <Icon name="circle-check" size={22} />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )
-        }
-        {
-          data.benefits.length > 0 && (
-            <div>
-              <SectionHead align="left" title={t(lang, 'medseed.benefits')} />
-              <ul class="checks" role="list">
-                {data.benefits.map((item) => (
-                  <li>
-                    <Icon name="circle-check" size={22} />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )
-        }
+  <section class="section section--alt" aria-labelledby="fund-audience">
+    <div class="wrap editorial">
+      <SectionHead align="left" title={t(lang, 'medseed.audience')} id="fund-audience" />
+      <div class="copy" lang={contentLang}>
+        {paragraphs(data.audience).map((para) => <p>{para}</p>)}
       </div>
-    </section>
+    </div>
+  </section>
 
-    {/* Sử dụng kinh phí */}
-    {
-      data.fundingAllowed.length + data.fundingNotAllowed.length > 0 && (
-        <section class="section section--alt" aria-labelledby="fund-funding">
-          <div class="wrap">
-            <SectionHead title={t(lang, 'medseed.funding')} id="fund-funding" />
-            <div class="two-col">
-              <div class="use surface">
-                <h3 class="use-title">{t(lang, 'medseed.allowed')}</h3>
-                <ul role="list">
-                  {data.fundingAllowed.map((item) => (
-                    <li>
-                      <span class="mark mark--yes">
-                        <Icon name="circle-check" size={20} />
-                      </span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div class="use surface">
-                <h3 class="use-title">{t(lang, 'medseed.notAllowed')}</h3>
-                <ul role="list">
-                  {data.fundingNotAllowed.map((item) => (
-                    <li>
-                      <span class="mark mark--no">
-                        <Icon name="close" size={20} />
-                      </span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-      )
-    }
+  <section class="section targets" aria-labelledby="fund-goals">
+    <div class="wrap">
+      <SectionHead align="left" tone="dark" title={t(lang, 'medseed.targets')} id="fund-goals" />
+      <ul class="facts" role="list" lang={contentLang}>
+        {data.facts.map((fact) => (
+          <li>
+            <strong>{fact.value}</strong>
+            <span>{fact.label}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 
-    {/* Quy trình */}
-    {
-      data.steps.length > 0 && (
-        <section class="section" aria-labelledby="fund-steps">
-          <div class="wrap">
-            <SectionHead title={t(lang, 'medseed.steps')} id="fund-steps" />
-            <ol class="steps" role="list">
-              {data.steps.map((step, index) => (
-                <li class="step">
-                  <span class="step-num" aria-hidden="true">
-                    {index + 1}
-                  </span>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
-                </li>
-              ))}
-            </ol>
-            {data.launchNote && (
-              <p class="launch">
-                <Icon name="calendar-event" size={20} />
-                <span>{data.launchNote}</span>
-              </p>
-            )}
-          </div>
-        </section>
-      )
-    }
+  <section class="section" aria-labelledby="fund-principles">
+    <div class="wrap">
+      <SectionHead align="left" title={t(lang, 'medseed.principles')} id="fund-principles" />
+      <ul class="paired entries" role="list" lang={contentLang}>
+        {data.principles.map((item) => (
+          <li>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 
-    {/* Tổ chức quản lý */}
-    {
-      data.governance.length > 0 && (
-        <section class="section section--alt" aria-labelledby="fund-governance">
-          <div class="wrap">
-            <SectionHead title={t(lang, 'medseed.governance')} id="fund-governance" />
-            <ul class="gov" role="list">
-              {data.governance.map((item) => (
-                <li class="gov-item surface">
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )
-    }
-
-    {/* Đạo đức nghiên cứu và nhà tài trợ */}
-    <section class="section" aria-label={t(lang, 'medseed.ethics')}>
-      <div class="wrap two-col">
-        {
-          data.ethics.length > 0 && (
-            <div>
-              <SectionHead align="left" title={t(lang, 'medseed.ethics')} />
-              <ul class="bullets">
-                {data.ethics.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            </div>
-          )
-        }
-        {
-          data.sponsors.length > 0 && (
-            <div>
-              <SectionHead align="left" title={t(lang, 'medseed.sponsors')} />
-              <ul class="bullets">
-                {data.sponsors.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            </div>
-          )
-        }
-      </div>
-    </section>
+  <div class="section section--alt" id="fund-governance">
+    <div class="wrap paired">
+      <section aria-labelledby="fund-founders">
+        <SectionHead align="left" title={t(lang, 'medseed.founders')} id="fund-founders" />
+        <PartnerLogos partners={founders} lang={lang} size={80} align="start" />
+      </section>
+      <section aria-labelledby="fund-manager">
+        <SectionHead align="left" title={t(lang, 'medseed.manager')} id="fund-manager" />
+        <p lang={contentLang}>{data.manager}</p>
+      </section>
+    </div>
   </div>
 
-  {/* Mẫu câu ghi nhận hỗ trợ + kêu gọi */}
-  {
-    (data.acknowledgementVi || data.acknowledgementEn) && (
-      <section class="ack" aria-labelledby="fund-ack">
-        <div class="wrap ack-inner">
-          <SectionHead tone="dark" title={t(lang, 'medseed.ack')} id="fund-ack" lede={t(lang, 'medseed.ackLede')} />
-          <div class="quotes">
-            {data.acknowledgementVi && (
-              <blockquote lang="vi">
-                <span class="quote-lang" aria-hidden="true">
-                  VI
-                </span>
-                <p>{data.acknowledgementVi}</p>
-              </blockquote>
-            )}
-            {data.acknowledgementEn && (
-              <blockquote lang="en">
-                <span class="quote-lang" aria-hidden="true">
-                  EN
-                </span>
-                <p>{data.acknowledgementEn}</p>
-              </blockquote>
-            )}
-          </div>
-          {data.registerUrl ? (
-            <div class="ack-actions">
-              <a class="btn btn--light" href={data.registerUrl}>
-                {t(lang, 'medseed.register')}
-              </a>
-            </div>
-          ) : (
-            data.registerNote && (
-              <p class="register-note">
-                <Icon name="calendar-event" size={20} />
-                <span>{data.registerNote}</span>
-              </p>
-            )
-          )}
-        </div>
-      </section>
-    )
-  }
+  <section class="section" aria-labelledby="fund-together">
+    <div class="wrap editorial">
+      <SectionHead align="left" title={t(lang, 'medseed.together')} id="fund-together" />
+      <div class="copy" lang={contentLang}>
+        <p class="statement"><strong>{data.closing.opening}</strong></p>
+        {paragraphs(data.closing.text).map((para) => <p>{para}</p>)}
+        <p class="signoff"><strong>{data.closing.signoff}</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <MedseedOpportunities data={data} lang={lang} />
 </BaseLayout>
 
 <style>
+  .taglines {
+    display: grid;
+    gap: var(--sp-1);
+    font-size: var(--fs-lead);
+    text-wrap: balance;
+  }
+
+  .translation {
+    color: var(--c-on-hero-2);
+  }
+
   .intro {
-    padding-block: var(--sp-5) var(--section-pad);
+    padding-top: var(--sp-6);
   }
 
-  /* Ghi chú trạng thái (đang là dự thảo) */
-  .status,
-  .launch {
-    display: flex;
-    gap: var(--sp-3);
-    padding: var(--sp-4) var(--sp-5);
-    border-left: 3px solid var(--c-primary);
-    background: var(--c-primary-soft);
-    color: var(--c-primary-hover);
-    font-size: var(--fs-small);
-    font-weight: 500;
-    line-height: 1.6;
-  }
-
-  .status {
-    margin-bottom: var(--sp-6);
-  }
-
-  .launch {
-    margin-top: var(--sp-6);
-  }
-
-  .lede {
+  .editorial {
     display: grid;
-    gap: var(--sp-3);
-    max-width: 90ch;
+    grid-template-columns: minmax(12rem, 1fr) minmax(0, 2.3fr);
+    gap: var(--sp-7);
   }
 
-  .founders {
+  .copy {
     display: grid;
-    gap: var(--sp-3);
-    margin-top: var(--sp-6);
+    gap: 1em;
+    max-width: 74ch;
   }
 
-  .founders-label {
-    font-size: var(--fs-small);
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--c-text-3);
+  .paired {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-6) var(--sp-7);
+  }
+
+  h3 {
+    color: var(--c-primary);
+    font-size: var(--fs-h3);
+    margin-bottom: var(--sp-2);
+  }
+
+  .entries {
+    row-gap: var(--sp-6);
+    list-style: none;
+  }
+
+  .entries li {
+    padding-top: var(--sp-4);
+    border-top: 1px solid var(--c-line-strong);
+  }
+
+  .targets {
+    background: var(--c-ink);
+    color: var(--c-on-ink);
   }
 
   .facts {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--sp-5);
-    margin-top: var(--sp-7);
     list-style: none;
   }
 
-  .fact {
+  .facts li {
     display: grid;
     align-content: start;
     gap: var(--sp-2);
-    padding: 28px 20px;
-    border-top: 3px solid var(--accent);
-    text-align: center;
+    padding-top: var(--sp-3);
+    border-top: 1px solid var(--c-ink-line);
   }
 
-  .fact-value {
-    font-family: var(--font-heading);
-    font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem);
-    font-weight: 700;
-    line-height: 1.15;
-    color: var(--c-primary);
-  }
-
-  .fact-label {
-    font-size: var(--fs-small);
-    font-weight: 600;
-    line-height: 1.5;
-  }
-
-  .goals {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--sp-5);
-    list-style: none;
-  }
-
-  .goal {
-    display: grid;
-    align-content: start;
-    gap: var(--sp-3);
-    padding: 28px;
-  }
-
-  .goal-num {
-    font-family: var(--font-heading);
-    font-size: 1.75rem;
-    font-weight: 700;
-    line-height: 1.2;
-    color: var(--accent);
-  }
-
-  .two-col {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--sp-7);
-  }
-
-  .section--alt .two-col {
-    gap: var(--sp-5);
-  }
-
-  .checks {
-    display: grid;
-    gap: var(--sp-4);
-    list-style: none;
-  }
-
-  .checks li {
-    display: flex;
-    gap: var(--sp-3);
-  }
-
-  .checks :global(svg) {
-    margin-top: 2px;
-    color: var(--c-primary);
-  }
-
-  .use {
-    padding: 28px;
-  }
-
-  .use-title {
-    margin-bottom: var(--sp-4);
-    font-size: 1rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    color: var(--c-primary);
-  }
-
-  .use ul {
-    display: grid;
-    gap: var(--sp-3);
-    list-style: none;
-  }
-
-  .use li {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--sp-3);
-  }
-
-  .mark {
-    flex: none;
-    margin-top: 2px;
-  }
-
-  .mark--yes {
-    color: var(--c-recruit-fg);
-  }
-
-  .mark--no {
-    color: var(--accent);
-  }
-
-  .steps {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--sp-6) var(--sp-5);
-    list-style: none;
-  }
-
-  .step {
-    display: grid;
-    align-content: start;
-    gap: var(--sp-2);
-    padding-top: var(--sp-4);
-    border-top: 1px solid var(--c-line-strong);
-  }
-
-  .step-num {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    margin-bottom: var(--sp-2);
-    background: var(--c-primary);
-    color: #ffffff;
-    font-family: var(--font-heading);
-    font-size: 1.25rem;
-    font-weight: 700;
-  }
-
-  .step h3,
-  .gov-item h3 {
-    font-size: 1.0625rem;
-    font-weight: 700;
-    color: var(--c-primary);
-  }
-
-  .step p,
-  .gov-item p {
-    font-size: var(--fs-small);
-    line-height: 1.65;
-  }
-
-  .gov {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--sp-5);
-    list-style: none;
-  }
-
-  .gov-item {
-    display: grid;
-    align-content: start;
-    gap: var(--sp-2);
-    padding: 28px;
-  }
-
-  /* Dải navy cuối trang: mẫu câu ghi nhận hỗ trợ */
-  .ack {
-    padding-block: var(--section-pad);
-    background: var(--c-ink);
-    color: #ffffff;
-  }
-
-  .quotes {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--sp-5);
-  }
-
-  blockquote {
-    display: grid;
-    align-content: start;
-    gap: var(--sp-3);
-    margin: 0;
-    padding: var(--sp-5);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background: rgba(255, 255, 255, 0.06);
-  }
-
-  .quote-lang {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
+  .facts strong {
+    font-size: var(--fs-display);
+    line-height: var(--lh-heading);
     color: var(--c-highlight-soft);
   }
 
-  blockquote p {
-    font-style: italic;
-    line-height: 1.65;
+  .statement,
+  .signoff {
+    color: var(--c-ink);
   }
 
-  .ack-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--sp-3);
-    margin-top: var(--sp-7);
-  }
-
-  .register-note {
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    gap: var(--sp-2);
-    max-width: 70ch;
-    margin: var(--sp-6) auto 0;
-    color: var(--c-on-ink);
-    text-align: left;
-  }
-
-  .register-note :global(svg) {
-    flex: none;
-    margin-top: 2px;
-  }
-
-  @media (max-width: 1023px) {
-    .facts {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .goals,
-    .steps {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .statement {
+    font-size: var(--fs-h2);
+    line-height: 1.45;
   }
 
   @media (max-width: 767px) {
-    .two-col,
-    .section--alt .two-col {
+    .editorial,
+    .paired {
       grid-template-columns: minmax(0, 1fr);
-      gap: var(--sp-6);
     }
 
-    .goals,
-    .steps,
-    .gov,
-    .quotes {
-      grid-template-columns: minmax(0, 1fr);
+    .editorial {
+      gap: 0;
     }
 
     .facts {
-      gap: var(--sp-3);
-    }
-
-    .fact {
-      padding: 20px 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 </style>

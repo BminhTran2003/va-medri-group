@@ -1,0 +1,174 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { route, type Lang } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import Icon from './Icon.astro';
+import SectionHead from './SectionHead.astro';
+
+interface Props {
+  data: CollectionEntry<'medseed'>['data'];
+  lang: Lang;
+}
+
+const { data, lang } = Astro.props;
+const programme = [
+  { title: t(lang, 'medseed.requirements'), items: data.requirements },
+  { title: t(lang, 'medseed.benefits'), items: data.benefits },
+  { title: t(lang, 'medseed.ethics'), items: data.ethics },
+].filter(({ items }) => items.length > 0);
+const expenses = [
+  { title: t(lang, 'medseed.allowed'), items: data.fundingAllowed },
+  { title: t(lang, 'medseed.notAllowed'), items: data.fundingNotAllowed },
+].filter(({ items }) => items.length > 0);
+---
+
+<section class="section" aria-labelledby="fund-explore">
+  <div class="wrap">
+    <SectionHead title={t(lang, 'medseed.explore')} id="fund-explore" align="left" />
+    {data.statusNote && <p class="notice">{data.statusNote}</p>}
+
+    <details>
+      <summary>{t(lang, 'medseed.programme')}</summary>
+      <div class="guide">
+        {programme.map(({ title, items }) => (
+          <div>
+            <h3>{title}</h3>
+            <ul>{items.map((item) => <li>{item}</li>)}</ul>
+          </div>
+        ))}
+        {expenses.length > 0 && (
+          <div>
+            <h3>{t(lang, 'medseed.funding')}</h3>
+            {expenses.map(({ title, items }) => (
+              <div>
+                <h4>{title}</h4>
+                <ul>{items.map((item) => <li>{item}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+        )}
+        {data.governance.length > 0 && (
+          <div>
+            <h3>{t(lang, 'medseed.governance')}</h3>
+            <dl>
+              {data.governance.map(({ title, text }) => (
+                <div><dt>{title}</dt><dd>{text}</dd></div>
+              ))}
+            </dl>
+          </div>
+        )}
+        {(data.acknowledgementVi || data.acknowledgementEn) && (
+          <div>
+            <h3>{t(lang, 'medseed.ack')}</h3>
+            <p>{t(lang, 'medseed.ackLede')}</p>
+            {data.acknowledgementVi && <blockquote lang="vi">{data.acknowledgementVi}</blockquote>}
+            {data.acknowledgementEn && <blockquote lang="en">{data.acknowledgementEn}</blockquote>}
+          </div>
+        )}
+      </div>
+    </details>
+
+    <details>
+      <summary>{t(lang, 'medseed.propose')}</summary>
+      <div class="guide">
+        {data.steps.length > 0 && (
+          <div>
+            <h3>{t(lang, 'medseed.steps')}</h3>
+            <ol>
+              {data.steps.map(({ title, text }) => (
+                <li><strong>{title}</strong><p>{text}</p></li>
+              ))}
+            </ol>
+          </div>
+        )}
+        {data.launchNote && <p>{data.launchNote}</p>}
+        {data.registerUrl ? (
+          <p><a href={data.registerUrl} class="btn btn--primary">{t(lang, 'medseed.register')}</a></p>
+        ) : (
+          data.registerNote && <p>{data.registerNote}</p>
+        )}
+      </div>
+    </details>
+
+    <details>
+      <summary>{t(lang, 'medseed.partner')}</summary>
+      <div class="guide">
+        {data.sponsors.length > 0 && (
+          <div>
+            <h3>{t(lang, 'medseed.sponsors')}</h3>
+            <ul>{data.sponsors.map((item) => <li>{item}</li>)}</ul>
+          </div>
+        )}
+      </div>
+    </details>
+
+    <a class="connect" href={route('join', lang)}>{t(lang, 'medseed.connect')} <Icon name="arrow-right" size={18} /></a>
+  </div>
+</section>
+
+<style>
+  .notice {
+    max-width: 78ch;
+    margin-bottom: var(--sp-5);
+    color: var(--c-text-2);
+    font-size: var(--fs-small);
+  }
+  details {
+    border-top: 1px solid var(--c-line-strong);
+  }
+  details:last-of-type {
+    border-bottom: 1px solid var(--c-line-strong);
+  }
+  summary, .connect {
+    color: var(--c-primary);
+    font-weight: 650;
+  }
+  summary {
+    padding-block: var(--sp-4);
+    cursor: pointer;
+  }
+  summary:hover, .connect:hover {
+    color: var(--c-primary-hover);
+    text-decoration: underline;
+  }
+  .guide {
+    display: grid;
+    gap: var(--sp-5);
+    max-width: 78ch;
+    padding-bottom: var(--sp-5);
+  }
+  h3 {
+    margin-bottom: var(--sp-2);
+    font-size: var(--fs-title);
+  }
+  h4, dl > div + div {
+    margin-top: var(--sp-3);
+  }
+  ul, ol {
+    margin: 0;
+    padding-inline-start: 1.5em;
+  }
+  li + li {
+    margin-top: var(--sp-2);
+  }
+  li::marker {
+    color: var(--c-primary);
+  }
+  dl, dd {
+    margin: 0;
+  }
+  dt {
+    font-weight: 650;
+  }
+  blockquote {
+    margin: var(--sp-3) 0 0;
+    padding-inline-start: var(--sp-4);
+    border-inline-start: 3px solid var(--c-line-strong);
+  }
+  .connect {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding-block: var(--sp-4);
+  }
+</style>

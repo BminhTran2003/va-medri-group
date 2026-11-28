@@ -370,14 +370,17 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
             </a>
           </div>
           {fund.data.facts.length > 0 && (
-            <ul class="fund-facts" role="list">
-              {fund.data.facts.slice(0, 4).map((fact) => (
-                <li>
-                  <span class="fund-value">{fact.value}</span>
-                  <span class="fund-label">{fact.label}</span>
-                </li>
-              ))}
-            </ul>
+            <div>
+              <h3 class="fund-kicker fund-targets-title" id="fund-targets">{t(lang, 'medseed.targets')}</h3>
+              <ul class="fund-facts" role="list" aria-labelledby="fund-targets">
+                {fund.data.facts.slice(0, 4).map((fact) => (
+                  <li>
+                    <span class="fund-value">{fact.value}</span>
+                    <span class="fund-label">{fact.label}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
         </div>
       </section>
@@ -888,6 +891,10 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
 
   .fund h2 {
     font-size: var(--fs-h1);
+  }
+
+  .fund-targets-title {
+    margin-bottom: var(--sp-3);
   }
 
   .fund-lede {

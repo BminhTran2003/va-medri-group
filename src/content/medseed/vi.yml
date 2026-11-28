@@ -1,32 +1,70 @@
-# Mục Quỹ MEDSEED (tiếng Việt). Tóm tắt từ Dự thảo lần 4 Quy chế tổ chức và hoạt động của Quỹ (11/2026).
+# Phần hướng dẫn chương trình dựa trên Dự thảo lần 4 Quy chế tổ chức và hoạt động của Quỹ (11/2026).
 # Khi Quy chế được ban hành: đối chiếu lại nội dung rồi xoá dòng statusNote.
 # Khi mở đăng ký: điền registerUrl (nút "Đăng ký đề tài" sẽ thay cho registerNote).
 title: Quỹ MEDSEED
 fullName: Quỹ Ươm mầm tri thức trẻ Y Hà Nội – Australia
-tagline: Ươm mầm ý tưởng, nuôi dưỡng tài năng, kiến tạo tương lai.
+tagline: Ươm mầm ý tưởng. Nuôi dưỡng tài năng. Kiến tạo tương lai.
 lede: |-
   Được đồng sáng lập bởi Trường Đại học Y Hà Nội và Hội Sinh viên Việt Nam tại Australia (SVAU), Quỹ MEDSEED mang sứ mệnh khơi nguồn đam mê khoa học, phát huy tiềm năng sáng tạo và đồng hành cùng thế hệ trí thức trẻ trên hành trình nghiên cứu và đổi mới sáng tạo.
 
   Hoạt động không vì mục đích lợi nhuận dưới sự quản lý của Trường Đại học Y Hà Nội, MEDSEED hướng tới chuyển hóa những ý tưởng khoa học tiềm năng thành các công trình nghiên cứu và giá trị thiết thực cho y học và cộng đồng.
 description: Quỹ hỗ trợ kinh phí khởi tạo và cố vấn học thuật cho nghiên cứu y học của sinh viên Trường Đại học Y Hà Nội và du học sinh Việt Nam tại Australia.
-statusNote: Nội dung dưới đây tóm lược Dự thảo lần 4 Quy chế tổ chức và hoạt động của Quỹ (tháng 11/2026). Quỹ sẽ cập nhật thông tin khi Quy chế chính thức được ban hành.
+statusNote: Thông tin hướng dẫn dưới đây tóm lược Dự thảo lần 4 Quy chế tổ chức và hoạt động của Quỹ (tháng 11/2026). Quỹ sẽ cập nhật thông tin khi Quy chế chính thức được ban hành.
 registerNote: Quỹ công bố thông tin đăng ký đề tài cùng với Kế hoạch hằng năm.
 launchNote: Theo dự thảo, Quỹ công bố Kế hoạch hằng năm đầu tiên tại lễ ra mắt trong khuôn khổ Tọa đàm “Nhịp cầu tri thức trẻ y khoa Việt Nam – Thế giới”.
-# Đơn vị sáng lập Quỹ (id trong src/content/partners), hiện logo ở đầu trang.
+# Đơn vị đồng sáng lập Quỹ (id trong src/content/partners).
 founders: [dai-hoc-y-ha-noi, svau]
+about: |-
+  Quỹ Ươm mầm tri thức trẻ Y Hà Nội – Australia (MEDSEED) là sáng kiến hỗ trợ nghiên cứu khoa học và đổi mới sáng tạo do Trường Đại học Y Hà Nội và Hội Sinh viên Việt Nam tại Australia (SVAU) đồng sáng lập, hoạt động không vì mục đích lợi nhuận dưới sự quản lý của Trường Đại học Y Hà Nội.
+
+  Được hình thành từ niềm tin rằng những tiến bộ lớn của khoa học có thể bắt đầu từ những ý tưởng nhỏ, MEDSEED mang sứ mệnh khơi nguồn đam mê nghiên cứu, phát huy tiềm năng sáng tạo và đồng hành cùng thế hệ trí thức trẻ Việt Nam trên hành trình khám phá tri thức.
+
+  Thông qua hỗ trợ kinh phí khởi tạo, kết nối nguồn lực và hướng dẫn khoa học, MEDSEED hướng tới tạo dựng môi trường thuận lợi để những ý tưởng nghiên cứu tiềm năng được nuôi dưỡng, phát triển thành các công trình khoa học có giá trị và đóng góp thiết thực cho sự phát triển của y học và sức khỏe con người.
+vision: Trở thành quỹ hỗ trợ nghiên cứu khoa học và đổi mới sáng tạo có uy tín dành cho thế hệ trí thức trẻ Việt Nam, góp phần phát triển hệ sinh thái nghiên cứu bền vững, thúc đẩy hợp tác quốc tế và nâng cao vị thế của khoa học y học Việt Nam.
+mission: Ươm mầm những ý tưởng khoa học, phát huy tiềm năng của các nhà nghiên cứu trẻ và kết nối nguồn lực trí thức trong và ngoài nước, tạo điều kiện để những khát vọng nghiên cứu được hiện thực hóa thành các giá trị khoa học và thực tiễn vì sức khỏe cộng đồng.
+support:
+  - title: Hỗ trợ kinh phí nghiên cứu
+    text: Cung cấp nguồn lực tài chính khởi tạo, tạo điều kiện để các ý tưởng và đề tài khoa học tiềm năng được triển khai và phát triển.
+  - title: Hướng dẫn khoa học
+    text: Kết nối các nhóm nghiên cứu trẻ với đội ngũ chuyên gia, giảng viên, bác sĩ và nhà khoa học có kinh nghiệm chuyên môn, đồng hành trong quá trình triển khai nghiên cứu.
+  - title: Phát triển tài năng trẻ
+    text: Bồi dưỡng năng lực nghiên cứu, khuyến khích tư duy sáng tạo và phát huy tiềm năng của thế hệ nhà khoa học tương lai.
+  - title: Kết nối nghiên cứu quốc tế
+    text: Thúc đẩy hợp tác nghiên cứu liên ngành, kết nối nguồn lực trí thức trẻ Việt Nam trong nước và tại Australia, từng bước mở rộng mạng lưới hợp tác học thuật quốc tế.
+  - title: Hỗ trợ công bố khoa học
+    text: Đồng hành cùng các nhóm nghiên cứu trong quá trình hoàn thiện công trình khoa học, công bố kết quả và chia sẻ tri thức với cộng đồng học thuật.
+  - title: Thúc đẩy đổi mới sáng tạo
+    text: Khuyến khích phát triển các ý tưởng, phương pháp và giải pháp khoa học, công nghệ có giá trị học thuật và tiềm năng ứng dụng thực tiễn trong y học và khoa học sức khỏe.
+audience: |-
+  MEDSEED hướng tới hỗ trợ sinh viên, học viên và nghiên cứu sinh của Trường Đại học Y Hà Nội cùng du học sinh Việt Nam tại Australia có niềm đam mê nghiên cứu khoa học, tinh thần đổi mới sáng tạo và mong muốn đóng góp cho sự phát triển của y học và khoa học sức khỏe.
+
+  Quỹ khuyến khích các đề tài có tính liên ngành, tinh thần hợp tác quốc tế, giá trị khoa học và tiềm năng ứng dụng thực tiễn, đặc biệt là những sáng kiến phát huy được thế mạnh chuyên môn của trí thức trẻ Việt Nam tại hai quốc gia.
 facts:
   - value: 5+
-    label: đề tài được hỗ trợ mỗi năm
+    label: Đề tài nghiên cứu được hỗ trợ mỗi năm.
   - value: 50+
-    label: triệu đồng kinh phí hỗ trợ mỗi năm
+    label: Triệu đồng kinh phí hỗ trợ nghiên cứu mỗi năm.
   - value: 1+
-    label: du học sinh Việt Nam tại Australia trong mỗi đề tài
+    label: Du học sinh Việt Nam tại Australia tham gia mỗi đề tài.
   - value: 1+
-    label: bài báo khoa học từ mỗi đề tài
-goals:
-  - Hỗ trợ người học tại Trường Đại học Y Hà Nội và du học sinh Việt Nam tại Australia thực hiện đề tài nghiên cứu khoa học và đổi mới sáng tạo thông qua kinh phí ban đầu và cố vấn chuyên môn.
-  - Thúc đẩy hợp tác nghiên cứu giữa sinh viên, nhà khoa học trẻ của Trường và du học sinh, nhà khoa học trẻ Việt Nam tại Australia. Qua các đề tài hợp tác, người Việt Nam ở nước ngoài có thể đóng góp chuyên môn cho hoạt động nghiên cứu trong nước.
-  - Góp phần thực hiện các chủ trương về phát triển khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số quốc gia, cũng như về bảo vệ, chăm sóc và nâng cao sức khỏe Nhân dân.
+    label: Công bố khoa học kỳ vọng từ mỗi đề tài.
+principles:
+  - title: Minh bạch và trách nhiệm
+    text: Đề cao tính công khai, minh bạch và trách nhiệm trong quản lý, phân bổ và sử dụng các nguồn lực hỗ trợ nghiên cứu.
+  - title: Liêm chính khoa học
+    text: Lấy sự trung thực, khách quan và đạo đức nghiên cứu làm nền tảng, tôn trọng các chuẩn mực học thuật trong toàn bộ quá trình triển khai đề tài.
+  - title: Công bằng và khách quan
+    text: Đánh giá các đề xuất nghiên cứu trên cơ sở giá trị khoa học, tính khả thi, tiềm năng phát triển và đóng góp đối với cộng đồng.
+  - title: Phát triển bền vững
+    text: Chú trọng kiến tạo những giá trị lâu dài thông qua phát triển nguồn nhân lực khoa học, nâng cao năng lực nghiên cứu và thúc đẩy hợp tác quốc tế.
+manager: Trường Đại học Y Hà Nội
+closing:
+  opening: Mỗi ý tưởng khoa học đều mang trong mình tiềm năng tạo nên sự thay đổi.
+  text: |-
+    MEDSEED tin rằng đầu tư vào thế hệ trí thức trẻ hôm nay chính là đặt nền móng cho những tiến bộ của y học ngày mai.
+
+    Từ những hạt mầm tri thức, chúng ta cùng nuôi dưỡng khát vọng khám phá, phát huy tinh thần sáng tạo và lan tỏa trách nhiệm cống hiến, kiến tạo một tương lai tốt đẹp hơn bằng sức mạnh của khoa học.
+  signoff: Ươm mầm tri thức hôm nay. Kiến tạo y học ngày mai.
 requirements:
   - Chủ nhiệm đề tài là sinh viên, học viên, nghiên cứu sinh của Trường Đại học Y Hà Nội hoặc du học sinh Việt Nam tại Australia.
   - Mỗi nhóm có ít nhất một du học sinh Việt Nam tại Australia đảm nhận nhiệm vụ cụ thể, theo hình thức trực tiếp hoặc trực tuyến.
