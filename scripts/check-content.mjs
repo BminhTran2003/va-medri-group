@@ -130,7 +130,7 @@ for (const { file, value } of data.projects.values()) {
   for (const id of asList(value.mentors)) {
     const roles = asList(data.people.get(id)?.value.roles);
     if (roles.length > 0 && !roles.some((role) => SENIOR.has(role?.group))) {
-      fail(file, `mentors: "${id}" cần có vai trò người hướng dẫn khoa học, thành viên chính hoặc ban điều hành trong hồ sơ (roles.group)`);
+      fail(file, `mentors: "${id}" cần có vai trò người hướng dẫn khoa học, nghiên cứu viên chính hoặc ban điều hành trong hồ sơ (roles.group)`);
     }
   }
   const leads = new Set(asList(value.leads));

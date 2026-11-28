@@ -68,7 +68,7 @@ const shownProjects = (featured.length > 0 ? featured : projects).slice(0, 3);
 const areaArt = (areaId: string) => projects.find((project) => project.data.area.id === areaId)?.data.art;
 
 // Con người: tối đa 4 người. Người có hồ sơ trước, rồi người có ảnh, rồi theo nhóm
-// (ban điều hành, cố vấn, thành viên chính, thành viên) và tên. Chỉ thêm người chưa có hồ sơ
+// (ban điều hành, người hướng dẫn khoa học, nghiên cứu viên chính, nghiên cứu viên) và tên. Chỉ thêm người chưa có hồ sơ
 // khi có ít hơn 3 người có hồ sơ.
 const GROUP_ORDER = ['committee', 'mentor', 'lead', 'member'] as const;
 const currentPeople = [...people.values()]

@@ -85,9 +85,22 @@ const personLinks = (person: Person) =>
     groups.map(({ group, items }) => (
       <section class="group" aria-labelledby={`group-${group}`}>
         <div class="wrap">
-          <h2 id={`group-${group}`} class="group-title">
-            {t(lang, `people.group.${group}` as UIKey)}
-          </h2>
+          {group === 'lead' || group === 'member' ? (
+            <header class="research-role">
+              <Icon name={group === 'lead' ? 'users-group' : 'microscope'} size={28} />
+              <div>
+                <h2 id={`group-${group}`}>
+                  <span lang="en">{t('en', `people.group.${group}`)}</span>
+                  <span lang="vi">{t('vi', `people.group.${group}`)}</span>
+                </h2>
+                <p>{t(lang, `people.description.${group}`)}</p>
+              </div>
+            </header>
+          ) : (
+            <h2 id={`group-${group}`} class="group-title">
+              {t(lang, `people.group.${group}` as UIKey)}
+            </h2>
+          )}
 
           {group === 'committee' ? (
             <ul class="features" role="list">
@@ -270,6 +283,32 @@ const personLinks = (person: Person) =>
     height: 3px;
     margin: 15px auto 0;
     background: var(--accent);
+  }
+
+  .research-role {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-6);
+    padding-top: var(--sp-5);
+    border-top: 1px solid var(--c-line);
+    color: var(--c-primary);
+  }
+
+  .research-role h2 {
+    display: grid;
+    gap: var(--sp-1);
+    font-size: var(--fs-title);
+    color: var(--c-text);
+  }
+
+  .research-role h2 span[lang="vi"] {
+    font-weight: 500;
+  }
+
+  .research-role p {
+    margin-top: var(--sp-1);
+    color: var(--c-text-2);
   }
 
   /* Thẻ ngang: ban điều hành */
