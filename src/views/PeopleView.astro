@@ -2,26 +2,38 @@
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import JoinBand from '../components/JoinBand.astro';
 import PageHero from '../components/PageHero.astro';
 import PersonPhoto from '../components/PersonPhoto.astro';
 import SectionHead from '../components/SectionHead.astro';
 import { otherLang, route, type Lang } from '../i18n/routes';
 import { t, type UIKey } from '../i18n/ui';
-import { getPeople, getSettings, loc, profileUrl, type Localized } from '../lib/content';
+import {
+  getAreaDetails,
+  getOpenOpportunities,
+  getPeople,
+  getSettings,
+  loc,
+  profileUrl,
+  type Localized,
+} from '../lib/content';
+import type { IconName } from '../lib/icons';
 
 interface Props {
   lang: Lang;
 }
 
-// Trang Thành viên: đoạn giới thiệu và hàng nút nhảy tới từng nhóm (kèm số người); mỗi nhóm một dải
-// nền xen kẽ, mở đầu bằng SectionHead căn trái, dòng mô tả và số người.
+// Trang Thành viên: đoạn giới thiệu, hàng link tới từng nhóm (kèm số người) và bộ lọc theo hướng
+// nghiên cứu; mỗi nhóm một dải nền xen kẽ, mở đầu bằng SectionHead căn trái, dòng mô tả và số người.
 // Ban điều hành và người hướng dẫn khoa học: thẻ lớn nằm ngang (ảnh trái; tên, học hàm học vị, đơn vị
 // và tối đa ba lĩnh vực quan tâm bên phải). Nghiên cứu viên chính và nghiên cứu viên: lưới thẻ dọc.
-// Dưới 640px mọi thẻ thành hàng ngang, mỗi người một hàng. Cựu thành viên: danh sách gọn theo nhiệm kỳ.
+// Thẻ có icon liên kết học thuật (Google Scholar, ORCID, LinkedIn…). Dưới 640px mọi thẻ thành hàng
+// ngang. Cựu thành viên: danh sách theo nhiệm kỳ kèm nơi đang làm, học (chức vụ, đơn vị trong hồ sơ).
+// Cuối trang là dải kêu gọi tham gia (JoinBand) kèm số vị trí đang tuyển.
 const { lang } = Astro.props;
 const settings = await getSettings();
 const term = settings.currentTerm;
-const people = await getPeople();
+const [people, details, openings] = await Promise.all([getPeople(), getAreaDetails(term), getOpenOpportunities()]);
 
 type Person = CollectionEntry<'people'>;
 type Role = Person['data']['roles'][number];
@@ -40,6 +52,13 @@ const INTERESTS = 3;
 const byName = (a: { person: Person }, b: { person: Person }) =>
   a.person.data.name.localeCompare(b.person.data.name, 'vi');
 
+/** Hướng nghiên cứu của từng người: vai trò gắn với hướng, hoặc có tên trong nhóm dự án của hướng
+ *  (cùng cách tính với mục "Người tham gia" ở trang Dự án). */
+const areasOf = new Map<string, string[]>();
+for (const { area, people: areaPeople } of details) {
+  for (const person of areaPeople) areasOf.set(person.id, [...(areasOf.get(person.id) ?? []), area.id]);
+}
+
 /** Một người có nhiều vai trò trong cùng nhiệm kỳ thì xếp vào nhóm cao nhất. */
 const current = people.flatMap((person) => {
   const roles = person.data.roles
@@ -52,12 +71,18 @@ const current = people.flatMap((person) => {
     lang === 'en' && person.data.interests_en.length > 0
       ? { items: person.data.interests_en, lang: 'en' }
       : { items: person.data.interests, lang: 'vi' };
-  return [{ person, role: roles[0], affiliation, interests }];
+  return [{ person, role: roles[0], affiliation, interests, areas: areasOf.get(person.id) ?? [] }];
 });
 const groups = GROUPS.map((group) => ({
   group,
   items: current.filter((item) => item.role.group === group).sort(byName),
 })).filter((g) => g.items.length > 0);
+
+/** Nút lọc: các hướng có ít nhất một thành viên hiện tại. */
+const areaFilters = details
+  .map(({ area }) => ({ area, count: current.filter((item) => item.areas.includes(area.id)).length }))
+  .filter((filter) => filter.count > 0);
+const showFilter = areaFilters.length > 1;
 
 /** Cựu thành viên: không có vai trò trong nhiệm kỳ hiện tại; gom theo nhiệm kỳ gần nhất. */
 const alumni = people.flatMap((person) => {
@@ -68,12 +93,40 @@ const alumni = people.flatMap((person) => {
 const alumniTerms = [...new Set(alumni.map((item) => item.role.term))]
   .sort((a, b) => b.localeCompare(a))
   .map((value) => ({ term: value, items: alumni.filter((item) => item.role.term === value).sort(byName) }));
+/** Nơi cựu thành viên đang làm, học: chức vụ đầu tiên và đơn vị ghi trong hồ sơ. */
+const nowOf = (person: Person): Localized | undefined => {
+  const position = person.data.position ? loc(person.data, 'position', lang) : undefined;
+  const affiliation = person.data.affiliation ? loc(person.data, 'affiliation', lang) : undefined;
+  const firstPosition = position?.text
+    .split('\n')
+    .map((line) => line.trim())
+    .find(Boolean);
+  const text = [firstPosition, affiliation?.text].filter(Boolean).join(', ');
+  return text ? { text, lang: (position ?? affiliation)!.lang } : undefined;
+};
+
+/** Liên kết trên thẻ: hồ sơ học thuật trước. */
+const LINKS: { key: keyof Person['data']['links']; icon: IconName }[] = [
+  { key: 'scholar', icon: 'school' },
+  { key: 'orcid', icon: 'id' },
+  { key: 'linkedin', icon: 'brand-linkedin' },
+  { key: 'github', icon: 'brand-github' },
+  { key: 'website', icon: 'world' },
+];
+const personLinks = (person: Person) =>
+  LINKS.flatMap(({ key, icon }) => {
+    const value = person.data.links[key];
+    if (!value) return [];
+    const href = key === 'orcid' && !value.startsWith('http') ? `https://orcid.org/${value}` : value;
+    return [{ href, icon, label: t(lang, `link.${key}` as UIKey) }];
+  });
 
 /** Dòng dưới tên: chỉ chức danh tự ghi (role.title), không lấy tên lĩnh vực thay thế. */
 const roleTitle = (role: Role): Localized | undefined => (role.title ? loc(role, 'title', lang) : undefined);
 const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
 const groupLabel = (group: Group) => t(lang, `people.group.${group}` as UIKey);
-const countLabel = (count: number) => `${count} ${t(lang, 'stats.people')}`;
+/** "4 thành viên" / "4 members", "1 member": bản tiếng Anh có số ít. */
+const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 'people.count', { n: count });
 ---
 
 <BaseLayout
@@ -93,19 +146,60 @@ const countLabel = (count: number) => `${count} ${t(lang, 'stats.people')}`;
     <div class="wrap">
       <p class="intro-text">{t(lang, 'people.intro')}</p>
       {
-        groups.length > 1 && (
-          <nav class="jump" aria-label={t(lang, 'outputs.jump')}>
-            <ul role="list">
-              {groups.map(({ group, items }) => (
-                <li>
-                  <a class="jump-link" href={`#people-${group}`}>
-                    {groupLabel(group)}
-                    <span class="jump-count">{items.length}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+        (groups.length > 1 || showFilter) && (
+          <div class="tools">
+            {groups.length > 1 && (
+              <nav class="tool-row" aria-labelledby="jump-label">
+                <p class="tool-label" id="jump-label">
+                  {t(lang, 'outputs.jump')}
+                </p>
+                <ul class="jump" role="list">
+                  {groups.map(({ group, items }) => (
+                    <li data-jump={group}>
+                      <a class="jump-link" href={`#people-${group}`}>
+                        {groupLabel(group)}
+                        <span class="count" data-jump-count>
+                          {items.length}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+            {showFilter && (
+              <div class="tool-row" data-people-filter hidden>
+                <p class="tool-label" id="area-filter-label">
+                  {t(lang, 'projects.filterArea')}
+                </p>
+                <div>
+                  <div class="chips" role="group" aria-labelledby="area-filter-label">
+                    <button type="button" class="chip" data-area="all" aria-pressed="true">
+                      {t(lang, 'projects.all')}
+                      <span class="count">{current.length}</span>
+                    </button>
+                    {areaFilters.map(({ area, count }) => {
+                      const name = loc(area.data, 'name', lang);
+                      return (
+                        <button type="button" class="chip" data-area={area.id} aria-pressed="false">
+                          <span lang={differs(name.lang)}>{name.text}</span>
+                          <span class="count">{count}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <p
+                    class="filter-status"
+                    aria-live="polite"
+                    data-filter-status
+                    data-template={t(lang, 'people.showing', { n: '{n}', total: current.length })}
+                  >
+                    {t(lang, 'people.showing', { n: current.length, total: current.length })}
+                  </p>
+                </div>
+              </div>
+            )}
+          </div>
         )
       }
     </div>
@@ -117,8 +211,10 @@ const countLabel = (count: number) => `${count} ${t(lang, 'stats.people')}`;
       return (
         <section
           id={`people-${group}`}
-          class:list={['group', index % 2 === 1 && 'group--alt']}
+          class:list={['group', index === 0 && 'group--first', index % 2 === 1 && 'group--alt']}
           aria-labelledby={`group-${group}`}
+          data-people-section
+          data-people-group={group}
         >
           <div class="wrap">
             <header class="group-head">
@@ -128,16 +224,23 @@ const countLabel = (count: number) => `${count} ${t(lang, 'stats.people')}`;
                 id={`group-${group}`}
                 lede={description && t(lang, description)}
               />
-              <p class="group-count">{countLabel(items.length)}</p>
+              <p
+                class="group-count"
+                data-count-one={t(lang, 'people.countOne', { n: '{n}' })}
+                data-count-many={t(lang, 'people.count', { n: '{n}' })}
+              >
+                {countLabel(items.length)}
+              </p>
             </header>
 
             {FEATURED.includes(group) ? (
               <ul class="features" role="list">
-                {items.map(({ person, role, affiliation, interests }) => {
+                {items.map(({ person, role, affiliation, interests, areas }) => {
                   const title = roleTitle(role);
                   const url = profileUrl(person, lang);
+                  const links = personLinks(person);
                   return (
-                    <li class:list={['feature', 'surface', url && 'lift']}>
+                    <li class:list={['feature', 'surface', url && 'lift']} data-areas={areas.join(' ')}>
                       <div class="feature-photo">
                         <PersonPhoto person={person} shape="fill" />
                       </div>
@@ -173,13 +276,32 @@ const countLabel = (count: number) => `${count} ${t(lang, 'stats.people')}`;
                             </ul>
                           </div>
                         )}
-                        {url && (
-                          <p class="profile-more" aria-hidden="true">
-                            <span class="arrow-link">
-                              {t(lang, 'person.view')}
-                              <Icon name="arrow-right" size={16} />
-                            </span>
-                          </p>
+                        {(url || links.length > 0) && (
+                          <div class="feature-foot">
+                            {url && (
+                              <p class="profile-more" aria-hidden="true">
+                                <span class="arrow-link">
+                                  {t(lang, 'person.view')}
+                                  <Icon name="arrow-right" size={16} />
+                                </span>
+                              </p>
+                            )}
+                            {links.length > 0 && (
+                              <ul
+                                class="person-links"
+                                role="list"
+                                aria-label={t(lang, 'people.links', { name: person.data.name })}
+                              >
+                                {links.map((link) => (
+                                  <li>
+                                    <a href={link.href} rel="noopener" aria-label={link.label} title={link.label}>
+                                      <Icon name={link.icon} size={20} />
+                                    </a>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                          </div>
                         )}
                       </div>
                     </li>
@@ -188,11 +310,12 @@ const countLabel = (count: number) => `${count} ${t(lang, 'stats.people')}`;
               </ul>
             ) : (
               <ul class="cards" role="list">
-                {items.map(({ person, role, affiliation }) => {
+                {items.map(({ person, role, affiliation, areas }) => {
                   const title = roleTitle(role);
                   const url = profileUrl(person, lang);
+                  const links = personLinks(person);
                   return (
-                    <li class:list={['card', 'surface', url && 'lift']}>
+                    <li class:list={['card', 'surface', url && 'lift']} data-areas={areas.join(' ')}>
                       <PersonPhoto person={person} />
                       <div class="card-body">
                         <h3 class="name">
@@ -213,6 +336,21 @@ const countLabel = (count: number) => `${count} ${t(lang, 'stats.people')}`;
                           <p class="affiliation" lang={differs(affiliation.lang)}>
                             {affiliation.text}
                           </p>
+                        )}
+                        {links.length > 0 && (
+                          <ul
+                            class="person-links"
+                            role="list"
+                            aria-label={t(lang, 'people.links', { name: person.data.name })}
+                          >
+                            {links.map((link) => (
+                              <li>
+                                <a href={link.href} rel="noopener" aria-label={link.label} title={link.label}>
+                                  <Icon name={link.icon} size={20} />
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
                         )}
                         {url && (
                           <p class="profile-more" aria-hidden="true">
@@ -240,6 +378,7 @@ const countLabel = (count: number) => `${count} ${t(lang, 'stats.people')}`;
         id="people-alumni"
         class:list={['group', groups.length % 2 === 1 && 'group--alt']}
         aria-labelledby="group-alumni"
+        data-people-section
       >
         <div class="wrap">
           <header class="group-head">
@@ -249,27 +388,32 @@ const countLabel = (count: number) => `${count} ${t(lang, 'stats.people')}`;
           <div class="alumni">
             {alumniTerms.map(({ term: alumniTerm, items }) => (
               <div class="alumni-term">
-                <h3 class="mono">{t(lang, 'people.term', { term: alumniTerm })}</h3>
-                <ul role="list">
+                <h3 class="alumni-term-title">{t(lang, 'people.term', { term: alumniTerm.replace('-', '–') })}</h3>
+                <ul class="alumni-list" role="list">
                   {items.map(({ person, role }) => {
                     const title = roleTitle(role);
                     const url = profileUrl(person, lang);
-                    const affiliation = person.data.affiliation ? loc(person.data, 'affiliation', lang) : undefined;
+                    const now = nowOf(person);
                     return (
                       <li>
-                        {url ? (
-                          <a class="alumni-name" href={url}>
-                            {person.data.name}
-                          </a>
-                        ) : (
-                          <span class="alumni-name">{person.data.name}</span>
-                        )}
-                        {title && <span lang={differs(title.lang)}> · {title.text}</span>}
-                        {affiliation && (
-                          <span class="affiliation" lang={differs(affiliation.lang)}>
-                            {' '}
-                            · {affiliation.text}
+                        <div class="alumni-who">
+                          {url ? (
+                            <a class="alumni-name" href={url}>
+                              {person.data.name}
+                            </a>
+                          ) : (
+                            <span class="alumni-name">{person.data.name}</span>
+                          )}
+                          <span class="alumni-role">
+                            {t(lang, `person.group.${role.group}` as UIKey)}
+                            {title && <span lang={differs(title.lang)}> · {title.text}</span>}
                           </span>
+                        </div>
+                        {now && (
+                          <p class="alumni-now">
+                            <span class="alumni-now-label">{t(lang, 'people.now')}</span>
+                            <span lang={differs(now.lang)}>{now.text}</span>
+                          </p>
                         )}
                       </li>
                     );
@@ -282,10 +426,12 @@ const countLabel = (count: number) => `${count} ${t(lang, 'stats.people')}`;
       </section>
     )
   }
+
+  <JoinBand lang={lang} blend={false} openings={openings.length} id="people-join-title" />
 </BaseLayout>
 
 <style>
-  /* ---------- Mở đầu: giới thiệu và nút nhảy tới từng nhóm ---------- */
+  /* ---------- Mở đầu: giới thiệu, link tới nhóm, lọc theo hướng ---------- */
   .people-intro {
     padding-top: var(--sp-6);
   }
@@ -297,34 +443,67 @@ const countLabel = (count: number) => `${count} ${t(lang, 'stats.people')}`;
     color: var(--c-text);
   }
 
-  .jump ul {
+  .tools {
+    display: grid;
+    gap: var(--sp-3);
+    margin-top: var(--sp-5);
+    padding-top: var(--sp-4);
+    border-top: 1px solid var(--c-line);
+  }
+
+  .tool-row {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    align-items: start;
+    gap: var(--sp-2) var(--sp-5);
+  }
+
+  .tool-row[hidden] {
+    display: none;
+  }
+
+  .tool-label {
+    padding-top: 13px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--c-text-3);
+  }
+
+  /* Link tới từng nhóm: chữ xanh kèm số, ngăn bằng vạch mảnh */
+  .jump {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--sp-2);
-    margin-top: var(--sp-5);
     list-style: none;
+  }
+
+  .jump li + li {
+    border-left: 1px solid var(--c-line);
+  }
+
+  .jump li[hidden] {
+    display: none;
   }
 
   .jump-link {
     display: inline-flex;
     align-items: center;
     gap: var(--sp-2);
-    min-height: 46px;
-    padding: 0 var(--sp-4);
-    border: 1px solid var(--c-primary);
-    background: var(--c-paper);
-    color: var(--c-primary);
+    min-height: 44px;
+    padding-inline: var(--sp-4);
     font-size: var(--fs-small);
     font-weight: 600;
+    color: var(--c-primary);
     text-decoration: none;
-    transition:
-      background-color 0.15s var(--ease),
-      color 0.15s var(--ease);
+  }
+
+  .jump li:first-child .jump-link {
+    padding-left: 0;
   }
 
   .jump-link:hover {
-    background: var(--c-primary);
-    color: var(--c-paper);
+    text-decoration: underline;
   }
 
   .jump-link:focus-visible {
@@ -332,7 +511,7 @@ const countLabel = (count: number) => `${count} ${t(lang, 'stats.people')}`;
     outline-offset: 2px;
   }
 
-  .jump-count {
+  .count {
     min-width: 24px;
     padding: 1px 6px;
     background: var(--c-primary-soft);
@@ -341,9 +520,55 @@ const countLabel = (count: number) => `${count} ${t(lang, 'stats.people')}`;
     color: var(--c-primary);
   }
 
-  .jump-link:hover .jump-count {
+  /* Nút lọc theo hướng: viền xanh, nút đang chọn nền xanh đậm */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    min-height: 44px;
+    padding: 0 var(--sp-4);
+    border: 1px solid var(--c-primary);
+    background: var(--c-paper);
+    color: var(--c-primary);
+    font: inherit;
+    font-size: var(--fs-small);
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background-color 0.15s var(--ease),
+      color 0.15s var(--ease);
+  }
+
+  .chip:hover {
+    background: var(--c-primary-soft);
+  }
+
+  .chip:focus-visible {
+    outline: 2px solid var(--c-primary);
+    outline-offset: 2px;
+  }
+
+  .chip[aria-pressed='true'] {
+    background: var(--c-primary);
+    color: var(--c-paper);
+  }
+
+  .chip[aria-pressed='true'] .count {
     background: color-mix(in srgb, var(--c-paper) 18%, transparent);
     color: inherit;
+  }
+
+  .filter-status {
+    margin-top: var(--sp-2);
+    font-size: var(--fs-small);
+    color: var(--c-text-3);
   }
 
   /* ---------- Nhóm: dải nền xen kẽ, tiêu đề căn trái, số người bên phải ---------- */
@@ -353,7 +578,11 @@ const countLabel = (count: number) => `${count} ${t(lang, 'stats.people')}`;
     scroll-margin-top: calc(96px - var(--section-pad));
   }
 
-  .people-intro + .group {
+  .group[hidden] {
+    display: none;
+  }
+
+  .group--first {
     padding-top: var(--sp-7);
     scroll-margin-top: calc(96px - var(--sp-7));
   }
@@ -400,6 +629,11 @@ const countLabel = (count: number) => `${count} ${t(lang, 'stats.people')}`;
     display: grid;
     grid-template-columns: 200px minmax(0, 1fr);
     overflow: hidden;
+  }
+
+  .feature[hidden],
+  .card[hidden] {
+    display: none;
   }
 
   /* Ảnh cao hết thẻ; khung tối thiểu theo tỉ lệ 4:5 */
@@ -458,8 +692,20 @@ const countLabel = (count: number) => `${count} ${t(lang, 'stats.people')}`;
     color: var(--accent);
   }
 
-  .feature .profile-more {
-    justify-content: flex-start;
+  /* Chân thẻ lớn: "Xem hồ sơ" bên trái, icon liên kết bên phải */
+  .feature-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-2) var(--sp-4);
+    margin-top: auto;
+    padding-top: var(--sp-2);
+  }
+
+  .feature-foot .profile-more {
+    margin-top: 0;
+    padding-top: 0;
   }
 
   /* ---------- Lưới thẻ dọc: nghiên cứu viên chính, nghiên cứu viên ---------- */
@@ -498,6 +744,47 @@ const countLabel = (count: number) => `${count} ${t(lang, 'stats.people')}`;
 
   .lift:hover :global(.photo img) {
     transform: scale(1.04);
+  }
+
+  /* ---------- Icon liên kết học thuật: nằm trên lớp link phủ thẻ để bấm riêng được ---------- */
+  .person-links {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+  }
+
+  .person-links a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: var(--c-text-3);
+    transition:
+      color 0.15s var(--ease),
+      background-color 0.15s var(--ease);
+  }
+
+  .person-links a:hover {
+    background: var(--c-primary-soft);
+    color: var(--c-primary);
+  }
+
+  .person-links a:focus-visible {
+    outline: 2px solid var(--c-primary);
+    outline-offset: -2px;
+  }
+
+  .card .person-links {
+    justify-content: center;
+    margin-top: auto;
+    padding-top: var(--sp-2);
+  }
+
+  .card .person-links + .profile-more {
+    margin-top: 0;
+    padding-top: var(--sp-1);
   }
 
   /* ---------- Chữ trên thẻ ---------- */
@@ -559,32 +846,62 @@ const countLabel = (count: number) => `${count} ${t(lang, 'stats.people')}`;
     text-decoration: underline;
   }
 
-  /* ---------- Cựu thành viên: danh sách gọn theo nhiệm kỳ ---------- */
+  /* ---------- Cựu thành viên: theo nhiệm kỳ, kèm nơi đang làm, học ---------- */
   .alumni {
     display: grid;
     gap: var(--sp-6);
-    max-width: 920px;
   }
 
-  .alumni-term h3 {
-    margin-bottom: var(--sp-3);
-    padding-bottom: var(--sp-2);
-    border-bottom: 1px solid var(--c-line-strong);
+  .alumni-term-title {
+    margin-bottom: var(--sp-2);
+    font-size: var(--fs-small);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     color: var(--c-text-3);
   }
 
-  .alumni-term ul {
-    display: grid;
-    gap: var(--sp-2);
+  .alumni-list {
     list-style: none;
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .alumni-list li {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--sp-1) var(--sp-5);
+    padding-block: var(--sp-3);
+    border-top: 1px solid var(--c-line);
     font-size: var(--fs-small);
-    color: var(--c-text-2);
+    line-height: 1.55;
+  }
+
+  .alumni-who {
+    display: grid;
   }
 
   .alumni-name {
+    font-size: 1rem;
     font-weight: 600;
-    color: var(--c-text);
+    color: var(--c-primary);
     text-decoration: none;
+  }
+
+  .alumni-role {
+    color: var(--c-text-3);
+  }
+
+  .alumni-now {
+    color: var(--c-text-2);
+  }
+
+  .alumni-now-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--c-text-3);
   }
 
   /* ---------- Màn hình hẹp ---------- */
@@ -595,6 +912,33 @@ const countLabel = (count: number) => `${count} ${t(lang, 'stats.people')}`;
 
     .cards {
       --per-row: 3;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .tool-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tool-label {
+      padding-top: 0;
+    }
+
+    /* Link tới nhóm xếp dọc, bỏ vạch ngăn để dòng thứ hai không thụt vào */
+    .jump {
+      flex-direction: column;
+    }
+
+    .jump li + li {
+      border-left: 0;
+    }
+
+    .jump-link {
+      padding-inline: 0;
+    }
+
+    .alumni-list li {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
@@ -639,6 +983,13 @@ const countLabel = (count: number) => `${count} ${t(lang, 'stats.people')}`;
       text-align: left;
     }
 
+    .card .person-links {
+      justify-content: flex-start;
+      margin-top: var(--sp-1);
+      margin-left: -12px;
+      padding-top: 0;
+    }
+
     .profile-more,
     .feature .profile-more {
       justify-content: flex-start;
@@ -673,7 +1024,7 @@ const countLabel = (count: number) => `${count} ${t(lang, 'stats.people')}`;
     }
 
     .feature-interests,
-    .feature .profile-more {
+    .feature-foot {
       grid-column: 1 / -1;
     }
 
@@ -683,8 +1034,62 @@ const countLabel = (count: number) => `${count} ${t(lang, 'stats.people')}`;
       border-top: 0;
     }
 
-    .feature .profile-more {
-      padding: var(--sp-3) var(--sp-4) var(--sp-4);
+    .feature-foot {
+      padding: var(--sp-2) var(--sp-4) var(--sp-3);
+    }
+
+    .feature-foot .profile-more {
+      padding-top: 0;
     }
   }
 </style>
+
+<script>
+  // Lọc theo hướng nghiên cứu. Không có JavaScript thì hàng nút lọc vẫn ẩn và trang hiện đủ mọi người.
+  const filter = document.querySelector<HTMLElement>('[data-people-filter]');
+  if (filter) {
+    const chips = [...filter.querySelectorAll<HTMLButtonElement>('button[data-area]')];
+    const sections = [...document.querySelectorAll<HTMLElement>('[data-people-section]')];
+    const status = filter.querySelector<HTMLElement>('[data-filter-status]');
+
+    const apply = (area: string) => {
+      let shown = 0;
+      let visible = 0;
+      for (const section of sections) {
+        const group = section.dataset.peopleGroup;
+        if (group) {
+          let count = 0;
+          for (const item of section.querySelectorAll<HTMLElement>('[data-areas]')) {
+            const match = area === 'all' || (item.dataset.areas ?? '').split(' ').includes(area);
+            item.hidden = !match;
+            if (match) count += 1;
+          }
+          shown += count;
+          section.hidden = count === 0;
+          const label = section.querySelector<HTMLElement>('[data-count-many]');
+          if (label) {
+            const template = (count === 1 ? label.dataset.countOne : label.dataset.countMany) ?? '{n}';
+            label.textContent = template.replace('{n}', String(count));
+          }
+          const jump = document.querySelector<HTMLElement>(`[data-jump="${group}"]`);
+          if (jump) {
+            jump.hidden = count === 0;
+            const badge = jump.querySelector('[data-jump-count]');
+            if (badge) badge.textContent = String(count);
+          }
+        }
+        // Nền xen kẽ và lề trên của nhóm đầu tính lại theo các nhóm còn hiện.
+        if (!section.hidden) {
+          section.classList.toggle('group--first', visible === 0);
+          section.classList.toggle('group--alt', visible % 2 === 1);
+          visible += 1;
+        }
+      }
+      for (const chip of chips) chip.setAttribute('aria-pressed', String(chip.dataset.area === area));
+      if (status) status.textContent = (status.dataset.template ?? '').replace('{n}', String(shown));
+    };
+
+    for (const chip of chips) chip.addEventListener('click', () => apply(chip.dataset.area ?? 'all'));
+    filter.hidden = false;
+  }
+</script>

@@ -5,6 +5,7 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroArt from '../components/HeroArt.astro';
+import JoinBand from '../components/JoinBand.astro';
 import PartnerGroups from '../components/PartnerGroups.astro';
 import Icon from '../components/Icon.astro';
 import PersonPhoto from '../components/PersonPhoto.astro';
@@ -22,10 +23,8 @@ import {
   getHighlights,
   getLatestNotes,
   getMedseed,
-  getOpenEditions,
   getPatrons,
   getPeopleById,
-  getProgramTitle,
   getProjects,
   getSettings,
   getStats,
@@ -34,7 +33,7 @@ import {
   paragraphs,
   profileUrl,
 } from '../lib/content';
-import { dateParts as datePartsOf, formatDate, isoDate, yearOf } from '../lib/dates';
+import { dateParts as datePartsOf, isoDate, yearOf } from '../lib/dates';
 import { outputNote, outputTitle, outputVenue } from '../lib/citation';
 import { homeJsonLd } from '../lib/seo';
 
@@ -44,7 +43,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const settings = await getSettings();
-const [areas, projects, people, stats, highlights, notes, openEditions, founders, about, fund] = await Promise.all([
+const [areas, projects, people, stats, highlights, notes, founders, about, fund] = await Promise.all([
   // (thứ tự phần tử phải khớp với danh sách bên dưới)
   getAreas(),
   getProjects(),
@@ -52,7 +51,6 @@ const [areas, projects, people, stats, highlights, notes, openEditions, founders
   getStats(settings),
   getHighlights(),
   getLatestNotes(lang, 4),
-  getOpenEditions(),
   getFounders(),
   getAboutPage(),
   getMedseed(lang),
@@ -94,8 +92,6 @@ const papers = highlights.papers.slice(0, 3);
 const awards = highlights.awards.slice(0, 4);
 
 const [leadNote, ...otherNotes] = notes;
-const edition = openEditions[0];
-const programTitle = edition ? await getProgramTitle(edition.data.program.id, lang) : undefined;
 
 const eyebrow = asWritten(loc(settings, 'heroEyebrow', lang));
 const heroTitle = loc(settings, 'heroTitle', lang);
@@ -377,50 +373,7 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
   }
 
   {/* Dải kêu gọi tham gia (kiểu "Call for PhD Applications") */}
-  {
-    settings.joinTracks.length > 0 && (
-      <section class="cta" aria-labelledby="join-title">
-        <div class="wrap">
-          <div class="cta-box">
-            <div class="cta-art">
-              <ProjectArt seed="tham-gia" variant="network" />
-            </div>
-            <div class="cta-body">
-              <h2 id="join-title">{t(lang, 'home.joinCta', { name: labName })}</h2>
-              <ul class="checks" role="list">
-                {settings.joinTracks.map((track) => {
-                  const title = loc(track, 'title', lang);
-                  const text = loc(track, 'text', lang);
-                  return (
-                    <li>
-                      <Icon name="circle-check" size={22} />
-                      <span>
-                        <strong lang={differs(title.lang)}>{title.text}</strong>
-                        <span lang={differs(text.lang)}>{text.text}</span>
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-              {edition && programTitle && (
-                <p class="cta-note">
-                  <Icon name="calendar-event" size={18} />
-                  {t(lang, 'home.programOpen', { program: programTitle.text })}
-                  {edition.data.deadline &&
-                    ` · ${t(lang, 'home.deadline', { date: formatDate(edition.data.deadline, lang) })}`}
-                </p>
-              )}
-              <div class="cta-action">
-                <a class="btn btn--light" href={route('join', lang)}>
-                  {t(lang, 'home.ctaJoin')}
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    )
-  }
+  <JoinBand lang={lang} />
 
   {/* Tin tức và ghi chép */}
   {
@@ -883,67 +836,6 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     font-size: var(--fs-small);
   }
 
-  /* ---------- Dải kêu gọi tham gia ---------- */
-  .cta {
-    padding-bottom: var(--section-pad);
-    background: linear-gradient(var(--c-paper-2) 0 50%, var(--c-paper) 50% 100%);
-  }
-
-  .cta-box {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    box-shadow: var(--shadow-sm);
-  }
-
-  .cta-art {
-    min-height: 100%;
-    background: var(--c-ink);
-  }
-
-  .cta-body {
-    display: grid;
-    gap: var(--sp-5);
-    padding: var(--sp-6) clamp(24px, 4vw, 48px);
-    background: var(--c-primary);
-    color: #ffffff;
-  }
-
-  .cta-body h2 {
-    font-size: var(--fs-h2);
-    line-height: 1.35;
-  }
-
-  .checks {
-    display: grid;
-    gap: var(--sp-4);
-    list-style: none;
-    font-size: var(--fs-small);
-    line-height: 1.6;
-  }
-
-  .checks li {
-    display: flex;
-    gap: var(--sp-3);
-  }
-
-  .checks strong {
-    display: block;
-    font-size: 1rem;
-  }
-
-  .cta-note {
-    display: flex;
-    align-items: center;
-    gap: var(--sp-2);
-    font-size: var(--fs-small);
-    font-weight: 600;
-  }
-
-  .cta-action {
-    display: flex;
-    justify-content: flex-end;
-  }
-
   /* ---------- Tin tức ---------- */
   .news {
     display: grid;
@@ -1152,15 +1044,6 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
 
     .tile {
       height: 220px;
-    }
-
-    .cta-box {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .cta-art {
-      height: 160px;
-      min-height: 0;
     }
 
     .news--single .news-lead {

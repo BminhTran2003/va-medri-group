@@ -365,9 +365,9 @@ collections:
         label: Ảnh chân dung
         widget: image
         required: false
-        hint: Chỉ tải ảnh khi người đó đã đồng ý cho đăng, và bật ô bên dưới.
+        hint: 'Chỉ tải ảnh khi người đó đã đồng ý cho đăng, và bật ô bên dưới. Để các thẻ trông đồng bộ: ảnh dọc tỉ lệ 4:5, rộng từ 800px, chụp từ ngang vai trở lên, khuôn mặt ở phần trên khung, nền sáng và trơn.'
       - { name: photoConsent, label: Đã đồng ý cho đăng ảnh, widget: boolean, default: false }
-      - { name: affiliation, label: Trường hoặc đơn vị, widget: string, required: false }
+      - { name: affiliation, label: Trường hoặc đơn vị, widget: string, required: false, hint: 'Nơi đang học hoặc công tác. Cựu thành viên: cập nhật nơi hiện nay; trang Thành viên hiện ở cột "Hiện nay" cùng chức vụ.' }
       - { name: affiliation_en, label: Trường hoặc đơn vị (EN), widget: string, required: false }
       - { name: cardAffiliation, label: Dòng thay thế đơn vị trên thẻ thành viên, widget: string, required: false }
       - { name: cardAffiliation_en, label: Dòng thay thế đơn vị trên thẻ thành viên (EN), widget: string, required: false }
