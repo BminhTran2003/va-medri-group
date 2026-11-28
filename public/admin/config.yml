@@ -369,6 +369,8 @@ collections:
       - { name: photoConsent, label: Đã đồng ý cho đăng ảnh, widget: boolean, default: false }
       - { name: affiliation, label: Trường hoặc đơn vị, widget: string, required: false }
       - { name: affiliation_en, label: Trường hoặc đơn vị (EN), widget: string, required: false }
+      - { name: cardAffiliation, label: Dòng thay thế đơn vị trên thẻ thành viên, widget: string, required: false }
+      - { name: cardAffiliation_en, label: Dòng thay thế đơn vị trên thẻ thành viên (EN), widget: string, required: false }
       - name: position
         label: Chức vụ tại đơn vị
         widget: text

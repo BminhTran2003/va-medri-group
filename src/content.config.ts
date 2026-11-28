@@ -151,6 +151,8 @@ const people = defineCollection({
       photoConsent: z.boolean().default(false),
       affiliation: z.string().optional(),
       affiliation_en: z.string().optional(),
+      cardAffiliation: z.string().optional(),
+      cardAffiliation_en: z.string().optional(),
       /** Chức vụ tại đơn vị công tác (ví dụ "Trưởng khoa Công nghệ phần mềm"); khác với vai trò tại nhóm trong `roles`. */
       position: z.string().optional(),
       position_en: z.string().optional(),

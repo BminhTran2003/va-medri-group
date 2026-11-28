@@ -31,7 +31,10 @@ const current = people.flatMap((person) => {
   const roles = person.data.roles
     .filter((role) => role.term === term)
     .sort((a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group));
-  return roles.length > 0 ? [{ person, role: roles[0] }] : [];
+  if (!roles.length) return [];
+  const cardLine = loc(person.data, 'cardAffiliation', lang);
+  const affiliation = cardLine.text.trim() ? cardLine : loc(person.data, 'affiliation', lang);
+  return [{ person, role: roles[0], affiliation }];
 });
 const groups = GROUPS.map((group) => ({
   group,
@@ -104,7 +107,7 @@ const personLinks = (person: Person) =>
 
           {group === 'committee' ? (
             <ul class="features" role="list">
-              {items.map(({ person, role }) => {
+              {items.map(({ person, role, affiliation }) => {
                 const title = roleTitle(role);
                 const bio = loc(person.data, 'bio', lang);
                 const links = personLinks(person);
@@ -127,7 +130,7 @@ const personLinks = (person: Person) =>
                           {title.text}
                         </p>
                       )}
-                      {person.data.affiliation && <p class="affiliation" lang={differs(loc(person.data, 'affiliation', lang).lang)}>{loc(person.data, 'affiliation', lang).text}</p>}
+                      {affiliation.text && <p class="affiliation" lang={differs(affiliation.lang)}>{affiliation.text}</p>}
                       {bio.text && (
                         <p class="bio" lang={differs(bio.lang)}>
                           {bio.text}
@@ -160,7 +163,7 @@ const personLinks = (person: Person) =>
             </ul>
           ) : (
             <ul class="cards" role="list">
-              {items.map(({ person, role }) => {
+              {items.map(({ person, role, affiliation }) => {
                 const title = roleTitle(role);
                 const url = profileUrl(person, lang);
                 return (
@@ -181,7 +184,7 @@ const personLinks = (person: Person) =>
                           {title.text}
                         </p>
                       )}
-                      {person.data.affiliation && <p class="affiliation" lang={differs(loc(person.data, 'affiliation', lang).lang)}>{loc(person.data, 'affiliation', lang).text}</p>}
+                      {affiliation.text && <p class="affiliation" lang={differs(affiliation.lang)}>{affiliation.text}</p>}
                       {url && (
                         <p class="profile-more" aria-hidden="true">
                           <span class="arrow-link">
