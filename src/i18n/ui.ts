@@ -47,12 +47,15 @@ const vi = {
   'project.outputs': 'Kết quả của dự án',
   'home.aboutTitle': 'Về {name}',
   'home.aboutMore': 'Tìm hiểu thêm về {name}',
-  'research.title': 'Định hướng nghiên cứu',
+  'research.title': 'Các hướng nghiên cứu',
   'research.lede': 'Các nhóm nghiên cứu cách sử dụng dữ liệu lâm sàng và hình ảnh y khoa để phân loại khối u và ước tính nguy cơ bất thường nhiễm sắc thể. Ở cấp độ phân tử, các nhà nghiên cứu khảo sát mối liên hệ giữa RNA không mã hóa dài và bệnh.',
   'research.projects': 'Dự án',
   'research.people': 'Người tham gia',
   'projects.title': 'DỰ ÁN NGHIÊN CỨU',
-  'projects.lede': 'Nơi những ý tưởng khoa học được phát triển thông qua sự kết hợp giữa tri thức liên ngành, tinh thần đổi mới sáng tạo và hợp tác quốc tế, hướng tới giải quyết những thách thức trong y học và kiến tạo các giá trị thiết thực vì sức khỏe con người.',
+  'projects.lede': 'Từ những câu hỏi khoa học đến những giải pháp thực tiễn, VA-MedRI Group kết nối tri thức liên ngành, phát huy sức mạnh của khoa học và công nghệ, hướng tới những tiến bộ mới trong y học và chăm sóc sức khỏe con người.',
+  'projects.directory': 'Danh mục dự án',
+  'projects.all': 'Tất cả',
+  'projects.explore': 'Khám phá dự án',
   'outputs.title': 'KẾT QUẢ NGHIÊN CỨU',
   'outputs.lede': 'Những đóng góp khoa học của VA-MedRI Group thông qua các công bố học thuật, công trình nghiên cứu, sản phẩm đổi mới sáng tạo và thành tựu khoa học, phản ánh nỗ lực khám phá tri thức và kiến tạo giá trị vì sự phát triển của y học.',
   'outputs.papers': 'Công bố khoa học',
@@ -139,8 +142,10 @@ const vi = {
   'about.website': 'Trang web của đơn vị',
 
   'status.recruiting': 'Đang tuyển thành viên',
-  'status.active': 'Đang thực hiện',
+  'status.active': 'Đang triển khai',
   'status.completed': 'Đã hoàn thành',
+  'status.development': 'Đang phát triển',
+  'status.collaborative': 'Dự án hợp tác',
 
 
   'project.lead': 'Chủ nhiệm',
@@ -274,7 +279,10 @@ const en: Record<UIKey, string> = {
   'research.projects': 'Projects',
   'research.people': 'People',
   'projects.title': 'RESEARCH PROJECTS',
-  'projects.lede': 'Where scientific ideas take shape through interdisciplinary expertise, innovation and international collaboration, addressing challenges in medicine and creating meaningful impact on human health.',
+  'projects.lede': 'From scientific questions to practical solutions, VA-MedRI Group brings together interdisciplinary expertise and harnesses the power of science and technology to advance medicine and human health.',
+  'projects.directory': 'Project Directory',
+  'projects.all': 'All',
+  'projects.explore': 'Explore project',
   'outputs.title': 'RESEARCH OUTPUTS',
   'outputs.lede': "Showcasing VA-MedRI Group's scientific contributions through academic publications, research outcomes, innovations and scientific achievements, reflecting our commitment to advancing knowledge and creating meaningful value for medicine.",
   'outputs.papers': 'Publications',
@@ -361,8 +369,10 @@ const en: Record<UIKey, string> = {
   'about.website': 'Visit website',
 
   'status.recruiting': 'Recruiting',
-  'status.active': 'Active',
+  'status.active': 'Ongoing',
   'status.completed': 'Completed',
+  'status.development': 'In Development',
+  'status.collaborative': 'Collaborative Project',
 
 
   'project.lead': 'Lead',

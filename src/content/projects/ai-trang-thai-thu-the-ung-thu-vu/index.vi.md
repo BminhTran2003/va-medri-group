@@ -1,6 +1,6 @@
 ---
-title: Phân loại trạng thái thụ thể trong ung thư vú bằng mô hình AI đa phương thức
-summary: Nhóm kết hợp dữ liệu lâm sàng, hình ảnh mô bệnh học và dữ liệu biểu hiện gen trong một mô hình học sâu để phân loại trạng thái của ba thụ thể ER, PR và HER2.
+title: Phân loại trạng thái thụ thể trong ung thư vú bằng học sâu đa phương thức
+summary: Nghiên cứu tích hợp dữ liệu hình ảnh mô bệnh học, biểu hiện gen và thông tin lâm sàng thông qua các phương pháp học sâu đa phương thức nhằm dự đoán trạng thái thụ thể ER, PR và HER2, hướng tới phát triển các phương pháp tính toán phục vụ y học chính xác trong ung thư học.
 # Hoàn thành (nhóm báo ngày 27/11/2026).
 status: completed
 area: ai-ung-thu-hoc

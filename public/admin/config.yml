@@ -60,9 +60,11 @@ collections:
         i18n: duplicate
         default: active
         options:
-          - { label: Đang tuyển, value: recruiting }
-          - { label: Đang chạy, value: active }
-          - { label: Đã xong, value: completed }
+          - { label: Đang tuyển thành viên, value: recruiting }
+          - { label: Đang triển khai, value: active }
+          - { label: Đã hoàn thành, value: completed }
+          - { label: Đang phát triển, value: development }
+          - { label: Dự án hợp tác, value: collaborative }
       - name: area
         label: Hướng nghiên cứu
         widget: relation

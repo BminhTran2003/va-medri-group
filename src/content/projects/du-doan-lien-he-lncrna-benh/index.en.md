@@ -1,6 +1,6 @@
 ---
-title: Graph deep learning for predicting lncRNA–disease associations
-summary: The team uses graph neural networks to rank potential associations between long non-coding RNAs (lncRNAs) and diseases and identify candidates for experimental validation.
+title: Predicting Long Non-Coding RNA–Disease Associations with Graph Deep Learning
+summary: This project develops graph representation learning methods that integrate data from multiple sources to predict potential associations between long non-coding RNAs (lncRNAs) and diseases. These predictions can help researchers investigate molecular mechanisms of disease.
 ---
 
 ## Background

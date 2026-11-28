@@ -38,7 +38,7 @@ export async function getAreas() {
   return areas.sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name, 'vi'));
 }
 
-const STATUS_ORDER = { recruiting: 0, active: 1, completed: 2 } as const;
+const STATUS_ORDER = { recruiting: 0, active: 1, completed: 2, development: 3, collaborative: 4 } as const;
 
 export async function getProjects() {
   const projects = await getCollection('projects');

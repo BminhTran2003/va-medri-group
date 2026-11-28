@@ -1,6 +1,6 @@
 ---
-title: Ứng dụng trí tuệ nhân tạo trong ước tính xác suất cá thể hóa bất thường nhiễm sắc thể thai nhi sau kết quả NIPT nguy cơ cao
-summary: Nhóm phát triển và hiệu chuẩn mô hình ước tính xác suất xét nghiệm dịch ối xác nhận thể ba nhiễm 21, 18 hoặc 13 ở từng thai kỳ có kết quả NIPT nguy cơ cao. Sản phẩm dự kiến gồm một ứng dụng web phục vụ nghiên cứu.
+title: Ứng dụng trí tuệ nhân tạo trong ước tính xác suất bất thường nhiễm sắc thể thai nhi sau kết quả NIPT nguy cơ cao
+summary: Phát triển và hiệu chuẩn mô hình dự báo tích hợp dữ liệu xét nghiệm và thông tin lâm sàng nhằm ước tính xác suất cá thể hóa xác nhận bất thường nhiễm sắc thể thai nhi, hướng tới cung cấp thêm bằng chứng khoa học phục vụ tư vấn và chẩn đoán trước sinh.
 status: recruiting
 area: ai-sang-loc-truoc-sinh
 cover: ./fig1-overview.png

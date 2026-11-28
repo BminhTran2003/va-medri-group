@@ -1,9 +1,8 @@
-name: Dự đoán liên hệ lncRNA–bệnh
-name_en: Predicting lncRNA–disease associations
-summary: Nhóm sử dụng học sâu trên đồ thị để dự đoán mối liên hệ giữa RNA không mã hóa dài (lncRNA) và bệnh, từ đó lựa chọn các cặp ưu tiên cho nghiên cứu thực nghiệm.
-summary_en: The team uses graph deep learning to predict associations between long non-coding RNAs (lncRNAs) and diseases and prioritise individual pairs for experimental validation.
+name: Sinh học tính toán và tin sinh học
+name_en: Computational Biology & Bioinformatics
+summary: Phát triển các phương pháp tính toán và trí tuệ nhân tạo nhằm khám phá các mối liên hệ sinh học ở cấp độ phân tử, làm sáng tỏ cơ chế bệnh lý và đóng góp vào sự phát triển của y học chính xác.
+summary_en: We develop computational and artificial intelligence methods to uncover molecular relationships, clarify mechanisms of disease and advance precision medicine.
 icon: atom
-# Ảnh: "dna double helix render on blue", Braňo, Unsplash (Unsplash License)
-# https://unsplash.com/photos/Mm1VIPqd0OA
+# Ảnh minh họa: Tsinghua University, Department of Automation — ERNIE-RNA (do nhóm cung cấp).
 cover: ./ai-lncrna-benh.jpg
 order: 3

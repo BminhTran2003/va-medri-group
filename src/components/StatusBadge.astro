@@ -4,14 +4,14 @@ import type { Lang } from '../i18n/routes';
 import { t, type UIKey } from '../i18n/ui';
 
 interface Props {
-  status: 'recruiting' | 'active' | 'completed';
+  status: 'recruiting' | 'active' | 'completed' | 'development' | 'collaborative';
   lang: Lang;
   /** Ghi đè chữ hiển thị (ví dụ "Đang nhận người" cho hướng nghiên cứu). */
   label?: string;
 }
 
 const { status, lang, label } = Astro.props;
-const icon = { recruiting: 'user-plus', active: 'activity', completed: 'circle-check' } as const;
+const icon = { recruiting: 'user-plus', active: 'activity', completed: 'circle-check', development: 'code', collaborative: 'users-group' } as const;
 ---
 
 <span class:list={['badge', `badge--${status}`]}>
@@ -36,6 +36,8 @@ const icon = { recruiting: 'user-plus', active: 'activity', completed: 'circle-c
     color: var(--c-recruit-fg);
   }
 
+  .badge--development,
+  .badge--collaborative,
   .badge--active {
     background: var(--c-active-bg);
     color: var(--c-active-fg);

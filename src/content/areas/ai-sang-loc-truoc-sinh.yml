@@ -1,9 +1,8 @@
-name: AI trong sàng lọc trước sinh
-name_en: AI in prenatal screening
-summary: Nhóm kết hợp kết quả xét nghiệm sàng lọc trước sinh không xâm lấn (NIPT) với dữ liệu lâm sàng để ước tính nguy cơ bất thường nhiễm sắc thể ở từng thai kỳ.
-summary_en: The team combines non-invasive prenatal testing (NIPT) results with clinical data to estimate the risk of chromosomal abnormalities in individual pregnancies.
+name: Trí tuệ nhân tạo trong y học bào thai
+name_en: Artificial Intelligence in Fetal Medicine
+summary: Nghiên cứu ứng dụng trí tuệ nhân tạo, khoa học dữ liệu và di truyền y học trong sàng lọc, chẩn đoán trước sinh và cá thể hóa chăm sóc sức khỏe bà mẹ và thai nhi.
+summary_en: We investigate how artificial intelligence, data science and medical genetics can support prenatal screening and diagnosis and inform personalised care for mothers and fetuses.
 icon: dna
-# Ảnh: Volodymyr Hryshchenko, Unsplash (Unsplash License)
-# https://unsplash.com/photos/87ev1NvhDsU
+# Ảnh minh họa: Městská nemocnice Ostrava — Porodnice Fifejdy patří mezi první v Česku, které využívají umělou inteligenci v prenatální diagnostice (do nhóm cung cấp).
 cover: ./ai-sang-loc-truoc-sinh.jpg
 order: 2

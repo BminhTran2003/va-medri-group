@@ -1,223 +1,157 @@
 ---
-// Trang Dự án, gộp cả trang Nghiên cứu cũ (/nghien-cuu/ nay chỉ chuyển hướng về đây):
-// mở đầu bằng phần Định hướng nghiên cứu với nút nhảy tới từng hướng, rồi mỗi hướng một mục có
-// neo #<slug> (ô lĩnh vực ở trang chủ trỏ tới qua areaUrl()): ảnh, mô tả, các dự án, người tham
-// gia. Trạng thái của dự án hiện trên từng thẻ.
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Avatar from '../components/Avatar.astro';
+import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
-import ProjectArt from '../components/ProjectArt.astro';
-import ProjectCard from '../components/ProjectCard.astro';
 import SectionHead from '../components/SectionHead.astro';
 import StatusBadge from '../components/StatusBadge.astro';
-import { otherLang, route, type Lang } from '../i18n/routes';
+import { otherLang, projectUrl, route, type Lang } from '../i18n/routes';
 import { t } from '../i18n/ui';
-import { getAreaDetails, getPeopleById, getSettings, loc, profileUrl } from '../lib/content';
+import { getAreaDetails, getProjects, getProjectText, getSettings, loc, profileUrl } from '../lib/content';
 
-interface Props {
-  lang: Lang;
-}
-
+interface Props { lang: Lang }
 const { lang } = Astro.props;
 const settings = await getSettings();
-const [details, people] = await Promise.all([getAreaDetails(settings.currentTerm), getPeopleById()]);
+const [details, projects] = await Promise.all([getAreaDetails(settings.currentTerm), getProjects()]);
+const areas = new Map(details.map(({ area }) => [area.id, area]));
+const entries = await Promise.all(projects.map(async project => ({
+  project, area: areas.get(project.data.area.id), text: await getProjectText(project, lang),
+})));
+const statuses = (['active', 'completed', 'recruiting', 'development', 'collaborative'] as const)
+  .filter(status => projects.some(project => project.data.status === status));
 const title = t(lang, 'projects.title');
 const differs = (l: Lang) => (l !== lang ? l : undefined);
 ---
 
 <BaseLayout lang={lang} title={title} description={t(lang, 'projects.lede')} alternate={route('projects', otherLang(lang))}>
-  <PageHero
-    lang={lang}
-    title={title}
-    lede={t(lang, 'projects.lede')}
-    breadcrumb={[{ href: route('home', lang), label: t(lang, 'nav.home') }]}
-  />
+  <PageHero lang={lang} title={title} lede={t(lang, 'projects.lede')}
+    breadcrumb={[{ href: route('home', lang), label: t(lang, 'nav.home') }]} />
 
-  {
-    details.length > 0 && (
-      <section class="section" aria-labelledby="areas-title">
-        <div class="wrap">
-          <SectionHead align="left" title={t(lang, 'research.title')} id="areas-title" lede={t(lang, 'research.lede')} />
-          {details.length > 1 && (
-            <nav aria-labelledby="areas-title">
-              <ul class="jump" role="list">
-                {details.map(({ area }) => {
-                  const name = loc(area.data, 'name', lang);
-                  return (
-                    <li>
-                      <a class="btn btn--outline" href={`#${area.id}`} lang={differs(name.lang)}>
-                        {name.text}
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
-          )}
-        </div>
-      </section>
-    )
-  }
-
-  {
-    details.map(({ area, projects, people: areaPeople }, index) => {
-      const name = loc(area.data, 'name', lang);
-      const summary = loc(area.data, 'summary', lang);
-      return (
-        <section
-          id={area.id}
-          class:list={['section', 'area', index % 2 === 0 && 'section--alt']}
-          aria-labelledby={`${area.id}-title`}
-        >
-          <div class="wrap">
-            <div class="area-intro">
-              <div class="area-cover">
-                {area.data.cover ? (
-                  <Image src={area.data.cover} alt="" widths={[480, 800, 1200]} sizes="(min-width: 900px) 560px, 100vw" />
-                ) : (
-                  <ProjectArt seed={area.id} variant={projects[0]?.data.art} />
+  {details.length > 0 && (
+    <section class="section wrap" aria-labelledby="areas-title">
+      <SectionHead align="left" title={t(lang, 'research.title')} id="areas-title" />
+      <ul class="area-grid" role="list">
+        {details.map(({ area, people }) => {
+          const name = loc(area.data, 'name', lang);
+          const summary = loc(area.data, 'summary', lang);
+          return (
+            <li id={area.id} class="area surface">
+              {area.data.cover ? (
+                <Image src={area.data.cover} alt="" widths={[480, 800]} sizes="(min-width: 900px) 380px, 95vw" />
+              ) : <Icon name={area.data.icon} size={36} />}
+              <div class="area-body">
+                <h3 lang={differs(name.lang)}>{name.text}</h3>
+                {lang === 'vi' && area.data.name_en && <p class="translation" lang="en">{area.data.name_en}</p>}
+                <p lang={differs(summary.lang)}>{summary.text}</p>
+                {area.data.recruiting && <StatusBadge status="recruiting" lang={lang} />}
+                {people.length > 0 && (
+                  <details>
+                    <summary>{t(lang, 'research.people')}</summary>
+                    <ul class="bullets">
+                      {people.map(person => {
+                        const url = profileUrl(person, lang);
+                        return <li>{url ? <a href={url}>{person.data.name}</a> : person.data.name}</li>;
+                      })}
+                    </ul>
+                  </details>
                 )}
               </div>
-              <div class="area-text" lang={differs(name.lang)}>
-                <SectionHead align="left" title={name.text} id={`${area.id}-title`} />
-                <p class="area-summary" lang={differs(summary.lang)}>
-                  {summary.text}
-                </p>
-                {area.data.recruiting && <StatusBadge status="recruiting" lang={lang} />}
-              </div>
-            </div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  )}
 
-            {projects.length > 0 && (
-              <div class="block">
-                <h3 class="block-title">{t(lang, 'research.projects')}</h3>
-                <ul class="grid-3" role="list">
-                  {projects.map((project) => (
-                    <li>
-                      <ProjectCard project={project} area={area} people={people} lang={lang} />
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {areaPeople.length > 0 && (
-              <div class="block">
-                <h3 class="block-title">{t(lang, 'research.people')}</h3>
-                <ul class="people" role="list">
-                  {areaPeople.map((person) => {
-                    const url = profileUrl(person, lang);
-                    return (
-                      <li>
-                        <Avatar person={person} size={40} />
-                        {url ? <a href={url}>{person.data.name}</a> : <span>{person.data.name}</span>}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            )}
+  {entries.length > 0 && (
+    <section class="section section--alt" aria-labelledby="directory-title">
+      <div class="wrap">
+        <SectionHead align="left" title={t(lang, 'projects.directory')} id="directory-title" />
+        {statuses.length > 1 && (
+          <div class="filters" data-project-filters hidden role="group" aria-labelledby="directory-title">
+            <button type="button" data-filter="all" aria-pressed="true">{t(lang, 'projects.all')}</button>
+            {statuses.map(status => <button type="button" data-filter={status} aria-pressed="false">{t(lang, `status.${status}`)}</button>)}
           </div>
-        </section>
-      );
-    })
-  }
+        )}
+        <ul class="directory" role="list">
+          {entries.map(({ project, area, text }) => (
+            <li class="entry surface" data-project-status={project.data.status}>
+              <div class="entry-meta">
+                <StatusBadge status={project.data.status} lang={lang} />
+                {area && <a href={`#${area.id}`}>{loc(area.data, 'name', lang).text}</a>}
+              </div>
+              <h3 lang={differs(text.title.lang)}><a href={projectUrl(project.id, lang)}>{text.title.text}</a></h3>
+              {text.summary && <p lang={differs(text.summary.lang)}>{text.summary.text}</p>}
+              <a class="arrow-link" href={projectUrl(project.id, lang)}>
+                {t(lang, 'projects.explore')}<span class="sr-only"> — {text.title.text}</span><Icon name="arrow-right" size={16} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
 </BaseLayout>
 
 <style>
-  .jump {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--sp-3);
-    list-style: none;
-  }
-
-  /* Neo #<slug> không bị header dính che */
-  .area {
-    scroll-margin-top: 96px;
-  }
-
-  .area-intro {
+  .area-grid, .directory {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    gap: var(--sp-7);
-    align-items: center;
-  }
-
-  .area-cover {
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    background: var(--c-ink);
-  }
-
-  .area-cover :global(img),
-  .area-cover :global(svg) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .area-text :global(.head) {
-    margin-bottom: var(--sp-4);
-  }
-
-  .area-summary {
-    max-width: 60ch;
-    margin-bottom: var(--sp-4);
-    font-size: 1.0625rem;
-    line-height: 1.7;
-  }
-
-  .block {
-    margin-top: var(--sp-7);
-  }
-
-  .block-title {
-    margin-bottom: var(--sp-4);
-    font-size: var(--fs-small);
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--c-text-3);
-  }
-
-  .people {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--sp-3) var(--sp-6);
+    gap: var(--sp-4);
     list-style: none;
   }
-
-  .people li {
-    display: flex;
-    align-items: center;
+  .area-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .area { scroll-margin-top: 96px; }
+  .area img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .area-body, .entry {
+    display: grid;
+    align-content: start;
+    justify-items: start;
     gap: var(--sp-3);
-    min-height: 44px;
-    font-weight: 600;
-    color: var(--c-text-2);
+    padding: var(--sp-5);
   }
-
-  .people a {
+  h3 { color: var(--c-primary); font-size: var(--fs-title); }
+  h3 a { text-decoration: none; }
+  h3 a:hover { text-decoration: underline; }
+  .translation { color: var(--c-text-3); font-size: var(--fs-small); }
+  summary { color: var(--c-primary); cursor: pointer; }
+  details ul { margin-top: var(--sp-3); }
+  .entry-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); font-size: var(--fs-small); }
+  .entry p { max-width: 90ch; }
+  .filters:not([hidden]) { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-5); }
+  .filters button {
+    padding: 8px 14px;
+    font: inherit;
     color: var(--c-primary);
-    text-decoration: none;
+    background: var(--c-paper);
+    border: 1px solid var(--c-line);
+    cursor: pointer;
   }
-
-  .people a:hover {
-    text-decoration: underline;
-  }
-
+  .filters button[aria-pressed="true"] { color: white; background: var(--c-primary); }
+  .entry[hidden] { display: none; }
   @media (max-width: 899px) {
-    .area-intro {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--sp-5);
-    }
+    .area-grid { grid-template-columns: 1fr; }
+    .area { display: grid; grid-template-columns: minmax(100px, 25%) 1fr; }
+    .area img { aspect-ratio: 4 / 3; }
   }
-
-  /* Điện thoại: các nút nhảy xếp dọc, cùng rộng */
-  @media (max-width: 639px) {
-    .jump li,
-    .jump a {
-      width: 100%;
-    }
+  @media (max-width: 520px) {
+    .area { display: block; }
+    .area img { aspect-ratio: 16 / 9; }
   }
 </style>
+
+<script>
+  const controls = document.querySelector<HTMLElement>('[data-project-filters]');
+  if (controls) {
+    const buttons = controls.querySelectorAll<HTMLButtonElement>('button[data-filter]');
+    const entries = document.querySelectorAll<HTMLElement>('[data-project-status]');
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        for (const option of buttons) option.setAttribute('aria-pressed', String(button === option));
+        for (const entry of entries) {
+          entry.hidden = button.dataset.filter !== 'all' && button.dataset.filter !== entry.dataset.projectStatus;
+        }
+      });
+    }
+    controls.hidden = false;
+  }
+</script>

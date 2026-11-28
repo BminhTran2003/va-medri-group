@@ -1,6 +1,6 @@
 ---
-title: Deep learning to classify breast lesions and highlight regions of interest on ultrasound
-summary: The model classifies breast lesions as benign or malignant on ultrasound and highlights the image region informing each prediction for clinical review.
+title: Deep Learning for Breast Lesion Classification and Region Localisation on Ultrasound
+summary: This project develops a deep learning model to distinguish benign from malignant breast lesions on ultrasound. Highlighting the image regions that contribute to each prediction helps clinicians interpret the model’s output.
 ---
 
 ## Aim

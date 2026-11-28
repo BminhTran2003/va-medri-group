@@ -37,7 +37,7 @@ const projects = defineCollection({
     z.object({
       title: z.string(),
       summary: z.string(),
-      status: z.enum(['recruiting', 'active', 'completed']),
+      status: z.enum(['recruiting', 'active', 'completed', 'development', 'collaborative']),
       area: reference('areas'),
       /** Chủ nhiệm; từ hai người trở lên thì trang dự án ghi "Đồng chủ nhiệm". */
       leads: z.array(reference('people')).default([]),

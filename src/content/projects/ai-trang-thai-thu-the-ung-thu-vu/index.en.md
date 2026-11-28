@@ -1,7 +1,7 @@
 ---
-title: Multimodal AI for classifying receptor status in breast cancer
+title: Multimodal Deep Learning for Breast Cancer Receptor Status Classification
 coverAlt: Architecture of the multimodal multitask network that predicts ER, PR and HER2 status from gene expression, clinical data and whole-slide histopathology images
-summary: The team developed a deep learning model that integrates clinical data, histopathology images and gene expression data to classify ER, PR and HER2 status in breast cancer.
+summary: This study combines histopathology images, gene expression and clinical data through multimodal deep learning to predict ER, PR and HER2 status in breast cancer. It explores how computational methods can contribute to precision oncology.
 ---
 
 ## Background
