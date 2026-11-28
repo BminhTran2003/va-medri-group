@@ -18,6 +18,7 @@ import {
   getSettings,
   loc,
   locList,
+  paragraphs,
 } from '../lib/content';
 import { formatDate, isoDate } from '../lib/dates';
 
@@ -37,7 +38,7 @@ const pageLang = differs(page.lang);
 const positions = await Promise.all(
   open.map(async (item) => {
     const project = await getEntry(item.data.project);
-    const projectTitle = project ? (await getProjectText(project, lang)).title : undefined;
+    const projectTitle = item.data.projectLabel ? loc(item.data, 'projectLabel', lang) : project ? (await getProjectText(project, lang)).title : undefined;
     const meta = [
       { key: 'opp.audience' as const, value: item.data.audience ? loc(item.data, 'audience', lang) : undefined },
       { key: 'opp.commitment' as const, value: item.data.commitment ? loc(item.data, 'commitment', lang) : undefined },
@@ -46,9 +47,11 @@ const positions = await Promise.all(
       { key: 'opp.tasks' as const, list: locList(item.data, 'tasks', lang) },
       { key: 'opp.requirements' as const, list: locList(item.data, 'requirements', lang) },
       { key: 'opp.preferred' as const, list: locList(item.data, 'preferred', lang) },
+      { key: 'opp.development' as const, list: locList(item.data, 'development', lang) },
     ].filter((group) => group.list.items.length > 0);
     return {
       id: item.id,
+      englishTitle: lang === 'vi' ? item.data.title_en : undefined,
       title: loc(item.data, 'title', lang),
       summary: loc(item.data, 'summary', lang),
       mode: item.data.mode ? loc(item.data, 'mode', lang) : undefined,
@@ -98,6 +101,7 @@ const positions = await Promise.all(
                         <span class="mode" lang={differs(position.mode.lang)}>{position.mode.text}</span>
                       )}
                       <strong class="position-title" lang={differs(position.title.lang)}>{position.title.text}</strong>
+                      {position.englishTitle && <span lang="en">{position.englishTitle}</span>}
                       {position.project && (
                         <span class="position-project">
                           <span class="label">{t(lang, 'opp.project')}</span>
@@ -109,9 +113,10 @@ const positions = await Promise.all(
                   </summary>
 
                   <div class="position-body">
-                    <p class="position-summary" lang={differs(position.summary.lang)}>
-                      {position.summary.text}
-                    </p>
+                    <div class="position-summary">
+                      <h3>{t(lang, 'opp.overview')}</h3>
+                      {paragraphs(position.summary.text).map((para) => <p lang={differs(position.summary.lang)}>{para}</p>)}
+                    </div>
 
                     <dl class="position-meta">
                       {position.meta.map((row) => (
@@ -387,6 +392,8 @@ const positions = await Promise.all(
   }
 
   .position-summary {
+    display: grid;
+    gap: var(--sp-3);
     max-width: 75ch;
   }
 

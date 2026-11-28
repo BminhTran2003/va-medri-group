@@ -662,6 +662,8 @@ collections:
         value_field: '{{slug}}'
         search_fields: [title]
         display_fields: [title]
+      - { name: projectLabel, label: Mô tả dự án trong tin tuyển, widget: string, required: false }
+      - { name: projectLabel_en, label: Mô tả dự án trong tin tuyển (EN), widget: string, required: false }
       - name: status
         label: Trạng thái
         widget: select
@@ -684,6 +686,8 @@ collections:
       - { name: requirements_en, label: Yêu cầu (EN), widget: list, required: false, field: { name: item, label: Requirement, widget: string } }
       - { name: preferred, label: Ưu tiên, widget: list, required: false, field: { name: item, label: Ưu tiên, widget: string } }
       - { name: preferred_en, label: Ưu tiên (EN), widget: list, required: false, field: { name: item, label: Preferred, widget: string } }
+      - { name: development, label: Cơ hội phát triển, widget: list, required: false, field: { name: item, label: Cơ hội, widget: string } }
+      - { name: development_en, label: Cơ hội phát triển (EN), widget: list, required: false, field: { name: item, label: Opportunity, widget: string } }
       - { name: order, label: Thứ tự, widget: number, default: 0, value_type: int }
 
   - name: opportunitiesPage

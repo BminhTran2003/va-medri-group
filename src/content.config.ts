@@ -367,6 +367,8 @@ const opportunities = defineCollection({
     title: z.string(),
     title_en: z.string().optional(),
     project: reference('projects'),
+    projectLabel: z.string().optional(),
+    projectLabel_en: z.string().optional(),
     /** closed = ẩn khỏi trang; vị trí quá hạn nộp cũng tự ẩn ở lần build kế tiếp. */
     status: z.enum(['open', 'closed']).default('open'),
     /** Hạn nộp hồ sơ; để trống thì ghi "đến khi tuyển đủ". */
@@ -387,6 +389,8 @@ const opportunities = defineCollection({
     requirements_en: z.array(z.string()).default([]),
     preferred: z.array(z.string()).default([]),
     preferred_en: z.array(z.string()).default([]),
+    development: z.array(z.string()).default([]),
+    development_en: z.array(z.string()).default([]),
     order: z.number().default(0),
   }),
 });

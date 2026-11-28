@@ -1,41 +1,69 @@
-# Bản soạn ngày 27/11/2026 theo nội dung trang dự án NIPT; nhóm dự án cần rà lại nhiệm vụ, yêu cầu,
-# hình thức và thời gian tham gia.
-title: Cộng tác viên xây dựng mô hình trí tuệ nhân tạo (AI)
-title_en: Research Collaborator in AI Model Development
+title: Cộng tác viên nghiên cứu – Trí tuệ nhân tạo và Mô hình dự báo lâm sàng
+title_en: Research Assistant – Artificial Intelligence & Clinical Predictive Modelling
 project: ai-nipt-bat-thuong-nhiem-sac-the
+projectLabel: Phát triển mô hình trí tuệ nhân tạo ước tính xác suất cá thể hóa bất thường nhiễm sắc thể thai nhi sau kết quả NIPT nguy cơ cao.
+projectLabel_en: Development of an AI-based model for individualised probability estimation of confirmed fetal chromosomal abnormalities following high-risk NIPT.
 status: open
-summary: Cộng tác viên cùng nhóm nghiên cứu xây dựng và kiểm thử mô hình AI trên dữ liệu sàng lọc trước sinh không xâm lấn (NIPT). Ở thai phụ mang đơn thai có kết quả NIPT nguy cơ cao đối với thể ba nhiễm 21, 18 hoặc 13, mô hình ước tính xác suất xét nghiệm dịch ối sẽ xác nhận bất thường tương ứng. Công việc chính là viết mã huấn luyện mô hình, đánh giá độ tin cậy của xác suất dự báo và hỗ trợ đưa mô hình được chọn vào ứng dụng thử nghiệm.
-summary_en: You will help build and test AI models using non-invasive prenatal testing (NIPT) data. For each singleton pregnancy flagged as high risk for trisomy 21, 18 or 13, the model estimates the probability that an amniotic-fluid karyotype will confirm that specific trisomy. You will write model training code, assess how well the predicted probabilities match observed outcomes and help integrate the selected model into a research prototype.
-audience: Sinh viên và học viên các ngành khoa học máy tính, trí tuệ nhân tạo, khoa học dữ liệu, thống kê, y hoặc y sinh.
-audience_en: Students and trainees in computer science, artificial intelligence, data science, statistics, medicine or biomedical science.
+summary: |-
+  VA-MedRI Group tìm kiếm các cộng tác viên có niềm đam mê nghiên cứu khoa học và ứng dụng trí tuệ nhân tạo trong y học, tham gia phát triển, hiệu chuẩn và thẩm định các mô hình dự báo lâm sàng trong lĩnh vực sàng lọc trước sinh.
+
+  Cộng tác viên sẽ làm việc trong môi trường nghiên cứu liên ngành, phối hợp với các nhà nghiên cứu về trí tuệ nhân tạo, khoa học dữ liệu và chuyên gia lâm sàng nhằm phát triển các mô hình dự báo có độ tin cậy cao, khả năng diễn giải và tiềm năng ứng dụng trong y học chính xác.
+summary_en: |-
+  VA-MedRI Group invites motivated individuals with an interest in scientific research and artificial intelligence in medicine to contribute to the development, calibration and validation of clinical prediction models for prenatal screening.
+
+  Research assistants will work in an interdisciplinary research environment alongside AI researchers, data scientists and clinical experts to develop reliable and interpretable predictive models with potential applications in precision medicine.
+audience: Sinh viên, học viên và nghiên cứu sinh thuộc các lĩnh vực khoa học máy tính, trí tuệ nhân tạo, khoa học dữ liệu, thống kê, y học, y sinh học hoặc các ngành liên quan.
+audience_en: Undergraduate and postgraduate students in computer science, artificial intelligence, data science, statistics, medicine, biomedical sciences or related disciplines.
 mode: Chủ yếu trực tuyến
 mode_en: Primarily remote
-commitment: Trong suốt thời gian thực hiện đề tài, dự kiến đến tháng 11/2027
-commitment_en: For the duration of the project, which is expected to run until November 2027
+commitment: Dự kiến đến tháng 11/2027.
+commitment_en: Expected to continue until November 2027.
 tasks:
-  - Tạo bảng dữ liệu huấn luyện từ hồ sơ đã loại bỏ thông tin định danh. Kiểm tra điểm Z, tỷ lệ ADN tự do có nguồn gốc thai và các thông tin lâm sàng có trước khi chọc ối theo từ điển dữ liệu. Dùng kết quả nhiễm sắc thể đồ từ dịch ối làm nhãn đối chiếu.
-  - Viết mã R để huấn luyện và so sánh các mô hình hồi quy logistic, rừng ngẫu nhiên và cây tăng cường (gradient boosting). Dùng xác suất xác nhận theo từng khoảng điểm Z trong y văn làm mốc so sánh.
-  - Cùng nhóm thẩm định mô hình bằng phương pháp lấy mẫu lại bootstrap. Vẽ biểu đồ hiệu chuẩn để nhận diện các khoảng nguy cơ mà mô hình dự báo quá cao hoặc quá thấp. Tổng hợp kết quả cùng điểm Brier và AUC để nhóm lựa chọn mô hình.
-  - Ghi lại các bước xử lý dữ liệu, huấn luyện và đánh giá để nhóm có thể tái lập kết quả. Hỗ trợ kiểm thử mô hình được chọn trong nguyên mẫu R Shiny, gồm kiểm tra dữ liệu đầu vào và đối chiếu xác suất hiển thị với kết quả từ mã phân tích.
+  - Tham gia tiền xử lý, chuẩn hóa và phân tích dữ liệu nghiên cứu lâm sàng đã được loại bỏ thông tin định danh.
+  - Phát triển, huấn luyện và tối ưu hóa các mô hình học máy phục vụ dự báo lâm sàng.
+  - Thực hiện so sánh, hiệu chuẩn và thẩm định mô hình thông qua các phương pháp đánh giá thống kê phù hợp.
+  - Phân tích, trực quan hóa và diễn giải kết quả nghiên cứu.
+  - Xây dựng mã nguồn và tài liệu nghiên cứu bảo đảm tính minh bạch, khả năng tái lập và liêm chính khoa học.
+  - Hỗ trợ tích hợp và kiểm thử mô hình trên nền tảng ứng dụng nghiên cứu thử nghiệm R Shiny.
 tasks_en:
-  - Build the training table from de-identified records. Check Z-scores, fetal fraction and clinical variables available before amniocentesis against the data dictionary. Use amniotic-fluid karyotype results as the reference labels.
-  - Write R code to fit and compare logistic regression, random forest and gradient-boosted tree models. Use published confirmation probabilities by Z-score band as a benchmark.
-  - Work with the team on internal validation using bootstrap resampling. Plot calibration curves to identify risk ranges where models overestimate or underestimate the observed confirmation rate. Summarise these findings alongside Brier scores and AUC values to inform model selection.
-  - Document data preparation, training and evaluation so the team can reproduce the results. Help test the selected model in the R Shiny research prototype by checking how it handles inputs and comparing its displayed probabilities with the analysis code’s output.
+  - Preprocess, standardise and analyse de-identified clinical research data.
+  - Develop, train and optimise machine learning models for clinical prediction.
+  - Conduct model benchmarking, calibration and validation using appropriate statistical methods.
+  - Analyse, visualise and interpret research findings.
+  - Develop reproducible research code and documentation in accordance with research integrity principles.
+  - Support model integration and testing within an experimental R Shiny research application.
 requirements:
-  - Sử dụng được R hoặc Python để xử lý dữ liệu dạng bảng, huấn luyện một mô hình phân loại cơ bản và trích xuất xác suất dự báo.
-  - Có kiến thức nền tảng về học có giám sát hoặc thống kê ứng dụng. Hiểu vai trò của biến đầu vào và nhãn kết quả, cách hồi quy logistic ước tính xác suất và vì sao cần kiểm tra mô hình trên dữ liệu ngoài mẫu huấn luyện.
-  - Có thể giải thích cách xử lý dữ liệu, trình bày kết quả kiểm thử và trao đổi với nhóm khi phát hiện sai lệch. Tuân thủ quy định của đề tài về bảo mật dữ liệu và đạo đức nghiên cứu.
+  - Có kiến thức nền tảng về học máy, trí tuệ nhân tạo, khoa học dữ liệu hoặc thống kê ứng dụng.
+  - Có khả năng sử dụng Python hoặc R trong xử lý dữ liệu và xây dựng mô hình.
+  - Có tư duy khoa học, khả năng giải quyết vấn đề và tinh thần chủ động học hỏi.
+  - Có khả năng làm việc độc lập và phối hợp trong môi trường nghiên cứu liên ngành.
+  - Có trách nhiệm, cam kết với tiến độ nghiên cứu và tuân thủ các nguyên tắc về đạo đức nghiên cứu, bảo mật dữ liệu và liêm chính khoa học.
 requirements_en:
-  - Ability to use R or Python to process tabular data, train a basic classifier and obtain predicted probabilities.
-  - A foundation in supervised learning or applied statistics. You should understand the roles of predictors and outcome labels, how logistic regression estimates probabilities and why performance should be evaluated on data outside the training sample.
-  - Ability to explain data preparation choices, report test results and discuss discrepancies with the team. You must follow the project’s data protection and research ethics requirements.
+  - Foundational knowledge of machine learning, artificial intelligence, data science or applied statistics.
+  - Proficiency in Python or R for data processing and model development.
+  - Strong analytical thinking, problem-solving skills and willingness to learn.
+  - Ability to work independently and collaboratively in an interdisciplinary research environment.
+  - Commitment to research responsibilities, data confidentiality, research ethics and scientific integrity.
 preferred:
-  - Từng so sánh các mô hình dự báo trên dữ liệu dạng bảng trong một môn học hoặc dự án, chẳng hạn hồi quy logistic với rừng ngẫu nhiên hoặc cây tăng cường.
-  - Có kinh nghiệm đánh giá độ hiệu chuẩn, thẩm định mô hình bằng bootstrap hoặc tích hợp mô hình vào ứng dụng R Shiny.
-  - Có kiến thức về sàng lọc trước sinh, di truyền học hoặc sản khoa.
+  - Có kinh nghiệm phát triển các mô hình học máy trên dữ liệu dạng bảng hoặc dữ liệu y sinh.
+  - Có kiến thức về mô hình dự báo lâm sàng, hiệu chuẩn xác suất và thẩm định mô hình.
+  - Có kinh nghiệm sử dụng R, Python hoặc phát triển ứng dụng R Shiny.
+  - Có kiến thức về di truyền y học, sản phụ khoa hoặc sàng lọc trước sinh.
 preferred_en:
-  - Coursework or project experience comparing prediction models on tabular data, such as logistic regression, random forests or gradient-boosted trees.
-  - Experience assessing calibration, validating models using bootstrap resampling or integrating a model into an R Shiny application.
-  - Familiarity with prenatal screening, genetics or obstetrics.
+  - Experience developing machine learning models for tabular or biomedical data.
+  - Familiarity with clinical prediction modelling, probability calibration and model validation.
+  - Experience with R, Python or R Shiny development.
+  - Knowledge of medical genetics, obstetrics or prenatal screening.
+development:
+  - Tham gia trực tiếp vào các dự án nghiên cứu liên ngành giữa Việt Nam và Australia.
+  - Được định hướng chuyên môn bởi đội ngũ nhà nghiên cứu và cố vấn khoa học.
+  - Phát triển năng lực nghiên cứu, xây dựng mô hình AI và phân tích dữ liệu y sinh.
+  - Có cơ hội tham gia xây dựng công trình khoa học và công bố kết quả nghiên cứu, với quyền tác giả được xác định dựa trên đóng góp thực tế và các chuẩn mực học thuật.
+  - Mở rộng mạng lưới kết nối học thuật và hợp tác nghiên cứu quốc tế.
+development_en:
+  - Contribute to interdisciplinary research projects connecting Vietnam and Australia.
+  - Receive scientific guidance from researchers and scientific advisors.
+  - Develop research capabilities in biomedical AI and data science.
+  - Opportunities to contribute to scientific manuscripts and publications, with authorship determined by actual contributions and recognised academic standards.
+  - Expand academic networks and international research collaborations.
 order: 1
