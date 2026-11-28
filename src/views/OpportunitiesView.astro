@@ -1,7 +1,6 @@
 ---
 // Trang Cơ hội: các vị trí đang mở theo từng dự án (collection opportunities), mỗi vị trí là một mục
-// đóng mở (details; link #id từ trang dự án tự mở mục đó), quyền lợi, yêu cầu chung,
-// hồ sơ và quy trình ứng tuyển (collection opportunitiesPage, mỗi ngôn ngữ một file).
+// đóng mở (details; link #id từ trang dự án tự mở mục đó), quyền lợi và thông tin tiếp nhận hồ sơ (collection opportunitiesPage, mỗi ngôn ngữ một file).
 // Nút nộp hồ sơ tự hiện khi Cài đặt chung có forms.join hoặc contactEmail; chưa có thì hiện applyNote.
 import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -151,9 +150,18 @@ const positions = await Promise.all(
                     </div>
 
                     <div class="position-foot">
-                      <a class="btn btn--primary btn--sm" href="#apply">
-                        {t(lang, 'opp.howLink')}
-                      </a>
+                      {channels.form && (
+                        <a class="btn btn--primary btn--sm" href={channels.form} rel="noopener">
+                          {t(lang, 'opp.apply')}
+                          <Icon name="arrow-up-right" size={16} />
+                        </a>
+                      )}
+                      {channels.email && (
+                        <a class={channels.form ? 'btn btn--outline btn--sm' : 'btn btn--primary btn--sm'} href={`mailto:${channels.email}`}>
+                          <Icon name="mail" size={18} />
+                          {channels.form ? t(lang, 'join.email') : t(lang, 'opp.apply')}
+                        </a>
+                      )}
                       {position.project && (
                         <a class="arrow-link" href={position.project.href}>
                           {t(lang, 'opp.viewProject')}
@@ -173,69 +181,6 @@ const positions = await Promise.all(
           </p>
         )
       }
-    </div>
-  </section>
-
-  <section class="section section--alt" id="apply" aria-labelledby="application-title">
-    <div class="wrap">
-      <SectionHead align="left" title={t(lang, 'opp.howLink')} id="application-title" />
-      <div class="application-grid">
-        {(data.eligibility.length > 0 || data.documents.length > 0) && (
-          <div class="application-materials">
-            {data.eligibility.length > 0 && (
-              <div>
-                <h3>{t(lang, 'opp.eligibilityTitle')}</h3>
-                <ul class="bullets" lang={pageLang}>
-                  {data.eligibility.map((item) => <li>{item}</li>)}
-                </ul>
-              </div>
-            )}
-            {data.documents.length > 0 && (
-              <div>
-                <h3>{t(lang, 'opp.documentsTitle')}</h3>
-                <ul class="bullets" lang={pageLang}>
-                  {data.documents.map((item) => <li>{item}</li>)}
-                </ul>
-              </div>
-            )}
-          </div>
-        )}
-        {data.steps.length > 0 && (
-          <div>
-            <h3>{t(lang, 'opp.stepsTitle')}</h3>
-            <ol class="steps" role="list" lang={pageLang}>
-              {data.steps.map((step, index) => (
-                <li class="step">
-                  <span class="step-num" aria-hidden="true">{index + 1}</span>
-                  <div>
-                    <h4>{step.title}</h4>
-                    <p>{step.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        )}
-      </div>
-      {(channels.form || channels.email) && (
-        <div class="apply">
-          <div class="actions">
-            {channels.form && (
-              <a class="btn btn--primary" href={channels.form} rel="noopener">
-                {t(lang, 'opp.apply')}
-                <Icon name="arrow-up-right" size={16} />
-              </a>
-            )}
-            {channels.email && (
-              <a class={channels.form ? 'btn btn--outline' : 'btn btn--primary'} href={`mailto:${channels.email}`}>
-                <Icon name="mail" size={18} />
-                {channels.form ? t(lang, 'join.email') : t(lang, 'opp.apply')}
-              </a>
-            )}
-          </div>
-          {channels.email && <p class="email">{channels.email}</p>}
-        </div>
-      )}
     </div>
   </section>
 
@@ -470,68 +415,6 @@ const positions = await Promise.all(
     font-size: 0.9375rem;
   }
 
-  /* ---------- Yêu cầu chung, hồ sơ ---------- */
-  .application-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-    gap: var(--sp-7);
-  }
-
-  #apply {
-    scroll-margin-top: 90px;
-  }
-
-  .application-grid h3 {
-    margin-bottom: var(--sp-3);
-    font-size: var(--fs-h2);
-    color: var(--c-primary);
-  }
-
-  .application-materials {
-    display: grid;
-    align-content: start;
-    gap: var(--sp-6);
-  }
-
-  /* ---------- Quy trình ---------- */
-  .steps {
-    display: grid;
-    gap: var(--sp-4);
-    max-width: 820px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .step {
-    display: grid;
-    grid-template-columns: 44px minmax(0, 1fr);
-    gap: var(--sp-4);
-    align-items: start;
-  }
-
-  .step-num {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    background: var(--c-primary);
-    font-family: var(--font-heading);
-    font-size: 1.125rem;
-    font-weight: 700;
-    color: var(--c-paper);
-  }
-
-  .step h4 {
-    font-size: var(--fs-title);
-    color: var(--c-primary);
-  }
-
-  .step p {
-    margin-top: 2px;
-  }
-
-  .apply,
   .callout {
     margin-top: var(--sp-6);
   }
@@ -540,12 +423,6 @@ const positions = await Promise.all(
     display: flex;
     flex-wrap: wrap;
     gap: var(--sp-3);
-  }
-
-  .email {
-    margin-top: var(--sp-3);
-    font-weight: 600;
-    color: var(--c-primary);
   }
 
   .callout {
@@ -609,14 +486,10 @@ const positions = await Promise.all(
       padding: var(--sp-4) var(--sp-4) var(--sp-5);
     }
 
-    .application-grid,
     .benefits {
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .application-grid {
-      gap: var(--sp-6);
-    }
   }
 </style>
 
