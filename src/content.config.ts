@@ -153,6 +153,19 @@ const people = defineCollection({
       affiliation_en: z.string().optional(),
       cardAffiliation: z.string().optional(),
       cardAffiliation_en: z.string().optional(),
+      /** Nội dung thẻ người hướng dẫn trên trang Đội ngũ nghiên cứu. */
+      supervisorCard: z.object({
+        order: z.number().int().positive(),
+        name: z.string(),
+        name_en: z.string(),
+        qualifications: z.string(),
+        qualifications_en: z.string(),
+        qualificationLabel: z.enum(['academicTitles', 'qualification', 'qualifications']).default('qualifications'),
+        researchExperience: z.string().optional(),
+        researchExperience_en: z.string().optional(),
+        interests: z.array(z.string()).min(1).max(3).optional(),
+        interests_en: z.array(z.string()).min(1).max(3).optional(),
+      }).optional(),
       /** Chức vụ tại đơn vị công tác (ví dụ "Trưởng khoa Công nghệ phần mềm"); khác với vai trò tại nhóm trong `roles`. */
       position: z.string().optional(),
       position_en: z.string().optional(),

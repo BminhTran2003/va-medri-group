@@ -1,5 +1,15 @@
 ---
 name: Nguyễn Thị Bích Vân
+supervisorCard:
+  order: 2
+  name: TS.BS.CKII. Nguyễn Thị Bích Vân
+  name_en: Dr Thi Bich Van Nguyen
+  qualifications: Tiến sĩ, Bác sĩ chuyên khoa II
+  qualifications_en: MD, PhD, Level II Specialist in Obstetrics and Gynaecology
+  interests_en:
+    - Fetal Medicine
+    - Fetal Morphology Ultrasound
+    - Prenatal Screening and Diagnosis
 photo: ./photo.jpg
 photoConsent: true
 # Nguồn: giới thiệu VI/EN chính thức do nhóm cung cấp (28/11/2026); chức vụ, học vấn, giải thưởng theo

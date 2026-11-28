@@ -1,10 +1,23 @@
 ---
 name: Nguyễn Anh Dũng
+supervisorCard:
+  order: 3
+  name: TS. Nguyễn Anh Dũng
+  name_en: Dr Anh Dung Nguyen
+  qualificationLabel: qualification
+  qualifications: Tiến sĩ Vật lý sinh học
+  qualifications_en: PhD in Biophysics
+  researchExperience: Nghiên cứu sau tiến sĩ tại Đại học Texas tại Austin, Hoa Kỳ (2024–2025).
+  researchExperience_en: Postdoctoral Research at the University of Texas at Austin, United States (2024–2025).
+  interests:
+    - Lý sinh học
+    - Cơ sinh học tế bào
+    - Kính hiển vi lực nguyên tử (AFM)
 # Ảnh chân dung do nhóm chọn từ mục About trên trang cá nhân của thầy (28/11/2026).
 # https://anhdungnguyen.weebly.com/uploads/1/2/2/0/122014250/editor/image3.jpg?1603700040
 photo: ./photo.jpg
 photoConsent: true
-affiliation: Trường Điện - Điện tử, Đại học Công nghiệp Hà Nội
+affiliation: Trường Điện – Điện tử, Đại học Công nghiệp Hà Nội
 affiliation_en: School of Electrical and Electronic Engineering, Hanoi University of Industry
 cardAffiliation: Nghiên cứu sau tiến sĩ tại UT Austin (2024–2025)
 cardAffiliation_en: Postdoctoral Fellow at UT Austin (2024–2025)

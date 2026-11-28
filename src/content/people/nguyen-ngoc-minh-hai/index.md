@@ -1,5 +1,15 @@
 ---
 name: Nguyễn Ngọc Minh Hải
+supervisorCard:
+  order: 4
+  name: ThS.BS. Nguyễn Ngọc Minh Hải
+  name_en: Dr Ngoc Minh Hai Nguyen
+  qualifications: Thạc sĩ, Bác sĩ
+  qualifications_en: MD, MSc
+  interests_en:
+    - Obstetrics and Gynaecology
+    - Obstetric Ultrasound
+    - Gynaecological Laparoscopic Surgery
 # Nguồn: CV và giới thiệu VI/EN chính thức do nhóm cung cấp (26/11/2026).
 # Học vấn, công bố, giải thưởng: bổ sung theo Lý lịch khoa học (14/10/2026); tác giả và DOI đối chiếu
 # trên CrossRef. Không đưa ngày sinh, nơi sinh, quê quán, địa chỉ, số điện thoại, email.

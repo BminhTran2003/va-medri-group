@@ -15,6 +15,7 @@ import {
   getPeople,
   getSettings,
   loc,
+  locList,
   profileUrl,
   type Localized,
 } from '../lib/content';
@@ -66,16 +67,22 @@ const current = people.flatMap((person) => {
     .filter((role) => role.term === term)
     .sort((a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group));
   if (!roles.length) return [];
-  const affiliation = cardAffiliation(person, lang);
-  const interests: { items: string[]; lang: Lang } =
-    lang === 'en' && person.data.interests_en.length > 0
-      ? { items: person.data.interests_en, lang: 'en' }
-      : { items: person.data.interests, lang: 'vi' };
-  return [{ person, role: roles[0], affiliation, interests, areas: areasOf.get(person.id) ?? [] }];
+  const role = roles[0];
+  const supervisor = role.group === 'mentor' ? person.data.supervisorCard : undefined;
+  const affiliation = supervisor ? loc(person.data, 'affiliation', lang) : cardAffiliation(person, lang);
+  const interests = locList({
+    interests: supervisor?.interests ?? person.data.interests,
+    interests_en: supervisor?.interests_en ?? person.data.interests_en,
+  }, 'interests', lang);
+  return [{ person, role, supervisor, affiliation, interests, areas: areasOf.get(person.id) ?? [] }];
 });
 const groups = GROUPS.map((group) => ({
   group,
-  items: current.filter((item) => item.role.group === group).sort(byName),
+  items: current.filter((item) => item.role.group === group).sort((a, b) => {
+    const orderA = a.supervisor?.order ?? Number.MAX_SAFE_INTEGER;
+    const orderB = b.supervisor?.order ?? Number.MAX_SAFE_INTEGER;
+    return orderA - orderB || byName(a, b);
+  }),
 })).filter((g) => g.items.length > 0);
 
 /** Nút lọc: các hướng có ít nhất một thành viên hiện tại. */
@@ -235,8 +242,11 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
 
             {FEATURED.includes(group) ? (
               <ul class="features" role="list">
-                {items.map(({ person, role, affiliation, interests, areas }) => {
+                {items.map(({ person, role, supervisor, affiliation, interests, areas }) => {
                   const title = roleTitle(role);
+                  const name = supervisor ? loc(supervisor, 'name', lang).text : person.data.name;
+                  const qualifications = supervisor && loc(supervisor, 'qualifications', lang);
+                  const experience = supervisor && loc(supervisor, 'researchExperience', lang);
                   const url = profileUrl(person, lang);
                   const links = personLinks(person);
                   return (
@@ -249,23 +259,43 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
                           <h3 class="name">
                             {url ? (
                               <a class="profile-link" href={url}>
-                                {person.data.name}
+                                {name}
                               </a>
                             ) : (
-                              person.data.name
+                              name
                             )}
                           </h3>
-                          {title && (
+                          {!supervisor && title && (
                             <p class="title" lang={differs(title.lang)}>
                               {title.text}
                             </p>
                           )}
-                          {affiliation.text && (
+                          {!supervisor && affiliation.text && (
                             <p class="affiliation" lang={differs(affiliation.lang)}>
                               {affiliation.text}
                             </p>
                           )}
                         </div>
+                        {supervisor && qualifications && (
+                          <dl class="supervisor-details">
+                            <div>
+                              <dt>{t(lang, `people.card.${supervisor.qualificationLabel}`)}</dt>
+                              <dd lang={differs(qualifications.lang)}>{qualifications.text}</dd>
+                            </div>
+                            {affiliation.text && (
+                              <div>
+                                <dt>{t(lang, affiliation.text.includes(';') ? 'people.card.affiliations' : 'people.card.affiliation')}</dt>
+                                <dd lang={differs(affiliation.lang)}>{affiliation.text}</dd>
+                              </div>
+                            )}
+                            {experience?.text && (
+                              <div>
+                                <dt>{t(lang, 'people.card.experience')}</dt>
+                                <dd lang={differs(experience.lang)}>{experience.text}</dd>
+                              </div>
+                            )}
+                          </dl>
+                        )}
                         {interests.items.length > 0 && (
                           <div class="feature-interests">
                             <p class="feature-label">{t(lang, 'person.interests')}</p>
@@ -664,6 +694,24 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
     line-height: 1.3;
   }
 
+  .supervisor-details {
+    display: grid;
+    gap: var(--sp-2);
+    margin: var(--sp-3) 0 0;
+    color: var(--c-text-2);
+    font-size: var(--fs-small);
+    line-height: 1.5;
+  }
+
+  .supervisor-details dt {
+    font-weight: 650;
+    color: var(--c-text);
+  }
+
+  .supervisor-details dd {
+    margin: 0;
+  }
+
   .feature-interests {
     margin-top: var(--sp-4);
     padding-top: var(--sp-3);
@@ -1024,8 +1072,13 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
     }
 
     .feature-interests,
+    .supervisor-details,
     .feature-foot {
       grid-column: 1 / -1;
+    }
+
+    .supervisor-details {
+      margin: var(--sp-3) var(--sp-4) 0;
     }
 
     .feature-interests {

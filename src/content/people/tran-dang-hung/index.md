@@ -1,5 +1,16 @@
 ---
 name: Trần Đăng Hưng
+supervisorCard:
+  order: 1
+  name: PGS.TS.NGƯT. Trần Đăng Hưng
+  name_en: Associate Professor Dr Dang Hung Tran
+  qualificationLabel: academicTitles
+  qualifications: Phó Giáo sư, Tiến sĩ, Nhà giáo ưu tú
+  qualifications_en: Associate Professor, PhD, Meritorious Teacher
+  interests_en:
+    - Artificial Intelligence
+    - Bioinformatics and Computational Biology
+    - Machine Learning and Deep Learning
 # Ảnh: trang cán bộ HaUI-SICT (sict.haui.edu.vn/vn/html/can-bo-giang-vien/pgs-ts-tran-dang-hung), 1086×1448 px; thầy đã đồng ý cho dùng (26/11/2026).
 photo: ./photo.jpg
 photoConsent: true
