@@ -17,7 +17,7 @@ bio: |
 
   Ông là tác giả và đồng tác giả của hơn 60 công trình khoa học được công bố tại các hội nghị và tạp chí trong nước và quốc tế, tiêu biểu như BMC Bioinformatics, BMC Medical Genomics, BMC Medical Informatics and Decision Making, Scientific Reports và Discover Artificial Intelligence. Bên cạnh việc chủ trì và tham gia nhiều đề tài nghiên cứu khoa học, ông còn tích cực đóng góp cho cộng đồng học thuật quốc tế thông qua hoạt động tổ chức và phản biện tại các hội nghị khoa học như PRICAI, PAKDD, IUKM và KSE.
 
-  Tại VA-MedRI Group, PGS.TS. Trần Đăng Hưng đảm nhiệm vai trò cố vấn khoa học, định hướng chuyên môn và phương pháp nghiên cứu trong lĩnh vực ứng dụng trí tuệ nhân tạo vào ung thư học. Với kinh nghiệm nghiên cứu và đào tạo, ông góp phần bồi dưỡng thế hệ nhà khoa học trẻ, thúc đẩy sự giao thoa giữa khoa học máy tính và y học, đồng thời phát triển mạng lưới hợp tác nghiên cứu liên ngành giữa Việt Nam và Australia.
+  Tại VA-MedRI Group, PGS.TS. Trần Đăng Hưng đảm nhiệm vai trò người hướng dẫn khoa học, định hướng chuyên môn và phương pháp nghiên cứu trong lĩnh vực ứng dụng trí tuệ nhân tạo vào ung thư học. Với kinh nghiệm nghiên cứu và đào tạo, ông góp phần bồi dưỡng thế hệ nhà khoa học trẻ, thúc đẩy sự giao thoa giữa khoa học máy tính và y học, đồng thời phát triển mạng lưới hợp tác nghiên cứu liên ngành giữa Việt Nam và Australia.
 bio_en: |
   Associate Professor Dr Dang Hung Tran is the Dean of the Faculty of Software Engineering, School of Information and Communications Technology, Hanoi University of Industry. He previously served as Dean of the Faculty of Information Technology at Hanoi National University of Education from 2015 to 2024.
 
@@ -27,7 +27,7 @@ bio_en: |
 
   Associate Professor Tran has authored and co-authored more than 60 scientific publications in national and international journals and conferences, including BMC Bioinformatics, BMC Medical Genomics, BMC Medical Informatics and Decision Making, Scientific Reports and Discover Artificial Intelligence. Alongside leading and participating in numerous research projects, he actively contributes to the international scientific community through conference organisation and peer review at conferences such as PRICAI, PAKDD, IUKM and KSE.
 
-  At VA-MedRI Group, Associate Professor Tran serves as a Scientific Advisor, providing scientific and methodological guidance for research in Artificial Intelligence in Oncology. Drawing on his extensive research and academic experience, he contributes to nurturing the next generation of researchers, bridging computer science and medicine, and fostering interdisciplinary research collaboration between Vietnam and Australia.
+  At VA-MedRI Group, Associate Professor Tran serves as a Research Supervisor, providing scientific and methodological guidance for research in Artificial Intelligence in Oncology. Drawing on his extensive research and academic experience, he contributes to nurturing the next generation of researchers, bridging computer science and medicine, and fostering interdisciplinary research collaboration between Vietnam and Australia.
 interests:
   - Trí tuệ nhân tạo
   - Tin sinh học và sinh học tính toán
@@ -77,7 +77,7 @@ links:
 roles:
   - term: '2026-2028'
     group: mentor
-    title: PGS.TS., Nhà giáo ưu tú – cố vấn và hướng dẫn khoa học
-    title_en: Associate Professor, PhD – scientific advisor and research mentor
+    title: PGS.TS., Nhà giáo ưu tú – Người hướng dẫn khoa học
+    title_en: Associate Professor, PhD – Research Supervisor
     area: ai-ung-thu-hoc
 ---

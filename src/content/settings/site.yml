@@ -17,16 +17,16 @@ joinTracks:
   - icon: seedling
     title: Sinh viên, học viên
     title_en: Students and trainees
-    text: Sinh viên và học viên tại Việt Nam hoặc Australia có thể tham gia các dự án nghiên cứu dưới sự hướng dẫn của cố vấn khoa học.
-    text_en: Students and trainees in Vietnam and Australia can join a research team and work under the guidance of a scientific advisor.
+    text: Sinh viên và học viên tại Việt Nam hoặc Australia có thể tham gia dự án và làm việc cùng người hướng dẫn khoa học.
+    text_en: Students and trainees in Vietnam and Australia can join a research team and work under the guidance of a research supervisor.
   - icon: flask
     title: Đề xuất đề tài
     title_en: Propose a project
     text: Các nhóm có ý tưởng nghiên cứu có thể tìm hiểu điều kiện nhận kinh phí và hỗ trợ chuyên môn của Quỹ MEDSEED. Quỹ công bố thông tin đăng ký trong kế hoạch hằng năm.
     text_en: Prospective teams can review the MEDSEED Fund’s criteria for seed funding and academic mentorship. The Fund publishes application details in its annual plan.
   - icon: stethoscope
-    title: Cố vấn, chuyên gia
-    title_en: Scientific advisors and experts
+    title: Người hướng dẫn khoa học và chuyên gia
+    title_en: Research supervisors and experts
     text: Bác sĩ, giảng viên và nhà khoa học có thể hướng dẫn các nhóm xác định câu hỏi nghiên cứu, thiết kế nghiên cứu và chuẩn bị bản thảo để công bố.
     text_en: Clinicians, lecturers and scientists can advise teams on research questions, study design and manuscript preparation.
 socials: []

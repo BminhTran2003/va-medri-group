@@ -35,7 +35,7 @@ bio: |
 
   Bên cạnh hoạt động chuyên môn và nghiên cứu khoa học, bà tích cực tham gia đào tạo đại học và sau đại học, bao gồm các chương trình đào tạo quốc tế bằng tiếng Anh và tiếng Pháp. Bà đã hướng dẫn thành công 6 học viên cao học, 3 bác sĩ nội trú và 2 bác sĩ chuyên khoa, đồng thời đang hướng dẫn 2 nghiên cứu sinh và 3 bác sĩ nội trú. Nhiều công trình nghiên cứu của sinh viên dưới sự hướng dẫn của bà đã đạt giải thưởng tại các hội nghị và cuộc thi nghiên cứu khoa học.
 
-  Tại VA-MedRI Group, TS.BS. Nguyễn Thị Bích Vân đảm nhiệm vai trò cố vấn khoa học, định hướng chuyên môn lâm sàng và phương pháp nghiên cứu cho các dự án liên ngành kết hợp y học với trí tuệ nhân tạo, tập trung vào dự đoán trạng thái thụ thể sinh học trong ung thư vú, phân tích hình ảnh siêu âm u vú và phát triển mô hình ước tính xác suất cá thể hóa xác nhận bất thường nhiễm sắc thể thai nhi sau kết quả sàng lọc trước sinh không xâm lấn (NIPT) nguy cơ cao. Với kinh nghiệm chuyên sâu trong thực hành lâm sàng, đào tạo và nghiên cứu, bà góp phần bồi dưỡng thế hệ nhà nghiên cứu trẻ, tăng cường sự gắn kết giữa khoa học công nghệ và thực tiễn y học.
+  Tại VA-MedRI Group, TS.BS. Nguyễn Thị Bích Vân đảm nhiệm vai trò người hướng dẫn khoa học, định hướng chuyên môn lâm sàng và phương pháp nghiên cứu cho các dự án liên ngành kết hợp y học với trí tuệ nhân tạo, tập trung vào dự đoán trạng thái thụ thể sinh học trong ung thư vú, phân tích hình ảnh siêu âm u vú và phát triển mô hình ước tính xác suất cá thể hóa xác nhận bất thường nhiễm sắc thể thai nhi sau kết quả sàng lọc trước sinh không xâm lấn (NIPT) nguy cơ cao. Với kinh nghiệm chuyên sâu trong thực hành lâm sàng, đào tạo và nghiên cứu, bà góp phần bồi dưỡng thế hệ nhà nghiên cứu trẻ, tăng cường sự gắn kết giữa khoa học công nghệ và thực tiễn y học.
 bio_en: |
   Dr Thi Bich Van Nguyen is a Senior Lecturer in the Department of Obstetrics and Gynaecology at Hanoi Medical University, with over 25 years of experience in clinical practice, medical education and scientific research. She completed her medical degree and residency training at Hanoi Medical University, followed by a Level II Specialist qualification and a PhD in Obstetrics and Gynaecology.
 
@@ -47,7 +47,7 @@ bio_en: |
 
   Alongside her clinical and research activities, she is actively involved in undergraduate and postgraduate medical education, including international teaching programmes delivered in English and French. She has successfully supervised six master's students, three medical residents and two specialist trainees, and currently supervises two PhD candidates and three medical residents. Several student research projects conducted under her supervision have received awards at scientific conferences and research competitions.
 
-  At VA-MedRI Group, Dr Nguyen serves as a Scientific Advisor, providing clinical and methodological guidance for interdisciplinary research integrating medicine and artificial intelligence. Her contributions focus on breast cancer receptor status prediction, breast ultrasound image analysis and individualised probability estimation of confirmed fetal chromosomal abnormalities following high-risk non-invasive prenatal testing (NIPT). Drawing on her extensive experience in clinical practice, medical education and scientific research, she contributes to nurturing the next generation of researchers and strengthening the connection between technological innovation and clinical medicine.
+  At VA-MedRI Group, Dr Nguyen serves as a Research Supervisor, providing clinical and methodological guidance for interdisciplinary research integrating medicine and artificial intelligence. Her contributions focus on breast cancer receptor status prediction, breast ultrasound image analysis and individualised probability estimation of confirmed fetal chromosomal abnormalities following high-risk non-invasive prenatal testing (NIPT). Drawing on her extensive experience in clinical practice, medical education and scientific research, she contributes to nurturing the next generation of researchers and strengthening the connection between technological innovation and clinical medicine.
 interests:
   - Y học bào thai
   - Siêu âm hình thái thai nhi
@@ -125,7 +125,7 @@ awards_en:
 roles:
   - term: '2026-2028'
     group: mentor
-    title: Tiến sĩ, Bác sĩ chuyên khoa II – hướng dẫn khoa học
-    title_en: MD, PhD, Level II Specialist – scientific supervisor
+    title: Tiến sĩ, Bác sĩ chuyên khoa II – Người hướng dẫn khoa học
+    title_en: MD, PhD, Level II Specialist – Research Supervisor
     area: ai-ung-thu-hoc
 ---

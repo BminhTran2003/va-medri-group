@@ -19,7 +19,7 @@ bio: |
 
   Các công trình của những nhóm nghiên cứu mà anh tham gia đã được trao Giải Nhì tại Hội nghị Khoa học sinh viên Trường Đại học Y Hà Nội lần thứ XI năm 2025 và Giải Ba tại Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội năm 2026.
 
-  Tại VA-MedRI Group, ThS.BS. Nguyễn Ngọc Minh Hải đảm nhiệm vai trò cố vấn khoa học, đóng góp chuyên môn lâm sàng và định hướng các nghiên cứu liên ngành kết hợp y học với trí tuệ nhân tạo, tập trung vào ung thư vú, sàng lọc và chẩn đoán trước sinh, hướng tới phát triển các giải pháp công nghệ phục vụ chăm sóc sức khỏe phụ nữ, bà mẹ và thai nhi.
+  Tại VA-MedRI Group, ThS.BS. Nguyễn Ngọc Minh Hải đảm nhiệm vai trò người hướng dẫn khoa học, đóng góp chuyên môn lâm sàng và định hướng các nghiên cứu liên ngành kết hợp y học với trí tuệ nhân tạo, tập trung vào ung thư vú, sàng lọc và chẩn đoán trước sinh, hướng tới phát triển các giải pháp công nghệ phục vụ chăm sóc sức khỏe phụ nữ, bà mẹ và thai nhi.
 bio_en: |
   Dr Ngoc Minh Hai Nguyen is a physician specialising in Obstetrics and Gynaecology at Hanoi Medical University Hospital. He obtained his medical degree from Hanoi Medical University in 2022 and completed a research-oriented Master's programme in Obstetrics and Gynaecology at Hanoi Medical University and the National Hospital of Obstetrics and Gynecology between 2023 and 2025. In October 2025, he was assigned to provide clinical support at Luc Yen Regional Medical Centre.
 
@@ -29,7 +29,7 @@ bio_en: |
 
   Research teams to which he has contributed received Second Prize at the 11th Hanoi Medical University Student Scientific Research Conference in 2025 and Third Prize at the Hanoi Medical University Young Scientists Conference in 2026.
 
-  At VA-MedRI Group, Dr Nguyen serves as a Scientific Advisor, providing clinical expertise and scientific guidance for interdisciplinary research integrating medicine and artificial intelligence, with particular emphasis on breast cancer, prenatal screening and diagnosis, and technology-driven solutions for women's health and maternal–fetal healthcare.
+  At VA-MedRI Group, Dr Nguyen serves as a Research Supervisor, providing clinical expertise and scientific guidance for interdisciplinary research integrating medicine and artificial intelligence, with particular emphasis on breast cancer, prenatal screening and diagnosis, and technology-driven solutions for women's health and maternal–fetal healthcare.
 interests:
   - Sản phụ khoa
   - Siêu âm sản khoa

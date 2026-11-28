@@ -95,7 +95,7 @@ collections:
         required: false
         i18n: duplicate
       - name: mentors
-        label: Người hướng dẫn
+        label: Người hướng dẫn khoa học
         widget: relation
         collection: people
         value_field: '{{slug}}'
@@ -456,7 +456,7 @@ collections:
               - { label: Ban điều hành, value: committee }
               - { label: Thành viên chính (Lead Member), value: lead }
               - { label: Thành viên (Member), value: member }
-              - { label: Cố vấn khoa học, value: mentor }
+              - { label: Người hướng dẫn khoa học, value: mentor }
           - { name: title, label: Chức danh, widget: string, required: false }
           - { name: title_en, label: Chức danh (EN), widget: string, required: false }
           - name: area

@@ -124,14 +124,13 @@ for (const { file, value } of data.people.values()) {
   }
 }
 
-// Vai trò trong dự án phải khớp vai trò trong nhóm: cố vấn của dự án là người thuộc nhóm cố vấn
-// (hoặc trưởng nhóm, ban điều hành); chủ nhiệm không đồng thời nằm trong thành viên hay cố vấn.
+// Kiểm tra vai trò của người hướng dẫn khoa học và tránh ghi trùng chủ nhiệm trong nhóm thực hiện.
 const SENIOR = new Set(['mentor', 'lead', 'committee']);
 for (const { file, value } of data.projects.values()) {
   for (const id of asList(value.mentors)) {
     const roles = asList(data.people.get(id)?.value.roles);
     if (roles.length > 0 && !roles.some((role) => SENIOR.has(role?.group))) {
-      fail(file, `mentors: "${id}" không thuộc nhóm cố vấn trong hồ sơ (roles.group)`);
+      fail(file, `mentors: "${id}" cần có vai trò người hướng dẫn khoa học, thành viên chính hoặc ban điều hành trong hồ sơ (roles.group)`);
     }
   }
   const leads = new Set(asList(value.leads));
