@@ -35,7 +35,7 @@ const sections = [
   { id: 'other', count: other.length },
 ].filter((section) => section.count > 0);
 const alt = (id: string) => sections.findIndex((section) => section.id === id) % 2 === 1;
-const title = t(lang, 'nav.outputs');
+const title = t(lang, 'outputs.title');
 const settings = await getSettings();
 const jsonLd = outputsJsonLd(outputs, lang, Astro.site!, {
   name: title,
