@@ -58,16 +58,6 @@ const roleTitle = (role: Role): Localized | undefined => (role.title ? loc(role,
 const mainTitle = mainRole ? roleTitle(mainRole) : undefined;
 const statusLabel = isAlumni ? t(lang, 'person.alumni') : mainRole ? groupLabel(mainRole) : undefined;
 
-/** Hướng nghiên cứu đang tham gia (cựu thành viên: theo nhiệm kỳ gần nhất), không trùng. */
-const roleAreas = [
-  ...new Map(
-    (isAlumni ? roles.filter((role) => role.term === mainRole?.term) : currentRoles).flatMap((role) => {
-      const area = areaOf(role);
-      return area ? [[area.id, area] as const] : [];
-    }),
-  ).values(),
-];
-
 /* ---------- Nội dung tự điền ---------- */
 const position = data.position ? loc(data, 'position', lang) : undefined;
 /** Nhiều chức vụ: mỗi chức vụ một dòng trong trường position. */
@@ -268,31 +258,6 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
               {interests.items.map((item) => (
                 <li>{item}</li>
               ))}
-            </ul>
-          </section>
-        )
-      }
-
-      {
-        roleAreas.length > 0 && (
-          <section aria-labelledby="areas-title">
-            <SectionHead title={t(lang, 'person.areas')} id="areas-title" align="left" />
-            <ul class="rows" role="list">
-              {roleAreas.map((area) => {
-                const name = loc(area.data, 'name', lang);
-                const summary = loc(area.data, 'summary', lang);
-                return (
-                  <li class="row surface">
-                    <span class="row-icon">
-                      <Icon name={area.data.icon} size={22} />
-                    </span>
-                    <div class="row-body">
-                      <h3 lang={differs(name.lang)}>{name.text}</h3>
-                      <p lang={differs(summary.lang)}>{summary.text}</p>
-                    </div>
-                  </li>
-                );
-              })}
             </ul>
           </section>
         )
@@ -579,7 +544,7 @@ const jsonLd = personJsonLd(person, lang, Astro.site!, {
     color: var(--c-text);
   }
 
-  /* Hàng thẻ: hướng nghiên cứu, dự án, kết quả, ghi chép */
+  /* Hàng thẻ: dự án, kết quả, ghi chép */
   .rows {
     display: grid;
     gap: var(--sp-4);
