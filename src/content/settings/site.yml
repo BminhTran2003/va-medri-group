@@ -15,18 +15,18 @@ currentTerm: '2026-2028'
 sampleContent: false
 joinTracks:
   - icon: seedling
-    title: Sinh viên, học viên
-    title_en: Students and trainees
-    text: Sinh viên và học viên tại Việt Nam hoặc Australia có thể tham gia dự án và làm việc cùng người hướng dẫn khoa học.
-    text_en: Students and trainees in Vietnam and Australia can join a research team and work under the guidance of a research supervisor.
+    title: Sinh viên và nhà nghiên cứu trẻ
+    title_en: Students and Early-Career Researchers
+    text: Khám phá cơ hội tham gia các dự án nghiên cứu liên ngành, phát triển năng lực học thuật và mở rộng mạng lưới hợp tác quốc tế dưới sự đồng hành của đội ngũ hướng dẫn khoa học.
+    text_en: Explore opportunities to contribute to interdisciplinary research, develop academic capabilities and expand international research networks under the guidance of experienced research supervisors.
   - icon: flask
-    title: Đề xuất đề tài
-    title_en: Propose a project
-    text: Các nhóm có ý tưởng nghiên cứu có thể tìm hiểu điều kiện nhận kinh phí và hỗ trợ chuyên môn của Quỹ MEDSEED. Quỹ công bố thông tin đăng ký trong kế hoạch hằng năm.
-    text_en: Prospective teams can review the MEDSEED Fund’s criteria for seed funding and academic mentorship. The Fund publishes application details in its annual plan.
+    title: Đề xuất ý tưởng nghiên cứu
+    title_en: Research Proposals
+    text: Hiện thực hóa những ý tưởng khoa học tiềm năng thông qua hợp tác nghiên cứu, kết nối nguồn lực, hỗ trợ chuyên môn và cơ hội tiếp cận kinh phí từ Quỹ MEDSEED.
+    text_en: Bring promising scientific ideas to life through research collaboration, access to resources, scientific guidance and funding opportunities through MEDSEED.
   - icon: stethoscope
-    title: Người hướng dẫn khoa học và chuyên gia
-    title_en: Research supervisors and experts
-    text: Bác sĩ, giảng viên và nhà khoa học có thể hướng dẫn các nhóm xác định câu hỏi nghiên cứu, thiết kế nghiên cứu và chuẩn bị bản thảo để công bố.
-    text_en: Clinicians, lecturers and scientists can advise teams on research questions, study design and manuscript preparation.
+    title: Nhà khoa học và chuyên gia
+    title_en: Scientists and Experts
+    text: Chia sẻ tri thức, kinh nghiệm và chuyên môn, đồng hành cùng thế hệ nhà nghiên cứu trẻ, thúc đẩy hợp tác liên ngành và kiến tạo những giá trị khoa học bền vững.
+    text_en: Share knowledge, experience and expertise, empower the next generation of researchers, foster interdisciplinary collaboration and create lasting scientific value.
 socials: []

@@ -11,7 +11,6 @@ import { t, type UIKey } from '../i18n/ui';
 import {
   cardAffiliation,
   getAreaDetails,
-  getOpenOpportunities,
   getPeople,
   getSettings,
   loc,
@@ -31,11 +30,11 @@ interface Props {
 // và tối đa ba lĩnh vực quan tâm bên phải). Nghiên cứu viên chính và nghiên cứu viên: lưới thẻ dọc.
 // Thẻ có icon liên kết học thuật (Google Scholar, ORCID, LinkedIn…). Dưới 640px mọi thẻ thành hàng
 // ngang. Cựu thành viên: danh sách theo nhiệm kỳ kèm nơi đang làm, học (chức vụ, đơn vị trong hồ sơ).
-// Cuối trang là dải kêu gọi tham gia (JoinBand) kèm số vị trí đang tuyển.
+// Cuối trang là dải kêu gọi tham gia (JoinBand).
 const { lang } = Astro.props;
 const settings = await getSettings();
 const term = settings.currentTerm;
-const [people, details, openings] = await Promise.all([getPeople(), getAreaDetails(term), getOpenOpportunities()]);
+const [people, details] = await Promise.all([getPeople(), getAreaDetails(term)]);
 
 type Person = CollectionEntry<'people'>;
 type Role = Person['data']['roles'][number];
@@ -457,7 +456,7 @@ const countLabel = (count: number) => t(lang, count === 1 ? 'people.countOne' : 
     )
   }
 
-  <JoinBand lang={lang} blend={false} openings={openings.length} id="people-join-title" />
+  <JoinBand lang={lang} blend={false} id="people-join-title" />
 </BaseLayout>
 
 <style>

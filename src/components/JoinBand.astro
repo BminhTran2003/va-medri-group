@@ -1,7 +1,7 @@
 ---
 // Dải kêu gọi tham gia (kiểu "Call for PhD Applications"): hình minh hoạ bên trái, khối xanh bên phải
 // gồm tiêu đề "Tham gia {tên nhóm}", các hình thức tham gia (Cài đặt chung → joinTracks), kỳ chương
-// trình đang mở nhận bài nếu có, nút sang trang Tham gia. Dùng ở trang chủ và cuối trang Thành viên.
+// trình đang mở nhận bài nếu có, liên kết tới trang Cơ hội và Tham gia. Dùng ở trang chủ và cuối trang Thành viên.
 // Không có hình thức tham gia nào thì ẩn.
 import Icon from './Icon.astro';
 import ProjectArt from './ProjectArt.astro';
@@ -14,13 +14,11 @@ interface Props {
   lang: Lang;
   /** true: nền nửa trên xám, nửa dưới trắng để dải nối hai mục (trang chủ); false: nền trắng, có lề trên. */
   blend?: boolean;
-  /** Số vị trí đang tuyển; lớn hơn 0 thì thêm nút sang trang Cơ hội. */
-  openings?: number;
   /** id của tiêu đề, đổi khi một trang có hai dải. */
   id?: string;
 }
 
-const { lang, blend = true, openings = 0, id = 'join-title' } = Astro.props;
+const { lang, blend = true, id = 'join-title' } = Astro.props;
 const settings = await getSettings();
 const labName = loc(settings, 'labName', lang).text;
 const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
@@ -37,7 +35,10 @@ const programTitle = edition ? await getProgramTitle(edition.data.program.id, la
             <ProjectArt seed="tham-gia" variant="network" />
           </div>
           <div class="cta-body">
-            <h2 id={id}>{t(lang, 'home.joinCta', { name: labName })}</h2>
+            <header>
+              <h2 id={id}>{t(lang, 'home.joinCta', { name: labName })}</h2>
+              <p class="cta-lede">{t(lang, 'home.joinLede')}</p>
+            </header>
             <ul class="checks" role="list">
               {settings.joinTracks.map((track) => {
                 const title = loc(track, 'title', lang);
@@ -61,13 +62,11 @@ const programTitle = edition ? await getProgramTitle(edition.data.program.id, la
               </p>
             )}
             <div class="cta-action">
-              {openings > 0 && (
-                <a class="btn btn--ghost-dark" href={route('opportunities', lang)}>
-                  {t(lang, 'opp.openTitle')} ({openings})
-                </a>
-              )}
+              <a class="btn btn--ghost-dark" href={route('opportunities', lang)}>
+                {t(lang, 'home.joinExplore')}
+              </a>
               <a class="btn btn--light" href={route('join', lang)}>
-                {t(lang, 'home.ctaJoin')}
+                {t(lang, 'home.joinUs')}
               </a>
             </div>
           </div>
@@ -112,6 +111,11 @@ const programTitle = edition ? await getProgramTitle(edition.data.program.id, la
     line-height: 1.35;
   }
 
+  .cta-lede {
+    margin-top: var(--sp-2);
+    line-height: 1.6;
+  }
+
   .checks {
     display: grid;
     gap: var(--sp-4);
@@ -153,6 +157,13 @@ const programTitle = edition ? await getProgramTitle(edition.data.program.id, la
     .cta-art {
       height: 160px;
       min-height: 0;
+    }
+  }
+
+  @media (max-width: 479px) {
+    .cta-action {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>
