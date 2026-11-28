@@ -100,11 +100,6 @@ const eyebrow = asWritten(loc(settings, 'heroEyebrow', lang));
 const heroTitle = loc(settings, 'heroTitle', lang);
 const heroLede = loc(settings, 'heroLede', lang);
 const differs = (textLang: Lang) => (textLang !== lang ? textLang : undefined);
-/** Thẻ nổi quanh địa cầu ở hero: các lĩnh vực nghiên cứu (tối đa 3), dẫn tới trang lĩnh vực. */
-const heroTags = areas.slice(0, 3).map((area) => {
-  const name = loc(area.data, 'name', lang);
-  return { text: name.text, lang: differs(name.lang), href: areaUrl(area.id, lang), icon: area.data.icon };
-});
 
 /** Ngày tách thành ["15", "11.2026"] (VI) hoặc ["15", "Nov 2026"] (EN) cho ô ngày của tin. */
 const dateParts = (date: Date) => datePartsOf(date, lang);
@@ -130,7 +125,7 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
       </div>
     </div>
     <div class="hero-visual">
-      <HeroArt lang={lang} tags={heroTags} />
+      <HeroArt lang={lang} />
     </div>
   </section>
 
@@ -1212,7 +1207,7 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
   /* ---------- Màn hình hẹp ---------- */
   @media (max-width: 1023px) {
     /* Một cột: địa cầu nhô lên từ mép dưới như đường chân trời, nằm hẳn dưới các nút;
-       bỏ nhãn và thẻ nổi. Phần nhìn thấy cao 0,55 đường kính. */
+       bỏ nhãn. Phần nhìn thấy cao 0,55 đường kính. */
     .hero {
       --g: min(110vw, 620px);
       --gx: 50%;
@@ -1238,7 +1233,6 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
     }
 
     .hero-visual :global(.place),
-    .hero-visual :global(.tags),
     .hero-visual :global(.rings) {
       display: none;
     }
