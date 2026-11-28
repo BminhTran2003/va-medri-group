@@ -161,11 +161,9 @@ const dateParts = (date: Date) => datePartsOf(date, lang);
       {
         aboutIntro.text && (
           <div class="about-text" lang={differs(aboutIntro.lang)}>
-            {paragraphs(aboutIntro.text)
-              .slice(0, 2)
-              .map((para) => (
-                <p>{para}</p>
-              ))}
+            {paragraphs(aboutIntro.text).map((para, index) => (
+              <p>{index === 0 ? <strong>{para}</strong> : para}</p>
+            ))}
           </div>
         )
       }

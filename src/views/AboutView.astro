@@ -78,7 +78,7 @@ const jsonLd = aboutJsonLd(settings, lang, Astro.site!, { description: descripti
     <div class="wrap about-grid">
       <div class="about-text">
         <SectionHead align="left" title={t(lang, 'about.title')} id="about-title" />
-        {introLead && <p class="about-lead" lang={differs(intro.lang)}>{introLead}</p>}
+        {introLead && <p class="about-lead" lang={differs(intro.lang)}><strong>{introLead}</strong></p>}
         {introRest.map((para) => <p lang={differs(intro.lang)}>{para}</p>)}
       </div>
       {
