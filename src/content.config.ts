@@ -197,7 +197,7 @@ const people = defineCollection({
         .array(
           z.object({
             term,
-            /** lead = Nghiên cứu viên chính (PI), member = Thành viên (Member), mentor = Cố vấn. */
+            /** lead = Thành viên chính (Lead Member), member = Thành viên (Member), mentor = Cố vấn. */
             group: z.enum(['committee', 'lead', 'member', 'mentor']),
             title: z.string().optional(),
             title_en: z.string().optional(),
