@@ -7,6 +7,8 @@ supervisorCard:
   qualificationLabel: academicTitles
   qualifications: Phó Giáo sư, Tiến sĩ, Nhà giáo ưu tú
   qualifications_en: Associate Professor, PhD, Meritorious Teacher
+  position: Trưởng khoa Công nghệ phần mềm, Trường Công nghệ Thông tin và Truyền thông, Đại học Công nghiệp Hà Nội
+  position_en: Dean of the Faculty of Software Engineering, School of Information and Communications Technology, Hanoi University of Industry
   interests_en:
     - Artificial Intelligence
     - Bioinformatics and Computational Biology
