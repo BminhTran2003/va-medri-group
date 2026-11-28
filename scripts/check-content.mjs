@@ -124,7 +124,7 @@ for (const { file, value } of data.people.values()) {
   }
 }
 
-// Vai trò trong dự án phải khớp vai trò trong lab: cố vấn của dự án là người thuộc nhóm cố vấn
+// Vai trò trong dự án phải khớp vai trò trong nhóm: cố vấn của dự án là người thuộc nhóm cố vấn
 // (hoặc trưởng nhóm, ban điều hành); chủ nhiệm không đồng thời nằm trong thành viên hay cố vấn.
 const SENIOR = new Set(['mentor', 'lead', 'committee']);
 for (const { file, value } of data.projects.values()) {

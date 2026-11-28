@@ -1,9 +1,9 @@
 # Nội dung chung của trang Cơ hội (bản tiếng Việt). Sửa qua trang quản trị: /admin/ → Trang Cơ hội.
-# Bản soạn ngày 27/11/2026 theo cách trình bày của các lab nghiên cứu khác; lab cần rà lại quy trình
+# Bản soạn ngày 27/11/2026 theo cách trình bày của các nhóm nghiên cứu khác; nhóm cần rà lại quy trình
 # và quyền lợi cho đúng thực tế.
 title: Cơ hội tham gia nghiên cứu
-lede: Các nhóm nghiên cứu của VA-MedRI Lab tuyển thành viên theo từng đề tài. Ứng viên tại Việt Nam và Australia có thể xem nhiệm vụ, yêu cầu chuyên môn và hình thức làm việc để chọn vị trí phù hợp.
-description: Tìm hiểu các vị trí nghiên cứu tại VA-MedRI Lab, nhiệm vụ của từng vị trí, điều kiện tham gia và cách chuẩn bị hồ sơ ứng tuyển.
+lede: VA-MedRI Group tuyển thành viên theo từng đề tài. Ứng viên tại Việt Nam và Australia có thể xem nhiệm vụ, yêu cầu chuyên môn và hình thức làm việc để chọn vị trí phù hợp.
+description: Tìm hiểu các vị trí nghiên cứu tại VA-MedRI Group, nhiệm vụ của từng vị trí, điều kiện tham gia và cách chuẩn bị hồ sơ ứng tuyển.
 benefits:
   - title: Hướng dẫn nghiên cứu
     text: Nghiên cứu viên chính và cố vấn khoa học hướng dẫn thành viên thực hiện nhiệm vụ trong từng dự án.
@@ -28,9 +28,9 @@ steps:
   - title: Chuẩn bị hồ sơ
     text: Chuẩn bị CV và thư ứng tuyển cho vị trí đã chọn. Có thể đính kèm tài liệu minh họa cho kinh nghiệm nêu trong thư.
   - title: Gửi hồ sơ
-    text: Gửi hồ sơ qua kênh tiếp nhận của VA-MedRI Lab. Với vị trí có hạn nộp, hồ sơ cần được gửi trước thời hạn ghi trong thông báo.
+    text: Gửi hồ sơ qua kênh tiếp nhận của VA-MedRI Group. Với vị trí có hạn nộp, hồ sơ cần được gửi trước thời hạn ghi trong thông báo.
   - title: Trao đổi với nhóm nghiên cứu
     text: Nghiên cứu viên chính và cố vấn khoa học xem xét hồ sơ và mời ứng viên phù hợp trao đổi trực tuyến.
   - title: Nhận nhiệm vụ nghiên cứu
     text: Thành viên mới được giao nhiệm vụ và làm quen với quy trình làm việc, dữ liệu và công cụ của dự án.
-applyNote: VA-MedRI Lab sẽ công bố kênh nhận hồ sơ tại đây. Trong thời gian chờ, ứng viên có thể chuẩn bị CV và thư ứng tuyển cho vị trí mình quan tâm.
+applyNote: VA-MedRI Group sẽ công bố kênh nhận hồ sơ tại đây. Trong thời gian chờ, ứng viên có thể chuẩn bị CV và thư ứng tuyển cho vị trí mình quan tâm.

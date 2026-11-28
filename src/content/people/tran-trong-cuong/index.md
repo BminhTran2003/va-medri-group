@@ -1,8 +1,8 @@
 ---
 name: Trần Trọng Cường
-# Nguồn: CV học thuật (cập nhật 11/2026) do lab cung cấp; giới thiệu VI/EN là bản chính thức (26/11/2026).
+# Nguồn: CV học thuật (cập nhật 11/2026) do nhóm cung cấp; giới thiệu VI/EN là bản chính thức (26/11/2026).
 # Không đưa số điện thoại, email và thông tin người giới thiệu.
-# Ảnh: chân dung do lab gửi (27/11/2026), cắt 4:5.
+# Ảnh: chân dung do nhóm gửi (27/11/2026), cắt 4:5.
 photo: ./photo.jpg
 photoConsent: true
 affiliation: Đại học Sydney
@@ -12,13 +12,13 @@ bio: |
 
   Cường nghiên cứu thị giác máy tính, mô hình thị giác – ngôn ngữ, phân đoạn ngữ nghĩa, thích ứng miền, học đa phương thức và đánh giá thực nghiệm các mô hình học sâu. Cường là tác giả duy nhất của công trình đánh giá sự tương thích giữa điểm lưu mô hình và độ phân giải ảnh trong các mô hình thị giác – ngôn ngữ. Công trình đã được chấp nhận trình bày tại Hội nghị quốc tế về Kỹ thuật và Ứng dụng Điện toán hình ảnh số (DICTA 2026).
 
-  Tại VA-MedRI Lab, Cường áp dụng các phương pháp thị giác máy tính và học sâu vào nghiên cứu y học và khoa học sức khỏe.
+  Tại VA-MedRI Group, Cường áp dụng các phương pháp thị giác máy tính và học sâu vào nghiên cứu y học và khoa học sức khỏe.
 bio_en: |
   Trong Cuong Tran is pursuing a Bachelor of Advanced Computing with a major in Computational Data Science at the University of Sydney. He is undertaking his honours research at the School of Computer Science and expects to complete his degree in December 2026. He previously studied physics at HUS High School for Gifted Students, VNU University of Science, Hanoi.
 
   His research interests include computer vision, vision–language models, semantic segmentation, domain adaptation, multimodal learning and the empirical evaluation of deep learning models. He is the sole author of a study examining how model checkpoints align with image resolution in vision–language models. The paper has been accepted for presentation at the 2026 International Conference on Digital Image Computing: Techniques and Applications (DICTA).
 
-  At VA-MedRI Lab, Cuong applies computer vision and deep learning methods to research in medicine and the health sciences.
+  At VA-MedRI Group, Cuong applies computer vision and deep learning methods to research in medicine and the health sciences.
 interests:
   - Thị giác máy tính
   - Mô hình thị giác – ngôn ngữ

@@ -15,7 +15,7 @@ export function homeJsonLd(settings: Settings, lang: Lang, site: URL): JsonLd[] 
       '@context': 'https://schema.org',
       '@type': 'ResearchOrganization',
       name,
-      alternateName: 'Vietnam–Australia Medical Research and Innovation Lab',
+      alternateName: 'Vietnam–Australia Medical Research and Innovation Group',
       url,
       logo: abs(withBase('/brand/va-medri-icon-512.png'), site),
       description: loc(settings, 'affiliation', lang).text,
@@ -112,7 +112,7 @@ export function aboutJsonLd(
     mainEntity: {
       '@type': 'ResearchOrganization',
       name: loc(settings, 'labName', lang).text,
-      alternateName: 'Vietnam–Australia Medical Research and Innovation Lab',
+      alternateName: 'Vietnam–Australia Medical Research and Innovation Group',
       url: abs(route('home', lang), site),
       logo: abs(withBase('/brand/va-medri-icon-512.png'), site),
       ...(options.founders.length > 0

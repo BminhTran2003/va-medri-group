@@ -151,7 +151,7 @@ const people = defineCollection({
       photoConsent: z.boolean().default(false),
       affiliation: z.string().optional(),
       affiliation_en: z.string().optional(),
-      /** Chức vụ tại đơn vị công tác (ví dụ "Trưởng khoa Công nghệ phần mềm"); khác với vai trò tại lab trong `roles`. */
+      /** Chức vụ tại đơn vị công tác (ví dụ "Trưởng khoa Công nghệ phần mềm"); khác với vai trò tại nhóm trong `roles`. */
       position: z.string().optional(),
       position_en: z.string().optional(),
       /** Giới thiệu: dòng trống ngăn các đoạn. Hiện ở trang hồ sơ và thẻ ban điều hành. */
@@ -318,7 +318,7 @@ const partners = defineCollection({
       /** Logo cho nền tối (footer). */
       logoDark: image().optional(),
       url: z.url().optional(),
-      /** patron = đơn vị bảo trợ, strategic = đồng sáng lập lab. */
+      /** patron = đơn vị bảo trợ, strategic = đồng sáng lập nhóm. */
       tier: z.enum(['patron', 'strategic', 'academic', 'community', 'supporter']),
       blurb: z.string().optional(),
       blurb_en: z.string().optional(),
@@ -472,7 +472,7 @@ const settings = defineCollection({
   schema: z.object({
     labName: z.string(),
     labName_en: z.string().optional(),
-    /** Dòng nhỏ dưới tên lab trên header và footer. */
+    /** Dòng nhỏ dưới tên nhóm trên header và footer. */
     tagline: z.string().optional(),
     tagline_en: z.string().optional(),
     affiliation: z.string(),

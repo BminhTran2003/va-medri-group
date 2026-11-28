@@ -7,7 +7,7 @@ affiliation: Trường Công nghệ Thông tin và Truyền thông, Đại học
 affiliation_en: School of Information and Communications Technology, Hanoi University of Industry
 position: Trưởng khoa Công nghệ phần mềm
 position_en: Dean, Faculty of Software Engineering
-# Giới thiệu VI/EN: bản do lab cung cấp.
+# Giới thiệu VI/EN: bản do nhóm cung cấp.
 bio: |
   PGS.TS.NGƯT. Trần Đăng Hưng hiện là Trưởng khoa Công nghệ phần mềm, Trường Công nghệ Thông tin và Truyền thông, Đại học Công nghiệp Hà Nội. Trước đó, ông từng đảm nhiệm vị trí Trưởng khoa Công nghệ thông tin, Trường Đại học Sư phạm Hà Nội trong giai đoạn 2015–2024.
 
@@ -17,7 +17,7 @@ bio: |
 
   Ông là tác giả và đồng tác giả của hơn 60 công trình khoa học được công bố tại các hội nghị và tạp chí trong nước và quốc tế, tiêu biểu như BMC Bioinformatics, BMC Medical Genomics, BMC Medical Informatics and Decision Making, Scientific Reports và Discover Artificial Intelligence. Bên cạnh việc chủ trì và tham gia nhiều đề tài nghiên cứu khoa học, ông còn tích cực đóng góp cho cộng đồng học thuật quốc tế thông qua hoạt động tổ chức và phản biện tại các hội nghị khoa học như PRICAI, PAKDD, IUKM và KSE.
 
-  Tại VA-MedRI Lab, PGS.TS. Trần Đăng Hưng đảm nhiệm vai trò cố vấn khoa học, định hướng chuyên môn và phương pháp nghiên cứu trong lĩnh vực ứng dụng trí tuệ nhân tạo vào ung thư học. Với kinh nghiệm nghiên cứu và đào tạo, ông góp phần bồi dưỡng thế hệ nhà khoa học trẻ, thúc đẩy sự giao thoa giữa khoa học máy tính và y học, đồng thời phát triển mạng lưới hợp tác nghiên cứu liên ngành giữa Việt Nam và Australia.
+  Tại VA-MedRI Group, PGS.TS. Trần Đăng Hưng đảm nhiệm vai trò cố vấn khoa học, định hướng chuyên môn và phương pháp nghiên cứu trong lĩnh vực ứng dụng trí tuệ nhân tạo vào ung thư học. Với kinh nghiệm nghiên cứu và đào tạo, ông góp phần bồi dưỡng thế hệ nhà khoa học trẻ, thúc đẩy sự giao thoa giữa khoa học máy tính và y học, đồng thời phát triển mạng lưới hợp tác nghiên cứu liên ngành giữa Việt Nam và Australia.
 bio_en: |
   Associate Professor Dr Dang Hung Tran is the Dean of the Faculty of Software Engineering, School of Information and Communications Technology, Hanoi University of Industry. He previously served as Dean of the Faculty of Information Technology at Hanoi National University of Education from 2015 to 2024.
 
@@ -27,7 +27,7 @@ bio_en: |
 
   Associate Professor Tran has authored and co-authored more than 60 scientific publications in national and international journals and conferences, including BMC Bioinformatics, BMC Medical Genomics, BMC Medical Informatics and Decision Making, Scientific Reports and Discover Artificial Intelligence. Alongside leading and participating in numerous research projects, he actively contributes to the international scientific community through conference organisation and peer review at conferences such as PRICAI, PAKDD, IUKM and KSE.
 
-  At VA-MedRI Lab, Associate Professor Tran serves as a Scientific Advisor, providing scientific and methodological guidance for research in Artificial Intelligence in Oncology. Drawing on his extensive research and academic experience, he contributes to nurturing the next generation of researchers, bridging computer science and medicine, and fostering interdisciplinary research collaboration between Vietnam and Australia.
+  At VA-MedRI Group, Associate Professor Tran serves as a Scientific Advisor, providing scientific and methodological guidance for research in Artificial Intelligence in Oncology. Drawing on his extensive research and academic experience, he contributes to nurturing the next generation of researchers, bridging computer science and medicine, and fostering interdisciplinary research collaboration between Vietnam and Australia.
 interests:
   - Trí tuệ nhân tạo
   - Tin sinh học và sinh học tính toán
@@ -43,7 +43,7 @@ interests_en:
   - Multimodal learning
   - Biomedical data analysis
 # Công bố tiêu biểu: danh sách "Các công trình khoa học tiêu biểu" trên trang cán bộ HaUI-SICT
-# (tra ngày 26/11/2026), thêm các bài đã công bố cùng thành viên lab; mới nhất ở trên.
+# (tra ngày 26/11/2026), thêm các bài đã công bố cùng thành viên nhóm; mới nhất ở trên.
 publications:
   - "T. H. L. Nguyen, T. H. Pham, V. T. Nguyen, D. H. Tran, “A Two-Stage Framework with Contrastive Representation Learning for Drug–Disease Association Prediction under Positive–Unlabeled Learning”, Discover Artificial Intelligence, 2026. doi:10.1007/s44163-026-01692-4"
   - "V. U. Tran, T. B. Hoang, D. H. Tran, “A multimodal learning analytics model based on deep learning for predicting student performance using tabular and time-series data fusion”, Discover Artificial Intelligence, 2026. doi:10.1007/s44163-026-00990-1"

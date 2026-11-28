@@ -1,8 +1,8 @@
 ---
 name: Nguyễn Quang Anh
-# Nguồn: CV tiếng Việt do lab cung cấp; giới thiệu VI/EN là bản chính thức (26/11/2026).
+# Nguồn: CV tiếng Việt do nhóm cung cấp; giới thiệu VI/EN là bản chính thức (26/11/2026).
 # Không đưa ngày sinh, địa chỉ, email, số điện thoại và số quyết định khen thưởng.
-# Ảnh: cắt nửa người từ ảnh do lab gửi (26/11/2026).
+# Ảnh: cắt nửa người từ ảnh do nhóm gửi (26/11/2026).
 photo: ./photo.jpg
 photoConsent: true
 affiliation: Đại học Macquarie
@@ -14,7 +14,7 @@ bio: |
 
   Quang Anh là Phó Chủ nhiệm Mạng lưới Đổi mới sáng tạo Việt Nam – Australia và Ủy viên Ban Thư ký Hội Sinh viên Việt Nam tại Australia (SVAU) nhiệm kỳ 2024–2026. Trong các vai trò này, Quang Anh phát triển mạng lưới đối tác giữa các tổ chức, cơ sở giáo dục và cộng đồng trí thức Việt Nam ở hai nước. Quang Anh cũng là Phó Trưởng ban Tổ chức cuộc thi khoa học và công nghệ AURORA và tham gia tổ chức các diễn đàn, hội thảo, chương trình hợp tác Việt Nam – Australia về khoa học, công nghệ và đổi mới sáng tạo.
 
-  Tại VA-MedRI Lab, Quang Anh nghiên cứu ứng dụng học sâu và phân tích dữ liệu y sinh trong ung thư học. Quang Anh là đồng tác giả công trình về dự đoán trạng thái thụ thể trong ung thư vú, công bố trong kỷ yếu hội nghị quốc tế IUKM 2026.
+  Tại VA-MedRI Group, Quang Anh nghiên cứu ứng dụng học sâu và phân tích dữ liệu y sinh trong ung thư học. Quang Anh là đồng tác giả công trình về dự đoán trạng thái thụ thể trong ung thư vú, công bố trong kỷ yếu hội nghị quốc tế IUKM 2026.
 
   Năm 2026, nhóm nghiên cứu của Quang Anh đạt Giải Ba tại Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội, Giải Nhì tại Diễn đàn Trí thức trẻ Việt Nam tại Australia và Giải Khuyến khích tại Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII.
 bio_en: |
@@ -22,7 +22,7 @@ bio_en: |
 
   Quang Anh serves as Deputy Head of the Vietnam–Australia Innovation Network and as a Secretariat Member of the Vietnamese Students’ Association in Australia (SVAU) for the 2024–2026 term. In these roles, he develops partnerships among organisations, educational institutions and Vietnamese academic communities in both countries. He also serves as Deputy Head of the Organising Committee for the AURORA science and technology competition and helps organise bilateral forums, conferences and programmes in science, technology and innovation.
 
-  At VA-MedRI Lab, Quang Anh studies deep learning and biomedical data analysis in oncology. He co-authored a paper on breast cancer receptor status prediction published in the proceedings of the 2026 International Conference on Integrated Uncertainty in Knowledge Modelling and Decision Making (IUKM).
+  At VA-MedRI Group, Quang Anh studies deep learning and biomedical data analysis in oncology. He co-authored a paper on breast cancer receptor status prediction published in the proceedings of the 2026 International Conference on Integrated Uncertainty in Knowledge Modelling and Decision Making (IUKM).
 
   In 2026, his research team received Third Prize at the Hanoi Medical University Young Scientists Conference, Second Prize at the Vietnamese Young Intellectuals Forum in Australia and an Encouragement Award at the 23rd National Young Scientists Conference in Health Sciences.
 interests:

@@ -1,8 +1,8 @@
 ---
 name: Nguyễn Văn An
-# Nguồn: CV do lab gửi (27/11/2026) và giới thiệu VI/EN cập nhật (28/11/2026).
-# Giải thưởng không ghi ngày theo yêu cầu của lab. Không đưa giấy khen của Đảng bộ (cuộc thi chính luận).
-# Ảnh: chân dung do lab gửi (27/11/2026), cắt 4:5.
+# Nguồn: CV do nhóm gửi (27/11/2026) và giới thiệu VI/EN cập nhật (28/11/2026).
+# Giải thưởng không ghi ngày theo yêu cầu của nhóm. Không đưa giấy khen của Đảng bộ (cuộc thi chính luận).
+# Ảnh: chân dung do nhóm gửi (27/11/2026), cắt 4:5.
 photo: ./photo.jpg
 photoConsent: true
 affiliation: Trường Đại học Y Hà Nội
@@ -12,7 +12,7 @@ bio: |
 
   Tại Trường Đại học Y Hà Nội, Nguyễn Văn An là chủ nhiệm đề tài nghiên cứu khoa học cấp cơ sở “Phát triển và hiệu chuẩn mô hình trí tuệ nhân tạo (AI) ước tính xác suất cá thể hóa các bất thường thường gặp từ kết quả NIPT nguy cơ cao: Nghiên cứu đoàn hệ hồi cứu”. Đề tài hướng tới phát triển mô hình ước tính xác suất cá thể hóa xác nhận bất thường nhiễm sắc thể thai nhi sau kết quả xét nghiệm sàng lọc trước sinh không xâm lấn (NIPT) nguy cơ cao, góp phần cung cấp thêm bằng chứng khoa học phục vụ tư vấn và chẩn đoán trước sinh.
 
-  Tại VA-MedRI Lab, Nguyễn Văn An đảm nhiệm vai trò nghiên cứu viên chính và đồng chủ nhiệm dự án ứng dụng trí tuệ nhân tạo trong sàng lọc trước sinh. An đồng thời là đồng tác giả thứ nhất của công trình nghiên cứu ứng dụng học sâu đa phương thức trong dự đoán trạng thái thụ thể sinh học ở bệnh nhân ung thư vú, được công bố trong kỷ yếu Hội nghị khoa học quốc tế IUKM 2026. Năm 2026, nhóm nghiên cứu của An đạt Giải Ba tại Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội và Giải Khuyến khích tại Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII.
+  Tại VA-MedRI Group, Nguyễn Văn An đảm nhiệm vai trò nghiên cứu viên chính và đồng chủ nhiệm dự án ứng dụng trí tuệ nhân tạo trong sàng lọc trước sinh. An đồng thời là đồng tác giả thứ nhất của công trình nghiên cứu ứng dụng học sâu đa phương thức trong dự đoán trạng thái thụ thể sinh học ở bệnh nhân ung thư vú, được công bố trong kỷ yếu Hội nghị khoa học quốc tế IUKM 2026. Năm 2026, nhóm nghiên cứu của An đạt Giải Ba tại Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội và Giải Khuyến khích tại Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII.
 
   Bên cạnh hoạt động học tập và nghiên cứu khoa học, Nguyễn Văn An tích cực tham gia công tác Đoàn, Hội và phong trào sinh viên, đồng thời được công nhận danh hiệu Sinh viên 5 tốt cấp Thành phố.
 bio_en: |
@@ -20,7 +20,7 @@ bio_en: |
 
   He is the Principal Investigator of an institutional research project at Hanoi Medical University focusing on the development and calibration of an artificial intelligence model for individualised probability estimation of common chromosomal abnormalities following high-risk non-invasive prenatal testing (NIPT), using a retrospective cohort study design. The project aims to provide additional scientific evidence to inform individualised risk assessment, prenatal counselling and diagnosis.
 
-  At VA-MedRI Lab, An serves as a Lead Researcher and co-leads the Artificial Intelligence in Prenatal Screening project. He is also a co-first author of a research paper on multimodal deep learning for breast cancer receptor status prediction, published in the proceedings of the 2026 International Conference on Integrated Uncertainty in Knowledge Modelling and Decision Making (IUKM). In 2026, his research team received Third Prize at the Hanoi Medical University Young Scientists Conference and an Encouragement Award at the 23rd National Young Scientists Conference in Health Sciences.
+  At VA-MedRI Group, An serves as a Lead Researcher and co-leads the Artificial Intelligence in Prenatal Screening project. He is also a co-first author of a research paper on multimodal deep learning for breast cancer receptor status prediction, published in the proceedings of the 2026 International Conference on Integrated Uncertainty in Knowledge Modelling and Decision Making (IUKM). In 2026, his research team received Third Prize at the Hanoi Medical University Young Scientists Conference and an Encouragement Award at the 23rd National Young Scientists Conference in Health Sciences.
 
   Beyond his academic and research activities, An actively contributes to Youth Union and Students' Association initiatives and has been awarded the Vietnamese Student of Five Merits title at the municipal level.
 interests:

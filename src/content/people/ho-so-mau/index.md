@@ -7,18 +7,18 @@ name: Nguyễn Văn Mẫu
 # Ảnh đặt cạnh file này (photo: ./anh.jpg) và chỉ hiện khi photoConsent: true.
 photoConsent: false
 affiliation: Trường Đại học Y Hà Nội (mẫu)
-# Chức vụ tại đơn vị công tác (không phải vai trò tại lab); không có thì bỏ.
+# Chức vụ tại đơn vị công tác (không phải vai trò tại nhóm); không có thì bỏ.
 position: Giảng viên Bộ môn Giải phẫu bệnh (mẫu)
 position_en: Lecturer, Department of Pathology (sample)
 # Giới thiệu: 1–3 đoạn, dòng trống ngăn các đoạn. Không ghi email hay số điện thoại cá nhân.
 bio: |
-  (Nội dung mẫu) Đoạn mở đầu nói ngắn gọn người này là ai, đang học hoặc làm việc ở đâu, và phụ trách phần việc nào trong lab.
+  (Nội dung mẫu) Đoạn mở đầu nói ngắn gọn người này là ai, đang học hoặc làm việc ở đâu, và phụ trách phần việc nào trong nhóm.
 
-  Đoạn thứ hai nói về hướng nghiên cứu đang theo đuổi, phương pháp quen dùng và điều họ muốn đóng góp cho các dự án của lab.
+  Đoạn thứ hai nói về hướng nghiên cứu đang theo đuổi, phương pháp quen dùng và điều họ muốn đóng góp cho các dự án của nhóm.
 bio_en: |
-  (Sample content) The opening paragraph says briefly who this person is, where they study or work, and what they look after in the lab.
+  (Sample content) The opening paragraph says briefly who this person is, where they study or work, and what they look after in the group.
 
-  The second paragraph covers the research they are pursuing, the methods they usually work with, and what they want to bring to the lab's projects.
+  The second paragraph covers the research they are pursuing, the methods they usually work with, and what they want to bring to the group's projects.
 # Lĩnh vực quan tâm: mỗi mục vài từ.
 interests:
   - Học sâu cho ảnh y khoa

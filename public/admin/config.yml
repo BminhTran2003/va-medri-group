@@ -1,4 +1,4 @@
-# Cấu hình trang quản trị VA-MedRI Lab (Sveltia CMS). Tài liệu: https://sveltiacms.app/docs
+# Cấu hình trang quản trị VA-MedRI Group (Sveltia CMS). Tài liệu: https://sveltiacms.app/docs
 #
 # Đăng nhập: chọn "Sign In Using Access Token" và dán token GitHub (fine-grained, chỉ cấp cho
 # repo này, quyền Contents + Pull requests: Read and write). Người sửa phải được mời vào repo.
@@ -159,7 +159,7 @@ collections:
   - name: notes
     label: Tin tức
     label_singular: Tin
-    description: Tin về hoạt động và kết quả của lab. Bản tiếng Việt bắt buộc; ảnh bìa lưu cùng thư mục với bài.
+    description: Tin về hoạt động và kết quả của nhóm. Bản tiếng Việt bắt buộc; ảnh bìa lưu cùng thư mục với bài.
     folder: src/content/notes
     path: '{{slug}}/index'
     extension: md
@@ -220,7 +220,7 @@ collections:
   - name: outputs
     label: Kết quả (công bố, giải thưởng)
     label_singular: Kết quả
-    description: Danh sách chính thức các công bố và giải thưởng của lab, hiện ở trang Kết quả, trang chủ, trang dự án và hồ sơ.
+    description: Danh sách chính thức các công bố và giải thưởng của nhóm, hiện ở trang Kết quả, trang chủ, trang dự án và hồ sơ.
     folder: src/content/outputs
     extension: yml
     format: yaml
@@ -247,7 +247,7 @@ collections:
       - { name: title_en, label: Tiêu đề (EN), widget: string, required: false, hint: Chỉ cần khi tiêu đề gốc là tiếng Việt. }
       - { name: authors, label: Tác giả (đúng thứ tự trên bài), widget: string, required: false, hint: 'Ví dụ "B. M. Tran, V. A. Nguyen, D. H. Tran". Giải thưởng có thể bỏ trống.' }
       - name: people
-        label: Thành viên lab đứng tên
+        label: Thành viên nhóm đứng tên
         widget: relation
         collection: people
         value_field: '{{slug}}'
@@ -371,7 +371,7 @@ collections:
         label: Chức vụ tại đơn vị
         widget: text
         required: false
-        hint: Ví dụ "Trưởng khoa Công nghệ phần mềm". Nhiều chức vụ thì mỗi chức vụ một dòng. Vai trò tại lab ghi ở mục Vai trò theo nhiệm kỳ.
+        hint: Ví dụ "Trưởng khoa Công nghệ phần mềm". Nhiều chức vụ thì mỗi chức vụ một dòng. Vai trò tại nhóm ghi ở mục Vai trò theo nhiệm kỳ.
       - { name: position_en, label: Chức vụ tại đơn vị (EN), widget: text, required: false, hint: Mỗi chức vụ một dòng, cùng thứ tự với bản tiếng Việt. }
       - name: bio
         label: Giới thiệu
@@ -470,7 +470,7 @@ collections:
   - name: partners
     label: Đối tác và đơn vị sáng lập
     label_singular: Đối tác
-    description: Hạng "strategic" là đơn vị đồng sáng lập lab (hiện ở trang chủ, Giới thiệu và chân trang).
+    description: Hạng "strategic" là đơn vị đồng sáng lập nhóm (hiện ở trang chủ, Giới thiệu và chân trang).
     folder: src/content/partners
     path: '{{slug}}/index'
     extension: md
@@ -495,7 +495,7 @@ collections:
         default: academic
         options:
           - { label: Đơn vị bảo trợ, value: patron }
-          - { label: Đồng sáng lập lab, value: strategic }
+          - { label: Đồng sáng lập nhóm, value: strategic }
           - { label: Học thuật, value: academic }
           - { label: Cộng đồng, value: community }
           - { label: Tài trợ, value: supporter }
@@ -730,10 +730,10 @@ collections:
         label: Trang web
         file: src/content/settings/site.yml
         fields:
-          - { name: labName, label: Tên lab, widget: string }
-          - { name: labName_en, label: Tên lab (EN), widget: string, required: false }
-          - { name: tagline, label: Dòng nhỏ dưới tên lab, widget: string, required: false }
-          - { name: tagline_en, label: Dòng nhỏ dưới tên lab (EN), widget: string, required: false }
+          - { name: labName, label: Tên nhóm, widget: string }
+          - { name: labName_en, label: Tên nhóm (EN), widget: string, required: false }
+          - { name: tagline, label: Dòng nhỏ dưới tên nhóm, widget: string, required: false }
+          - { name: tagline_en, label: Dòng nhỏ dưới tên nhóm (EN), widget: string, required: false }
           - { name: affiliation, label: Dòng trực thuộc, widget: string }
           - { name: affiliation_en, label: Dòng trực thuộc (EN), widget: string, required: false }
           - { name: heroEyebrow, label: Dòng nhỏ trên tiêu đề trang chủ, widget: string }
@@ -772,7 +772,7 @@ collections:
             widget: object
             required: false
             fields:
-              - { name: join, label: Form tham gia lab, widget: string, required: false }
+              - { name: join, label: Form tham gia nhóm, widget: string, required: false }
               - { name: proposal, label: Form đề xuất đề tài, widget: string, required: false }
               - { name: contact, label: Form liên hệ, widget: string, required: false }
           - { name: contactEmail, label: Email liên hệ của Ban, widget: string, required: false }

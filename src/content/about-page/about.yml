@@ -1,10 +1,10 @@
 # Nội dung trang Giới thiệu (/gioi-thieu/, /en/about/). Câu khẩu hiệu và tên đầy đủ trên banner
 # lấy từ Cài đặt chung (heroTitle, heroEyebrow), dùng chung với trang chủ.
-# Nội dung song ngữ biên tập từ bản giới thiệu do Lab cung cấp (27/11/2026).
+# Nội dung song ngữ biên tập từ bản giới thiệu do nhóm cung cấp (27/11/2026).
 # Ba văn bản cấp quốc gia có liên kết tới nguồn của Chính phủ. Tên hai tài liệu của Trường
-# Đại học Y Hà Nội ghi theo bản Lab cung cấp.
-description: VA-MedRI Lab là sáng kiến nghiên cứu và đổi mới sáng tạo liên ngành trong y học, do SVAU và Hội Sinh viên Việt Nam Trường Đại học Y Hà Nội đồng sáng lập.
-description_en: An interdisciplinary medical research and innovation initiative co-founded by SVAU and the Vietnamese Students’ Association of Hanoi Medical University.
+# Đại học Y Hà Nội ghi theo bản nhóm cung cấp.
+description: VA-MedRI Group là nhóm nghiên cứu và đổi mới sáng tạo liên ngành trong y học, do SVAU và Hội Sinh viên Việt Nam Trường Đại học Y Hà Nội đồng sáng lập.
+description_en: An interdisciplinary medical research and innovation group co-founded by SVAU and the Vietnamese Students’ Association of Hanoi Medical University.
 
 pillars:
   - Nghiên cứu liên ngành
@@ -17,26 +17,26 @@ pillars_en:
 
 # Nội dung giới thiệu dùng chung cho trang chủ và trang Giới thiệu.
 intro: |-
-  VA-MedRI Lab (Vietnam–Australia Medical Research and Innovation Lab) là sáng kiến hợp tác nghiên cứu khoa học liên ngành và đổi mới sáng tạo trong lĩnh vực y học và khoa học sức khỏe, do Hội Sinh viên Việt Nam tại Australia (SVAU) và Hội Sinh viên Việt Nam Trường Đại học Y Hà Nội đồng sáng lập.
+  VA-MedRI Group (Vietnam–Australia Medical Research and Innovation Group) là nhóm nghiên cứu và đổi mới sáng tạo liên ngành trong lĩnh vực y học và khoa học sức khỏe, do Hội Sinh viên Việt Nam tại Australia (SVAU) và Hội Sinh viên Việt Nam Trường Đại học Y Hà Nội đồng sáng lập.
 
-  Được hình thành từ khát vọng kết nối và phát huy tiềm năng trí tuệ Việt Nam trong và ngoài nước, VA-MedRI Lab hướng tới xây dựng một hệ sinh thái nghiên cứu cởi mở, nơi những khác biệt về chuyên môn, kinh nghiệm và môi trường học thuật trở thành nguồn lực cho sự sáng tạo và phát triển. Tại đây, sinh viên, học viên, nghiên cứu sinh, chuyên gia và các nhà khoa học cùng chia sẻ tri thức, khám phá những hướng tiếp cận mới và hợp tác giải quyết các thách thức của y học hiện đại.
+  Được hình thành từ khát vọng kết nối và phát huy tiềm năng trí tuệ Việt Nam trong và ngoài nước, VA-MedRI Group hướng tới xây dựng một hệ sinh thái nghiên cứu cởi mở, nơi những khác biệt về chuyên môn, kinh nghiệm và môi trường học thuật trở thành nguồn lực cho sự sáng tạo và phát triển. Tại đây, sinh viên, học viên, nghiên cứu sinh, chuyên gia và các nhà khoa học cùng chia sẻ tri thức, khám phá những hướng tiếp cận mới và hợp tác giải quyết các thách thức của y học hiện đại.
 
-  Lấy liêm chính khoa học làm nền tảng, hợp tác liên ngành làm phương thức và đổi mới sáng tạo làm động lực, VA-MedRI Lab tạo điều kiện để thế hệ trí thức trẻ phát triển năng lực nghiên cứu, phát huy tư duy sáng tạo và từng bước khẳng định mình trong cộng đồng khoa học quốc tế.
+  Lấy liêm chính khoa học làm nền tảng, hợp tác liên ngành làm phương thức và đổi mới sáng tạo làm động lực, VA-MedRI Group tạo điều kiện để thế hệ trí thức trẻ phát triển năng lực nghiên cứu, phát huy tư duy sáng tạo và từng bước khẳng định mình trong cộng đồng khoa học quốc tế.
 
-  Vượt ra ngoài khuôn khổ của một nhóm nghiên cứu, VA-MedRI Lab mang khát vọng trở thành cầu nối tri thức bền vững giữa Việt Nam và Australia, nơi những ý tưởng khoa học được ươm mầm, những tài năng trẻ được nuôi dưỡng và những giá trị mới được kiến tạo vì sự phát triển của nền y học Việt Nam và sức khỏe con người.
+  VA-MedRI Group hướng tới trở thành cầu nối tri thức bền vững giữa Việt Nam và Australia, nơi những ý tưởng khoa học được ươm mầm, những tài năng trẻ được nuôi dưỡng và những giá trị mới được kiến tạo vì sự phát triển của nền y học Việt Nam và sức khỏe con người.
 intro_en: |-
-  VA-MedRI Lab (Vietnam–Australia Medical Research and Innovation Lab) is an interdisciplinary research and innovation initiative in medicine and health sciences, co-founded by the Vietnamese Students’ Association in Australia (SVAU) and the Vietnamese Students’ Association of Hanoi Medical University.
+  VA-MedRI Group (Vietnam–Australia Medical Research and Innovation Group) is an interdisciplinary research and innovation group in medicine and the health sciences, co-founded by the Vietnamese Students’ Association in Australia (SVAU) and the Vietnamese Students’ Association of Hanoi Medical University.
 
-  Founded on a shared aspiration to connect and harness Vietnamese intellectual potential across borders, VA-MedRI Lab seeks to foster an open research ecosystem where diverse expertise, experiences and academic backgrounds become catalysts for creativity and advancement. Here, students, postgraduate researchers, experts and scientists come together to exchange knowledge, explore new approaches and collaboratively address the challenges of modern medicine.
+  Founded on a shared aspiration to connect and harness Vietnamese intellectual potential across borders, VA-MedRI Group seeks to foster an open research ecosystem where diverse expertise, experiences and academic backgrounds become catalysts for creativity and advancement. Here, students, postgraduate researchers, experts and scientists come together to exchange knowledge, explore new approaches and collaboratively address the challenges of modern medicine.
 
-  Grounded in research integrity, guided by interdisciplinary collaboration and driven by innovation, VA-MedRI Lab empowers the next generation of Vietnamese researchers to develop their scientific capabilities, embrace creative thinking and establish their presence within the international scientific community.
+  Grounded in research integrity, guided by interdisciplinary collaboration and driven by innovation, VA-MedRI Group empowers the next generation of Vietnamese researchers to develop their scientific capabilities, embrace creative thinking and establish their presence within the international scientific community.
 
-  Beyond a research group, VA-MedRI Lab aspires to become an enduring bridge of knowledge between Vietnam and Australia, where scientific ideas are cultivated, emerging talents are nurtured and new possibilities are created to advance Vietnamese medicine and improve human health.
+  VA-MedRI Group aspires to become an enduring bridge of knowledge between Vietnam and Australia, where scientific ideas are cultivated, emerging talents are nurtured and new possibilities are created to advance Vietnamese medicine and improve human health.
 
 vision: Trở thành mạng lưới nghiên cứu khoa học và đổi mới sáng tạo liên ngành có uy tín, nơi hội tụ và phát huy tiềm năng trí tuệ Việt Nam, kết nối các thế hệ nhà khoa học trong nước và quốc tế, góp phần nâng tầm vị thế khoa học Việt Nam và kiến tạo tương lai y học vì sức khỏe con người.
 vision_en: To become a recognised interdisciplinary research and innovation network that harnesses Vietnamese intellectual potential, connects generations of scientists across borders, elevates Vietnam's scientific standing and shapes the future of medicine for better human health.
-mission: Kết nối, ươm mầm và phát triển thế hệ trí thức trẻ Việt Nam thông qua nghiên cứu khoa học, đổi mới sáng tạo và hợp tác quốc tế. Lấy liêm chính khoa học làm nền tảng và hợp tác liên ngành làm phương thức, VA-MedRI Lab hướng tới chuyển hóa tri thức thành những tiến bộ khoa học và giá trị thiết thực cho y học và cộng đồng.
-mission_en: To connect, nurture and empower the next generation of Vietnamese researchers through scientific research, innovation and international collaboration. Grounded in research integrity and interdisciplinary collaboration, VA-MedRI Lab seeks to transform knowledge into scientific advances and meaningful contributions to medicine and society.
+mission: Kết nối, ươm mầm và phát triển thế hệ trí thức trẻ Việt Nam thông qua nghiên cứu khoa học, đổi mới sáng tạo và hợp tác quốc tế. Lấy liêm chính khoa học làm nền tảng và hợp tác liên ngành làm phương thức, VA-MedRI Group hướng tới chuyển hóa tri thức thành những tiến bộ khoa học và giá trị thiết thực cho y học và cộng đồng.
+mission_en: To connect, nurture and empower the next generation of Vietnamese researchers through scientific research, innovation and international collaboration. Grounded in research integrity and interdisciplinary collaboration, VA-MedRI Group seeks to transform knowledge into scientific advances and meaningful contributions to medicine and society.
 
 # Các nguyên tắc làm việc của nhóm nghiên cứu.
 values:
@@ -89,8 +89,8 @@ focus:
   - icon: affiliate
     title: Hợp tác quốc tế
     title_en: International collaboration
-    text: Lab kết nối sinh viên, bác sĩ và nhà khoa học tại các trường, viện nghiên cứu và bệnh viện ở hai nước để cùng triển khai đề tài.
-    text_en: The lab brings together students, clinicians and scientists based at universities, research institutes and hospitals in both countries to work on joint projects.
+    text: Nhóm kết nối sinh viên, bác sĩ và nhà khoa học tại các trường, viện nghiên cứu và bệnh viện ở hai nước để cùng triển khai đề tài.
+    text_en: The group brings together students, clinicians and scientists based at universities, research institutes and hospitals in both countries to work on joint projects.
     link: people
   - icon: rocket
     title: Hỗ trợ phát triển đề tài
@@ -105,15 +105,15 @@ focus:
     text_en: Members discuss methods and findings at conferences, workshops and seminars, and share their work through scientific publications.
     link: notes
 
-# Bối cảnh chính sách và các định hướng được Lab tham chiếu.
+# Bối cảnh chính sách và các định hướng được nhóm tham chiếu.
 alignment: |-
-  Hoạt động nghiên cứu của Lab gắn với định hướng phát triển khoa học, công nghệ và đổi mới sáng tạo trong Nghị quyết 57-NQ/TW. Trong y học, Lab ưu tiên những câu hỏi có ý nghĩa đối với công tác bảo vệ và chăm sóc sức khỏe, phù hợp với định hướng của Nghị quyết 72-NQ/TW.
+  Hoạt động nghiên cứu của nhóm gắn với định hướng phát triển khoa học, công nghệ và đổi mới sáng tạo trong Nghị quyết 57-NQ/TW. Trong y học, nhóm ưu tiên những câu hỏi có ý nghĩa đối với công tác bảo vệ và chăm sóc sức khỏe, phù hợp với định hướng của Nghị quyết 72-NQ/TW.
 
-  Ở cấp trường, Lab hướng tới đóng góp cho mục tiêu phát triển nghiên cứu và hợp tác quốc tế của Trường Đại học Y Hà Nội thông qua các đề tài chung giữa sinh viên, bác sĩ và nhà khoa học tại Việt Nam và Australia.
+  Ở cấp trường, nhóm hướng tới đóng góp cho mục tiêu phát triển nghiên cứu và hợp tác quốc tế của Trường Đại học Y Hà Nội thông qua các đề tài chung giữa sinh viên, bác sĩ và nhà khoa học tại Việt Nam và Australia.
 alignment_en: |-
-  The lab’s research reflects the priorities for science, technology and innovation set out in Resolution 57-NQ/TW. In medicine, its teams focus on questions relevant to healthcare and public health, in line with the aims of Resolution 72-NQ/TW.
+  The group’s research reflects the priorities for science, technology and innovation set out in Resolution 57-NQ/TW. In medicine, its teams focus on questions relevant to healthcare and public health, in line with the aims of Resolution 72-NQ/TW.
 
-  Through joint projects involving students, clinicians and scientists in Vietnam and Australia, the lab aims to support Hanoi Medical University’s goals for research and international collaboration.
+  Through joint projects involving students, clinicians and scientists in Vietnam and Australia, the group aims to support Hanoi Medical University’s goals for research and international collaboration.
 documents:
   - name: Nghị quyết 57-NQ/TW
     name_en: Resolution 57-NQ/TW
@@ -138,18 +138,18 @@ documents:
     text_en: Approval of the plan to develop Hanoi Medical University into a key national university and one of Asia’s leading higher education institutions
   - name: Kế hoạch phát triển Trường Đại học Y Hà Nội 2026–2030
     name_en: Hanoi Medical University Development Plan 2026–2030
-    issuer: Theo tài liệu do Lab cung cấp
-    issuer_en: Source — material provided by the lab
+    issuer: Theo tài liệu do nhóm cung cấp
+    issuer_en: Source — material provided by the group
     text: Nghiên cứu khoa học, chuyển giao công nghệ và hợp tác quốc tế
     text_en: Research, technology transfer and international cooperation
   - name: Chiến lược khoa học, công nghệ và đổi mới sáng tạo Trường Đại học Y Hà Nội 2035–2050
     name_en: Hanoi Medical University Science, Technology and Innovation Strategy 2035–2050
-    issuer: Theo tài liệu do Lab cung cấp
-    issuer_en: Source — material provided by the lab
+    issuer: Theo tài liệu do nhóm cung cấp
+    issuer_en: Source — material provided by the group
     text: Phát triển nghiên cứu chuyên sâu, nghiên cứu liên ngành và ứng dụng công nghệ tiên tiến
     text_en: In-depth research, interdisciplinary research and the application of advanced technologies
-themesLabel: Các ưu tiên liên quan đến hoạt động của Lab
-themesLabel_en: Priorities relevant to the lab’s work
+themesLabel: Các ưu tiên liên quan đến hoạt động của nhóm
+themesLabel_en: Priorities relevant to the group’s work
 themes:
   - Trí tuệ nhân tạo trong y học
   - Y học chính xác
@@ -164,5 +164,5 @@ themes_en:
   - International collaboration
 
 # Đơn vị đồng sáng lập: đoạn giới thiệu. Logo và tên lấy từ mục Đối tác (tier: strategic).
-founders: Hai Hội Sinh viên cùng khởi xướng VA-MedRI Lab để sinh viên và trí thức trẻ người Việt tại hai nước có thể duy trì hợp tác nghiên cứu qua nhiều thế hệ thành viên.
-founders_en: The two students’ associations founded VA-MedRI Lab to sustain research collaboration across successive generations of Vietnamese students and early-career researchers in both countries.
+founders: Hai Hội Sinh viên cùng khởi xướng VA-MedRI Group để sinh viên và trí thức trẻ người Việt tại hai nước có thể duy trì hợp tác nghiên cứu qua nhiều thế hệ thành viên.
+founders_en: The two students’ associations founded VA-MedRI Group to sustain research collaboration across successive generations of Vietnamese students and early-career researchers in both countries.

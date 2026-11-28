@@ -1,7 +1,7 @@
 # General content of the Opportunities page (English). Keep the same structure as vi.yml.
 title: Research opportunities
-lede: VA-MedRI Lab recruits team members for individual research projects. Applicants in Vietnam and Australia can compare the responsibilities, skills and working arrangements for each position.
-description: Explore research positions at VA-MedRI Lab, including project responsibilities, eligibility criteria and guidance on preparing an application.
+lede: VA-MedRI Group recruits team members for individual research projects. Applicants in Vietnam and Australia can compare the responsibilities, skills and working arrangements for each position.
+description: Explore research positions at VA-MedRI Group, including project responsibilities, eligibility criteria and guidance on preparing an application.
 benefits:
   - title: Research mentorship
     text: Principal investigators and scientific advisors guide team members in their work on each project.
@@ -31,4 +31,4 @@ steps:
     text: The principal investigators and scientific advisors review applications and invite suitable candidates to an online meeting.
   - title: Begin work on the project
     text: New members receive their assignments and become familiar with the project’s procedures, data and tools.
-applyNote: VA-MedRI Lab will publish submission details here. In the meantime, you can prepare your CV and statement of interest for the position you have chosen.
+applyNote: VA-MedRI Group will publish submission details here. In the meantime, you can prepare your CV and statement of interest for the position you have chosen.

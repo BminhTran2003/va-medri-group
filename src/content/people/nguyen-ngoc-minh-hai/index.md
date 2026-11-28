@@ -1,9 +1,9 @@
 ---
 name: Nguyễn Ngọc Minh Hải
-# Nguồn: CV và giới thiệu VI/EN chính thức do lab cung cấp (26/11/2026).
+# Nguồn: CV và giới thiệu VI/EN chính thức do nhóm cung cấp (26/11/2026).
 # Học vấn, công bố, giải thưởng: bổ sung theo Lý lịch khoa học (14/10/2026); tác giả và DOI đối chiếu
 # trên CrossRef. Không đưa ngày sinh, nơi sinh, quê quán, địa chỉ, số điện thoại, email.
-# Ảnh: chân dung do lab gửi (27/11/2026), cắt 4:5; dùng với sự đồng ý của BS Minh Hải.
+# Ảnh: chân dung do nhóm gửi (27/11/2026), cắt 4:5; dùng với sự đồng ý của BS Minh Hải.
 photo: ./photo.jpg
 photoConsent: true
 affiliation: Trường Đại học Y Hà Nội; Bệnh viện Đại học Y Hà Nội
@@ -19,7 +19,7 @@ bio: |
 
   Các công trình của những nhóm nghiên cứu mà anh tham gia đã được trao Giải Nhì tại Hội nghị Khoa học sinh viên Trường Đại học Y Hà Nội lần thứ XI năm 2025 và Giải Ba tại Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội năm 2026.
 
-  Tại VA-MedRI Lab, ThS.BS. Nguyễn Ngọc Minh Hải đảm nhiệm vai trò cố vấn khoa học, đóng góp chuyên môn lâm sàng và định hướng các nghiên cứu liên ngành kết hợp y học với trí tuệ nhân tạo, tập trung vào ung thư vú, sàng lọc và chẩn đoán trước sinh, hướng tới phát triển các giải pháp công nghệ phục vụ chăm sóc sức khỏe phụ nữ, bà mẹ và thai nhi.
+  Tại VA-MedRI Group, ThS.BS. Nguyễn Ngọc Minh Hải đảm nhiệm vai trò cố vấn khoa học, đóng góp chuyên môn lâm sàng và định hướng các nghiên cứu liên ngành kết hợp y học với trí tuệ nhân tạo, tập trung vào ung thư vú, sàng lọc và chẩn đoán trước sinh, hướng tới phát triển các giải pháp công nghệ phục vụ chăm sóc sức khỏe phụ nữ, bà mẹ và thai nhi.
 bio_en: |
   Dr Ngoc Minh Hai Nguyen is a physician specialising in Obstetrics and Gynaecology at Hanoi Medical University Hospital. He obtained his medical degree from Hanoi Medical University in 2022 and completed a research-oriented Master's programme in Obstetrics and Gynaecology at Hanoi Medical University and the National Hospital of Obstetrics and Gynecology between 2023 and 2025. In October 2025, he was assigned to provide clinical support at Luc Yen Regional Medical Centre.
 
@@ -29,7 +29,7 @@ bio_en: |
 
   Research teams to which he has contributed received Second Prize at the 11th Hanoi Medical University Student Scientific Research Conference in 2025 and Third Prize at the Hanoi Medical University Young Scientists Conference in 2026.
 
-  At VA-MedRI Lab, Dr Nguyen serves as a Scientific Advisor, providing clinical expertise and scientific guidance for interdisciplinary research integrating medicine and artificial intelligence, with particular emphasis on breast cancer, prenatal screening and diagnosis, and technology-driven solutions for women's health and maternal–fetal healthcare.
+  At VA-MedRI Group, Dr Nguyen serves as a Scientific Advisor, providing clinical expertise and scientific guidance for interdisciplinary research integrating medicine and artificial intelligence, with particular emphasis on breast cancer, prenatal screening and diagnosis, and technology-driven solutions for women's health and maternal–fetal healthcare.
 interests:
   - Sản phụ khoa
   - Siêu âm sản khoa

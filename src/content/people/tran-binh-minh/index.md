@@ -14,7 +14,7 @@ bio: |
 
   Các công trình khoa học tập trung vào dự đoán trạng thái thụ thể sinh học và tiên lượng sống còn ở bệnh nhân ung thư vú, cũng như dự đoán mối liên hệ giữa RNA không mã hóa dài (lncRNA) và bệnh lý. Kết quả nghiên cứu đã được công bố hoặc chấp nhận công bố tại các hội nghị khoa học như IUKM, IEEE SSCI, ACIIDS và FJCAI.
 
-  Tại VA-MedRI Lab, Trần Bình Minh tham gia hướng nghiên cứu ứng dụng trí tuệ nhân tạo trong ung thư học, đồng thời là đồng chủ nhiệm đề tài nghiên cứu hợp tác với Trường Đại học Y Hà Nội về phát triển mô hình trí tuệ nhân tạo ước tính xác suất cá thể hóa xác nhận bất thường nhiễm sắc thể thai nhi sau kết quả xét nghiệm sàng lọc trước sinh không xâm lấn (NIPT) nguy cơ cao.
+  Tại VA-MedRI Group, Trần Bình Minh tham gia hướng nghiên cứu ứng dụng trí tuệ nhân tạo trong ung thư học, đồng thời là đồng chủ nhiệm đề tài nghiên cứu hợp tác với Trường Đại học Y Hà Nội về phát triển mô hình trí tuệ nhân tạo ước tính xác suất cá thể hóa xác nhận bất thường nhiễm sắc thể thai nhi sau kết quả xét nghiệm sàng lọc trước sinh không xâm lấn (NIPT) nguy cơ cao.
 
   Năm 2026, các công trình nghiên cứu của nhóm về ứng dụng trí tuệ nhân tạo trong ung thư vú đã được trao Giải Ba tại Hội nghị Khoa học và Công nghệ tuổi trẻ Trường Đại học Y Hà Nội và Giải Khuyến khích tại Hội nghị Khoa học và Công nghệ tuổi trẻ ngành Y tế lần thứ XXIII.
 bio_en: |
@@ -24,7 +24,7 @@ bio_en: |
 
   His research contributions encompass breast cancer receptor status prediction, survival prediction and long non-coding RNA (lncRNA)–disease association prediction. His work has been published or accepted for publication at scientific conferences including IUKM, IEEE SSCI, ACIIDS and FJCAI.
 
-  At VA-MedRI Lab, he contributes to the Artificial Intelligence in Oncology research stream and co-leads a collaborative research project with Hanoi Medical University on developing AI-based models for individualised estimation of the probability of confirmed fetal chromosomal abnormalities following high-risk non-invasive prenatal testing (NIPT).
+  At VA-MedRI Group, he contributes to the Artificial Intelligence in Oncology research stream and co-leads a collaborative research project with Hanoi Medical University on developing AI-based models for individualised estimation of the probability of confirmed fetal chromosomal abnormalities following high-risk non-invasive prenatal testing (NIPT).
 
   In 2026, his research team's work on artificial intelligence in breast cancer received Third Prize at the Hanoi Medical University Young Scientists Conference and an Encouragement Award at the 23rd National Young Scientists Conference in Health Sciences.
 interests:

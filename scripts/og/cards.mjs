@@ -4,8 +4,8 @@ export const cards = [
   {
     file: 'default-vi.jpg',
     lang: 'vi',
-    kicker: 'Vietnam–Australia Medical Research and Innovation Lab',
-    title: 'VA-MedRI Lab',
+    kicker: 'Vietnam–Australia Medical Research and Innovation Group',
+    title: 'VA-MedRI Group',
     mark: true,
     subtitle: 'Kết nối trí tuệ Việt, kiến tạo tương lai y học',
     line: 'Sinh viên, bác sĩ và nhà nghiên cứu tại Việt Nam và Australia hợp tác nghiên cứu ứng dụng của trí tuệ nhân tạo trong y học.',
@@ -15,8 +15,8 @@ export const cards = [
   {
     file: 'default-en.jpg',
     lang: 'en',
-    kicker: 'Vietnam–Australia Medical Research and Innovation Lab',
-    title: 'VA-MedRI Lab',
+    kicker: 'Vietnam–Australia Medical Research and Innovation Group',
+    title: 'VA-MedRI Group',
     mark: true,
     subtitle: 'Connecting Vietnamese minds, shaping the future of medicine',
     line: 'Students, clinicians and researchers in Vietnam and Australia study applications of artificial intelligence in medicine.',
@@ -26,7 +26,7 @@ export const cards = [
   {
     file: 'medseed-vi.jpg',
     lang: 'vi',
-    kicker: 'VA-MedRI Lab',
+    kicker: 'VA-MedRI Group',
     title: 'Quỹ MEDSEED',
     subtitle: 'Quỹ Ươm mầm tri thức trẻ Y Hà Nội – Australia',
     line: 'Kinh phí khởi tạo và cố vấn học thuật cho nghiên cứu y học của người trẻ',
@@ -36,7 +36,7 @@ export const cards = [
   {
     file: 'medseed-en.jpg',
     lang: 'en',
-    kicker: 'VA-MedRI Lab',
+    kicker: 'VA-MedRI Group',
     title: 'MEDSEED Fund',
     subtitle: 'Hanoi Medical University – Australia Young Researchers Seed Fund',
     line: 'Seed funding and academic mentorship for young researchers in medicine',

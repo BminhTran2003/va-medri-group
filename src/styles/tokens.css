@@ -65,7 +65,7 @@
 
   /* Logo (cố định, không đổi theo --accent). Nguồn: scripts/logo/build_logo.py.
      Cánh dọc đỏ thẫm = Việt Nam (Trường ĐH Y Hà Nội), cánh ngang cam = Australia (SVAU),
-     phần giao navy = phòng lab. Bản "on-ink" dùng trên nền navy và xanh. */
+     phần giao navy = điểm hội tụ của nhóm. Bản "on-ink" dùng trên nền navy và xanh. */
   --c-brand-core: #0e2a4f;
   --c-brand-vn: #c61e54;
   --c-brand-au: #f04f01;

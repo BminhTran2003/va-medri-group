@@ -114,7 +114,7 @@ const outputs = await Promise.all(
 const notes = await Promise.all(work.notes.map(async (note) => ({ note, text: await getNoteText(note, lang) })));
 
 /* ---------- Công bố tiêu biểu và giải thưởng: danh sách gạch đầu dòng ----------
-   Ưu tiên danh sách tự điền trong hồ sơ (đủ cả công bố ngoài lab); không có thì
+   Ưu tiên danh sách tự điền trong hồ sơ (đủ cả công bố ngoài nhóm); không có thì
    lấy các mục Kết quả có gắn tên người này. */
 type ListItem = { text: string; href?: string; lang?: Lang };
 const outputLine = ({ output, href }: (typeof outputs)[number]): ListItem => ({
