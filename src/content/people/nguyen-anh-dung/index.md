@@ -11,17 +11,25 @@ cardAffiliation_en: Postdoctoral Fellow at UT Austin (2024–2025)
 position: Giảng viên, nghiên cứu viên trong lĩnh vực y sinh
 position_en: Lecturer and researcher in biomedicine
 bio: |
-  TS. Nguyễn Anh Dũng giảng dạy và nghiên cứu trong lĩnh vực y sinh tại Trường Điện - Điện tử, Đại học Công nghiệp Hà Nội. Sau khi nhận bằng tiến sĩ tại Đại học Le Mans (Pháp), ông nghiên cứu sau tiến sĩ tại Viện Phân tử và Vật liệu Le Mans (2021–2023), sau đó tại Đại học Texas tại Austin, Hoa Kỳ (2024–2025).
+  TS. Nguyễn Anh Dũng hiện giảng dạy và nghiên cứu trong lĩnh vực y sinh tại Trường Điện – Điện tử, Đại học Công nghiệp Hà Nội. Ông nhận bằng Tiến sĩ tại Đại học Le Mans (Pháp), sau đó tiếp tục thực hiện các nghiên cứu sau tiến sĩ tại Viện Phân tử và Vật liệu Le Mans (IMMM) trong giai đoạn 2021–2023 và Đại học Texas tại Austin (Hoa Kỳ) trong giai đoạn 2024–2025.
 
-  Trong luận án tiến sĩ, ông sử dụng kính hiển vi lực nguyên tử (AFM) để khảo sát tính chất cơ học của màng hồng cầu và tế bào ung thư vú trong môi trường lỏng. Trong một công trình công bố năm 2025, ông cùng các cộng sự nghiên cứu cách dùng rãnh chữ V trên bề mặt thủy tinh silica để hiệu chuẩn phép đo lực ngang bằng AFM.
+  Định hướng nghiên cứu của TS. Nguyễn Anh Dũng tập trung vào sự giao thoa giữa vật lý, khoa học vật liệu và khoa học y sinh, với các lĩnh vực chuyên sâu về lý sinh học, cơ học tế bào và ứng dụng kính hiển vi lực nguyên tử (Atomic Force Microscopy – AFM) trong nghiên cứu các hệ sinh học.
 
-  Ông là Ủy viên Ban Chấp hành Hội Lý sinh Việt Nam nhiệm kỳ 2025–2028 và là người hướng dẫn khoa học tại VA-MedRI Group.
+  Trong nghiên cứu tiến sĩ, ông sử dụng kỹ thuật AFM để khảo sát các đặc tính cơ học của màng hồng cầu và tế bào ung thư vú trong môi trường chất lỏng. Các nghiên cứu tiếp theo tập trung vào phát triển và hoàn thiện phương pháp đo lường ở cấp độ vi mô và nano. Tiêu biểu, trong công trình công bố năm 2025, ông cùng các cộng sự nghiên cứu phương pháp sử dụng cấu trúc rãnh chữ V trên bề mặt thủy tinh silica để hiệu chuẩn phép đo lực ngang bằng AFM.
+
+  Bên cạnh hoạt động giảng dạy và nghiên cứu khoa học, TS. Nguyễn Anh Dũng là Ủy viên Ban Chấp hành Hội Lý sinh Việt Nam nhiệm kỳ 2025–2028.
+
+  Tại VA-MedRI Group, TS. Nguyễn Anh Dũng đảm nhiệm vai trò hướng dẫn khoa học, đóng góp chuyên môn về lý sinh học và phương pháp nghiên cứu y sinh, thúc đẩy sự kết nối giữa khoa học cơ bản, kỹ thuật và y học, đồng thời góp phần phát triển năng lực nghiên cứu liên ngành của thế hệ nhà khoa học trẻ.
 bio_en: |
-  Dr Anh-Dung Nguyen teaches and conducts biomedical research at the School of Electrical and Electronic Engineering, Hanoi University of Industry. After earning his PhD at Le Mans University in France, he conducted postdoctoral research at the Institute of Molecules and Materials of Le Mans (2021–2023) and at the University of Texas at Austin (2024–2025).
+  Dr Anh Dung Nguyen is a lecturer and researcher in biomedical sciences at the School of Electrical and Electronic Engineering, Hanoi University of Industry. He obtained his PhD from Le Mans University, France, and subsequently conducted postdoctoral research at the Institute of Molecules and Materials of Le Mans (IMMM) from 2021 to 2023 and the University of Texas at Austin, United States, from 2024 to 2025.
 
-  In his doctoral research, he used atomic force microscopy (AFM) to investigate the mechanical properties of red blood cell and breast cancer cell membranes in liquid environments. In a 2025 study, he and his colleagues investigated how a V-shaped groove in fused silica could serve as a reference for calibrating lateral force measurements in AFM.
+  His research lies at the intersection of physics, materials science and biomedical sciences, with particular emphasis on biophysics, cellular mechanics and the application of atomic force microscopy (AFM) to biological systems.
 
-  He serves on the Executive Committee of the Vietnamese Biophysical Society for the 2025–2028 term and is a Research Supervisor at VA-MedRI Group.
+  During his doctoral research, he employed AFM to investigate the mechanical properties of red blood cell membranes and breast cancer cells in liquid environments. His subsequent research has explored the development and refinement of micro- and nanoscale measurement methodologies. In a study published in 2025, he and his collaborators investigated the use of V-shaped grooves on silica glass surfaces for lateral force calibration in AFM.
+
+  Alongside his academic and research activities, Dr Nguyen serves as an Executive Committee Member of the Vietnamese Biophysical Society for the 2025–2028 term.
+
+  At VA-MedRI Group, Dr Nguyen serves as a Research Supervisor, contributing his expertise in biophysics and biomedical research methodologies, fostering collaboration across fundamental sciences, engineering and medicine, and supporting the development of interdisciplinary research capabilities among emerging scientists.
 interests:
   - Vật lý sinh học và cơ học tế bào
   - Kính hiển vi lực nguyên tử trong nghiên cứu y sinh
