@@ -6,6 +6,8 @@ supervisorCard:
   name_en: Dr Ngoc Minh Hai Nguyen
   qualifications: Thạc sĩ, Bác sĩ
   qualifications_en: MD, MSc
+  position: Bác sĩ Sản phụ khoa, Bệnh viện Đại học Y Hà Nội
+  position_en: Obstetrician and Gynaecologist, Hanoi Medical University Hospital
   interests_en:
     - Obstetrics and Gynaecology
     - Obstetric Ultrasound
